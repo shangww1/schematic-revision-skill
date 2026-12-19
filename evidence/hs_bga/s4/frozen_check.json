@@ -1,0 +1,157 @@
+{
+  "schema": "hs-bga-frozen-check/1",
+  "generatedAt": "2026-12-19T20:21:54+0800",
+  "verdict": "PASS",
+  "baselineCommit": "22b3da4ce402ea4e090a0e0c29744f5a010dbef8",
+  "baselineRef": "22b3da4",
+  "cutoff": "2026-12-19T15:47:02+08:00",
+  "checks": {
+    "gitDiffEmpty": true,
+    "penMbStats247716": true,
+    "videos14Frozen": true
+  },
+  "changedFiles": [],
+  "frozenScopes": [
+    "examples/pen_mb",
+    "evidence/real_loop_report.json",
+    "evidence/netlist_before.json",
+    "evidence/netlist_after_layout.json",
+    "evidence/netlist_readback.json",
+    "evidence/negative_control.json",
+    "evidence/layout_hazard_probe.json",
+    "evidence/guard_real_path.json",
+    "evidence/disk_persistence.json",
+    "evidence/VIDEO_SCRIPT.md",
+    "evidence/multimodel",
+    "evidence/eco"
+  ],
+  "examplesPenMb": {
+    "files": 5,
+    "treeDigestSha256": "42eef65cd9b13aa9fa8183c1213a6b58fd8051a43a350b60be7b4c3a038490e8"
+  },
+  "penMbNetlistStats": {
+    "before": {
+      "nets": 16,
+      "endpoints": 77,
+      "components": 24
+    },
+    "afterLayout": {
+      "nets": 16,
+      "endpoints": 77
+    },
+    "readback": {
+      "nets": 16,
+      "endpoints": 77
+    }
+  },
+  "videos": {
+    "dir": "<WORKSPACE>/录制素材/人工/raw",
+    "count": 14,
+    "files": [
+      {
+        "name": "B01_sch_pages.mp4",
+        "size": 536122,
+        "sha256": "bbf77320a14f5702633a855ccec454294d99be21f48d14ac3f2fb46ad77fe7aa",
+        "mtime": "2026-12-19T12:50:39",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B02_cli.mp4",
+        "size": 4416689,
+        "sha256": "4089e8bae164b7a3f6a0b5ba0bd4215f13f9e3f16df2e6887a20aa8a83623819",
+        "mtime": "2026-12-19T12:58:34",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B03_llm_call.mp4",
+        "size": 864335,
+        "sha256": "e2c867b5446977f6e1a77b352969798bb5046fe5638ffba7c5f43884fb60a02a",
+        "mtime": "2026-12-19T12:52:14",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B04_real_loop.mp4",
+        "size": 785698,
+        "sha256": "b615629edeeb5e6769eef9c1213d05f202ba6fc2addb2e1817aadbdc043cdbf3",
+        "mtime": "2026-12-19T12:53:13",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B05_neg_ctrl.mp4",
+        "size": 390646,
+        "sha256": "04588f9409a09e180483a3209d1e610062303a99943647830b8978b4adc70bfa",
+        "mtime": "2026-12-19T12:54:06",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B06_hazard.mp4",
+        "size": 552724,
+        "sha256": "ab67f626f711de4905f93f702c01a6c03f848332f6d23e3334c096e347c23916",
+        "mtime": "2026-12-19T12:55:08",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B07_persist.mp4",
+        "size": 761829,
+        "sha256": "c5a4e2edb8423a408236752e9ad39d915423489ad655342f8d24cc325c5b42b4",
+        "mtime": "2026-12-19T12:56:01",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B08_pytest.mp4",
+        "size": 2131865,
+        "sha256": "14ad779a8d9bc583341d1c0f7beaf9bf34e3d007a1f8189f9895e4302c2d95c7",
+        "mtime": "2026-12-18T00:02:59",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B09_pcb_constraints.mp4",
+        "size": 1003750,
+        "sha256": "7710abdec8e69cf57f0d475fc9ef2bfca7f2f3754fbe01eadcd350b1df90eb6e",
+        "mtime": "2026-12-19T13:16:23",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B10_autoroute.mp4",
+        "size": 2947959,
+        "sha256": "5e11a6acf1007ad4c5d80b7891bcc98c8a338153df86b8ca35ba6f6208d9cba0",
+        "mtime": "2026-12-17T23:55:14",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B11_rollback.mp4",
+        "size": 2594297,
+        "sha256": "aed8c89a17fffef44fe230d685887cff438f03c0a28453e488a4cb7a98f3d9da",
+        "mtime": "2026-12-17T23:58:49",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B12_m5_mfg.mp4",
+        "size": 588793,
+        "sha256": "cb06e6987fcd66a61f17f4ecd3631f79453b1709f69e5c3aa67ad0298f4e943f",
+        "mtime": "2026-12-19T00:00:31",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B13_boundary.mp4",
+        "size": 642083,
+        "sha256": "c8c65218d18631f904255510b7a20bc36e999f019b92433e0d602f78695dc833",
+        "mtime": "2026-12-19T00:01:23",
+        "beforeCutoff": true
+      },
+      {
+        "name": "B14_repo_home.mp4",
+        "size": 495037,
+        "sha256": "d953286cd5237b32ca5aaf08b15156e68ef858575d74ee6fee2573a55b4e05e2",
+        "mtime": "2026-12-19T13:10:27",
+        "beforeCutoff": true
+      }
+    ]
+  },
+  "originalRepo": {
+    "present": true,
+    "head": "80140536637ee54912a0f037eeae00b1c093e41b",
+    "dirtyFileCount": 2
+  },
+  "note": "仓库外视频素材不在 git 管控内：以「14 段齐全 + sha256 记录 + mtime 早于冻结截止」留证；examples/pen_mb 与 pen_mb 证据以 git diff（相对基线 commit）为准。"
+}

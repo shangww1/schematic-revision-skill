@@ -1,0 +1,702 @@
+{
+  "schema": "hs-bga-evidence-manifest/1",
+  "generatedAt": "2026-12-19T20:21:51+0800",
+  "root": "evidence/hs_bga",
+  "fileCount": 138,
+  "excludedRuntimeOutputs": [
+    "s4/frozen_check.json",
+    "s4/regression_report.json"
+  ],
+  "files": {
+    "cost/README.md": {
+      "sha256": "372b926ea3d26cd2b5f5159e4165830734871d93f9ca1b17db30110660fc2f28",
+      "size": 617,
+      "mtime": "2026-12-19T11:44:49Z"
+    },
+    "facts.json": {
+      "sha256": "890fb3702c0d39aa1d4da54c2e9111678f55bbc30afea92a9a1941614e7c4572",
+      "size": 2765,
+      "mtime": "2026-12-19T11:44:38Z"
+    },
+    "p0/probe_report.md": {
+      "sha256": "535a643441d8e978424162712e926b37994c6eac4d0f63b163320502dc187878",
+      "size": 4153,
+      "mtime": "2026-12-19T06:58:02Z"
+    },
+    "p0/s01_drc_on_6layer.json": {
+      "sha256": "efe15cce8dd404391cd1b2a65cdedfaf24fd3a4c59d0ec6cbf053775be1a8a2e",
+      "size": 534,
+      "mtime": "2026-12-19T06:50:12Z"
+    },
+    "p0/s01_layer_probe.md": {
+      "sha256": "c0091d2a411aaf31d1876adebac42f512ecd67d12e7c8d9c275e5311e2de3315",
+      "size": 3089,
+      "mtime": "2026-12-19T07:24:56Z"
+    },
+    "p0/s01_set_layers_6.json": {
+      "sha256": "2c43adda451ff053c44c53a141a7a68ec7f18a9a788f78a257672ff55df0f868",
+      "size": 4695,
+      "mtime": "2026-12-19T06:50:12Z"
+    },
+    "p0/s02_bga_dfm_items.json": {
+      "sha256": "1713fb22a6d43873d1380101d8cc027905b37a07da3168029617b14c4716bed1",
+      "size": 699,
+      "mtime": "2026-12-19T06:55:35Z"
+    },
+    "p0/s02_bga_probe.md": {
+      "sha256": "621bf66021f9a6a37e8be5b11a583c015f789882b1dbe223f3f14c9fc789efc2",
+      "size": 2325,
+      "mtime": "2026-12-19T06:55:49Z"
+    },
+    "p0/s02_bga_probe_design.json": {
+      "sha256": "085f56c6e7caaf867624f38df71591da0655e24dcc10a63934760e8db670d160",
+      "size": 43838,
+      "mtime": "2026-12-19T06:55:35Z"
+    },
+    "p0/s02_dfm_on_bga_probe.json": {
+      "sha256": "1c1e0067e2224e4cf49bf6f7517f7f2717a7cddd0713c0826465c5d75a855bfa",
+      "size": 6775,
+      "mtime": "2026-12-19T06:55:35Z"
+    },
+    "p0/s03_junction_probe.md": {
+      "sha256": "caf0b75676cfb6d6e62bfa8b73721e3f25dec3c1a35ff1e0ae1f5f5a9399e468",
+      "size": 1864,
+      "mtime": "2026-12-19T06:57:48Z"
+    },
+    "pcb/commit/after.epcb2.gz": {
+      "sha256": "26920a4053369197f7e0f41d130550f8c5c7378089928ba669f5630288749084",
+      "size": 61035,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/before.epcb2.gz": {
+      "sha256": "edc64af11b1ab58b38c51e298c1ba57da611dac4c3f25b1220cb0a7b5ac03c8b",
+      "size": 61925,
+      "mtime": "2026-12-19T10:48:25Z"
+    },
+    "pcb/commit/dfm_after.json": {
+      "sha256": "f54b3182cecbe4b7a864ebb30e5df657d04721eefed4aeed5989a4da5645cc80",
+      "size": 6789,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/dfm_before.json": {
+      "sha256": "1dbb9c44f3087f838a31d99045f89e4e7884dd043dc7a1cc4b59b5a119510bc0",
+      "size": 9997,
+      "mtime": "2026-12-19T10:48:26Z"
+    },
+    "pcb/commit/disk_persistence.json": {
+      "sha256": "1ee79e88cb0c737a0574ba8132107a087c72dca2522fe5b02c7faaf4510b9aac",
+      "size": 1064,
+      "mtime": "2026-12-19T10:49:11Z"
+    },
+    "pcb/commit/drc_after.json": {
+      "sha256": "5e6c684ebd2919a50042aa81cd4abf91f60978dfe186c66a5e016f59a7722f31",
+      "size": 329,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/drc_after_full.json": {
+      "sha256": "b7aa8513843d8c4be0d2c34e91fcd0286992571d740fe86ba024b58e6537994c",
+      "size": 13800,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/drc_before.json": {
+      "sha256": "fd6a311ee2a781226a48becf45d61a26ee014ae8751b9fc775fb6be946db6ff8",
+      "size": 329,
+      "mtime": "2026-12-19T10:48:26Z"
+    },
+    "pcb/commit/drc_before_full.json": {
+      "sha256": "efca3f3b0799a3e81f0ab95adbe2a8ce7f5cda82d2884d994ef9b654c863236d",
+      "size": 16768,
+      "mtime": "2026-12-19T10:48:26Z"
+    },
+    "pcb/commit/fanout_plan.json": {
+      "sha256": "a36353ae0bd49191b2adf7a9312611a70c4f334b6d5c57968214efbc03bed13e",
+      "size": 3405,
+      "mtime": "2026-12-19T11:29:03Z"
+    },
+    "pcb/commit/job_log.json": {
+      "sha256": "6ed950a3eed537d738a26d0b73e446151d4de20d0c8c7243740571f7a09c84b3",
+      "size": 1249,
+      "mtime": "2026-12-19T10:49:03Z"
+    },
+    "pcb/commit/logs/cli_doctor.json": {
+      "sha256": "c8c13d842f2268a6bb88b9463712065e52b0d3cf1f8359528dda7a987bc6f484",
+      "size": 401,
+      "mtime": "2026-12-19T10:48:24Z"
+    },
+    "pcb/commit/logs/cli_open.json": {
+      "sha256": "4f0aae97e47b93192201add1e654064a303fed3dc8e93ab6405095f38b766a0e",
+      "size": 514,
+      "mtime": "2026-12-19T10:48:28Z"
+    },
+    "pcb/commit/logs/cli_session_close.json": {
+      "sha256": "1af3ec155fca3e4fc00e29ac2a4d270a39e0b2abb12d7f44931836be1af2cb13",
+      "size": 430,
+      "mtime": "2026-12-19T10:49:09Z"
+    },
+    "pcb/commit/logs/cli_session_list_after.json": {
+      "sha256": "d2a30b237520b6ea4044d312f6c9d901ff6cf37fe8e1ce5e119a2bfa90c21fc4",
+      "size": 12252,
+      "mtime": "2026-12-19T10:49:10Z"
+    },
+    "pcb/commit/logs/m4_begin.json": {
+      "sha256": "4c42da2a6c23b955be93f1b96a5369fc4d58265744b87a35e7f529cccf35e0e6",
+      "size": 754,
+      "mtime": "2026-12-19T10:48:48Z"
+    },
+    "pcb/commit/logs/m4_commit.json": {
+      "sha256": "ed137993642ca90d5c9ba993994a7183fdd3167bc2f55b01eef8e116d42fc9a7",
+      "size": 745,
+      "mtime": "2026-12-19T10:49:04Z"
+    },
+    "pcb/commit/logs/m4_readback.json": {
+      "sha256": "98fae7dcd87525f6afb3e42e3d45b8db1414be77b5dcc84e79e217e5343f5165",
+      "size": 1104,
+      "mtime": "2026-12-19T10:49:08Z"
+    },
+    "pcb/commit/logs/m4_save.json": {
+      "sha256": "2e43eee9ea074527be3589081fbda9171733332daf3541845169c0d92921ed9c",
+      "size": 684,
+      "mtime": "2026-12-19T10:49:06Z"
+    },
+    "pcb/commit/logs/m4_start.json": {
+      "sha256": "0c99903965ec81b5df758d9d5c3ce13dcec75a59f6201d8a6bc6440f87770ef3",
+      "size": 1851,
+      "mtime": "2026-12-19T10:48:49Z"
+    },
+    "pcb/commit/logs/m4_status_01.json": {
+      "sha256": "52c7c5a9a78c01a7dae35220ea05a7b913ee1259ce1babb9b87786a73a914deb",
+      "size": 795,
+      "mtime": "2026-12-19T10:48:50Z"
+    },
+    "pcb/commit/logs/m4_status_02.json": {
+      "sha256": "169fe209480137b9fefa882abb4521d31bf2f42326678afbbedcddd0fcafe09f",
+      "size": 794,
+      "mtime": "2026-12-19T10:48:56Z"
+    },
+    "pcb/commit/logs/m4_status_03.json": {
+      "sha256": "6c9141727742afd94ce6608f379a7d9f09e73d390835fe429958a73a11e31a35",
+      "size": 813,
+      "mtime": "2026-12-19T10:49:02Z"
+    },
+    "pcb/commit/logs/m4_status_log.json": {
+      "sha256": "d2320cdbe769bf9409e2d1b653ddcb4390d5c12929b57e92084f3f9b852ef482",
+      "size": 1188,
+      "mtime": "2026-12-19T10:49:03Z"
+    },
+    "pcb/commit/MANIFEST.sha256.json": {
+      "sha256": "4080b78922a5a1f78ff8f0ad0964b82adbe7957ace056d39502034479196d1ac",
+      "size": 3335,
+      "mtime": "2026-12-19T11:29:25Z"
+    },
+    "pcb/commit/netlist_after.json": {
+      "sha256": "da23b640a8d7959224aba915860bd66865c48380ec549d36bbbefd7bb814f54a",
+      "size": 38905,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/netlist_before.json": {
+      "sha256": "f78fd2f5ca00119dd8e5570b761511a023213e0986adad319e3abbbadc71cf28",
+      "size": 38903,
+      "mtime": "2026-12-19T10:48:26Z"
+    },
+    "pcb/commit/pcb_run_report.json": {
+      "sha256": "7cfdfc8db9c8a73974b8d862c49daffe3abef3a917f6228e511e61c481c96a4c",
+      "size": 10918,
+      "mtime": "2026-12-19T10:49:13Z"
+    },
+    "pcb/commit/postcheck.json": {
+      "sha256": "0ac57a5dcbe551ba56b18ac9e6e47bba46a833360183e2e969b4b4122d080b05",
+      "size": 845,
+      "mtime": "2026-12-19T10:49:13Z"
+    },
+    "pcb/commit/props.json": {
+      "sha256": "5d685a3185ea8de206870bd76056a3aeb5c2c5f54782120dbfd9e8d6e50ca218",
+      "size": 1017,
+      "mtime": "2026-12-19T10:48:25Z"
+    },
+    "pcb/commit/review_after.json": {
+      "sha256": "5578ee91a737cd944e7ea353cbaaa5b68f8521cfe1608fc65dac2c00383d13c4",
+      "size": 5634,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/review_before.json": {
+      "sha256": "2a6decdcb39479790b75de89b5971ce1499934c46247a5c6947c81ef7e37743f",
+      "size": 5632,
+      "mtime": "2026-12-19T10:48:25Z"
+    },
+    "pcb/commit/rollback.json": {
+      "sha256": "25b8a2ddfa202a718e66356db24e5a904010e9d57bbe2cf91a8e2b1a16475029",
+      "size": 205,
+      "mtime": "2026-12-19T10:49:13Z"
+    },
+    "pcb/commit/route_rate_after.json": {
+      "sha256": "789f7c7e5ae4ddc43ad3ea37abfa2bba8ceedc6a4781bee1d3b9f78ad3b329bc",
+      "size": 2610,
+      "mtime": "2026-12-19T10:49:12Z"
+    },
+    "pcb/commit/route_rate_before.json": {
+      "sha256": "af4c796287e9bd026c4b3a21a573a32f2875574b9d4b904a645a5408fcc433a9",
+      "size": 2701,
+      "mtime": "2026-12-19T10:48:26Z"
+    },
+    "pcb/commit/route_result.json": {
+      "sha256": "248ec2600376e0075f054edf73272fddf66eb19988be520a002881083d4a62dd",
+      "size": 1466,
+      "mtime": "2026-12-19T10:49:04Z"
+    },
+    "pcb/commit/translation.json": {
+      "sha256": "edc740100fdd827b7103165f15adefda040a8e1fd79d86de5db806cde74cbd32",
+      "size": 1422,
+      "mtime": "2026-12-19T10:48:25Z"
+    },
+    "pcb/m5/logs/cli_doctor.json": {
+      "sha256": "a64d7bc23f4e128976badcc66331bf56496326d31d48d988a900b0f971f6127f",
+      "size": 401,
+      "mtime": "2026-12-19T10:57:51Z"
+    },
+    "pcb/m5/logs/cli_open.json": {
+      "sha256": "8d4e97ca54e2f74ab68882d90658c63a167b0cb647f4164c493ce57c5b1781a6",
+      "size": 470,
+      "mtime": "2026-12-19T10:57:53Z"
+    },
+    "pcb/m5/logs/cli_session_close.json": {
+      "sha256": "78860cb8cab4ea364fd5664739968d81e99543c5668856ceb5eba53571b286be",
+      "size": 430,
+      "mtime": "2026-12-19T10:58:22Z"
+    },
+    "pcb/m5/logs/cli_session_list_after.json": {
+      "sha256": "d1aa4f28eab39a7386aa1b8bdd3794d633a3f39c75a6ea136f3c751830741166",
+      "size": 12306,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/logs/m5_bom.json": {
+      "sha256": "99188c7f32a6d25b486cc5dc3672c79d77c2e670fbdfb5a75d15025e375df1c1",
+      "size": 2052,
+      "mtime": "2026-12-19T10:58:16Z"
+    },
+    "pcb/m5/logs/m5_gerber.json": {
+      "sha256": "5aa23d344b358a00a1660cb9d9bb84044c28b6c3f19650955751c031d17c509b",
+      "size": 62933,
+      "mtime": "2026-12-19T10:58:13Z"
+    },
+    "pcb/m5/logs/m5_layers.json": {
+      "sha256": "a69e162d53206a4b95db07bd960b0386803a18c42e3824cda9f7c2e0c067c98e",
+      "size": 17004,
+      "mtime": "2026-12-19T10:58:18Z"
+    },
+    "pcb/m5/logs/m5_netlist.json": {
+      "sha256": "c7569964a692d68d918da9925451d8c338c61734e82c705432fe7bdef6e74a23",
+      "size": 129748,
+      "mtime": "2026-12-19T10:58:21Z"
+    },
+    "pcb/m5/logs/m5_pnp.json": {
+      "sha256": "38401d1b5aae5aa48c70f50a3f5c93b47a6e448302fe1d514a1ca58fc7f97def",
+      "size": 15850,
+      "mtime": "2026-12-19T10:58:17Z"
+    },
+    "pcb/m5/logs/m5_vias.json": {
+      "sha256": "f408ecb361bced2c65abccd3457904b543e3938ed715c74965f3dcb13226ee5c",
+      "size": 809,
+      "mtime": "2026-12-19T10:58:18Z"
+    },
+    "pcb/m5/MANIFEST.sha256.json": {
+      "sha256": "a5b56271e9876a21d6fdf02a6deb2fefd10f05a3a17416772cde69053fa5132a",
+      "size": 3192,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/manufacture/bom.csv": {
+      "sha256": "a0aece2993e8e1b58a725a22a3a64997e5afef610bda1ece167d37337aff0aec",
+      "size": 1136,
+      "mtime": "2026-12-19T10:58:16Z"
+    },
+    "pcb/m5/manufacture/gerber.zip": {
+      "sha256": "a72bcc4165e473968986467f06ec9bcdc59b0c5a50a13f31982c90504ccdd048",
+      "size": 46655,
+      "mtime": "2026-12-19T10:58:13Z"
+    },
+    "pcb/m5/manufacture/layers.json": {
+      "sha256": "94eda31972174358691abb51838242bb86438d96c9e3c0e1a77d329ba7f14c3d",
+      "size": 29336,
+      "mtime": "2026-12-19T10:58:18Z"
+    },
+    "pcb/m5/manufacture/netlist_online.json": {
+      "sha256": "8504e9c3736c1431a2e79122a8593aca698b443aef4a8fc302b63218db6a4558",
+      "size": 115456,
+      "mtime": "2026-12-19T10:58:21Z"
+    },
+    "pcb/m5/manufacture/offline_facts.json": {
+      "sha256": "6dc490790fef3b70b23af974e616181de564ea124539d1346a19fd9121c71f7d",
+      "size": 3376,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/manufacture/offline_pad_netlist.json": {
+      "sha256": "da23b640a8d7959224aba915860bd66865c48380ec549d36bbbefd7bb814f54a",
+      "size": 38905,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/manufacture/pnp.csv": {
+      "sha256": "b7b4f55c3fa38c08985334ad6da842b9a2475a5dece5645a0380b7dadace1a54",
+      "size": 10699,
+      "mtime": "2026-12-19T10:58:17Z"
+    },
+    "pcb/m5/manufacture/vias_online.json": {
+      "sha256": "878b9ef24c0eeea3de21e632af8c66543d5fe4a552f7bb404f31f4303c1d54fe",
+      "size": 620,
+      "mtime": "2026-12-19T10:58:18Z"
+    },
+    "pcb/m5/manufacture_consistency.json": {
+      "sha256": "69822f3df3b59cd6e825d2d3b86978f3faaa81ea27a6a32d71d8e529338b6cd2",
+      "size": 9155,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/negative_control.json": {
+      "sha256": "f87caee7da36fc2c15b1b310eadb45cf8112eaa3076125cd38fa76c68859aace",
+      "size": 4565,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/m5/pcb_mfg_report.json": {
+      "sha256": "5cff8b57e60386ce59b6fbaccce268bc71f0857b32332266039e865f5ee05b3e",
+      "size": 1830,
+      "mtime": "2026-12-19T10:58:23Z"
+    },
+    "pcb/rollback/after.epcb2.gz": {
+      "sha256": "c04e8fbdde4611dfcbd4274e5daf366d49df30b0c71457abe36fdc768c1e9d2f",
+      "size": 61033,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/before.epcb2.gz": {
+      "sha256": "12813b4ab62932e623b9abca43967f6529412971641531f2bc2b2039016fe0f7",
+      "size": 61928,
+      "mtime": "2026-12-19T10:49:39Z"
+    },
+    "pcb/rollback/dfm_after.json": {
+      "sha256": "050ef1197898bd0716d79c11924b173a60999211c9425bf2b0b9506d972ab802",
+      "size": 6789,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/dfm_before.json": {
+      "sha256": "86997c066cfd43c5c22f7554b079dfc1253ee6774ef01aa7cfb6b029dfd4f974",
+      "size": 9997,
+      "mtime": "2026-12-19T10:49:41Z"
+    },
+    "pcb/rollback/disk_persistence.json": {
+      "sha256": "d2f9ca1e8385d8bbeb665df31fa6a868b028105243b43617145d50a48d010a57",
+      "size": 1064,
+      "mtime": "2026-12-19T10:50:39Z"
+    },
+    "pcb/rollback/drc_after.json": {
+      "sha256": "5e6c684ebd2919a50042aa81cd4abf91f60978dfe186c66a5e016f59a7722f31",
+      "size": 329,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/drc_after_full.json": {
+      "sha256": "8566efe1981be126dda40008bbe741f8ae7743e057ed15c374e36c1cf5760620",
+      "size": 13800,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/drc_before.json": {
+      "sha256": "fd6a311ee2a781226a48becf45d61a26ee014ae8751b9fc775fb6be946db6ff8",
+      "size": 329,
+      "mtime": "2026-12-19T10:49:41Z"
+    },
+    "pcb/rollback/drc_before_full.json": {
+      "sha256": "81adc716e0782e05bc0088a45410f6bfe556c76ae5969822e769b86038cc33b0",
+      "size": 16768,
+      "mtime": "2026-12-19T10:49:41Z"
+    },
+    "pcb/rollback/eda_readback.json": {
+      "sha256": "1244cfc9370c55a7f4e87ec3a5fc90bc595a51b3954a34d5a9385afa78158175",
+      "size": 897,
+      "mtime": "2026-12-19T10:51:09Z"
+    },
+    "pcb/rollback/fanout_plan.json": {
+      "sha256": "5170f8e3abed8c082ba51f78dfb95f727fa95f59f89434e9d003aa8a29c3d5f0",
+      "size": 3407,
+      "mtime": "2026-12-19T11:29:03Z"
+    },
+    "pcb/rollback/job_log.json": {
+      "sha256": "a6b04d7650e59ad87331659c8c35d3328f1a7d4e45dc32684fdb4bdfdcd714f9",
+      "size": 1249,
+      "mtime": "2026-12-19T10:50:26Z"
+    },
+    "pcb/rollback/logs/cli_doctor.json": {
+      "sha256": "30cac499141661a523d0a47bb91e0ace68456eb5a572363c11f18d3ec839d518",
+      "size": 400,
+      "mtime": "2026-12-19T10:49:36Z"
+    },
+    "pcb/rollback/logs/cli_open.json": {
+      "sha256": "ed3ad77b854d9aad34b787df73d160beb21c136df0f7b77af289ba9baf4d8dd0",
+      "size": 518,
+      "mtime": "2026-12-19T10:50:46Z"
+    },
+    "pcb/rollback/logs/cli_session_close.json": {
+      "sha256": "0b289b749869755379fc337dfdda1350f783cd281af08d0fbcd8e0b1bd4a03f5",
+      "size": 430,
+      "mtime": "2026-12-19T10:51:07Z"
+    },
+    "pcb/rollback/logs/cli_session_list_after.json": {
+      "sha256": "8b6cfe7edcfa2073d05213ac2317eb0c189c7e8ef19f494e673541c2ece3d86b",
+      "size": 12265,
+      "mtime": "2026-12-19T10:51:09Z"
+    },
+    "pcb/rollback/logs/m4_begin.json": {
+      "sha256": "9af348ef63ed1e51d36230675577c32472432e8278ea6d6fd0ac2584451b889f",
+      "size": 754,
+      "mtime": "2026-12-19T10:50:05Z"
+    },
+    "pcb/rollback/logs/m4_commit.json": {
+      "sha256": "7e8233afa31c9f4a214b2bcf3b5e118bbd6e356c5384f827ed35de028808c9e7",
+      "size": 745,
+      "mtime": "2026-12-19T10:50:28Z"
+    },
+    "pcb/rollback/logs/m4_readback.json": {
+      "sha256": "f37234e6aabce70c0091b1d055785dc8d9e2a15a3043b9fbcb0a02f3c780a2ca",
+      "size": 1104,
+      "mtime": "2026-12-19T10:50:34Z"
+    },
+    "pcb/rollback/logs/m4_rollback_readback.json": {
+      "sha256": "b9247e615b15ad4bbe1d99eeeefc43e7826d1ab8c394d876e8cef8e317153c94",
+      "size": 966,
+      "mtime": "2026-12-19T10:51:05Z"
+    },
+    "pcb/rollback/logs/m4_save.json": {
+      "sha256": "70c7df221b2f9fe7f84a7a56976bafde6f9ca12455a0303f03918d9d726ae61b",
+      "size": 684,
+      "mtime": "2026-12-19T10:50:31Z"
+    },
+    "pcb/rollback/logs/m4_start.json": {
+      "sha256": "184336c50e05121f03177d47683512139af46b506fdcd5ac74d7f0723025f067",
+      "size": 1851,
+      "mtime": "2026-12-19T10:50:07Z"
+    },
+    "pcb/rollback/logs/m4_status_01.json": {
+      "sha256": "a8e9eb1c5cb27864d5ad051b54ea34bea0d62bf37a856185ad2da6b302c78822",
+      "size": 794,
+      "mtime": "2026-12-19T10:50:09Z"
+    },
+    "pcb/rollback/logs/m4_status_02.json": {
+      "sha256": "5ce3ddf01bfb232b512b5d3e7743e0e2cc6aed13a44ad3c3db93549703029119",
+      "size": 794,
+      "mtime": "2026-12-19T10:50:16Z"
+    },
+    "pcb/rollback/logs/m4_status_03.json": {
+      "sha256": "1baf581af7917b2ede4f8565c40b261e014901d1b3d69868bc22f9e68714e6c3",
+      "size": 813,
+      "mtime": "2026-12-19T10:50:24Z"
+    },
+    "pcb/rollback/logs/m4_status_log.json": {
+      "sha256": "3d60871f297062cb2fd25e73dcad99f51ad277842ecb673599b8b1504166f7a5",
+      "size": 1188,
+      "mtime": "2026-12-19T10:50:26Z"
+    },
+    "pcb/rollback/MANIFEST.sha256.json": {
+      "sha256": "cd9aba67a29359e5012c7679291b53765d765420588991fbc43c86d2b14a00d8",
+      "size": 3476,
+      "mtime": "2026-12-19T11:29:25Z"
+    },
+    "pcb/rollback/netlist_after.json": {
+      "sha256": "5836518c953fb87d015ea11d9e9105b007626c463648bac097dd9c0350f3f976",
+      "size": 38905,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/netlist_before.json": {
+      "sha256": "dcd1ce9b6fad8873392f677f4b599f793f85a22a5867581fb05a235919c7a4e1",
+      "size": 38903,
+      "mtime": "2026-12-19T10:49:41Z"
+    },
+    "pcb/rollback/pcb_run_report.json": {
+      "sha256": "1bb008eabd34622396ac4f35789c004c3d0391e81a7814371c48f78971510ef3",
+      "size": 11592,
+      "mtime": "2026-12-19T10:51:09Z"
+    },
+    "pcb/rollback/postcheck.json": {
+      "sha256": "0164fdfd0013f3f0d905eb8905e1b3fbd5a293387fa6b1cff89505e1c16ee04d",
+      "size": 845,
+      "mtime": "2026-12-19T10:50:43Z"
+    },
+    "pcb/rollback/props.json": {
+      "sha256": "5d685a3185ea8de206870bd76056a3aeb5c2c5f54782120dbfd9e8d6e50ca218",
+      "size": 1017,
+      "mtime": "2026-12-19T10:49:39Z"
+    },
+    "pcb/rollback/review_after.json": {
+      "sha256": "4d46298373b0d19be4fa7de1593fd009f4cee7c6628990b10f5d6e7676591781",
+      "size": 5634,
+      "mtime": "2026-12-19T10:50:41Z"
+    },
+    "pcb/rollback/review_before.json": {
+      "sha256": "dc4d45ad3ee03c188aca62deec4da67a2bafbe3e4e645eb7bfa6b0cfe81e7f2b",
+      "size": 5632,
+      "mtime": "2026-12-19T10:49:40Z"
+    },
+    "pcb/rollback/rollback.json": {
+      "sha256": "de33199f4d8cdb72f4239863c73d687a980232a14c7bf93ed9dcaa6b904e3e2e",
+      "size": 1780,
+      "mtime": "2026-12-19T10:51:09Z"
+    },
+    "pcb/rollback/route_rate_after.json": {
+      "sha256": "feb2392d6186ebcf1d5ef01deebefae553cd7a79834665044c4db58f2f350bad",
+      "size": 2610,
+      "mtime": "2026-12-19T10:50:42Z"
+    },
+    "pcb/rollback/route_rate_before.json": {
+      "sha256": "5ee1fee138773c5fb555de3590a18748c29a901f4b6d3b7236efb580bc9d0719",
+      "size": 2701,
+      "mtime": "2026-12-19T10:49:41Z"
+    },
+    "pcb/rollback/route_result.json": {
+      "sha256": "672196a69ddfc068f91853afb1de20c0b25174bad5f111490c45675919663301",
+      "size": 1466,
+      "mtime": "2026-12-19T10:50:28Z"
+    },
+    "pcb/rollback/translation.json": {
+      "sha256": "edc740100fdd827b7103165f15adefda040a8e1fd79d86de5db806cde74cbd32",
+      "size": 1422,
+      "mtime": "2026-12-19T10:49:39Z"
+    },
+    "README.md": {
+      "sha256": "202a75d48dff6cbd4268f9651b36bf15ec3cf31350140d77d25e9e7b066bbc37",
+      "size": 6555,
+      "mtime": "2026-12-19T11:44:49Z"
+    },
+    "s1/hs_bga_design.json": {
+      "sha256": "661ff7e6d878b97dbedca6187fad9407a63ce4961fbe336b0040204fc47919f3",
+      "size": 98269,
+      "mtime": "2026-12-19T10:46:14Z"
+    },
+    "s1/s1_client_stackup.json": {
+      "sha256": "ae9f29e8f9612805887d8ea46603278ca38466d4a84037cc1b09e0f95fe81156",
+      "size": 3644,
+      "mtime": "2026-12-19T10:47:00Z"
+    },
+    "s1/s1_dfm_on_hs_bga.json": {
+      "sha256": "a783f512cca98d84abc2953244e74cd0f0fa02ac912b490f30f98f06d7c6eb66",
+      "size": 6731,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s1/s1_report.md": {
+      "sha256": "6a5d07174fb08f82cbcff2ddc2090b242df65bed93e8034b3c788d01e219717f",
+      "size": 6193,
+      "mtime": "2026-12-19T11:08:48Z"
+    },
+    "s2/constraints_sample.json": {
+      "sha256": "433395543539e2ce6e85d39df4598e8e2ee5af6fea68ba686c5ad7dc1dbb9fa4",
+      "size": 4282,
+      "mtime": "2026-12-19T07:39:16Z"
+    },
+    "s2/crosstalk.json": {
+      "sha256": "6a8e173c7822b20a472d2a4dc9faadbb51ac677f5f440e4a9fab9184835e261b",
+      "size": 214,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/diff_pair_report.json": {
+      "sha256": "151046eee56886c5ad5624b1c7d9cd165b6fab67440d1bc1f09a5261dcee0273",
+      "size": 1630,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/impedance_report.json": {
+      "sha256": "2b1b2c350a2bfbe9d4b14b2a7166078c5dd90e907eed73245e90376ba20913f0",
+      "size": 17001,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/length_match.json": {
+      "sha256": "c278853b75ee1ff863b5f0fce05dac024a73af629fec48b21e0979deb9be5f4f",
+      "size": 2465,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/reference_plane.json": {
+      "sha256": "30b87625adfce5128663c63d4af68b3386a8e6b1ed4974c8c877363f800b5a9d",
+      "size": 710,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/s2_report.md": {
+      "sha256": "98984c910f7a36098f62d7b5aee6efef6f72ae0a89c0eac50c107bf342b1b08d",
+      "size": 6490,
+      "mtime": "2026-12-19T07:44:27Z"
+    },
+    "s2/summary.json": {
+      "sha256": "3c8dd213410544ad36d1e5c139cddeff883be0944bd9a1e9a89feb7da21b8bff",
+      "size": 819,
+      "mtime": "2026-12-19T10:46:15Z"
+    },
+    "s2/translation_sample.json": {
+      "sha256": "62a05f08648f57e7f758ded7cc5cc57d0948cacb74bd4eda57ab80ac607f9a9f",
+      "size": 7831,
+      "mtime": "2026-12-19T07:39:16Z"
+    },
+    "s3/s3_report.md": {
+      "sha256": "ee9b66799bcfd8abbf2770b44f04ec5057c46ae4613d5b957bc9e721df4da4ac",
+      "size": 7915,
+      "mtime": "2026-12-19T11:09:01Z"
+    },
+    "s4/s4_report.md": {
+      "sha256": "9ed1bdd1dafd1e51f0004bbbc0222ad80b93f83d0d705256d55ee437f9910f58",
+      "size": 8583,
+      "mtime": "2026-12-19T12:21:50Z"
+    },
+    "schematic/logs/cli_doctor.json": {
+      "sha256": "ac6869b09ba058dac240539dd307a963ecfbbefee5876f5e1f05b969372c4c87",
+      "size": 401,
+      "mtime": "2026-12-19T11:43:16Z"
+    },
+    "schematic/logs/cli_export_before.json": {
+      "sha256": "0d48c642f806c1ca3cdf7f93941442ef5b3e3c6f99ccaf00c6eabbf45a61c0d6",
+      "size": 75623,
+      "mtime": "2026-12-19T11:43:41Z"
+    },
+    "schematic/logs/cli_export_readback.json": {
+      "sha256": "b98cf43955be3e688564c5232cb7777660c0d2d1dd07bc54286710b5b318c12b",
+      "size": 75622,
+      "mtime": "2026-12-19T11:43:47Z"
+    },
+    "schematic/logs/cli_open.json": {
+      "sha256": "a0fa264269d4827f03d73517ab1a86cea37d7c65de5eb517940abfe6e6502041",
+      "size": 520,
+      "mtime": "2026-12-19T11:43:18Z"
+    },
+    "schematic/logs/cli_save.json": {
+      "sha256": "bdf82236a67e9ab3f020b856ecc4006c60e1466dd204ec97cb14425d43e2922b",
+      "size": 741,
+      "mtime": "2026-12-19T11:43:43Z"
+    },
+    "schematic/logs/cli_session_close.json": {
+      "sha256": "2fc2ad2ec399733b1ebcbf22c81b60f393b5a7db940e1d455831ce34349a1295",
+      "size": 430,
+      "mtime": "2026-12-19T11:43:49Z"
+    },
+    "schematic/logs/cli_session_list_after.json": {
+      "sha256": "a4a51d697be5829789b65866f46bac78b71352e44ef5a566ed38edd3eb4119cf",
+      "size": 12389,
+      "mtime": "2026-12-19T11:43:51Z"
+    },
+    "schematic/logs/validate_after.txt": {
+      "sha256": "28feaa35c1ed51ebffa663697262af0e176895da3a80e4c1da73470cc10b2c94",
+      "size": 189,
+      "mtime": "2026-12-19T11:43:47Z"
+    },
+    "schematic/logs/validate_before.txt": {
+      "sha256": "28feaa35c1ed51ebffa663697262af0e176895da3a80e4c1da73470cc10b2c94",
+      "size": 189,
+      "mtime": "2026-12-19T11:43:42Z"
+    },
+    "schematic/loop_report.json": {
+      "sha256": "68c4349b0f1ee5b28192758cfbbf9224f248e4367f891fa684985db7b09f366e",
+      "size": 1223,
+      "mtime": "2026-12-19T11:43:51Z"
+    },
+    "schematic/netlist_before.json": {
+      "sha256": "adcb24efc2c20f53fcc25727c7410d48850d6ab5a4fa8908ff46db847e0137b9",
+      "size": 152474,
+      "mtime": "2026-12-19T11:43:41Z"
+    },
+    "schematic/netlist_readback.json": {
+      "sha256": "adcb24efc2c20f53fcc25727c7410d48850d6ab5a4fa8908ff46db847e0137b9",
+      "size": 152474,
+      "mtime": "2026-12-19T11:43:47Z"
+    },
+    "schematic/save_probe.json": {
+      "sha256": "9af3ee154631a2542869c9f57f64ce49c7fed146775d3272026e5f5a3f8f9a61",
+      "size": 280,
+      "mtime": "2026-12-19T11:43:51Z"
+    }
+  }
+}

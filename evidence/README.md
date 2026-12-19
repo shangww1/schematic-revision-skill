@@ -120,3 +120,18 @@ python scripts/pack_evidence.py --all              # 重新压缩（幂等）
 口径：`drc_*.json` 的 `tier=offline-parse`（`scripts/pcb_drc_full.js --mode routed` 保证 before/after 同规则集）；DFM 25 项同为移植阈值自算；Q6 已探测官方 `PCB_Dfm.getDfmAvailability()` 返回 `NOT_PRIVATE`（无在线对照）。大文件板快照用 `.gz`，每个运行目录有 `MANIFEST.sha256.json` 覆盖全部文件。
 - `pcb/M4/multimodel/`：PCB 约束链多模型（3 家）补测 + `summary.json`（含 intent 枚举度/knownLimitation）。
 - `pcb/Q6/online_dfm_crosscheck.json`：官方 `PCB_Dfm.getDfmAvailability()` 探测结果（`available=false / NOT_PRIVATE`）；`pcb/M4/failure_rollback/run-*/`：真实失败（guard_failed）自动回滚证据 + `eda_readback.json`。
+
+---
+
+## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
+
+- 本文件 §1–§3 的 `evidence/` 根目录证据、`evidence/multimodel/*`、`evidence/eco/*` 均属此口径。
+- 规模口径：**24 元件 / 16 网络 / 77 绑定端**（`evidence/real_loop_report.json` 的 `netlistStats`）；危险探针实测 **16 网 / 77 端 → 77 → 69**。
+- 视频分段：**B01–B08**（已录制并冻结）；B09–B14 为既有 PCB 段素材。
+
+## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
+
+- 全部证据在 `evidence/hs_bga/`：索引见 `evidence/hs_bga/README.md`，权威事实 `evidence/hs_bga/facts.json`，全树哈希 `evidence/hs_bga/MANIFEST.sha256.json`（`python scripts/hs_bga_evidence_manifest.py --verify` 可复核）。
+- 规模与实测：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`）；`U4` UFBGA144 共 **144 球**；`pcb/commit` 为 **`verdict=COMMIT`**（布通率 **11/14 = 78.57%**，DRC 44→36，DFM error 2→1），`pcb/rollback` 为 `ROLLBACK` 且 P7 通过，`pcb/m5` 为 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
+- `schematic/` 为真实 CLI 原理图闭环（3 页 / 82 件 / 328 引脚 / 43 网，before 与 readback 哈希相等）；`s4/` 为全量回归与冻结校验。
+- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。

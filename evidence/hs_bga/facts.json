@@ -1,0 +1,120 @@
+{
+  "schema": "hs-bga-facts/1",
+  "board": "hs_bga",
+  "generatedAt": "2026-12-19T19:44:38+0800",
+  "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）",
+  "sources": {
+    "design": "evidence/hs_bga/s1/hs_bga_design.json",
+    "schematicLoop": "evidence/hs_bga/schematic/loop_report.json",
+    "pcbCommit": "evidence/hs_bga/pcb/commit/pcb_run_report.json",
+    "pcbRollback": "evidence/hs_bga/pcb/rollback/pcb_run_report.json",
+    "pcbM5": "evidence/hs_bga/pcb/m5/manufacture_consistency.json",
+    "highspeed": "evidence/hs_bga/s2/summary.json"
+  },
+  "design": {
+    "components": 82,
+    "padCount": 328,
+    "pages": 3,
+    "pageNames": [
+      "POWER_USB",
+      "MCU_CLK",
+      "IO_MECH"
+    ],
+    "boardMil": [
+      2800,
+      2200
+    ],
+    "copperLayers": 6,
+    "bgaRef": "U4",
+    "bgaBalls": 144,
+    "decouplingCaps": 22
+  },
+  "netlist": {
+    "components": 82,
+    "nets": 43,
+    "pins": 328,
+    "hash": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
+    "tier": "real-cli"
+  },
+  "pcb": {
+    "copperLayers": 6,
+    "copperLayerIds": [
+      1,
+      2,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pads": 328,
+    "nets": 43,
+    "bga": {
+      "ref": "U4",
+      "pins": 144
+    },
+    "stackupTotalMil": 62.99,
+    "stackupRows": 17,
+    "dfmTotal": 25,
+    "dfmSuccess": 25,
+    "r5ClearanceMil": 3.94,
+    "r5MinTrackMil": 3.75
+  },
+  "highspeed": {
+    "impedanceTargets": 12,
+    "diffPairs": 1,
+    "lengthGroups": 3,
+    "referencePlanes": 2,
+    "crosstalkPairs": 0,
+    "tier": "declared only"
+  },
+  "pcbRoute": {
+    "profile": "rules/board-profile.hs_bga.json",
+    "keyNets": [
+      "USB_DP",
+      "USB_DN",
+      "SD_CLK",
+      "SD_CMD",
+      "SD_D0",
+      "SD_D1",
+      "QSPI_CLK",
+      "QSPI_CS"
+    ],
+    "keyNetCount": 8,
+    "required": 14,
+    "routed": 11,
+    "routeRate": 0.7857,
+    "unroutedNets": [
+      "QSPI_CS",
+      "SD_D0"
+    ],
+    "drcBefore": 44,
+    "drcAfter": 36,
+    "drcCodesBefore": {
+      "D004": 43,
+      "D006": 1
+    },
+    "drcCodesAfter": {
+      "D004": 35,
+      "D006": 1
+    },
+    "dfmErrorBefore": 2,
+    "dfmErrorAfter": 1,
+    "dfmViolationsBefore": 148,
+    "dfmViolationsAfter": 0,
+    "verdict": "COMMIT",
+    "p5": true,
+    "p6": true,
+    "p10": true,
+    "rollbackVerdict": "ROLLBACK",
+    "rollbackP7": true,
+    "m5Verdict": "PASS",
+    "m5LayerCount": 6,
+    "negativeControlCases": 17,
+    "decapWarningCount": 24
+  },
+  "frozenPenMb": {
+    "components": 24,
+    "nets": 16,
+    "endpoints": 77
+  }
+}

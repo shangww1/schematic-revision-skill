@@ -84,8 +84,12 @@ def test_field_map_tiers_and_completeness(constraints, board):
     assert rows["layer_dirs"]["tier"] == "accepted_unmeasured"
     assert rows["net_classes[].priority"]["tier"] == "accepted_unmeasured"
     assert rows["optimization"]["tier"] == "verified"
-    # 所有 present 行都真实出现
-    assert all(rows[k]["present"] for k in expect_froms)
+    # S2-3：高速声明字段 tier=declared_only（只声明不进 engineConfig）。旧 M2 夹具不含这些字段，
+    # 故 present=False 属预期；其余已验证/条件性/未实测行必须真实出现。
+    declared_only = {k for k in expect_froms if rows[k]["tier"] == "declared_only"}
+    assert {"impedance", "length_groups", "reference_planes", "stackup"} <= declared_only
+    assert all(rows[k]["present"] is False for k in declared_only)
+    assert all(rows[k]["present"] for k in expect_froms - declared_only)
 
 
 def test_diff_pairs_warnings_and_extra_pairs(constraints, board):

@@ -83,6 +83,24 @@ pytest cases/test_no_secrets.py -q
 
 ---
 
+## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
+
+- 工作流即上文 0–9 步（`pen_mb.eprj3`，1 页原理图）；数字唯一来源 `evidence/real_loop_report.json`。
+- 规模口径：**24 元件 / 16 网络 / 77 绑定端**；before / afterLayout / readback 均为 **16 网 / 77 端**；负对照端点 77 → 69。
+- 验证入口：`pytest cases/ -q`、`RUN_REAL_CLI=1 pytest cases/test_cli_loop.py -q`；证据在 `evidence/` 根目录与 `multimodel/`、`eco/` 子目录。
+- 视频分段：**B01–B08**（已录制，冻结不动）；B09–B14 为既有 PCB 段素材。
+
+## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
+
+- 适用对象：`examples/hs_bga/` 高阶板（生成器 `scripts/build_hs_bga_demo.js`；`rules/board-profile.hs_bga.json` 为 PCB 编排入口）。
+- 规模口径：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页原理图）；**6 铜层**（层 id `[1,2,15,16,17,18]`，62.99 mil = 1.6 mm）；`U4` UFBGA144 共 **144 球**；板框 2800×2200 mil。
+- PCB 工作流：`run_pcb_route(profile=rules/board-profile.hs_bga.json)` → 确定性 BGA 扇出（`scripts/pcb_bga_fanout_plan.js`）→ 官方自动布线 → P5/P6/P10 门禁 → 提交或字节级回滚（P7 含叠层摘要）。
+- 实测结果：**`verdict=COMMIT`**，布通率 **11/14 = 78.57%**，DRC 44→36，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
+- 验证入口：`pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py cases/test_multilayer_preamble.py pcb_cases/test_mfg_6layer.py -q`；真实闭环 `RUN_REAL_CLI=1 pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q`。
+- 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；视频分段 **B15–B21** 属 S5 录制计划（尚未生成）。
+
+---
+
 ## PCB 阶段工作流（P1–P10）
 
 > 与原理图共用同一套护栏哲学：**模型只出约束、不出坐标**；Agent 编译成受约束的工程变更并落地、逐项留证。

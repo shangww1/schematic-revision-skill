@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> invoke --session 79990c56-6f48-4e2a-95a9-e802d50d0c11 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//hs-s4-loop-20261219-194315//hs_bga//sch//Schematic1//P1.esch2"}
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//hs-s4-loop-20261219-194315//hs_bga//sch//Schematic1//P1.esch2","existsInFileSystem":false,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":9}
+
+---STDERR---
+[1219/194342.352:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

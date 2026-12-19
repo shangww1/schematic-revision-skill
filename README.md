@@ -15,6 +15,25 @@
 - **本轮真实联调工程**：本仓库原创的「书写诊断笔主控板」`pen_mb.eprj3`（1 个原理图页，`examples/pen_mb/`，由 `scripts/build_pen_mb_demo.js` 生成：ESP32-S3 主控模块插座 + 双 MPU-6050 冗余 + AMS1117-3.3 电源 + 自绘 inline 符号/封装，非第三方示例）。母本真实导出 **24 元件 / 16 网络 / 77 绑定端**。每轮运行从只读母本（`EPRJ3_PRISTINE_DIR`）重置到独立工作目录，不改原件。
 - 数字口径唯一来源：`evidence/real_loop_report.json` 的 `netlistStats`（含 before / afterLayout / readback 三组）。本 README 不手写这些数字以外的新口径。
 
+> 本项目同时包含两块板：`pen_mb` 原理图段（口径 A）与 `hs_bga` 高阶板（口径 B）。
+> 两套数字各有独立证据源，**禁止相加、换算或跨小节引用**；串用会被 `cases/test_numbers_consistency.py` 守卫拦下。
+
+## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
+
+- 唯一数字源：`evidence/real_loop_report.json` 的 `netlistStats`；母本 `examples/pen_mb/`（1 页）为 **24 元件 / 16 网络 / 77 绑定端**，before / afterLayout / readback 三组均为 **16 网 / 77 端**。
+- 覆盖能力：G1–G16 电气等价改版、负对照（端点 77 → 69）、ECO（G10–G12）、多模型（4 家官方网关 / 4 个 model id）。
+- 视频分段：**B01–B08**（原理图段，已录制并冻结）；B09–B14 为既有 PCB 段素材，同样保持零改动。
+
+## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
+
+- 唯一事实表：`evidence/hs_bga/facts.json`；证据索引 `evidence/hs_bga/README.md`，全树哈希 `evidence/hs_bga/MANIFEST.sha256.json`。
+- 板卡规模：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出；3 页原理图 `POWER_USB` / `MCU_CLK` / `IO_MECH`）；**6 铜层**（层 id `[1,2,15,16,17,18]`，叠层总厚 62.99 mil = 1.6 mm）；`U4` STM32F446ZET6 UFBGA144 共 **144 球**（12×12，pitch 31.5 mil，球径 15.7 mil）；板框 2800×2200 mil。
+- 真实 PCB 闭环：**`verdict=COMMIT`**，关键网布通率 **11/14 = 78.57%**（P5），P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1、违规 148→0，落盘 `persisted=true`；强制回滚 **`ROLLBACK`** 且 P7 通过（字节 sha256 / 语义指纹 / 叠层摘要均回到 before）。
+- 制造一致性：M5 L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 存在且非空，负对照 **17/17**。
+- 高速能力：阻抗 / 差分 / 等长 / 参考平面 / 串扰五份报告；当前无铺铜，档位诚实标为 `declared only`。
+- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+- 未声称：全板 100% 布通、自动铺铜（R1/R2 skip）、高速规则被 EDA 强制、下单打板验证；详见 `evidence/hs_bga/s3/s3_report.md` 与 `evidence/hs_bga/README.md` §5。
+
 ## 安装与真实联调前置
 
 ```bash

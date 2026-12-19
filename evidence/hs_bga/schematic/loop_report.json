@@ -1,0 +1,58 @@
+{
+  "schema": "hs-bga-cli-loop/1",
+  "generatedAt": "2026-12-19T19:43:51+0800",
+  "verdict": "PASS",
+  "tier": "real-cli",
+  "board": "hs_bga",
+  "project": "examples/hs_bga",
+  "cliVersion": null,
+  "pages": 3,
+  "pageNames": [
+    "IO_MECH",
+    "MCU_CLK",
+    "POWER_USB"
+  ],
+  "stats": {
+    "components": 82,
+    "pins": 328,
+    "nets": 43
+  },
+  "netlistHashBefore": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
+  "netlistHashReadback": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
+  "structureBefore": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "structureAfter": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "saveProbe": {
+    "saved": true,
+    "existsInFileSystem": false
+  },
+  "padCountsBeforeSave": {
+    "pads": 328,
+    "nets": 43
+  },
+  "padCountsAfterSave": {
+    "pads": 328,
+    "nets": 43,
+    "tracks": 0,
+    "vias": 0
+  },
+  "footprintAttrsAfterSave": 104,
+  "padTypeTestCount": 0,
+  "sessionClosed": true,
+  "steps": [
+    "doctor",
+    "open",
+    "export_before",
+    "validate_before",
+    "save",
+    "export_readback",
+    "validate_after",
+    "pad_netlist_after_save",
+    "close"
+  ]
+}

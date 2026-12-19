@@ -73,6 +73,25 @@
 | P9 | `pytest cases/ -q` 零回归 | CI 输出（104 passed / 25 skipped） | 已验证 |
 | P10 | DFM 硬门：25 项 before/after 结构化结果且违规不增 | `dfm_before.json` / `dfm_after.json`（25/25 success，0 违规）、`evidence/pcb/Q6/online_dfm_crosscheck.json` | 已验证（offline-parse；Q6 在线对照**已探测**：官方 `PCB_Dfm.getDfmAvailability()` 返回 `available=false / reason=NOT_PRIVATE`，属构建限制，离线口径维持并如实标注） |
 
+> 本项目同时包含两块板：`pen_mb` 原理图段（口径 A）与 `hs_bga` 高阶板（口径 B）。
+> 两套数字各有独立证据源，**禁止相加、换算或跨小节引用**；串用会被 `cases/test_numbers_consistency.py` 守卫拦下。
+
+## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
+
+- 适用验收：G1–G16（原理图电气等价 / 负对照 / ECO / 多模型）与 P 段中的 INA199 演示板条目（21 件 / 55 焊盘 / 14 网，独立于两块主板的规模数字）。
+- 关键数字：**24 元件 / 16 网络 / 77 绑定端**（before / afterLayout / readback 三组一致，即 **16 网 / 77 端**）；危险探针端点 77 → 69 被正确 ROLLBACK。
+- 证据：`evidence/real_loop_report.json`、`evidence/guard_real_path.json`、`evidence/layout_hazard_probe.json`、`evidence/eco/`、`evidence/multimodel/`。
+- 视频分段：**B01–B08**（已录制，冻结不动）；B09–B14 为既有 PCB 段素材。
+
+## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
+
+- 适用验收：高阶板 `hs_bga` 的生成/叠层/高速声明与 PCB 真实闭环；证据入口 `evidence/hs_bga/README.md`，权威数字 `evidence/hs_bga/facts.json`。
+- 规模事实：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`，1.6 mm / 62.99 mil）；`U4` UFBGA144 共 **144 球**；板框 2800×2200 mil。
+- PCB 闭环验收（真实 EDA）：**`verdict=COMMIT`**；P5 布通率 **11/14 = 78.57%**（余 `QSPI_CS`、`SD_D0` 各 1 段）；P6 网表 digest 相等、DRC 44→36、焊盘 328 不丢；P7 强制回滚 `ROLLBACK` + 叠层摘要相等；P10 DFM error 2→1、违规 148→0、BGA 项 success；落盘 `persisted=true`。
+- 制造一致性（P8 六层）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 非空，负对照 17/17。
+- 高危声明：高速五报告为 `declared only`（无铺铜）；R3 去耦告警 24 条（warn 级，不阻断门禁）；入口缩颈 3.75 mil 属工艺折衷。
+- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+
 ## 验收方法
 
 1. 离线案例由独立 pytest 文件驱动，命令见 README；真实 CLI/LLM 案例需 `RUN_REAL_CLI=1` / `RUN_REAL_LLM=1`，否则 skip 并标注 BLOCKED，**不得用离线结果冒充**。

@@ -1,0 +1,84 @@
+# `hs_bga` 高阶板证据索引（口径 B）
+
+> 本目录只放**真实生成/真实 EDA 跑出**的证据，禁止手工伪造。
+> 全树哈希清单：`MANIFEST.sha256.json`（`python scripts/hs_bga_evidence_manifest.py --verify` 可复核）；
+> 权威事实表：`facts.json`（对外文档「口径 B」数字须与它一致，`cases/test_numbers_consistency.py` 守卫）。
+> 冻结的 `pen_mb` 证据与 B01–B14 视频不在此目录、未被修改（冻结校验见 `s4/frozen_check.json`）。
+
+## 1. 与计划草案的目录映射（如实记录偏差）
+
+计划草案写的是 `schematic/`、`pcb/S0|M2|M4|M5|M6/`、`cost/`；实际按实施阶段落盘为：
+
+| 阶段 | 实际目录 | 内容（对应计划条目） |
+|---|---|---|
+| S0 可行性探针 | `p0/` | 6 层探针、144 球 BGA 探针、JUNCTION 探针、GO/NO-GO 报告（计划 `pcb/S0`） |
+| S1 生成器与新板 | `s1/` | 设计 JSON、客户端叠层读回、DFM 25 项、S1 报告 |
+| S2 高速能力 | `s2/` | 阻抗/差分/等长/参考平面/串扰五份报告 + 约束样本 + S2 报告（计划 `pcb/M2` 的约束与度量） |
+| S3 PCB 闭环 | `pcb/commit/`、`pcb/rollback/`、`pcb/m5/` | 真实自动布线 COMMIT 证据、强制回滚 P7 证据、M5 六层制造一致性（计划 `pcb/M4`、`M5`） |
+| S4 原理图闭环 | `schematic/` | 真实 `lceda-pro` 打开/导出/校验/保存/读回闭环（82 件 / 328 引脚 / 43 网 / 3 页） |
+| S4 收尾 | `s4/` | 全量回归报告、冻结校验、S4 报告 |
+| S6 成本模型 | `cost/` | 尚未开始（S6 产出后落此目录，当前仅说明） |
+
+## 2. 权威数字（`facts.json` 摘要）
+
+- 设计：**82 元件 / 328 引脚 / 3 页**（`POWER_USB`、`MCU_CLK`、`IO_MECH`）/ 板框 2800×2200 mil / **6 铜层**
+- BGA：`U4` STM32F446ZET6 UFBGA144，**144 球**（12×12，pitch 31.5 mil，球径 15.7 mil，ELLIPSE）
+- 叠层：6 层 1.6 mm（总厚 **62.99 mil**），`LAYER_PHYS` 17 条，`AUTO_ROUTER.layers=[1,15,16,17,18,2,12]`
+- 真实网表（`schematic/loop_report.json`）：**82 元件 / 43 网 / 328 引脚**，before 与 readback 哈希相等
+- 高速声明（`s2/summary.json`）：12 单端阻抗目标 / 1 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对；档位 **`declared only`**（无铺铜）
+- PCB 真实闭环（`pcb/commit/pcb_run_report.json`）：**`verdict=COMMIT`**，P5 布通率 **11/14 = 78.57%**，P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1（BGA 项 success），落盘 `persisted=true`
+- 回滚（`pcb/rollback/pcb_run_report.json`）：**`verdict=ROLLBACK`**、`P7 passed=true`，字节 sha256 / 语义指纹 / 叠层摘要均回到 before
+- 制造一致性（`pcb/m5/`）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 有 Gerber 且非空；负对照 **17/17**
+
+## 3. 证据清单
+
+| 文件 | 含义 |
+|---|---|
+| `facts.json` | 权威事实表（数字单一来源） |
+| `p0/probe_report.md` | S0 探针 + GO/NO-GO 门（6 层可行、144 球可行、JUNCTION 降级为导线+标签） |
+| `p0/s01_*.json`、`s02_*.json`、`s03_junction_probe.md` | 三项探针原始数据 |
+| `s1/hs_bga_design.json` | 生成器干跑设计 JSON（82 件 / 3 页 / 6 层） |
+| `s1/s1_client_stackup.json` | 真实客户端 `getTheNumberOfCopperLayers()=6`、`getStackup()` 17 行总厚 62.99 mil |
+| `s1/s1_dfm_on_hs_bga.json` | 25 项 DFM 全量结果（BGA 两项 success） |
+| `s1/s1_report.md` | S1 报告（含 §7 TP 封装修订记录） |
+| `s2/{impedance_report,diff_pair_report,length_match,reference_plane,crosstalk}.json` | 五份高速度量报告（`declared only`） |
+| `s2/constraints_sample.json`、`translation_sample.json`、`summary.json`、`s2_report.md` | 约束样本 / 翻译样本 / 汇总 / S2 报告 |
+| `s3/s3_report.md` | S3 报告（流程、偏差、遗留） |
+| `schematic/loop_report.json` | **真实 CLI** 原理图闭环总报告（3 页、82 件、328 引脚、43 网、哈希相等、结构 0/0、会话已关闭） |
+| `schematic/netlist_before.json`、`netlist_readback.json` | 真实导出的 before / 保存后读回网表（节点/网络为 EDA 原文） |
+| `schematic/save_probe.json`、`schematic/logs/` | 保存探针与逐次 CLI 调用日志（已脱敏，`<REPO>` 占位符） |
+| `pcb/commit/` | 真实自动布线 COMMIT 全量证据（`pcb_run_report.json`、`fanout_plan.json`、`before/after.epcb2.gz`、`netlist_*`、`drc_*`、`dfm_*`、`review_*`、`disk_persistence.json`、`MANIFEST.sha256.json`、`logs/`） |
+| `pcb/rollback/` | 强制回滚取证（`verdict=ROLLBACK`、`rollback.json`、`P7` 叠层摘要、`pcb_run_report.json`、`MANIFEST.sha256.json`） |
+| `pcb/m5/` | 制造数据导出（`manufacture/gerber.zip` 等）与 L1–L4 校验、17 例负对照、`MANIFEST.sha256.json` |
+| `s4/regression_report.json` | `cases/` + `pcb_cases/` 全量回归结果 |
+| `s4/frozen_check.json` | `pen_mb` 母本/证据与 B01–B14 视频冻结校验（sha256 / mtime） |
+| `s4/s4_report.md` | S4 报告 |
+| `cost/README.md` | S6 成本模型产出位置说明（尚未生成） |
+
+## 4. 重跑方式
+
+```bash
+# 全树哈希校验（只读）
+python scripts/hs_bga_evidence_manifest.py --verify
+
+# 离线证据 / 事实（无需 EDA）
+pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py -q
+node scripts/highspeed_report.js --pcb examples/hs_bga/pcb/PCB1.epcb2 \
+     --design evidence/hs_bga/s1/hs_bga_design.json --out evidence/hs_bga/s2
+
+# 真实 CLI 原理图闭环（会重写 schematic/ 证据）
+RUN_REAL_CLI=1 LCEDA_PRO_EXE="<EDA_EXE>" pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q
+
+# 真实 PCB 闭环（COMMIT / 回滚）与 M5（重跑会覆盖 pcb/ 证据）
+python -c "..."  # 入口：src/pcb_orchestrator.run_pcb_route(profile='rules/board-profile.hs_bga.json')
+RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py -q
+```
+
+## 5. 诚实边界（未声称的能力）
+
+- 自动铺铜（GND/3V3 平面）未落地：R1/R2 为 skip，P10 的 D006 恒为 1 条 warn；高速五报告为 `declared only`。
+- 关键网布通率 **78.57%**（不是全板 100%）；`QSPI_CS`、`SD_D0` 各剩 1 段未通；P5 只要求 `rate>0` 且目标网 present。
+- BGA 入口缩颈线宽 3.75 mil（0.095 mm）属工艺折衷，R5 阈值如实标 `router-measured`。
+- R3 去耦距离 24 条告警（warn 级，不阻断门禁），属 S1 布局遗留。
+- M5 未实际下单/打板；L3 只比孔数+孔径，不逐孔比坐标。
+- 视频 B15–B21 属 S5（尚未录制）；`cost/` 属 S6（尚未生成）。

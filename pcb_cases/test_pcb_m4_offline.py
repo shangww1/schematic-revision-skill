@@ -651,13 +651,22 @@ def test_pcb_autoroute_invoke_static():
 def test_run_pcb_route_dry_run(tmp_path):
     board_dir = _ina_project_copy(tmp_path)
     ev = tmp_path / "ev"
-    report = po.run_pcb_route(None, board_dir, None, evidence_dir=ev, dry_run=True)
+    # S3-1：模块不再硬编码 INA199 关键网，由显式 key_nets / profile 提供
+    report = po.run_pcb_route(None, board_dir, None, evidence_dir=ev, dry_run=True,
+                              key_nets=ORCH_KEY_NETS)
     assert report["verdict"] == "DRY_RUN" and report["dryRun"] is True
     props = report["props"]
     assert props["engineConfig"]["classes"][0]["nets"] == ORCH_KEY_NETS
     assert len(props["engineConfig"]["skipNets"]) == 10
     assert (ev / "props.json").is_file() and (ev / "pcb_run_report.json").is_file()
     assert report["P5"] is None and report["P6"] is None and report["P7"] is None and report["P10"] is None
+
+    # 未给 profile/key_nets 时走通用兜底：按字母序取非电源/地/NC 类网前 8 个（不内置任何板级网名）
+    rep2 = po.run_pcb_route(None, board_dir, None, evidence_dir=tmp_path / "ev2", dry_run=True)
+    assert rep2["verdict"] == "DRY_RUN"
+    assert rep2["keyNets"] == ["ADC_IN", "I2C_SCL", "I2C_SDA", "INA_OUT", "LED_A", "LED_DRV",
+                              "LOAD_5V", "RESET"]
+    assert len(rep2["props"]["engineConfig"]["classes"][0]["nets"]) == 8
 
 
 def test_run_pcb_route_happy_path(tmp_path, monkeypatch):

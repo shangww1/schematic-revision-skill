@@ -1,0 +1,48 @@
+{
+  "schema": "hs-bga-regression/1",
+  "generatedAt": "2026-12-19T20:21:33+0800",
+  "python": "3.13.5",
+  "suites": [
+    {
+      "suite": "cases",
+      "target": "cases",
+      "command": "python -m pytest cases -q",
+      "exitCode": 0,
+      "counts": {
+        "passed": 137,
+        "skipped": 26,
+        "failed": 0,
+        "errors": 0
+      },
+      "summaryLine": "137 passed, 26 skipped in 68.82s (0:01:08)",
+      "elapsedSec": 69.4,
+      "tail": ".ss.......................................................s............. [ 44%]\n.....ss...ssssssss....................................ssssss..sssssss... [ 88%]\n...................                                                      [100%]\n137 passed, 26 skipped in 68.82s (0:01:08)"
+    },
+    {
+      "suite": "pcb_cases",
+      "target": "pcb_cases",
+      "command": "python -m pytest pcb_cases -q",
+      "exitCode": 0,
+      "counts": {
+        "passed": 137,
+        "skipped": 17,
+        "failed": 0,
+        "errors": 0
+      },
+      "summaryLine": "137 passed, 17 skipped in 52.57s",
+      "elapsedSec": 53.5,
+      "tail": ".................................................................ss..... [ 46%]\n..................s.s.................................sssss..........s.s [ 93%]\n....ssssss                                                               [100%]\n137 passed, 17 skipped in 52.57s"
+    }
+  ],
+  "overall": {
+    "exitCodes": [
+      0,
+      0
+    ],
+    "totalPassed": 274,
+    "totalSkipped": 43,
+    "totalFailed": 0,
+    "totalErrors": 0
+  },
+  "note": "离线默认门；真实 EDA/LLM 门按环境变量 skip（未用离线结果冒充）。真实 hs_bga 原理图闭环证据见 ../schematic/loop_report.json。本文件为运行记录，不纳入 MANIFEST（见 scripts/hs_bga_evidence_manifest.py）。"
+}
