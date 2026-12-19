@@ -1,0 +1,47 @@
+{
+  "schema": "probe-component/1",
+  "found": true,
+  "ref": "C3",
+  "pagesProbed": [
+    {
+      "page": "P1",
+      "schematicName": "Schematic1",
+      "hit": true
+    }
+  ],
+  "pins": [
+    {
+      "pinId": "d43decf16d6f0609-e3",
+      "pinNumber": "1",
+      "pinName": "1",
+      "direction": null
+    },
+    {
+      "pinId": "d43decf16d6f0609-e4",
+      "pinNumber": "2",
+      "pinName": "2",
+      "direction": null
+    }
+  ],
+  "properties": {
+    "Symbol": "77d9343b2bbbf6c1",
+    "Designator": "C3",
+    "Name": "CAP_PM",
+    "Description": "",
+    "Footprint": "f11fd053052c204d",
+    "Device": "4303b71c4c1ca1d9",
+    "Unique ID": "gge4",
+    "Relevance": "[]",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": ""
+  },
+  "error": null,
+  "projectId": "8d652eb4956226d6cd6fc3b2a84a3ba0db577c0b18306ae0bdc5863baf331c6f",
+  "pageName": "P1",
+  "schematicName": "Schematic1",
+  "primitiveId": "d43decf16d6f0609",
+  "designator": "C3",
+  "device": "4303b71c4c1ca1d9",
+  "supplierPart": null
+}

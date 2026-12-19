@@ -61,17 +61,17 @@ def test_case7_cross_model_template():
 
 
 def test_g9_count_not_inflated_by_generation_loops():
-    """口径护栏：G9 的 8 个 model id 属改版闭环，不得被生成闭环的 4+4 个冲大。
+    """口径护栏：G9 的改版闭环计数（pen_mb：4 家官方网关 / 4 个 model id）不得被生成闭环的计数冲大。
 
-    真实风险：`cross_model.md` 现在同时记录三组多模型证据 —— §1.3 改版闭环（8 个）、
-    §1.4 官方网关生成闭环（4 个）、§1.5 Code Plan 生成闭环（4 个）。
+    真实风险：`cross_model.md` 同时记录三组多模型证据 —— 改版闭环（pen_mb 复测 4 个）、
+    官方网关生成闭环（4 个，历史样例）、Code Plan 生成闭环（4 个，历史样例）。
     它们统计对象不同（改版 vs 生成）、接入路径不同，**不能相加**。
-    这里锁死「G9 仍是 8」与「脚注指向 §1.5」，防止后续改动把口径搅乱。
+    这里锁死「G9 计数」与「脚注指向 §1.5」，防止后续改动把口径搅乱。
     """
     acc = (ROOT / "ACCEPTANCE.md").read_text(encoding="utf-8")
     g9 = [l for l in acc.splitlines() if l.startswith("| G9 ")]
     assert len(g9) == 1, "ACCEPTANCE.md 应恰有 1 行 G9"
-    assert "8 个 model id" in g9[0], "G9 计数被改动：%s" % g9[0][:120]
+    assert "4 个 model id" in g9[0] and "4 家官方网关" in g9[0], "G9 计数被改动：%s" % g9[0][:160]
     # 不得出现把三组相加的错误表述
     for bad in ("12 个 model id", "16 个 model id"):
         assert bad not in acc, "G9 口径被错误相加为 %s" % bad

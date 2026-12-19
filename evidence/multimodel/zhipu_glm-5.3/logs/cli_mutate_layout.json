@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> invoke --session fc9b58d4-f0bb-413f-8ea2-a06b6ced1e6f --code-file <REPO>/scripts/mutate_layout.js --timeout 180000 --args {"ref": "MH1", "dx": 200, "dy": 0}
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"ref":"MH1","id":"6f334645098913a7","page":"P1","before":{"x":860,"y":1070},"after":{"x":1060,"y":1070},"dx":200,"dy":0},"logs":[],"durationMs":839}
+
+---STDERR---
+[1219/123520.428:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

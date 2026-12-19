@@ -1,0 +1,239 @@
+{
+  "schema": "pcb-constraint/1",
+  "board_id": "pcb1",
+  "intent": "6 层板高速布线：USB 差分 90Ω 优先、SDIO/QSPI 50Ω、等长控制、GND/3V3 平面参考",
+  "net_classes": [
+    {
+      "name": "PWR",
+      "nets": [
+        "3V3",
+        "1V8",
+        "1V2"
+      ],
+      "width_mil": 20,
+      "priority": 90
+    },
+    {
+      "name": "USB_HS",
+      "nets": [
+        "USB_DP",
+        "USB_DN"
+      ],
+      "width_mil": 10,
+      "priority": 80
+    },
+    {
+      "name": "SDIO",
+      "nets": [
+        "SD_CLK",
+        "SD_CMD",
+        "SD_D0",
+        "SD_D1",
+        "SD_D2",
+        "SD_D3"
+      ],
+      "width_mil": 8,
+      "priority": 70
+    },
+    {
+      "name": "QSPI",
+      "nets": [
+        "QSPI_CLK",
+        "QSPI_CS",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3"
+      ],
+      "width_mil": 8,
+      "priority": 70
+    }
+  ],
+  "skip_nets": [
+    "GND"
+  ],
+  "layer_dirs": [
+    {
+      "layer_id": 1,
+      "dir": "H"
+    },
+    {
+      "layer_id": 15,
+      "dir": "ANY"
+    },
+    {
+      "layer_id": 16,
+      "dir": "H"
+    },
+    {
+      "layer_id": 17,
+      "dir": "V"
+    },
+    {
+      "layer_id": 18,
+      "dir": "ANY"
+    },
+    {
+      "layer_id": 2,
+      "dir": "V"
+    }
+  ],
+  "diff_pairs": [
+    {
+      "name": "USB",
+      "positive_net": "USB_DP",
+      "negative_net": "USB_DN",
+      "layers": [
+        1,
+        16,
+        2
+      ],
+      "target_impedance_ohm": 90,
+      "gap_mil": 6,
+      "length_tolerance_mil": 5
+    }
+  ],
+  "impedance": [
+    {
+      "net": "SD_CLK",
+      "target_ohm": 50,
+      "layer_id": 16,
+      "tolerance_pct": 15
+    },
+    {
+      "net": "SD_CMD",
+      "target_ohm": 50,
+      "layer_id": 16,
+      "tolerance_pct": 15
+    },
+    {
+      "net": "QSPI_CLK",
+      "target_ohm": 50,
+      "layer_id": 16,
+      "tolerance_pct": 15
+    }
+  ],
+  "length_groups": [
+    {
+      "name": "USB_HS",
+      "nets": [
+        "USB_DP",
+        "USB_DN"
+      ],
+      "tolerance_mil": 5,
+      "layers": [
+        1,
+        16,
+        2
+      ]
+    },
+    {
+      "name": "SDIO",
+      "nets": [
+        "SD_CLK",
+        "SD_CMD",
+        "SD_D0",
+        "SD_D1",
+        "SD_D2",
+        "SD_D3"
+      ],
+      "tolerance_mil": 20
+    },
+    {
+      "name": "QSPI",
+      "nets": [
+        "QSPI_CLK",
+        "QSPI_CS",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3"
+      ],
+      "tolerance_mil": 20
+    }
+  ],
+  "reference_planes": [
+    {
+      "net": "GND",
+      "layer_id": 15
+    },
+    {
+      "net": "3V3",
+      "layer_id": 18
+    }
+  ],
+  "stackup": [
+    {
+      "layer_id": 1,
+      "kind": "copper",
+      "thickness_mil": 1.379
+    },
+    {
+      "layer_id": 361,
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness_mil": 13.5,
+      "er": 4.3,
+      "loss_tangent": 0.02
+    },
+    {
+      "layer_id": 15,
+      "kind": "copper",
+      "thickness_mil": 1.37795
+    },
+    {
+      "layer_id": 362,
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness_mil": 8.0,
+      "er": 4.3,
+      "loss_tangent": 0.02
+    },
+    {
+      "layer_id": 16,
+      "kind": "copper",
+      "thickness_mil": 1.37795
+    },
+    {
+      "layer_id": 363,
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness_mil": 8.0,
+      "er": 4.3,
+      "loss_tangent": 0.02
+    },
+    {
+      "layer_id": 17,
+      "kind": "copper",
+      "thickness_mil": 1.37795
+    },
+    {
+      "layer_id": 364,
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness_mil": 8.0,
+      "er": 4.3,
+      "loss_tangent": 0.02
+    },
+    {
+      "layer_id": 18,
+      "kind": "copper",
+      "thickness_mil": 1.37795
+    },
+    {
+      "layer_id": 365,
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness_mil": 16.434,
+      "er": 4.5,
+      "loss_tangent": 0.02
+    },
+    {
+      "layer_id": 2,
+      "kind": "copper",
+      "thickness_mil": 1.378
+    }
+  ],
+  "existing_copper": "remove",
+  "optimization": "ultra_fast"
+}

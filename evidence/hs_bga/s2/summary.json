@@ -1,0 +1,41 @@
+{
+  "schema": "hs-summary/1",
+  "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
+  "generatedAt": "2026-12-19T07:38:30.674Z",
+  "counts": {
+    "impedance": 12,
+    "diffPairs": 1,
+    "lengthGroups": 3,
+    "referencePlanes": 2,
+    "crosstalkPairs": 0
+  },
+  "tiers": {
+    "impedance": [
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only"
+    ],
+    "diffPair": [
+      "declared only"
+    ],
+    "lengthMatch": [
+      "declared only",
+      "declared only",
+      "declared only"
+    ],
+    "referencePlane": [
+      "declared only",
+      "declared only"
+    ],
+    "crosstalk": "no_copper"
+  }
+}

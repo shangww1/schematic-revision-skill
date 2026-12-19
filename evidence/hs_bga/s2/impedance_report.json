@@ -1,0 +1,800 @@
+{
+  "schema": "hs-impedance/1",
+  "file": "examples/hs_bga/pcb/PCB1.epcb2",
+  "tierNote": "闭式公式近似（IPC-2141），非 2D 场解",
+  "stackTotalMil": 62.991,
+  "rows": [
+    {
+      "net": "SD_CLK",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "SD_CMD",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "SD_D0",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "SD_D1",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "SD_D2",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "SD_D3",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_CLK",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_CS",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_D0",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_D1",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_D2",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    },
+    {
+      "net": "QSPI_D3",
+      "targetOhm": 50,
+      "layer": null,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 8,
+      "solvedPerLayer": [
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 8.31,
+          "H": 24.434,
+          "Er": 4.43,
+          "T": 1.37795
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 7.35,
+          "H": 21.5,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 5.03,
+          "H": 16,
+          "Er": 4.3,
+          "T": 1.37795
+        },
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 23.83,
+          "H": 13.5,
+          "Er": 4.3,
+          "T": 1.379
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 28.66,
+          "H": 16.434,
+          "Er": 4.5,
+          "T": 1.378
+        }
+      ],
+      "recommendedWidthMil": 8.31,
+      "recommendedLayer": 18,
+      "geo": {
+        "mode": "stripline",
+        "H": 24.434,
+        "Er": 4.43,
+        "T": 1.37795
+      }
+    }
+  ]
+}

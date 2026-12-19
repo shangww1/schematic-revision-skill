@@ -71,6 +71,23 @@ FIELD_MAP_SPEC: list[dict[str, Any]] = [
     {"from": "keepouts", "to": "prologue_ops[]", "tier": "deferred_unverified",
      "ref": "evidence/pcb/S0_FINDINGS.md",
      "note": "需画布 Region API，S0 未实测；不硬塞进 engineConfig"},
+    # ---- S2-3: 高速声明字段（只声明，不进 engineConfig —— 无已实测引擎字段可承载）
+    {"from": "impedance", "to": "warnings[] / declared_only", "tier": "declared_only",
+     "ref": "evidence/hs_bga/s2/s2_report.md",
+     "note": "单端阻抗目标：EDC 无 engineConfig 字段可承载，仅作声明并进入高速度量报告"},
+    {"from": "length_groups", "to": "warnings[] / declared_only", "tier": "declared_only",
+     "ref": "evidence/hs_bga/s2/s2_report.md",
+     "note": "等长组成员与容限：不塞 engineConfig；由 highspeed.js 事后度量"},
+    {"from": "reference_planes", "to": "warnings[] / declared_only", "tier": "declared_only",
+     "ref": "evidence/hs_bga/s2/s2_report.md",
+     "note": "参考平面声明：覆盖检查依赖实际铺铜，无铺铜时为 declared only"},
+    {"from": "stackup", "to": "warnings[] / declared_only", "tier": "declared_only",
+     "ref": "evidence/hs_bga/s2/s2_report.md",
+     "note": "叠层声明行：供阻抗/串扰公式取 H 与 Er；不进 engineConfig"},
+    {"from": "diff_pairs[].target_impedance_ohm/.gap_mil/.length_tolerance_mil",
+     "to": "warnings[] / declared_only", "tier": "declared_only",
+     "ref": "evidence/hs_bga/s2/s2_report.md",
+     "note": "差分对目标阻抗/间距/长度容限：声明级；由 highspeed.js 度量线宽/间距/长度差"},
 ]
 
 
@@ -87,9 +104,14 @@ def _present_fields(constraints: dict[str, Any]) -> set[str]:
         present.add("diff_pairs[].positive_net/.negative_net")
     for key, name in (("skip_nets", "skip_nets"), ("layer_dirs", "layer_dirs"),
                       ("diff_pairs", "diff_pairs"), ("keepouts", "keepouts"),
-                      ("existing_copper", "existing_copper"), ("optimization", "optimization")):
+                      ("existing_copper", "existing_copper"), ("optimization", "optimization"),
+                      ("impedance", "impedance"), ("length_groups", "length_groups"),
+                      ("reference_planes", "reference_planes"), ("stackup", "stackup")):
         if constraints.get(key) is not None and constraints.get(key) != []:
             present.add(name)
+    if any(isinstance(d, dict) and any(k in d for k in ("target_impedance_ohm", "gap_mil", "length_tolerance_mil"))
+           for d in (constraints.get("diff_pairs") or [])):
+        present.add("diff_pairs[].target_impedance_ohm/.gap_mil/.length_tolerance_mil")
     return present
 
 
@@ -193,6 +215,22 @@ def translate(constraints: dict[str, Any], board: dict[str, Any]) -> dict[str, A
             "count": len(prologue_ops),
         })
 
+    # ---- S2-3: 高速声明字段 —— 仅声明，不进 engineConfig（tier=declared_only）
+    hs_fields = []
+    for key in ("impedance", "length_groups", "reference_planes", "stackup"):
+        val = constraints.get(key)
+        if val:
+            hs_fields.append(key)
+    if hs_fields:
+        warnings.append(
+            "高速声明字段 %s 只做声明（declared_only），不进 engineConfig："
+            "EDA 无对应可实测字段；由 scripts/lib/highspeed.js 事后度量" % hs_fields)
+        skipped.append({
+            "field": ",".join(hs_fields),
+            "reason": "declared_only：只声明不翻译进 engineConfig（无已实测引擎字段承载）",
+            "count": sum(len(constraints.get(k) or []) for k in hs_fields),
+        })
+
     present = _present_fields(constraints)
     field_map = []
     for spec in FIELD_MAP_SPEC:
@@ -214,6 +252,10 @@ def translate(constraints: dict[str, Any], board: dict[str, Any]) -> dict[str, A
             "pair_classes": len(engine_config.get("pairClasses") or []),
             "extra_pairs": len(engine_config.get("extraPairs") or []),
             "keepouts": len(prologue_ops),
+            "impedance": len(constraints.get("impedance") or []),
+            "length_groups": len(constraints.get("length_groups") or []),
+            "reference_planes": len(constraints.get("reference_planes") or []),
+            "stackup": len(constraints.get("stackup") or []),
         },
     }
 

@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session dcce225f-6ed8-4a29-8855-db03c9ed90a0 --code-file <REPO>/scripts/mutate_layout.js --timeout 180000 --args {"ref": "LCD1", "dx": 200, "dy": 0}
+COMMAND: <EDA_EXE> invoke --session 38c82a44-8a77-4051-aeff-821d4396e18f --code-file <REPO>/scripts/mutate_layout.js --timeout 180000 --args {"ref": "MH1", "dx": 200, "dy": 0}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"ref":"LCD1","id":"4d4b05a56f050192","page":"DEVICE","before":{"x":50,"y":540},"after":{"x":250,"y":540},"dx":200,"dy":0},"logs":[],"durationMs":5859}
+{"ok":true,"value":{"ref":"MH1","id":"6f334645098913a7","page":"P1","before":{"x":860,"y":1070},"after":{"x":1060,"y":1070},"dx":200,"dy":0},"logs":[],"durationMs":742}
 
 ---STDERR---
-[1210/001722.009:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1219/121440.851:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

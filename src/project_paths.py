@@ -34,17 +34,17 @@ def pristine_dir() -> Path:
     raw = os.environ.get(PRISTINE_ENV)
     if not raw:
         raise RuntimeError(
-            "%s 未设置：请指向 esp32-s31 示例工程目录" % PRISTINE_ENV
+            "%s 未设置：请指向 pen_mb 示例工程目录（examples/pen_mb）" % PRISTINE_ENV
         )
     return Path(raw)
 
 
 def workspace_dir() -> Path:
     raw = os.environ.get(WORKSPACE_ENV)
-    return Path(raw) if raw else REPO_ROOT / ".work" / "eprj3" / "esp32-s31"
+    return Path(raw) if raw else REPO_ROOT / ".work" / "eprj3" / "pen_mb"
 
 
-def run_workspace(name: str = "esp32-s31", *, stamp: str | None = None) -> Path:
+def run_workspace(name: str = "pen_mb", *, stamp: str | None = None) -> Path:
     """为单轮真实运行分配独立工作目录。
 
     复用同一路径会让客户端按路径缓存的工程状态与磁盘重置打架，

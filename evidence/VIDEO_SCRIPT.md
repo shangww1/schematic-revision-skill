@@ -1,13 +1,13 @@
 # 演示视频脚本（约 8 分钟，全部对应真实证据）
 
 > 话题：`#嘉立创EDA AI生态热身赛`
-> 主线：**真实客户端、真实工程、真实模型**——原理图改版前后 176 个网络的成员一个没变；PCB 阶段在 INA199 板上用官方 `startAutoRouting` 布关键信号 + 离线护栏 + 字节级回滚 + 制造数据 L1–L4 校验，且逐项留证。
+> 主线：**真实客户端、真实工程、真实模型**——原创书写诊断笔主控板 pen_mb（24 元件 / 16 网 / 77 端）改版前后网络成员一个没变；PCB 阶段在 INA199 板上用官方 `startAutoRouting` 布关键信号 + 离线护栏 + 字节级回滚 + 制造数据 L1–L4 校验，且逐项留证。
 
 ## 拍摄前必须准备（避免临场数字对不上）
 
 | 项 | 值 |
 |---|---|
-| 母本工程 | `esp32-s31`（5 个原理图页，244 元件 / 176 网络 / 759 绑定端）；PCB：INA199 after 板（21 件 / 55 焊盘 / 14 网） |
+| 母本工程 | `pen_mb`（1 个原理图页，24 元件 / 16 网络 / 77 绑定端，原创书写诊断笔主控板）；PCB：INA199 after 板（21 件 / 55 焊盘 / 14 网） |
 | 客户端 | 嘉立创 EDA 专业版 `4.1.128.eafc08c8` |
 | 模型 | 原理图 DeepSeek `deepseek-flash`；PCB 约束链 `deepseek-flash`（多模型补测 `kimi-k3.1-pro` / `glm-5.3`）；key 只从环境变量注入 |
 | 必开证据（原理图） | `real_loop_report.json`、`negative_control.json`、`layout_hazard_probe.json`、`disk_persistence.json`、`llm_call.json` |
@@ -17,7 +17,7 @@
 
 ```bash
 export LCEDA_PRO_EXE="/path/to/lceda-pro.exe"
-export EPRJ3_PRISTINE_DIR="/path/to/examples/esp32-s31"
+export EPRJ3_PRISTINE_DIR="/path/to/examples/pen_mb"
 export DEEPSEEK_API_KEY="..."
 # 原理图（段 1）
 RUN_REAL_CLI=1 RUN_REAL_LLM=1 pytest cases/test_cli_loop.py -q -s
@@ -30,9 +30,9 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m4_real_failure_rollback.py -q     
 
 ## 0:00–0:35 痛点：改版最怕"改坏电气"
 
-- 画面：`esp32-s31` 的 5 页原理图（OVERVIEW / ESP32-S31 / AUDIO / DEVICE / POWER）快速翻页。
-- 口播："这块板有 244 个元件、176 个网络、759 个连接端点。想把它改紧凑一点，最怕的是——布局动了，电气连接被悄悄改坏。人工核网表又慢又容易漏。"
-- 字幕：244 元件 / 176 网络 / 759 端；怕的不是改不动，是改坏了没人发现。
+- 画面：`pen_mb` 书写诊断笔主控板原理图（1 页 5 个区块：POWER / MCU / IMU DUAL / INTERFACE / MECH；ESP32-S3 模块 + 双 MPU-6050 冗余）。
+- 口播："这块自绘的书写诊断笔主控板有 24 个元件、16 个网络、77 个连接端点（ESP32-S3 主控 + 双 MPU-6050 冗余）。想把它改紧凑一点，最怕的是——布局动了，电气连接被悄悄改坏。人工核网表又慢又容易漏。"
+- 字幕：24 元件 / 16 网络 / 77 端；怕的不是改不动，是改坏了没人发现。
 
 ## 0:35–1:20 真实链路：从 CLI 到真实网表
 
@@ -41,7 +41,7 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m4_real_failure_rollback.py -q     
   - `lceda-pro open --path <.eprj3> --headless true` → 返回 `sessionId`
   - `invoke --code-file scripts/export_netlist.js` → 逐页打开、等待就绪、导出真实网表
 - 画面：`evidence/logs/cli_export_before.json`，滚到 `pageNames` 与网表头部。
-- 口播："所有网表都不是我手写的，是客户端真实导出的。基线：244 元件、176 网络、759 端点。"
+- 口播："所有网表都不是我手写的，是客户端真实导出的。基线：24 元件、16 网络、77 端点。"
 - 字幕：真实 CLI 调用，日志含原始信封。
 
 ## 1:20–2:10 意图编译：真实模型在链路里
@@ -51,16 +51,16 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m4_real_failure_rollback.py -q     
   - `mode: llm`、`success: true`、`model: deepseek-flash`
   - `context_summary.focus_nets` 列出 `AUD_SCL / AUD_SDA / CAM_SCL / IMU_SDA / TP_SCL ...`
   - `compiled.scope_refs` 给出 13 个真实位号
-- 口播："模型看到的不是缩略示意，而是真实网表窗口。我专门让 I2C 网络强制进窗口，否则 176 个网络按字母序截断，SDA/SCL 根本进不来。"
+- 口播："模型看到的不是缩略示意，而是真实网表窗口（pen_mb 共 16 个网络，全部进窗口、未截断）。我专门让 I2C 网络强制进窗口，保证 SDA/SCL 优先在内。"
 - 字幕：LLM 真实返回结构化契约；网络名/位号必须真实存在，否则契约校验直接拒绝。
 
 ## 2:10–2:55 安全网：布局改了，网表没变
 
 - 画面：`evidence/real_loop_report.json`
-  - `netlistStats.before / afterLayout / readback` 三组均为 `176 / 759`
+  - `netlistStats.before / afterLayout / readback` 三组均为 `16 网 / 77 端`（24 元件）
   - `layoutDiff.equivalent: true`、`guards.passed: true`
   - `verdict: COMMIT`
-- 口播："改完布局，再导出一次——176 个网络、759 个端点，成员级 diff 为 0。保存后读回，哈希还是一致。"
+- 口播："改完布局，再导出一次——16 个网络、77 个端点，成员级 diff 为 0。保存后读回，哈希还是一致。"
 - 字幕：改布局 ≠ 改电气；diff=0 由真实导出证明。
 
 ## 2:55–3:40 破循环论证：负对照
@@ -73,17 +73,17 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m4_real_failure_rollback.py -q     
 ## 3:40–4:25 真工程洞察：移动 U2 会脱线
 
 - 画面：`evidence/layout_hazard_probe.json`
-  - `wiredPins: {before: 79, after: 4}`
-  - `netlistStats: 176 网/759 端 → 173 网/684 端`
-  - `verdict: ROLLBACK`、`finding: detached 75 of 79 wired pins`
-- 口播："这是我最想讲的一条：EasyEDA 原理图是靠坐标重合连线的。单独把 U2 挪 200 单位，79 个有线引脚只剩 4 个，176 个网络掉到 173——护栏当场拦下，绝不落盘。所以真正的布局改版必须连导线一起搬，不能只改坐标。"
+  - `wiredPins: {before: 8, after: 0}`
+  - `netlistStats: 16 网/77 端 → 16 网/69 端`（4 个网络成员缺失）
+  - `verdict: ROLLBACK`、`finding: detached 8 of 8 wired pins`
+- 口播："这是我最想讲的一条：EasyEDA 原理图是靠坐标重合连线的。单独把 U2（MPU-6050 模块）挪 200 单位，8 个有线引脚全部脱开，77 个端点掉到 69——护栏当场拦下，绝不落盘。所以真正的布局改版必须连导线一起搬，不能只改坐标。"
 - 字幕：焊盘没动、线没动，只挪元件 = 断线。护栏识别并回滚。
 
 ## 4:25–4:55 落盘可核验（不是"我说保存了"）
 
 - 画面：`evidence/disk_persistence.json`
   - `persisted: true`
-  - `differsFromPristine: ["esp32-s31.eprj3", "sch/Schematic2/DEVICE.esch2"]`
+  - `differsFromPristine: ["pen_mb.eprj3", "sch/Schematic1/P1.esch2", "sch/Schematic1/Schematic1.ecfg"]`
   - `saveProbeRaw.probeError`：外部交互权限未启用
 - 口播："客户端的 save() 返回 true 我不信。我比对母本、运行前、保存前、保存后四重 sha256：DEVICE 页确实变了，说明改动真落盘了。顺带说，目录式工程是双向同步，写盘发生在 save 之前，所以只盯 save 前后这个窗口会误判。"
 - 字幕：save() 布尔值不作为依据；以母本 sha256 差异为准。
@@ -133,9 +133,9 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m4_real_failure_rollback.py -q     
 
 ## 拍摄提示
 
-- 所有 JSON 用等宽字体，关键数字（原理图 176 / 759 / 79→4 / diff=0；PCB 71.43% / 70.0% / 14→12 / 14→11 / D002=28 / 17 孔=9+8 / 4/4 PASS / 13/13）高亮放大。
+- 所有 JSON 用等宽字体，关键数字（原理图 24 元件 / 16 网 / 77 端 / 8→0 / diff=0；PCB 71.43% / 70.0% / 14→12 / 14→11 / D002=28 / 17 孔=9+8 / 4/4 PASS / 13/13）高亮放大。
 - 负对照与危险探针建议"失败瞬间"给特写：`equivalent: false`、`ROLLBACK`、`guard_failed`。
-- 原理图数字口径只允许来自 `real_loop_report.json`；PCB 数字口径只允许来自 `evidence/pcb/M4_FINDINGS.md` / `M5_FINDINGS.md` / `ACCEPTANCE.md` 最终值；不要口播旧基线（112 / 102 / 792 / 2748 等）。
+- 原理图数字口径只允许来自 `real_loop_report.json`（pen_mb：24 元件 / 16 网 / 77 端）；PCB 数字口径只允许来自 `evidence/pcb/M4_FINDINGS.md` / `M5_FINDINGS.md` / `ACCEPTANCE.md` 最终值；不要口播旧基线（112 / 102 / 792 / 2748 等）。
 - **不得把聚合网关与官方网关混算**：已实测 4 家厂商官方网关（DeepSeek / Kimi / 智谱 / MiniMax）+ 火山方舟聚合网关 4 个 model id；按官方网关计 4、按 model id 计 8，逐条见 `evidence/cross_model.md`。PCB 多模型只有 3 家（`evidence/pcb/cross_model_pcb.md`），两者不可混算。
 - **PCB 段不得口播**：自动铺铜、全板布线、GND 平面、弱意图泛化、官方 DFM 在线对照、实际打板——均为在研/未做/仅探测。
 - P7 必须说"收紧规则触发护栏失败 → 自动回滚"，不能说成自然 DRC 违规；回滚主路径是字节级恢复。

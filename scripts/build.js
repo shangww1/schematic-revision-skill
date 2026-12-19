@@ -869,8 +869,12 @@ function main() {
   project.ensureBoard();
   // sheet documents are created AFTER the schematic layout (see below) so the
   // drawing frame can be sized around what the packing actually produced
+  const hsLayers = (design.highspeed && design.highspeed.layers) || 2;
   const pcbDoc = project.ensurePcbDocument(design.pcb, {
-    outline: E.rectPath(0, 0, design.board.width, design.board.height)
+    outline: E.rectPath(0, 0, design.board.width, design.board.height),
+    layers: hsLayers,
+    layerPhys: design.highspeed && design.highspeed.stackup && design.highspeed.stackup.length
+      ? design.highspeed.stackup : undefined
   });
   log(`created ${design.name} at ${dir} (board ${design.board.width}×${design.board.height} mil)`
     + (design.sheets > 1 ? `, ${design.sheets} schematic sheets` : ''));
@@ -1458,9 +1462,14 @@ function main() {
     // From here on the board size is OUR decision: tell the placer to pack into
     // it (fill its width) instead of aiming for a square of its own.
     design.boardFixed = true;
+    // pcb.respectBoardSize: honor the declared board box instead of the 1.25×
+    // bbox fit (multilayer boards with a fixed mechanical outline need this).
+    const declaredBox = (design.highspeed && design.highspeed.respectBoardSize && design.boardDeclared)
+      ? { width: Number(design.board.width), height: Number(design.board.height) }
+      : null;
     let plan = planPcb(design, lib, placements);
     {
-      let target = dimsFor(tightBox(plan));
+      let target = declaredBox ? [declaredBox.width, declaredBox.height] : dimsFor(tightBox(plan));
       let best = null;
       // Fixed point: a denser re-pack shrinks the bbox, so retarget from the
       // layout the target actually produces. Packing that still overflows
@@ -1474,10 +1483,15 @@ function main() {
           // Retarget from THIS (dense) packing, not the stale loose one: a
           // one-sided overflow used to inflate the other dimension too.
           const nb = dimsFor(tightBox(r.plan));
-          w = Math.max(nb[0], growTo(r.plan.required.width));
-          h = Math.max(nb[1], growTo(r.plan.required.height));
+          w = Math.max(declaredBox ? declaredBox.width : nb[0], growTo(r.plan.required.width));
+          h = Math.max(declaredBox ? declaredBox.height : nb[1], growTo(r.plan.required.height));
           r = packAt(w, h);
           grown = true;
+        }
+        if (declaredBox && !grown) {
+          // declared box is authoritative — no fixed-point retargeting
+          best = Object.assign({ w, h }, r);
+          break;
         }
         best = Object.assign({ w, h }, r);
         // The grown size is the edge-clearance floor for this packing; the
@@ -1497,7 +1511,7 @@ function main() {
       const factor = (best.w * best.h) / (bw * bh);
       log(`board set to ${best.w}×${best.h} mil (footprint bbox ${Math.round(bw)}×${Math.round(bh)} → ${factor.toFixed(2)}× area`
         + `${best.scale < 1 ? `, part spacing ×${best.scale}` : ''}`
-        + `${design.boardDeclared ? ', declared size ignored' : ''}`
+        + `${declaredBox ? ', declared size respected' : (design.boardDeclared ? ', declared size ignored' : '')}`
         + `${factor > 1.25 * 1.10 ? ` — the ${(plan && plan.edge) || 15}-mil edge clearance (D003 needs 12) sets the floor` : ''})`);
     }
     {
@@ -1562,7 +1576,17 @@ function main() {
     const nets = new Set();
     for (const p of pcbGeoPads) if (p.net) nets.add(p.net);
     pcbEm.flush();
-    if (nets.size) E.ensurePcbNets(pcbDoc.file, [...nets]);
+    // high-speed net metadata (diff pair / equal-length group) — declared in
+    // design.highspeed, written into the NET records (S1-4)
+    const hsMeta = {};
+    for (const pair of (design.highspeed && design.highspeed.diffPairs) || []) {
+      if (pair.positive) hsMeta[pair.positive] = Object.assign(hsMeta[pair.positive] || {}, { differentialName: pair.name, isPositiveNet: true });
+      if (pair.negative) hsMeta[pair.negative] = Object.assign(hsMeta[pair.negative] || {}, { differentialName: pair.name, isPositiveNet: false });
+    }
+    for (const g of (design.highspeed && design.highspeed.lengthGroups) || []) {
+      for (const n of g.nets || []) hsMeta[n] = Object.assign(hsMeta[n] || {}, { equalLengthGroupName: g.name });
+    }
+    if (nets.size) E.ensurePcbNets(pcbDoc.file, [...nets], hsMeta);
     project.save();
     log(`pcb: ${pcbParts.length} footprints · placement-only (this skill never routes or pours)`);
     // partial-place notice (report 5.1): a hand-written pcb.place that covers

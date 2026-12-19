@@ -1,0 +1,177 @@
+{
+  "schema": "eco-run/1",
+  "verdict": "COMMIT",
+  "intent": "C3（当前器件 part=CAP_PM，0603 封装，100nF，无立创料号）换成 CL10A105KB8NNNC（料号 C15849，1uF 0603）：同封装 0603 替料，提升去耦余量，不改网络拓扑",
+  "steps": [
+    {
+      "step": "export_before",
+      "ok": true,
+      "nets": 16,
+      "endpoints": 77
+    },
+    {
+      "step": "eco_compile",
+      "ok": true,
+      "changes": 1
+    },
+    {
+      "step": "resolve",
+      "ok": true,
+      "resolved": 1,
+      "total": 1
+    },
+    {
+      "step": "resolve_identity",
+      "ok": true,
+      "conflicts": []
+    },
+    {
+      "step": "pin_map",
+      "ok": true,
+      "rows": 2,
+      "unresolved": []
+    },
+    {
+      "step": "contract",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "apply",
+      "ok": true,
+      "changes": [
+        {
+          "ref": "C3",
+          "action": "replace",
+          "ok": true,
+          "before": {
+            "primitiveId": "d43decf16d6f0609",
+            "device": "4303b71c4c1ca1d9",
+            "supplierPart": null,
+            "pinCount": 2
+          },
+          "raw": {
+            "ok": true,
+            "code": null,
+            "error": null
+          },
+          "after": {
+            "primitiveId": "d43decf16d6f0609",
+            "device": "0a9cafe1ad020eac",
+            "supplierPart": "C15849",
+            "pinCount": 2
+          },
+          "identityPreserved": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "step": "export_after",
+      "ok": true,
+      "nets": 16
+    },
+    {
+      "step": "guards",
+      "ok": true,
+      "verdict": "COMMIT"
+    },
+    {
+      "step": "negative_control",
+      "ok": true,
+      "detail": {
+        "gate": "negative_control",
+        "blocked": true,
+        "tampered": {
+          "row": 0,
+          "from_net": "3V3",
+          "to_net": "BTN_A"
+        },
+        "verdict": "ROLLBACK",
+        "note": "错配被打回 = 护栏有效；若仍 COMMIT，说明护栏恒真，不得据此宣称 G10–G12"
+      }
+    }
+  ],
+  "startedAt": "2026-12-19T04:22:03.623666+00:00",
+  "beforeNets": 16,
+  "beforeEndpoints": 77,
+  "resolveConflicts": [],
+  "oldPinSource": {
+    "C3": {
+      "source": "project-measured",
+      "device": "4303b71c4c1ca1d9",
+      "supplierPart": null,
+      "pinCount": 2
+    }
+  },
+  "identityPreserved": true,
+  "afterNets": 16,
+  "afterEndpoints": 77,
+  "guards": {
+    "G10": true,
+    "G11": true,
+    "G12": true
+  },
+  "guardDetails": {
+    "G10": {
+      "gate": "G10",
+      "passed": true,
+      "rows": 2,
+      "mismatched": [],
+      "unresolved": [],
+      "land_mismatch": [],
+      "basis": [
+        "pin-name-semantic"
+      ],
+      "note": "按引脚名语义判定 + 对照实测网表核验落点；库符号 pins[].direction 全为 Undefined，故未声称电气类型匹配"
+    },
+    "G11": {
+      "gate": "G11",
+      "passed": true,
+      "equivalent": true,
+      "actual": {
+        "removed": [],
+        "added": [],
+        "member_changed": []
+      },
+      "planned": {
+        "removed": [],
+        "added": [],
+        "member_changed": []
+      },
+      "missing": [],
+      "unexpected": [],
+      "counts": {
+        "nets_before": 16,
+        "nets_after": 16,
+        "endpoints_before": 77,
+        "endpoints_after": 77
+      }
+    },
+    "G12": {
+      "gate": "G12",
+      "passed": true,
+      "declared": {
+        "removed": 1,
+        "added": 1
+      },
+      "expected": {
+        "removed": 1,
+        "added": 1
+      },
+      "refs_lost": [],
+      "refs_absent_before": [],
+      "count_changes": [],
+      "note": "同封装替料净变化应为 0（一换一），位号必须不变"
+    }
+  },
+  "diff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "finishedAt": "2026-12-19T04:23:37.563899+00:00"
+}

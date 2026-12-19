@@ -207,6 +207,67 @@ def validate_against_board(obj: Any, board: dict[str, Any]) -> list[dict[str, An
             errors.append({"code": "UNKNOWN_REF", "path": "$.keepouts[%d].anchor_ref" % i,
                            "detail": "位号不存在: %s" % ref})
 
+    # ---- S2-3: 高速声明字段（impedance / length_groups / reference_planes / stackup）
+    for i, imp in enumerate(obj.get("impedance") or []):
+        if not isinstance(imp, dict):
+            continue
+        net = imp.get("net")
+        if isinstance(net, str) and net not in nets:
+            errors.append({"code": "UNKNOWN_NET", "path": "$.impedance[%d].net" % i,
+                           "detail": "板况中不存在网名: %s" % net})
+        lid = imp.get("layer_id")
+        if isinstance(lid, int) and lid not in layer_ids:
+            errors.append({"code": "UNKNOWN_LAYER", "path": "$.impedance[%d].layer_id" % i,
+                           "detail": "铜层 %s 不存在（可用: %s）" % (lid, sorted(layer_ids))})
+        ohm = imp.get("target_ohm")
+        if isinstance(ohm, (int, float)) and not (20 <= ohm <= 150):
+            errors.append({"code": "IMPEDANCE_RANGE", "path": "$.impedance[%d].target_ohm" % i,
+                           "detail": "target_ohm=%s 超出 20..150 Ω" % ohm})
+
+    seen_groups: set[str] = set()
+    for i, grp in enumerate(obj.get("length_groups") or []):
+        if not isinstance(grp, dict):
+            continue
+        name = grp.get("name")
+        if isinstance(name, str):
+            if name in seen_groups:
+                errors.append({"code": "DUPLICATE_GROUP_NAME", "path": "$.length_groups[%d].name" % i,
+                               "detail": "等长组名重复: %s" % name})
+            seen_groups.add(name)
+        members = [n for n in (grp.get("nets") or []) if isinstance(n, str)]
+        if len(set(members)) < 2:
+            errors.append({"code": "LENGTH_GROUP_TOO_SMALL", "path": "$.length_groups[%d].nets" % i,
+                           "detail": "等长组至少需要 2 个不同网名"})
+        for j, net in enumerate(grp.get("nets") or []):
+            if isinstance(net, str) and net not in nets:
+                errors.append({"code": "UNKNOWN_NET", "path": "$.length_groups[%d].nets[%d]" % (i, j),
+                               "detail": "板况中不存在网名: %s" % net})
+        for j, lid in enumerate(grp.get("layers") or []):
+            if isinstance(lid, int) and lid not in layer_ids:
+                errors.append({"code": "UNKNOWN_LAYER",
+                               "path": "$.length_groups[%d].layers[%d]" % (i, j),
+                               "detail": "铜层 %s 不存在（可用: %s）" % (lid, sorted(layer_ids))})
+
+    for i, rp in enumerate(obj.get("reference_planes") or []):
+        if not isinstance(rp, dict):
+            continue
+        net = rp.get("net")
+        if isinstance(net, str) and net not in nets:
+            errors.append({"code": "UNKNOWN_NET", "path": "$.reference_planes[%d].net" % i,
+                           "detail": "板况中不存在网名: %s" % net})
+        lid = rp.get("layer_id")
+        if isinstance(lid, int) and lid not in layer_ids:
+            errors.append({"code": "UNKNOWN_LAYER", "path": "$.reference_planes[%d].layer_id" % i,
+                           "detail": "铜层 %s 不存在（可用: %s）" % (lid, sorted(layer_ids))})
+
+    for i, row in enumerate(obj.get("stackup") or []):
+        if not isinstance(row, dict):
+            continue
+        kind = row.get("kind")
+        if isinstance(kind, str) and kind not in ("copper", "dielectric", "other"):
+            errors.append({"code": "STACKUP_KIND", "path": "$.stackup[%d].kind" % i,
+                           "detail": "kind 只能是 copper|dielectric|other: %s" % kind})
+
     return errors
 
 
@@ -485,6 +546,13 @@ SYSTEM_PROMPT = """你是 PCB 布线约束编译器。你只输出「约束」�
 7. width_mil 单位 mil，必须 >= min_trace_width_mil；priority 0..100；diff_pairs 的 name 是差分对名（不是网名列表）。
 8. diff_pairs 建议同时给出 positive_net 与 negative_net（两个不同的真实网络名，来自板况 nets）：翻译层会用它们写 engineConfig.extraPairs 定义差分对；若板内已有同名差分对（见板况 diff_pairs）可省略。
 9. board_id 必须逐字等于给定板况的 board_id；intent 用一句话概括（不超过 200 字符，不得含坐标）。
+10. 可选高速字段（仅声明，不进 engineConfig，tier=declared_only）：
+    impedance[]: {net, target_ohm(20..150), layer_id?, tolerance_pct?}；
+    length_groups[]: {name, nets(>=2 个真实网名), tolerance_mil, layers?}；
+    reference_planes[]: {net, layer_id?}（必须是板况 layers 里的铜层）；
+    stackup[]: {layer_id, kind: copper|dielectric|other, material?, thickness_mil?, er?, loss_tangent?}。
+    这些字段的网名/层 id 同样必须来自给定板况；不臆造。
+11. 若板况没有 6 层/高速网络，可以不输出上述可选字段；不得为了凑字段编造网名。
 """
 
 

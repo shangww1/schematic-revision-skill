@@ -1,165 +1,86 @@
 {
   "method": "sha256 fingerprints: pristine -> preRun -> preSave -> postSave",
   "pristineManifest": {
-    "sch/Schematic2/AUDIO.esch2": {
-      "size": 1201737,
-      "mtime": 1794214287.0,
-      "sha256": "26b83e9e98faf36e9bcc2db7ecd26eddc54b3258c6a73343ce34360af9fd4a7c"
+    "sch/Schematic1/P1.esch2": {
+      "size": 506461,
+      "mtime": 1797653647.029,
+      "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
     },
-    "sch/Schematic2/DEVICE.esch2": {
-      "size": 1573111,
-      "mtime": 1794214287.0,
-      "sha256": "59b5113ea322ff17d3a9d45b72f0ce6816240a00027aa566850d4937af4ffe6e"
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 306,
+      "mtime": 1797653647.026,
+      "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
     },
-    "sch/Schematic2/ESP32-S31.esch2": {
-      "size": 1878692,
-      "mtime": 1794214287.0,
-      "sha256": "a79dcd50c1ff27f1364621a9fe6c209ae143bb0d82475930ab5afa478e62f267"
-    },
-    "sch/Schematic2/OVERVIEW.esch2": {
-      "size": 222547,
-      "mtime": 1794214287.0,
-      "sha256": "bd372b19dc66e697935e5e1932651dfae2e56b58f0b880fad830a10176426cdf"
-    },
-    "sch/Schematic2/POWER.esch2": {
-      "size": 2071069,
-      "mtime": 1794214287.0,
-      "sha256": "fd3505986e43c7dfa2d0562a59440c7c6c5cf6609e3bf9e696daa4719259862a"
-    },
-    "sch/Schematic2/Schematic2.ecfg": {
-      "size": 961,
-      "mtime": 1794214287.0,
-      "sha256": "c614c07b171b455b4475c0c124cb903781c6491162543a1a779d264ab3fe1310"
-    },
-    "esp32-s31.eprj3": {
-      "size": 3240,
-      "mtime": 1794214287.0,
-      "sha256": "06eef708531adf3baedf83cd1fdb0f5170a973ef39846c967d5c9b3e76997e45"
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1797653647.032,
+      "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
     }
   },
   "preRunManifest": {
-    "sch/Schematic2/AUDIO.esch2": {
-      "size": 1201737,
-      "mtime": 1794214287.0,
-      "sha256": "26b83e9e98faf36e9bcc2db7ecd26eddc54b3258c6a73343ce34360af9fd4a7c"
+    "sch/Schematic1/P1.esch2": {
+      "size": 506461,
+      "mtime": 1797653647.029,
+      "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
     },
-    "sch/Schematic2/DEVICE.esch2": {
-      "size": 1573111,
-      "mtime": 1794214287.0,
-      "sha256": "59b5113ea322ff17d3a9d45b72f0ce6816240a00027aa566850d4937af4ffe6e"
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 306,
+      "mtime": 1797653647.026,
+      "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
     },
-    "sch/Schematic2/ESP32-S31.esch2": {
-      "size": 1878692,
-      "mtime": 1794214287.0,
-      "sha256": "a79dcd50c1ff27f1364621a9fe6c209ae143bb0d82475930ab5afa478e62f267"
-    },
-    "sch/Schematic2/OVERVIEW.esch2": {
-      "size": 222547,
-      "mtime": 1794214287.0,
-      "sha256": "bd372b19dc66e697935e5e1932651dfae2e56b58f0b880fad830a10176426cdf"
-    },
-    "sch/Schematic2/POWER.esch2": {
-      "size": 2071069,
-      "mtime": 1794214287.0,
-      "sha256": "fd3505986e43c7dfa2d0562a59440c7c6c5cf6609e3bf9e696daa4719259862a"
-    },
-    "sch/Schematic2/Schematic2.ecfg": {
-      "size": 961,
-      "mtime": 1794214287.0,
-      "sha256": "c614c07b171b455b4475c0c124cb903781c6491162543a1a779d264ab3fe1310"
-    },
-    "esp32-s31.eprj3": {
-      "size": 3240,
-      "mtime": 1794214287.0,
-      "sha256": "06eef708531adf3baedf83cd1fdb0f5170a973ef39846c967d5c9b3e76997e45"
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1797653647.032,
+      "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
     }
   },
   "preSaveManifest": {
-    "sch/Schematic2/AUDIO.esch2": {
-      "size": 1201737,
-      "mtime": 1794214287.0,
-      "sha256": "26b83e9e98faf36e9bcc2db7ecd26eddc54b3258c6a73343ce34360af9fd4a7c"
+    "sch/Schematic1/P1.esch2": {
+      "size": 513026,
+      "mtime": 1797653685.047,
+      "sha256": "fff3d7dc242ed5f0594c78abd0297273c652a8039e7fd0f52d896aa6817d84f9"
     },
-    "sch/Schematic2/DEVICE.esch2": {
-      "size": 1577521,
-      "mtime": 1796903058.6,
-      "sha256": "944812c475be3903e16af9950c6da03db1a1a64a1011608f39be40d37af41442"
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 304,
+      "mtime": 1797653665.407,
+      "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
     },
-    "sch/Schematic2/ESP32-S31.esch2": {
-      "size": 1878692,
-      "mtime": 1794214287.0,
-      "sha256": "a79dcd50c1ff27f1364621a9fe6c209ae143bb0d82475930ab5afa478e62f267"
-    },
-    "sch/Schematic2/OVERVIEW.esch2": {
-      "size": 222547,
-      "mtime": 1794214287.0,
-      "sha256": "bd372b19dc66e697935e5e1932651dfae2e56b58f0b880fad830a10176426cdf"
-    },
-    "sch/Schematic2/POWER.esch2": {
-      "size": 2071069,
-      "mtime": 1794214287.0,
-      "sha256": "fd3505986e43c7dfa2d0562a59440c7c6c5cf6609e3bf9e696daa4719259862a"
-    },
-    "sch/Schematic2/Schematic2.ecfg": {
-      "size": 961,
-      "mtime": 1794214287.0,
-      "sha256": "c614c07b171b455b4475c0c124cb903781c6491162543a1a779d264ab3fe1310"
-    },
-    "esp32-s31.eprj3": {
-      "size": 3240,
-      "mtime": 1796903059.004,
-      "sha256": "5261c63649bd23655fa4fe295c57b4c3756e2f7ac21dc5b5dc0650a22fb50bc0"
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1797653685.375,
+      "sha256": "ed8f089005dd96968ad6de313008fda31a7bd342b10c95214063ff507afd2e7a"
     }
   },
   "postSaveManifest": {
-    "sch/Schematic2/AUDIO.esch2": {
-      "size": 1201737,
-      "mtime": 1794214287.0,
-      "sha256": "26b83e9e98faf36e9bcc2db7ecd26eddc54b3258c6a73343ce34360af9fd4a7c"
+    "sch/Schematic1/P1.esch2": {
+      "size": 513026,
+      "mtime": 1797653685.047,
+      "sha256": "fff3d7dc242ed5f0594c78abd0297273c652a8039e7fd0f52d896aa6817d84f9"
     },
-    "sch/Schematic2/DEVICE.esch2": {
-      "size": 1577521,
-      "mtime": 1796903058.6,
-      "sha256": "944812c475be3903e16af9950c6da03db1a1a64a1011608f39be40d37af41442"
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 304,
+      "mtime": 1797653665.407,
+      "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
     },
-    "sch/Schematic2/ESP32-S31.esch2": {
-      "size": 1878692,
-      "mtime": 1794214287.0,
-      "sha256": "a79dcd50c1ff27f1364621a9fe6c209ae143bb0d82475930ab5afa478e62f267"
-    },
-    "sch/Schematic2/OVERVIEW.esch2": {
-      "size": 222547,
-      "mtime": 1794214287.0,
-      "sha256": "bd372b19dc66e697935e5e1932651dfae2e56b58f0b880fad830a10176426cdf"
-    },
-    "sch/Schematic2/POWER.esch2": {
-      "size": 2071069,
-      "mtime": 1794214287.0,
-      "sha256": "fd3505986e43c7dfa2d0562a59440c7c6c5cf6609e3bf9e696daa4719259862a"
-    },
-    "sch/Schematic2/Schematic2.ecfg": {
-      "size": 961,
-      "mtime": 1794214287.0,
-      "sha256": "c614c07b171b455b4475c0c124cb903781c6491162543a1a779d264ab3fe1310"
-    },
-    "esp32-s31.eprj3": {
-      "size": 3240,
-      "mtime": 1796903059.004,
-      "sha256": "5261c63649bd23655fa4fe295c57b4c3756e2f7ac21dc5b5dc0650a22fb50bc0"
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1797653685.375,
+      "sha256": "ed8f089005dd96968ad6de313008fda31a7bd342b10c95214063ff507afd2e7a"
     }
   },
   "changedOnSaveWindow": [],
   "differsFromPristine": [
-    "esp32-s31.eprj3",
-    "sch/Schematic2/DEVICE.esch2"
+    "pen_mb.eprj3",
+    "sch/Schematic1/P1.esch2",
+    "sch/Schematic1/Schematic1.ecfg"
   ],
   "persisted": true,
   "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
   "saveProbeRaw": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//closed-loop-2990519//esp32-s31//esp32-s31.eprj3",
-    "existsInFileSystem": null,
-    "probeError": "错误：未启用扩展和独立脚本的外部交互权限！",
+    "diskFile": "<REPO>//.work//runs//closed-loop-3648306//pen_mb//pen_mb.eprj3",
+    "existsInFileSystem": true,
+    "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
   },
   "note": "save_and_probe 的 probeError 只说明扩展外部交互权限未启用，不作为落盘依据，也不妨碍目录式工程的自动同步。"

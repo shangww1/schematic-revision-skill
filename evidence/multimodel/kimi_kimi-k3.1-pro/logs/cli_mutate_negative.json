@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> invoke --session 1506decb-69f8-4b3c-9668-2a61109472fb --code-file <REPO>/scripts/mutate_designator.js --timeout 180000 --args {"ref": "U7", "newRef": "U7_PROBE"}
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"id":"6234c55a59af5e50","page":"P1","original":"U7","mutated":"U7_PROBE","note":"call again with swapped args to revert"},"logs":[],"durationMs":868}
+
+---STDERR---
+[1219/123255.690:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

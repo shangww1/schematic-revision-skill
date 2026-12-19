@@ -151,11 +151,11 @@ def run_real_revision(
     project_index: str | Path,
     intent_text: str,
     *,
-    require_page_count: int = 5,
+    require_page_count: int = 1,
     ref_mutate: str = "U7",
     # 原理图引脚与导线按几何重合连接：移动任何有引脚的元件都会脱线。
-    # LCD1 是真实图元但没有电气引脚，是唯一可做 netlist-equivalent 布局改动的载波。
-    ref_layout: str = "LCD1",
+    # MH1 是安装孔图元（raw 符号矩形 + 空焊盘，无电气引脚），可做 netlist-equivalent 布局改动的载波。
+    ref_layout: str = "MH1",
     pristine_dir: str | Path | None = None,
     evidence_dir: str | Path | None = None,
     llm_evidence_path: str | Path | None = None,
@@ -226,7 +226,7 @@ def run_real_revision(
         mut_ref = pick_designator(intent, before_map, preferred=ref_mutate)
         # 布局载波不能从"有电气引脚的 scope 元件"里挑：EasyEDA 靠坐标重合连通，
         # 单独移动 U2 这类元件会脱线（实测有线引脚 79→4），护栏必然 ROLLBACK。
-        # 因此真实 COMMIT 路径使用 0 电气引脚的真实图元 LCD1 作载波；
+        # 因此真实 COMMIT 路径使用 0 电气引脚的真实图元 MH1（安装孔）作载波；
         # 由 mutate_layout.js 在真实 CLI 中校验它确实存在且可回读。
         pinned_scope = sorted(
             set(intent.get("scope_refs") or []) & set(before_map)
@@ -238,9 +238,9 @@ def run_real_revision(
             "layout_ref_source": "safe_zero_pin_primitive" if pinned_scope
                                  else "no_pinned_scope_refs",
             "rationale": (
-                "LCD1 是真实存在但无电气引脚的图元，移动它不改变任何网络成员；"
+                "%s 是真实存在但无电气引脚的图元（安装孔），移动它不改变任何网络成员；"
                 "若直接搬移 scope 中的有引脚元件（如 U2/I2C），会破坏坐标重合连通，"
-                "必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。"
+                "必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。" % ref_layout
             ),
         }
         _write_json(ev / "layout_decision.json", layout_decision)
@@ -491,7 +491,7 @@ def run_layout_hazard_probe(
     bridge: Any,
     project_index: str | Path,
     *,
-    require_page_count: int = 5,
+    require_page_count: int = 1,
     ref_hazard: str = "U2",
     dx: int = 200,
     dy: int = 0,

@@ -390,7 +390,7 @@ def test_real_cli_official_loop(monkeypatch, provider, model, key_env, overrides
         pytest.skip("CLI bridge unavailable: %s" % exc)
 
     report = run_real_revision(
-        bridge, project, INTENT_TEXT, require_page_count=5,
+        bridge, project, INTENT_TEXT, require_page_count=1,
         pristine_dir=pristine,
         evidence_dir=model_dir,
         llm_evidence_path=model_dir / "llm_call.json",

@@ -181,9 +181,159 @@ function fill(l, v) {
     .replace(/__OUTLINE__/g, JSON.stringify(v.outline || ['R', 0, 3000, 4000, 3000, 0, 0]));
 }
 
-function buildPcbPreamble(v) {
-  return LINES.map((l) => fill(l, v));
+/**
+ * Multilayer transform — applied AFTER buildPcbPreamble() so the
+ * AUTO-GENERATED `LINES` table above is never edited by hand.
+ *
+ * What it does (verified against the real client in the S0-1 probe):
+ *   1. LAYER rows for Inner1..Inner(n-2) (layerId 15..) flip use/show to true.
+ *   2. LAYER_PHYS rows are added for the inner copper layers and the extra
+ *      FR4 dielectrics (layerId 362..), mirroring what the client synthesises
+ *      on open (zIndex 1001..1008 pattern) — without them the on-disk
+ *      stackup would still be the 2-layer one and offline impedance analysis
+ *      would read the wrong height.
+ *   3. RULE_TEMPLATE name → "JLCPCB Capability(<n> Layers Board)".
+ *   4. RULE AUTO_ROUTER.layers → [1, inner…, 2, 12] so the router sees the
+ *      inner copper layers.
+ *
+ * v.layers    : copper layer count (2/4/6/…/32). 2 (or absent) => unchanged.
+ * v.layerPhys : optional [{layerId, thickness, material, permittivity,
+ *                lossTangent}] overrides for the synthesised rows.
+ */
+const INNER_COPPER_MIL = 1.37795;
+const INNER_DIELECTRIC_MIL = 0.46528272727272724;
+
+function parsePcbLine(line) {
+  const i = line.indexOf('||');
+  if (i < 0) return null;
+  const headStr = line.slice(0, i);
+  let bodyStr = line.slice(i + 2);
+  if (bodyStr.endsWith('|')) bodyStr = bodyStr.slice(0, -1);
+  let head; let body;
+  try { head = JSON.parse(headStr); } catch (e) { return null; }
+  try { body = JSON.parse(bodyStr); } catch (e) { return null; }
+  return { head, body };
 }
 
-module.exports = { buildPcbPreamble };
+function formatPcbLine(head, body) {
+  return JSON.stringify(head) + '||' + JSON.stringify(body) + '|';
+}
+
+function makeMultilayer(lines, v) {
+  const n = Number(v && v.layers);
+  if (!Number.isInteger(n) || n < 4 || n > 32 || n % 2 !== 0) return lines;
+  const innerCount = n - 2;
+  const innerIds = [];
+  for (let i = 0; i < innerCount; i += 1) innerIds.push(15 + i);
+  const innerSet = new Set(innerIds);
+
+  // override map keyed by layerId
+  const overrides = new Map();
+  for (const row of (v.layerPhys || [])) {
+    if (row && row.layerId !== undefined) overrides.set(Number(row.layerId), row);
+  }
+
+  // 1) flip LAYER use/show; 3) template; 4) AUTO_ROUTER — rewrite in place
+  const out = [];
+  let maxTicket = 0;
+  let insertAt = -1;
+  for (const line of lines) {
+    const rec = parsePcbLine(line);
+    if (!rec) { out.push(line); continue; }
+    const { head, body } = rec;
+    if (typeof head.ticket === 'number' && head.ticket > maxTicket) maxTicket = head.ticket;
+    if (head.type === 'LAYER' && innerSet.has(Number(body.layerId))) {
+      body.use = true;
+      body.show = true;
+      out.push(formatPcbLine(head, body));
+      continue;
+    }
+    if (head.type === 'RULE_TEMPLATE') {
+      body.name = `JLCPCB Capability(${n} Layers Board)`;
+      out.push(formatPcbLine(head, body));
+      continue;
+    }
+    if (head.type === 'RULE' && String(head.id || '').indexOf('AUTO_ROUTER') >= 0 && body.ruleContext) {
+      body.ruleContext.layers = [1].concat(innerIds).concat([2, 12]);
+      out.push(formatPcbLine(head, body));
+      continue;
+    }
+    if (head.type === 'LAYER_PHYS') {
+      // allow the design to override an EXISTING phys row (e.g. the 2-layer
+      // template's Dielectric1 = 59.449 mil core, too thick for a 6-layer 1.6mm
+      // stackup) before appending the new inner rows right after the last one
+      let lid = null;
+      try { const arr = JSON.parse(head.id); lid = Number(arr[1]); } catch (e) { lid = null; }
+      if (lid !== null && !Number.isNaN(lid) && overrides.has(lid)) {
+        const o = overrides.get(lid);
+        if (o.thickness !== undefined) body.thickness = Number(o.thickness);
+        if (o.material !== undefined) body.material = o.material;
+        if (o.permittivity !== undefined) body.permittivity = o.permittivity;
+        if (o.lossTangent !== undefined) body.lossTangent = o.lossTangent;
+        out.push(formatPcbLine(head, body));
+      } else {
+        out.push(line);
+      }
+      insertAt = out.length; // remember last phys row
+      continue;
+    }
+    out.push(line);
+  }
+  if (insertAt < 0) insertAt = out.length;
+
+  // 2) add LAYER_PHYS rows: inner copper + extra FR4 dielectrics
+  let ticket = maxTicket + 1;
+  const newRows = [];
+  // existing zIndex pattern from the 2-layer template:
+  //   Top copper 1000, Dielectric1 1001, Inner1 1001?, Dielectric2 1002,
+  //   Inner2 1003, ..., Bottom copper 9000.
+  // The fixture mirrors the zIndex the real client produced in S0-1.
+  let z = 1001;
+  for (let i = 0; i < innerIds.length; i += 1) {
+    const copperId = innerIds[i];
+    const cuOverride = overrides.get(copperId) || {};
+    newRows.push({
+      ticket: ticket++, layerId: copperId,
+      body: {
+        material: cuOverride.material === undefined ? null : cuOverride.material,
+        thickness: cuOverride.thickness === undefined ? INNER_COPPER_MIL : Number(cuOverride.thickness),
+        permittivity: cuOverride.permittivity === undefined ? null : cuOverride.permittivity,
+        lossTangent: cuOverride.lossTangent === undefined ? null : cuOverride.lossTangent,
+        isKeepIsland: true,
+        zIndex: z
+      }
+    });
+    z += 1;
+    // one dielectric after EVERY inner copper (Dielectric2..Dielectric(n-1)),
+    // including the last one before Bottom — that is exactly what the client
+    // synthesises on open (probe S0-1: 361, 15, 362, 16, 363, 17, 364, 18, 365, 2)
+    const dieId = 362 + i;
+    const dOverride = overrides.get(dieId) || {};
+    newRows.push({
+      ticket: ticket++, layerId: dieId,
+      body: {
+        material: dOverride.material === undefined ? 'FR4' : dOverride.material,
+        thickness: dOverride.thickness === undefined ? INNER_DIELECTRIC_MIL : Number(dOverride.thickness),
+        permittivity: dOverride.permittivity === undefined ? 4.5 : dOverride.permittivity,
+        lossTangent: dOverride.lossTangent === undefined ? 0 : dOverride.lossTangent,
+        isKeepIsland: true,
+        zIndex: z
+      }
+    });
+    z += 1;
+  }
+  const newLines = newRows.map((row) => {
+    const head = { type: 'LAYER_PHYS', ticket: row.ticket, id: JSON.stringify(['LAYER_PHYS', row.layerId]) };
+    return formatPcbLine(head, row.body);
+  });
+  return out.slice(0, insertAt).concat(newLines, out.slice(insertAt));
+}
+
+function buildPcbPreamble(v) {
+  const lines = LINES.map((l) => fill(l, v));
+  if (v && Number(v.layers) > 2) return makeMultilayer(lines, v);
+  return lines;
+}
+
+module.exports = { buildPcbPreamble, makeMultilayer };
 

@@ -1,0 +1,471 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * build_hs_bga_demo.js — 生成「高阶板 hs_bga」演示工程（6 层 + BGA + 高速）。
+ *
+ * 用法：
+ *   node scripts/build_hs_bga_demo.js --out <dir> [--force] [--print-design]
+ *
+ * 板内容（高速数据采集 / 无线主控核心板，STM32F446ZET6 UFBGA144 为中心）：
+ *   电源 ：J1 USB-C（6 脚简化）→ L1 磁珠 → VBUS_5V → U1 AMS1117-3.3 → 3V3
+ *          → U2 LDO 1V8 / U3 LDO 1V2；D1 VBUS TVS；C1–C5 输入/输出去耦
+ *   主控 ：U4 STM32F446ZET6 UFBGA144（12×12 球阵，0.8mm pitch，球径 0.4mm）
+ *          球位分配：GND×60 / 3V3×40 / 1V8×8 / 1V2×8 / 信号×28
+ *   去耦 ：C6–C27 100nF（22 颗：18×3V3 + 2×1V8 + 2×1V2）
+ *   时钟 ：Y1 25MHz（4 脚）+ C28/C29 20pF + R1 1M；Y2 32.768kHz + C30/C31 12pF
+ *   USB  ：R3/R4 22R 串阻、R5/R6 5.1k CC 下拉、U5 ESD → USB2.0 HS（90Ω 差分）
+ *   存储 ：U7 WSON-8 QSPI Flash + R12 上拉 + C33 → QSPI（50Ω）
+ *          J3 microSD 8 脚 + R7–R11 10k 上拉 + U6 ESD + C32 → SDIO 4-bit（50Ω）
+ *   调试 ：J4 SWD 6 脚、J5 UART 3 脚、SW1 复位、SW2 用户键、D2/D3 指示灯
+ *   模拟 ：U8 运放 + R16–R19 分压/反馈 + C34/C35 → ADC 前端
+ *   机械 ：MH1–MH4 安装孔（0 电气引脚）+ TP1–TP4 测试点
+ *
+ * 层叠（6 层，1.6mm）：L1 元件面 / L2 完整 GND 平面 / L3 高速带状线 /
+ *                      L4 一般信号 / L5 电源平面 / L6 底层。
+ *   层 ID 顺序（S0-1 实测）：1(Top), 15(Inner1), 16(Inner2), 17(Inner3),
+ *   18(Inner4), 2(Bottom)；介质 Dielectric2..5 = layerId 362..365。
+ *
+ * 注：本工程由本仓库自己的生成器产出，inline 符号/封装自绘，不含第三方示例。
+ * 球位表为演示用分配（A1..M12 为阵列坐标、信号球按功能命名），不是 ST DS1069
+ * 原表；正式流片需按数据手册核对球位——见 parts[].pinoutSource。
+ */
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const P = require('./lib/parts');
+
+function arg(name, dflt) {
+  const i = process.argv.indexOf('--' + name);
+  if (i < 0) return dflt;
+  const v = process.argv[i + 1];
+  if (v === undefined || v.startsWith('--')) return true;
+  return v;
+}
+
+const outDir = arg('out', '');
+if (!outDir) {
+  console.error('usage: node scripts/build_hs_bga_demo.js --out <dir> [--force]');
+  process.exit(2);
+}
+const force = Boolean(arg('force', false));
+const keepDesign = arg('keep-design', '');
+const printDesign = Boolean(arg('print-design', false));
+
+/* ---------- 内联封装（mil） ---------- */
+function hdr(name, n) {
+  const pads = [];
+  const x0 = -((n - 1) * 50);
+  for (let i = 0; i < n; i++) pads.push([i + 1, x0 + i * 100, 0, 60, 60, 40]);
+  return { name, designator: 'J', pads, outline: [x0 - 55, -50, x0 + (n - 1) * 100 + 55, 50] };
+}
+function sot223(name) {
+  return {
+    name, designator: 'U',
+    pads: [
+      [1, -65, -70, 30, 60], [2, 0, -70, 30, 60], [3, 65, -70, 30, 60], [4, 0, 70, 180, 80]
+    ],
+    outline: [-110, -110, 110, 120]
+  };
+}
+function sot23_3(name) {
+  // LDO 1V8 / 1V2：1=GND 2=OUT 3=IN
+  return {
+    name, designator: 'U',
+    pads: [[1, -35, -45, 20, 30], [2, 35, -45, 20, 30], [3, 0, 45, 20, 30]],
+    outline: [-60, -75, 60, 75]
+  };
+}
+function sot23_5(name) {
+  // 5 脚小 IC（运放 / ESD 阵列）：1..3 下排，4..5 上排
+  return {
+    name, designator: 'U',
+    pads: [
+      [1, -55, -45, 20, 30], [2, -18.3, -45, 20, 30], [3, 18.3, -45, 20, 30],
+      [4, 18.3, 45, 20, 30], [5, -18.3, 45, 20, 30]
+    ],
+    outline: [-85, -75, 85, 75]
+  };
+}
+function xtal4(name) {
+  // 4 脚 3225 晶振：1/3 为晶体端，2/4 为壳体地
+  return {
+    name, designator: 'Y',
+    pads: [[1, -45, 0, 24, 36], [2, 0, -45, 36, 24], [3, 45, 0, 24, 36], [4, 0, 45, 36, 24]],
+    outline: [-78, -78, 78, 78]
+  };
+}
+function xtal2(name) {
+  // 2 脚 3215 晶振
+  return {
+    name, designator: 'Y',
+    pads: [[1, -40, 0, 24, 30], [2, 40, 0, 24, 30]],
+    outline: [-70, -45, 70, 45]
+  };
+}
+function usbc6(name) {
+  // USB-C 简化 6 脚：1 VBUS 2 GND 3 CC1 4 CC2 5 D+ 6 D-
+  const pads = [];
+  for (let i = 0; i < 6; i++) pads.push([i + 1, -125 + i * 50, 0, 30, 40]);
+  return { name, designator: 'J', pads, outline: [-175, -70, 175, 70] };
+}
+function microsd8(name) {
+  const pads = [];
+  for (let i = 0; i < 8; i++) pads.push([i + 1, -175 + i * 50, 0, 26, 46]);
+  return { name, designator: 'J', pads, outline: [-220, -90, 220, 90] };
+}
+function wson8(name) {
+  return {
+    name, designator: 'U',
+    pads: [
+      [1, -55, 45, 20, 30], [2, -18.3, 45, 20, 30], [3, 18.3, 45, 20, 30], [4, 55, 45, 20, 30],
+      [5, 55, -45, 20, 30], [6, 18.3, -45, 20, 30], [7, -18.3, -45, 20, 30], [8, -55, -45, 20, 30]
+    ],
+    outline: [-90, -70, 90, 70]
+  };
+}
+function sw2(name) {
+  return {
+    name, designator: 'SW',
+    pads: [[1, -120, 0, 60, 80], [2, 120, 0, 60, 80]],
+    outline: [-180, -120, 180, 120]
+  };
+}
+function mh(name) {
+  return { name, designator: 'MH', pads: [], outline: [-120, -120, 120, 120] };
+}
+
+/* ---------- 器件定义 ---------- */
+const parts = [];
+function add(p) { parts.push(p); return p; }
+function res(id, value, a, b) {
+  return add({ id, symbol: 'RES', footprint: 'R0603', value, pins: { 1: a, 2: b } });
+}
+function cap(id, value, a, b) {
+  return add({ id, symbol: 'CAP', footprint: 'C0603', value, pins: { 1: a, 2: b } });
+}
+
+/* ---- POWER（11）：USB-C → 磁珠 → LDO 3V3 / 1V8 / 1V2 ---- */
+add({
+  id: 'J1', symbol: { name: 'USB_C_6P', designator: 'J', pins: ['1:VBUS', '2:GND', '3:CC1', '4:CC2', '5:DP', '6:DN'] },
+  footprint: usbc6('USB_C_6P'), value: 'USB-C 5V',
+  pins: { 1: 'VBUS_CON', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' }
+});
+add({
+  id: 'L1', symbol: { name: 'BEAD', designator: 'L', pins: ['1:A', '2:B'] },
+  footprint: { name: 'L0603_BEAD', designator: 'L', pads: [[1, -40, 0, 30, 30], [2, 40, 0, 30, 30]], outline: [-70, -40, 70, 40] },
+  value: '600R@100MHz', pins: { 1: 'VBUS_CON', 2: 'VBUS_5V' }
+});
+add({
+  id: 'D1', symbol: { name: 'TVS_VBUS', designator: 'D', pins: ['1:K', '2:A'] },
+  footprint: { name: 'SOD123_TVS', designator: 'D', pads: [[1, -60, 0, 40, 40], [2, 60, 0, 40, 40]], outline: [-105, -55, 105, 55] },
+  value: 'SMBJ5.0A', pins: { 1: 'VBUS_5V', 2: 'GND' }
+});
+add({
+  id: 'U1', symbol: { name: 'LDO_AMS1117_3V3', designator: 'U', pins: ['1:GND', '2:VOUT', '3:VIN', '4:VOUT'] },
+  footprint: sot223('SOT-223_AMS1117'), value: 'AMS1117-3.3',
+  pins: { 1: 'GND', 2: '3V3', 3: 'VBUS_5V', 4: '3V3' },
+  pinoutSource: 'AMS1117 SOT-223: 1=GND, 2=VOUT, 3=VIN, 4=VOUT(tab)'
+});
+add({
+  id: 'U2', symbol: { name: 'LDO_1V8', designator: 'U', pins: ['1:GND', '2:OUT', '3:IN'] },
+  footprint: sot23_3('SOT-23-3_LDO18'), value: 'LDO 1.8V',
+  pins: { 1: 'GND', 2: '1V8', 3: '3V3' },
+  pinoutSource: 'SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）'
+});
+add({
+  id: 'U3', symbol: { name: 'LDO_1V2', designator: 'U', pins: ['1:GND', '2:OUT', '3:IN'] },
+  footprint: sot23_3('SOT-23-3_LDO12'), value: 'LDO 1.2V',
+  pins: { 1: 'GND', 2: '1V2', 3: '3V3' },
+  pinoutSource: 'SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）'
+});
+cap('C1', '10uF', 'VBUS_5V', 'GND');
+cap('C2', '10uF', '3V3', 'GND');
+cap('C3', '1uF', '3V3', 'GND');
+cap('C4', '1uF', '1V8', 'GND');
+cap('C5', '1uF', '1V2', 'GND');
+
+/* ---- MCU：U4 STM32F446ZET6 UFBGA144（12×12，0.8mm pitch，球径 0.4mm） ---- */
+const BALLS = P.bgaPinNames(12, 12); // A1..M12，JEDEC 跳过 I/O/Q/S/X/Z
+const SIG_BALLS = [
+  'USB_DP', 'USB_DN',                                     // 2
+  'SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3', // 6 → 8
+  'QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D3', // 6 → 14
+  'OSC_IN', 'OSC_OUT',                                     // 2 → 16
+  'RTC_XI', 'RTC_XO',                                      // 2 → 18
+  'SWDIO', 'SWCLK', 'NRST',                                // 3 → 21
+  'UART_TX', 'UART_RX',                                    // 2 → 23
+  'BTN_USER', 'LED_STAT', 'ADC_IN1', 'BOOT0', 'SWO'        // 5 → 28
+];
+const bgaPins = {};
+BALLS.forEach((ball, i) => {
+  if (i < 60) bgaPins[ball] = 'GND';
+  else if (i < 100) bgaPins[ball] = '3V3';
+  else if (i < 108) bgaPins[ball] = '1V8';
+  else if (i < 116) bgaPins[ball] = '1V2';
+  else bgaPins[ball] = SIG_BALLS[i - 116];
+});
+add({
+  id: 'U4',
+  symbol: P.bgaSymbol({
+    name: 'BGA144_STM32F446', designator: 'U', rows: 12, cols: 12,
+    pinsPerSide: 36, pinPitch: 20, pinLen: 20
+  }),
+  footprint: P.bgaFootprint({
+    name: 'UFBGA144_P0P8', rows: 12, cols: 12, pitchMil: 31.5, ballDiaMil: 15.7
+  }),
+  value: 'STM32F446ZET6',
+  pins: bgaPins,
+  pinoutSource: '演示用球位分配：A1..M12 为 12×12 阵列坐标，VDD/VSS 为电源球组，信号球按功能命名（非 ST DS1069 原表；流片前须按手册核对）'
+});
+
+/* ---- 去耦电容阵列（22）：C6–C27 100nF ---- */
+for (let i = 6; i <= 23; i++) cap('C' + i, '100nF', '3V3', 'GND');
+cap('C24', '100nF', '1V8', 'GND');
+cap('C25', '100nF', '1V8', 'GND');
+cap('C26', '100nF', '1V2', 'GND');
+cap('C27', '100nF', '1V2', 'GND');
+
+/* ---- CLOCK（7） ---- */
+add({
+  id: 'Y1', symbol: { name: 'XTAL_25M_4P', designator: 'Y', pins: ['1:XIN', '2:GND', '3:XOUT', '4:GND'] },
+  footprint: xtal4('XTAL_3225_4P'), value: '25MHz',
+  pins: { 1: 'OSC_IN', 2: 'GND', 3: 'OSC_OUT', 4: 'GND' }
+});
+cap('C28', '20pF', 'OSC_IN', 'GND');
+cap('C29', '20pF', 'OSC_OUT', 'GND');
+res('R1', '1M', 'OSC_IN', 'OSC_OUT');
+add({
+  id: 'Y2', symbol: { name: 'XTAL_32K_2P', designator: 'Y', pins: ['1:XI', '2:XO'] },
+  footprint: xtal2('XTAL_3215_2P'), value: '32.768kHz',
+  pins: { 1: 'RTC_XI', 2: 'RTC_XO' }
+});
+cap('C30', '12pF', 'RTC_XI', 'GND');
+cap('C31', '12pF', 'RTC_XO', 'GND');
+
+/* ---- USB2.0 HS（5）：22R 串阻 ×2、CC 下拉 ×2、ESD ---- */
+res('R3', '22R', 'USB_DP', 'CONN_DP');
+res('R4', '22R', 'USB_DN', 'CONN_DN');
+res('R5', '5.1k', 'CC1', 'GND');
+res('R6', '5.1k', 'CC2', 'GND');
+add({
+  id: 'U5', symbol: { name: 'USB_ESD_3P', designator: 'U', pins: ['1:DP', '2:GND', '3:DN'] },
+  footprint: sot23_3('SOT-23-3_USB_ESD'), value: 'USBLC6-2',
+  pins: { 1: 'CONN_DP', 2: 'GND', 3: 'CONN_DN' }
+});
+
+/* ---- QSPI Flash（3） ---- */
+add({
+  id: 'U7', symbol: { name: 'W25Q128_WSON8', designator: 'U', pins: ['1:CS', '2:DO', '3:WP', '4:GND', '5:DI', '6:CLK', '7:HOLD', '8:VCC'] },
+  footprint: wson8('WSON-8_6X5'), value: 'W25Q128JV',
+  pins: { 1: 'QSPI_CS', 2: 'QSPI_D1', 3: 'QSPI_D2', 4: 'GND', 5: 'QSPI_D0', 6: 'QSPI_CLK', 7: 'QSPI_D3', 8: '3V3' },
+  pinoutSource: 'WSON-8 通用 SPI/QSPI NOR Flash 脚位（1 CS, 2 DO, 3 WP, 4 GND, 5 DI, 6 CLK, 7 HOLD, 8 VCC）；演示用，非原厂封装图'
+});
+res('R12', '10k', 'QSPI_CS', '3V3');
+cap('C33', '100nF', '3V3', 'GND');
+
+/* ---- SDIO 4-bit（8） ---- */
+add({
+  id: 'J3', symbol: { name: 'MICROSD_8P', designator: 'J', pins: ['1:DAT2', '2:DAT3', '3:CMD', '4:VDD', '5:CLK', '6:VSS', '7:DAT0', '8:DAT1'] },
+  footprint: microsd8('MICROSD_8P'), value: 'microSD',
+  pins: { 1: 'SD_D2', 2: 'SD_D3', 3: 'SD_CMD', 4: '3V3', 5: 'SD_CLK', 6: 'GND', 7: 'SD_D0', 8: 'SD_D1' }
+});
+res('R7', '10k', 'SD_CMD', '3V3');
+res('R8', '10k', 'SD_D0', '3V3');
+res('R9', '10k', 'SD_D1', '3V3');
+res('R10', '10k', 'SD_D2', '3V3');
+res('R11', '10k', 'SD_D3', '3V3');
+add({
+  id: 'U6', symbol: { name: 'ESD4_SD', designator: 'U', pins: ['1:D0', '2:D1', '3:D2', '4:D3', '5:GND'] },
+  footprint: sot23_5('SOT-23-5_ESD4'), value: 'ESD4',
+  pins: { 1: 'SD_D0', 2: 'SD_D1', 3: 'SD_D2', 4: 'SD_D3', 5: 'GND' }
+});
+cap('C32', '1uF', '3V3', 'GND');
+
+/* ---- DEBUG / INTERACTIVE（10） ---- */
+add({
+  id: 'J4', symbol: { name: 'SWD_6P', designator: 'J', pins: ['1:3V3', '2:SWDIO', '3:SWCLK', '4:NRST', '5:GND', '6:SWO'] },
+  footprint: hdr('HDR_6P_SWD', 6), value: 'SWD',
+  pins: { 1: '3V3', 2: 'SWDIO', 3: 'SWCLK', 4: 'NRST', 5: 'GND', 6: 'SWO' }
+});
+add({
+  id: 'J5', symbol: { name: 'UART_3P', designator: 'J', pins: ['1:TXD', '2:RXD', '3:GND'] },
+  footprint: hdr('HDR_3P_UART', 3), value: 'UART',
+  pins: { 1: 'UART_TX', 2: 'UART_RX', 3: 'GND' }
+});
+add({
+  id: 'SW1', symbol: { name: 'TACT_SW', designator: 'SW', pins: ['1:A', '2:B'] },
+  footprint: sw2('SW_6X6_SMD'), value: 'RESET', pins: { 1: 'NRST', 2: 'GND' }
+});
+add({
+  id: 'SW2', symbol: { name: 'TACT_SW', designator: 'SW', pins: ['1:A', '2:B'] },
+  footprint: sw2('SW_6X6_SMD'), value: 'KEY_USER', pins: { 1: 'BTN_USER', 2: 'GND' }
+});
+add({
+  id: 'D2', symbol: 'LED', footprint: 'LED0603', polarity: { 1: '+', 2: '-' },
+  value: 'STATUS', pins: { 1: 'LED_DRV', 2: 'GND' }
+});
+res('R13', '1k', 'LED_STAT', 'LED_DRV');
+add({
+  id: 'D3', symbol: 'LED', footprint: 'LED0603', polarity: { 1: '+', 2: '-' },
+  value: 'PWR', pins: { 1: '3V3', 2: 'LEDP' }
+});
+res('R14', '1k', 'LEDP', 'GND');
+res('R15', '10k', 'BTN_USER', '3V3');
+res('R2', '10k', 'BOOT0', 'GND');
+
+/* ---- ADC 前端（7） ---- */
+add({
+  id: 'U8', symbol: { name: 'OPAMP_5P', designator: 'U', pins: ['1:OUT', '2:V-', '3:IN+', '4:IN-', '5:V+'] },
+  footprint: sot23_5('SOT-23-5_OPAMP'), value: 'OPA340',
+  pins: { 1: 'ADC_OUT', 2: 'GND', 3: 'ADC_MID', 4: 'ADC_FB', 5: '1V8' }
+});
+res('R16', '1k', 'ADC_IN1', 'ADC_MID');
+res('R17', '1k', 'ADC_MID', 'GND');
+res('R18', '10k', 'ADC_OUT', 'ADC_FB');
+res('R19', '1k', 'ADC_FB', 'GND');
+cap('C34', '100nF', '1V8', 'GND');
+cap('C35', '100nF', 'ADC_OUT', 'GND');
+
+/* ---- MECH + TEST POINT（8） ---- */
+for (const id of ['MH1', 'MH2', 'MH3', 'MH4']) {
+  add({
+    id,
+    symbol: {
+      name: 'MH_HOLE', designator: 'MH', raw: true, title: 'MH_HOLE',
+      pins: [], graphics: [{ type: 'RECT', body: { dotX1: -100, dotY1: -100, dotX2: 100, dotY2: 100 } }]
+    },
+    footprint: mh('MH_3MM'), value: 'M3_HOLE', pins: {}
+  });
+}
+const TP_NETS = { TP1: '3V3', TP2: '1V8', TP3: 'NRST', TP4: 'ADC_OUT' };
+for (const [id, net] of Object.entries(TP_NETS)) {
+  add({
+    id, symbol: { name: 'TP', designator: 'TP', pins: ['1:TP'] },
+    footprint: 'TP0.5', value: 'TP_' + net, pins: { 1: net }
+  });
+}
+
+/* ---------- PCB 摆放（mil，Y 向上） ---------- */
+const place = {
+  // 电源带（上排 y=1950）
+  J1: [420, 1950, 0], L1: [660, 1950, 0], D1: [840, 1950, 0], U1: [1060, 1950, 0],
+  C1: [1300, 1950, 0], C2: [1500, 1950, 0], C3: [1700, 1950, 0], C4: [1900, 1950, 0],
+  C5: [2100, 1950, 0], U2: [2300, 1950, 0], U3: [2460, 1950, 0],
+  // USB 串阻 / CC / ESD 带（y=1750）
+  R3: [420, 1750, 0], R4: [580, 1750, 0], R5: [740, 1750, 0], R6: [900, 1750, 0], U5: [1080, 1750, 0],
+  // 去耦阵列：BGA 上/下各 2 行
+  C6: [850, 1430, 0], C7: [1070, 1430, 0], C8: [1290, 1430, 0], C9: [1510, 1430, 0], C10: [1730, 1430, 0], C11: [1950, 1430, 0],
+  C12: [850, 1570, 0], C13: [1070, 1570, 0], C14: [1290, 1570, 0], C15: [1510, 1570, 0], C16: [1730, 1570, 0], C17: [1950, 1570, 0],
+  C18: [850, 700, 0], C19: [1070, 700, 0], C20: [1290, 700, 0], C21: [1510, 700, 0], C22: [1730, 700, 0], C23: [1950, 700, 0],
+  C24: [850, 560, 0], C25: [1070, 560, 0], C26: [1290, 560, 0], C27: [1510, 560, 0],
+  // 主控 BGA
+  U4: [1400, 1100, 0],
+  // 时钟
+  Y1: [480, 1200, 0], C28: [300, 1080, 0], C29: [660, 1080, 0], R1: [480, 960, 0],
+  Y2: [1550, 350, 0], C30: [1400, 230, 0], C31: [1700, 230, 0],
+  // 调试 / 交互（左下区，避开去耦行）
+  J4: [500, 660, 0], J5: [500, 500, 0],
+  SW1: [300, 300, 0], SW2: [300, 160, 0],
+  D2: [560, 300, 0], R13: [700, 300, 0], D3: [560, 160, 0], R14: [700, 160, 0], R15: [860, 300, 0], R2: [1020, 300, 0],
+  // SDIO
+  J3: [2350, 420, 0], U6: [2030, 620, 0], C32: [2210, 620, 0],
+  R7: [1880, 230, 0], R8: [2030, 230, 0], R9: [2180, 230, 0], R10: [2330, 230, 0], R11: [2460, 230, 0],
+  // QSPI
+  U7: [2150, 1050, 0], R12: [2340, 1200, 0], C33: [2350, 1000, 0],
+  // ADC 前端
+  U8: [2400, 1500, 0], R16: [2250, 1660, 0], R17: [2410, 1660, 0], R18: [2570, 1660, 0],
+  R19: [2250, 1500, 0], C34: [2410, 1380, 0], C35: [2570, 1380, 0],
+  // 机械 / 测试点
+  MH1: [150, 150, 0], MH2: [2650, 150, 0], MH3: [150, 2050, 0], MH4: [2660, 2040, 0],
+  TP1: [1600, 2130, 0], TP2: [1740, 2130, 0], TP3: [1880, 2130, 0], TP4: [2020, 2130, 0]
+};
+
+/* ---------- 高速网络声明 ---------- */
+const nets = {
+  USB_DP: { diffPair: 'USB', diffPositive: true, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 },
+  USB_DN: { diffPair: 'USB', diffPositive: false, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 }
+};
+for (const n of ['SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3']) {
+  nets[n] = { impedance: 50, width: 8, lengthGroup: 'SDIO', lengthToleranceMil: 20 };
+}
+for (const n of ['QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D3']) {
+  nets[n] = { impedance: 50, width: 8, lengthGroup: 'QSPI', lengthToleranceMil: 20 };
+}
+// 电源网络线宽（handoff annotation）
+nets['VBUS_5V'] = { width: 25 };
+nets['VBUS_CON'] = { width: 25 };
+nets['3V3'] = { width: 20 };
+nets['1V8'] = { width: 14 };
+nets['1V2'] = { width: 14 };
+nets['GND'] = { width: 20 };
+
+const design = {
+  name: 'hs_bga',
+  board: { width: 2800, height: 2200 },
+  sheets: 3,
+  sheetNames: ['POWER_USB', 'MCU_CLK', 'IO_MECH'],
+  sheet: { schematic: 'Schematic1', name: 'P1' },
+  powers: { GND: 'down', '3V3': 'up', '1V8': 'up', '1V2': 'up', VBUS_5V: 'up', VBUS_CON: 'up' },
+  nets,
+  blocks: [
+    { title: 'POWER', sheet: 1, parts: ['J1', 'L1', 'D1', 'U1', 'U2', 'U3', 'C1', 'C2', 'C3', 'C4', 'C5'] },
+    { title: 'USB', sheet: 1, parts: ['R3', 'R4', 'R5', 'R6', 'U5'] },
+    { title: 'MCU', sheet: 2, parts: ['U4'] },
+    { title: 'CLOCK', sheet: 2, parts: ['Y1', 'Y2', 'C28', 'C29', 'C30', 'C31', 'R1'] },
+    { title: 'QSPI', sheet: 2, parts: ['U7', 'R12', 'C33'] },
+    { title: 'DECOUP', sheet: 2, parts: Array.from({ length: 22 }, (_, i) => 'C' + (6 + i)) },
+    { title: 'SDIO', sheet: 3, parts: ['J3', 'R7', 'R8', 'R9', 'R10', 'R11', 'U6', 'C32'] },
+    { title: 'DEBUG', sheet: 3, parts: ['J4', 'J5', 'SW1', 'SW2', 'D2', 'D3', 'R13', 'R14', 'R15', 'R2'] },
+    { title: 'ADC', sheet: 3, parts: ['U8', 'R16', 'R17', 'R18', 'R19', 'C34', 'C35'] },
+    { title: 'MECH', sheet: 3, parts: ['MH1', 'MH2', 'MH3', 'MH4', 'TP1', 'TP2', 'TP3', 'TP4'] }
+  ],
+  parts,
+  expect: {
+    highspeed: {
+      diffPairs: [{ name: 'USB', positive: 'USB_DP', negative: 'USB_DN', targetImpedance: 90, gapMil: 6, lengthToleranceMil: 5 }],
+      lengthGroups: [
+        { name: 'USB_HS', nets: ['USB_DP', 'USB_DN'], toleranceMil: 5 },
+        { name: 'SDIO', nets: ['SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3'], toleranceMil: 20 },
+        { name: 'QSPI', nets: ['QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D3'], toleranceMil: 20 }
+      ],
+      referencePlanes: [{ net: 'GND', layer: 15 }, { net: '3V3', layer: 18 }]
+    }
+  },
+  pcb: {
+    layout: 'skill',
+    place,
+    layers: 6,
+    respectBoardSize: true,
+    // 6 层 1.6mm 叠层：L1 铜 / 介质 ×4 / L6 铜；单位 mil
+    //   Dielectric2..5 = layerId 362..365（与客户端 S0-1 合成一致）
+    stackup: [
+      { layerId: 361, kind: 'dielectric', material: 'FR4', thickness: 13.5, permittivity: 4.3, lossTangent: 0.02 },
+      { layerId: 362, kind: 'dielectric', material: 'FR4', thickness: 8.0, permittivity: 4.3, lossTangent: 0.02 },
+      { layerId: 363, kind: 'dielectric', material: 'FR4', thickness: 8.0, permittivity: 4.3, lossTangent: 0.02 },
+      { layerId: 364, kind: 'dielectric', material: 'FR4', thickness: 8.0, permittivity: 4.3, lossTangent: 0.02 },
+      { layerId: 365, kind: 'dielectric', material: 'FR4', thickness: 16.434, permittivity: 4.5, lossTangent: 0.02 }
+    ]
+  }
+};
+
+if (printDesign) {
+  process.stdout.write(JSON.stringify(design, null, 2) + '\n');
+  process.exit(0);
+}
+
+const tmpDesign = keepDesign || path.join(os.tmpdir(), `hs_bga_${process.pid}.json`);
+fs.mkdirSync(path.dirname(tmpDesign), { recursive: true });
+fs.writeFileSync(tmpDesign, JSON.stringify(design, null, 2), 'utf8');
+
+const buildArgs = [
+  path.join(__dirname, 'build.js'),
+  '--design', tmpDesign,
+  '--dir', outDir,
+  '--layout', 'skill'
+];
+if (force) buildArgs.push('--force');
+
+const r = spawnSync(process.execPath, buildArgs, { stdio: 'inherit' });
+if (!keepDesign) { try { fs.unlinkSync(tmpDesign); } catch (e) { /* ignore */ } }
+process.exit(r.status === null ? 1 : r.status);

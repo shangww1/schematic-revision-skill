@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/hazard-probe-1859583/esp32-s31/esp32-s31.eprj3 --headless true
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/hazard-probe-3694461/pen_mb/pen_mb.eprj3 --headless true
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"sessionId":"fec129f5-55b6-4318-a142-2037493a92a7","renderId":33,"path":"<REPO>/.work/runs/hazard-probe-1859583/esp32-s31/esp32-s31.eprj3","headless":true},"logs":[],"durationMs":547}
+{"ok":true,"value":{"sessionId":"c94d9a3e-0845-40d1-a9ee-2d07fb16e434","renderId":50,"path":"<REPO>/.work/runs/hazard-probe-3694461/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":499}
 
 ---STDERR---
-[1210/135104.427:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1219/121457.531:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

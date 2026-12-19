@@ -1,0 +1,9 @@
+{
+  "schema": "hs-crosstalk/1",
+  "file": "examples/hs_bga/pcb/PCB1.epcb2",
+  "rule": "edge gap < 3×H 且平行重叠 ≥ 50 mil",
+  "status": "no_copper",
+  "tier": "no_copper",
+  "pairCount": 0,
+  "pairs": []
+}

@@ -30,7 +30,11 @@ const I_RULES = {
   I005: { level: 'error', weight: 10, text: 'divider wiring or ratio wrong' },
   I006: { level: 'warn', weight: 2, text: 'declared pair is not routed as a pair' },
   I007: { level: 'error', weight: 12, text: 'real-chip pin definitions hand-authored without a source' },
-  I008: { level: 'error', weight: 10, text: 'device role binding incomplete, duplicated or conflicting' }
+  I008: { level: 'error', weight: 10, text: 'device role binding incomplete, duplicated or conflicting' },
+  I009: { level: 'error', weight: 6, text: 'impedance target references an unused net or an out-of-range ohm value' },
+  I010: { level: 'error', weight: 6, text: 'differential pair declaration incomplete or member net unused' },
+  I011: { level: 'error', weight: 6, text: 'equal-length group needs at least two member nets that exist' },
+  I012: { level: 'warn', weight: 2, text: 'reference plane layer is not a declared copper layer' }
 };
 
 /** "10k" → 10000, "330R" → 330, "100nF" → 1e-7, "4.7uF" → 4.7e-6, "1MΩ" → 1e6. */
@@ -255,6 +259,66 @@ function runIntent(d, opts) {
           fix: `recompute the resistor pair: ratio = bottom/(top+bottom) — aim for ${dv.ratio}`
         });
       }
+    }
+  }
+
+  // ---- I009..I012: high-speed declarations (S2-3). `d.highspeed` comes from
+  // design.js normalizeHighspeed(); every net/ohm/layer declaration is checked
+  // against the actual design so a typo cannot silently produce a report.
+  const hs = d.highspeed || null;
+  const hsNets = new Set();
+  for (const p of d.parts) for (const n of Object.values(p.pins)) hsNets.add(n);
+  if (hs) {
+    // I009: impedance
+    for (const z of hs.impedance || []) {
+      if (!hsNets.has(z.net)) {
+        add('I009', `impedance target for net "${z.net}" (${z.targetOhm} Ω) references a net with no pins in this design`, {
+          net: z.net, fix: `use a net name from parts[].pins, or drop the impedance entry for "${z.net}"`
+        });
+      } else if (!(z.targetOhm >= 20 && z.targetOhm <= 150)) {
+        add('I009', `impedance target for net "${z.net}" is ${z.targetOhm} Ω — outside 20..150 Ω`, {
+          net: z.net, fix: `pick a realistic target (50 Ω single-ended, 90/100 Ω differential)`
+        });
+      }
+    }
+    // I010: differential pairs
+    for (const pair of hs.diffPairs || []) {
+      if (!pair.positive || !pair.negative) {
+        add('I010', `diffPair "${pair.name}" is missing a member: positive=${pair.positive || 'none'} negative=${pair.negative || 'none'}`, {
+          fix: `declare both nets (diffPair/diffPositive per net in "nets", or expect.highspeed.diffPairs)`
+        });
+        continue;
+      }
+      for (const net of [pair.positive, pair.negative]) {
+        if (!hsNets.has(net)) {
+          add('I010', `diffPair "${pair.name}" member "${net}" is not used by any part pin`, {
+            net, fix: `check the spelling of "${net}" in nets / expect.highspeed.diffPairs`
+          });
+        }
+      }
+    }
+    // I011: equal-length groups
+    for (const g of hs.lengthGroups || []) {
+      const used = (g.nets || []).filter((n) => hsNets.has(n));
+      if (used.length < 2) {
+        add('I011', `lengthGroup "${g.name}" needs at least two member nets that exist (found ${used.length})`, {
+          fix: `list >=2 real nets in expect.highspeed.lengthGroups or per-net lengthGroup declarations`
+        });
+      }
+    }
+    // I012: reference plane layer must be an enabled copper layer
+    const copperCount = (hs.layers || 2);
+    const copperIds = new Set([1, 2]);
+    for (let i = 0; i < Math.max(0, copperCount - 2); i += 1) copperIds.add(15 + i);
+    for (const rp of hs.referencePlanes || []) {
+      if (rp.layer !== null && rp.layer !== undefined && !copperIds.has(rp.layer)) {
+        addW('I012', `referencePlane net "${rp.net}" declares layer ${rp.layer}, which is not an enabled copper layer of this ${copperCount}-layer design`, {
+          layer: rp.layer, fix: `use one of the enabled copper layer ids (1, 2${copperIds.has(15) ? ', 15…' : ''})`
+        });
+      }
+    }
+    if ((hs.impedance || []).length || (hs.diffPairs || []).length || (hs.lengthGroups || []).length || (hs.referencePlanes || []).length) {
+      checks.push({ id: 'highspeed' });
     }
   }
 

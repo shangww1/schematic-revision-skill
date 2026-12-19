@@ -1,0 +1,24 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "api_version": "openai-compatible-chat-completions",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "latency_ms": 5130,
+  "success": true,
+  "mode": "llm",
+  "finish_reason": "stop",
+  "compiled": {
+    "schema": "eco/1",
+    "reason": "C3 由 0.1uF 换成 1uF 同封装 0603 替料，提升去耦余量，料号 C15849，不改网络拓扑",
+    "component_changes": [
+      {
+        "action": "replace",
+        "ref": "C3",
+        "part": "CAP_PM",
+        "lcsc": "",
+        "new_part": "CL10A105KB8NNNC",
+        "new_lcsc": "C15849"
+      }
+    ]
+  }
+}

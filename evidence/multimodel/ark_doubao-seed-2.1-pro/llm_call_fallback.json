@@ -1,0 +1,93 @@
+{
+  "provider": "ark",
+  "model": "doubao-seed-2.1-pro",
+  "api_version": "openai-compatible-chat-completions",
+  "endpoint": "https://ark.cn-beijing.volces.com/api/plan/v3/chat/completions",
+  "timestamp": "2026-12-19T03:30:51.149724+00:00",
+  "success": false,
+  "mode": "fallback",
+  "fallback_reason": "LLMError: LLM call failed: HTTP 401: {\"error\":{\"code\":\"AuthenticationError\",\"message\":\"The API key doesn't exist. Request id: 0217976510494113742719bd01cfbc48abbca79a5da3a1d64a9ac\",\"param\":\"\",\"type\":\"Unauthoriz",
+  "latency_ms": 0,
+  "usage": null,
+  "prompt": null,
+  "response_raw": null,
+  "compiled": {
+    "intent": "把 I2C 相关器件聚拢，其它别动",
+    "is_layout_only": true,
+    "modules": [
+      "i2c"
+    ],
+    "scope_nets": [
+      "SCL",
+      "SDA"
+    ],
+    "scope_refs": [
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "locked_nets": [
+      "3V3",
+      "BTN_A",
+      "BTN_B",
+      "EN_RESET",
+      "GND",
+      "I2C_SCL",
+      "I2C_SDA",
+      "IMU1_INT",
+      "IMU2_INT",
+      "LED_A",
+      "LED_DRV",
+      "NC",
+      "UART_RX",
+      "UART_TX",
+      "VBUS_5V",
+      "VBUS_SENSE"
+    ],
+    "assertions": [
+      {
+        "type": "net_unchanged",
+        "nets": [
+          "3V3",
+          "BTN_A",
+          "BTN_B",
+          "EN_RESET",
+          "GND",
+          "I2C_SCL",
+          "I2C_SDA",
+          "IMU1_INT",
+          "IMU2_INT",
+          "LED_A",
+          "LED_DRV",
+          "NC",
+          "UART_RX",
+          "UART_TX",
+          "VBUS_5V",
+          "VBUS_SENSE"
+        ],
+        "rule": "改版前后这些网络的成员集合必须完全一致"
+      },
+      {
+        "type": "scope_only",
+        "refs": [
+          "U2",
+          "U3",
+          "U7"
+        ],
+        "rule": "允许移动的元件仅限 scope_refs"
+      },
+      {
+        "type": "netlist_equivalent",
+        "rule": "整张网表成员级 diff 必须为 0（电气等价改版）"
+      }
+    ],
+    "source": "fallback",
+    "fallback_reason": "LLMError: LLM call failed: HTTP 401: {\"error\":{\"code\":\"AuthenticationError\",\"message\":\"The API key doesn't exist. Request id: 0217976510494113742719bd01cfbc48abbca79a5da3a1d64a9ac\",\"param\":\"\",\"type\":\"Unauthoriz"
+  },
+  "context_summary": null,
+  "finish_reason": null,
+  "reasoning_chars": null,
+  "adaptations": null,
+  "derived_fields": null,
+  "intentSource": null
+}

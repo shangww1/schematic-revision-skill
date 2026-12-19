@@ -1,0 +1,38 @@
+{
+  "schema": "hs-referenceplane/1",
+  "file": "examples/hs_bga/pcb/PCB1.epcb2",
+  "rows": [
+    {
+      "net": "GND",
+      "layer": 15,
+      "polygonCount": 0,
+      "tracksChecked": 0,
+      "samples": 0,
+      "covered": 0,
+      "coverage": null,
+      "gaps": 0,
+      "status": "no_copper",
+      "tier": "declared only",
+      "adjacentSignalLayers": [
+        1,
+        16
+      ]
+    },
+    {
+      "net": "3V3",
+      "layer": 18,
+      "polygonCount": 0,
+      "tracksChecked": 0,
+      "samples": 0,
+      "covered": 0,
+      "coverage": null,
+      "gaps": 0,
+      "status": "no_copper",
+      "tier": "declared only",
+      "adjacentSignalLayers": [
+        17,
+        2
+      ]
+    }
+  ]
+}

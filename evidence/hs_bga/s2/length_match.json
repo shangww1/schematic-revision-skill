@@ -1,0 +1,123 @@
+{
+  "schema": "hs-length/1",
+  "file": "examples/hs_bga/pcb/PCB1.epcb2",
+  "rows": [
+    {
+      "name": "USB_HS",
+      "toleranceMil": 5,
+      "viaLengthAssumedMil": 0,
+      "status": "no_copper",
+      "tier": "declared only",
+      "spreadMil": null,
+      "withinTolerance": null,
+      "members": [
+        {
+          "net": "USB_DP",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "USB_DN",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        }
+      ]
+    },
+    {
+      "name": "SDIO",
+      "toleranceMil": 20,
+      "viaLengthAssumedMil": 0,
+      "status": "no_copper",
+      "tier": "declared only",
+      "spreadMil": null,
+      "withinTolerance": null,
+      "members": [
+        {
+          "net": "SD_CLK",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "SD_CMD",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "SD_D0",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "SD_D1",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "SD_D2",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "SD_D3",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        }
+      ]
+    },
+    {
+      "name": "QSPI",
+      "toleranceMil": 20,
+      "viaLengthAssumedMil": 0,
+      "status": "no_copper",
+      "tier": "declared only",
+      "spreadMil": null,
+      "withinTolerance": null,
+      "members": [
+        {
+          "net": "QSPI_CLK",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "QSPI_CS",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "QSPI_D0",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "QSPI_D1",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "QSPI_D2",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "QSPI_D3",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        }
+      ]
+    }
+  ]
+}

@@ -2,428 +2,43 @@
   "status": "PASS",
   "kind": "safety_probe",
   "purpose": "bare component move must be rejected by the guard",
-  "clientVersion": "4.1.100.53085c8e",
-  "sessionId": "db88ceef-352b-4b90-939b-6283571a988e",
+  "clientVersion": "4.1.128.eafc08c8",
+  "sessionId": "c94d9a3e-0845-40d1-a9ee-2d07fb16e434",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\hazard-probe-3076064\\esp32-s31"
+    "workspace": "<REPO>\\.work\\runs\\hazard-probe-3694461\\pen_mb"
   },
   "hazard_ref": "U2",
   "dx": 200,
   "dy": 0,
-  "beforeHash": "08b41d9360e9d3cb2f36f4ac995e2aad8a68c62c59c3f336d3e6dd4b5081322f",
+  "beforeHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
   "wiredPins": {
-    "before": 79,
-    "after": 4
+    "before": 8,
+    "after": 0
   },
   "netlistStats": {
     "before": {
-      "nets": 176,
-      "endpoints": 759
+      "nets": 16,
+      "endpoints": 77
     },
     "after": {
-      "nets": 173,
-      "endpoints": 684
+      "nets": 16,
+      "endpoints": 69
     }
   },
   "diff": {
     "equivalent": false,
     "changes": [
       {
-        "type": "removed_net",
-        "nets": [
-          "GPIO19",
-          "GPIO40",
-          "GPIO44"
-        ]
-      },
-      {
         "type": "member_change",
         "details": [
           {
-            "net": "$1N113",
-            "lost": [
-              [
-                "U2",
-                "2",
-                "VDDA3"
-              ],
-              [
-                "U2",
-                "3",
-                "VDDA4"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N117",
-            "lost": [
-              [
-                "U2",
-                "42",
-                "SPID"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N118",
-            "lost": [
-              [
-                "U2",
-                "41",
-                "SPICLK"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N140",
-            "lost": [
-              [
-                "U2",
-                "36",
-                "SPICS"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N142",
-            "lost": [
-              [
-                "U2",
-                "37",
-                "SPIQ"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N144",
-            "lost": [
-              [
-                "U2",
-                "38",
-                "SPIWP"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N164",
-            "lost": [
-              [
-                "U2",
-                "40",
-                "SPIHD"
-              ]
-            ],
-            "gained": [
-              [
-                "U2",
-                "28",
-                "SDIO_DATA1"
-              ]
-            ]
-          },
-          {
-            "net": "$1N223",
-            "lost": [
-              [
-                "U2",
-                "73",
-                "U0TXD"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N246",
-            "lost": [
-              [
-                "U2",
-                "49",
-                "GPIO36"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "$1N272",
+            "net": "3V3",
             "lost": [
               [
                 "U2",
                 "1",
-                "ANT"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "AD1",
-            "lost": [
-              [
-                "U2",
-                "69",
-                "MTDO"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "AUD_CTRL",
-            "lost": [
-              [
-                "U2",
-                "61",
-                "GPIO48"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "BAT_ADC",
-            "lost": [
-              [
-                "U2",
-                "72",
-                "MTMS"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "BAT_CTRL",
-            "lost": [
-              [
-                "U2",
-                "71",
-                "MTDI"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "BOOT",
-            "lost": [
-              [
-                "U2",
-                "76",
-                "GPIO61"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "CAM_CTRL",
-            "lost": [
-              [
-                "U2",
-                "25",
-                "GPIO18"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "CAM_PWDN",
-            "lost": [
-              [
-                "U2",
-                "22",
-                "GPIO15"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "CAM_RST",
-            "lost": [
-              [
-                "U2",
-                "24",
-                "GPIO17"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D0",
-            "lost": [
-              [
-                "U2",
-                "15",
-                "GPIO9"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D1",
-            "lost": [
-              [
-                "U2",
-                "17",
-                "GPIO11"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D2",
-            "lost": [
-              [
-                "U2",
-                "19",
-                "GPIO12"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D3",
-            "lost": [
-              [
-                "U2",
-                "16",
-                "GPIO10"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D4",
-            "lost": [
-              [
-                "U2",
-                "14",
-                "GPIO8"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D5",
-            "lost": [
-              [
-                "U2",
-                "12",
-                "GPIO6"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D6",
-            "lost": [
-              [
-                "U2",
-                "10",
-                "GPIO5"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_D7",
-            "lost": [
-              [
-                "U2",
-                "20",
-                "GPIO13"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_HREF",
-            "lost": [
-              [
-                "U2",
-                "21",
-                "GPIO14"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_PCLK",
-            "lost": [
-              [
-                "U2",
-                "13",
-                "GPIO7"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_VSYNC",
-            "lost": [
-              [
-                "U2",
-                "23",
-                "GPIO16"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "DVP_XCLK",
-            "lost": [
-              [
-                "U2",
-                "9",
-                "GPIO4"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "ESP_3V3",
-            "lost": [
-              [
-                "U2",
-                "11",
-                "VDDPST_1"
-              ],
-              [
-                "U2",
-                "43",
-                "VCCA/VDDPST_2"
-              ],
-              [
-                "U2",
-                "54",
-                "VDDPST_3"
-              ],
-              [
-                "U2",
-                "64",
-                "VDDPST_4"
-              ],
-              [
-                "U2",
-                "77",
-                "VDDA1"
-              ],
-              [
-                "U2",
-                "80",
-                "VDDA2"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "ESP_EN",
-            "lost": [
-              [
-                "U2",
-                "4",
-                "CHIP_PU"
+                "VCC"
               ]
             ],
             "gained": []
@@ -433,425 +48,62 @@
             "lost": [
               [
                 "U2",
-                "81",
+                "2",
                 "GND"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO0",
-            "lost": [
-              [
-                "U2",
-                "5",
-                "XTAL_32K_N/GPIO0"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO1",
-            "lost": [
-              [
-                "U2",
-                "6",
-                "XTAL_32K_P/GPIO1"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO2",
-            "lost": [
+              ],
               [
                 "U2",
                 "7",
-                "GPIO2"
+                "AD0"
               ]
             ],
             "gained": []
           },
           {
-            "net": "GPIO3",
+            "net": "I2C_SCL",
+            "lost": [
+              [
+                "U2",
+                "3",
+                "SCL"
+              ]
+            ],
+            "gained": []
+          },
+          {
+            "net": "I2C_SDA",
+            "lost": [
+              [
+                "U2",
+                "4",
+                "SDA"
+              ]
+            ],
+            "gained": []
+          },
+          {
+            "net": "IMU1_INT",
             "lost": [
               [
                 "U2",
                 "8",
-                "GPIO3"
+                "INT"
               ]
             ],
             "gained": []
           },
           {
-            "net": "GPIO33",
+            "net": "NC",
             "lost": [
               [
                 "U2",
-                "46",
-                "GPIO33"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO34",
-            "lost": [
-              [
-                "U2",
-                "47",
-                "GPIO34"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO35",
-            "lost": [
-              [
-                "U2",
-                "48",
-                "GPIO35"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO37",
-            "lost": [
-              [
-                "U2",
-                "50",
-                "GPIO37"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO38",
-            "lost": [
-              [
-                "U2",
-                "51",
-                "GPIO38"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO39",
-            "lost": [
-              [
-                "U2",
-                "52",
-                "GPIO39"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO42",
-            "lost": [
-              [
-                "U2",
-                "55",
-                "GPIO42"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO43",
-            "lost": [
-              [
-                "U2",
-                "56",
-                "GPIO43"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO45",
-            "lost": [
-              [
-                "U2",
-                "58",
-                "GPIO45"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO46",
-            "lost": [
-              [
-                "U2",
-                "59",
-                "GPIO46"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO47",
-            "lost": [
-              [
-                "U2",
-                "60",
-                "GPIO47"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO49",
-            "lost": [
-              [
-                "U2",
-                "62",
-                "GPIO49"
-              ]
-            ],
-            "gained": [
-              [
-                "U2",
-                "81",
-                "GND"
-              ]
-            ]
-          },
-          {
-            "net": "GPIO50",
-            "lost": [
-              [
-                "U2",
-                "65",
-                "GPIO50"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO51",
-            "lost": [
-              [
-                "U2",
-                "66",
-                "GPIO51"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO52",
-            "lost": [
-              [
-                "U2",
-                "67",
-                "GPIO52"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO53",
-            "lost": [
-              [
-                "U2",
-                "68",
-                "GPIO53"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO55",
-            "lost": [
-              [
-                "U2",
-                "70",
-                "MTCK"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "GPIO60",
-            "lost": [
-              [
-                "U2",
-                "75",
-                "GPIO60"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "RX0",
-            "lost": [
-              [
-                "U2",
-                "74",
-                "U0RXD"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_CLK",
-            "lost": [
-              [
-                "U2",
-                "32",
-                "SDIO_CLK"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_CMD",
-            "lost": [
-              [
-                "U2",
-                "33",
-                "SDIO_CMD"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_D0",
-            "lost": [
-              [
-                "U2",
-                "27",
-                "SDIO_DATA0"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_D1",
-            "lost": [
-              [
-                "U2",
-                "28",
-                "SDIO_DATA1"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_D2",
-            "lost": [
-              [
-                "U2",
-                "29",
-                "SDIO_DATA2"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SD_D3",
-            "lost": [
-              [
-                "U2",
-                "31",
-                "SDIO_DATA3"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "SPIHD",
-            "lost": [],
-            "gained": [
-              [
-                "U2",
-                "32",
-                "SDIO_CLK"
+                "5",
+                "XDA"
               ],
               [
                 "U2",
-                "35",
-                "VDD_LDO_1P8"
-              ]
-            ]
-          },
-          {
-            "net": "VDD_LDO_1V8",
-            "lost": [
-              [
-                "U2",
-                "30",
-                "VDD_PSRAM_1P8_1"
-              ],
-              [
-                "U2",
-                "34",
-                "VDD_PSRAM_1P8_2"
-              ],
-              [
-                "U2",
-                "35",
-                "VDD_LDO_1P8"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "VDD_SPI",
-            "lost": [
-              [
-                "U2",
-                "39",
-                "VDD_SPI"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "VREF_ADC",
-            "lost": [
-              [
-                "U2",
-                "63",
-                "VREF_ADC"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "VREF_TOUCH",
-            "lost": [
-              [
-                "U2",
-                "18",
-                "VREF_TOUCH"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "XTAL_N",
-            "lost": [
-              [
-                "U2",
-                "78",
-                "XTAL_N"
-              ]
-            ],
-            "gained": []
-          },
-          {
-            "net": "XTAL_P",
-            "lost": [
-              [
-                "U2",
-                "79",
-                "XTAL_P"
+                "6",
+                "XCL"
               ]
             ],
             "gained": []
@@ -859,10 +111,10 @@
         ]
       }
     ],
-    "net_count_before": 176,
-    "net_count_after": 173,
-    "endpoint_count_before": 759,
-    "endpoint_count_after": 684
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 69
   },
   "stub": {
     "isolated_networks": {
@@ -870,788 +122,76 @@
         "lost": [
           [
             "U2",
-            "81",
-            "GND"
-          ]
-        ],
-        "before_count": 165,
-        "after_count": 164
-      },
-      "ESP_3V3": {
-        "lost": [
-          [
-            "U2",
-            "11",
-            "VDDPST_1"
-          ],
-          [
-            "U2",
-            "43",
-            "VCCA/VDDPST_2"
-          ],
-          [
-            "U2",
-            "54",
-            "VDDPST_3"
-          ],
-          [
-            "U2",
-            "64",
-            "VDDPST_4"
-          ],
-          [
-            "U2",
-            "77",
-            "VDDA1"
-          ],
-          [
-            "U2",
-            "80",
-            "VDDA2"
-          ]
-        ],
-        "before_count": 37,
-        "after_count": 31
-      },
-      "VREF_TOUCH": {
-        "lost": [
-          [
-            "U2",
-            "18",
-            "VREF_TOUCH"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "BOOT": {
-        "lost": [
-          [
-            "U2",
-            "76",
-            "GPIO61"
-          ]
-        ],
-        "before_count": 4,
-        "after_count": 3
-      },
-      "VDD_LDO_1V8": {
-        "lost": [
-          [
-            "U2",
-            "30",
-            "VDD_PSRAM_1P8_1"
-          ],
-          [
-            "U2",
-            "34",
-            "VDD_PSRAM_1P8_2"
-          ],
-          [
-            "U2",
-            "35",
-            "VDD_LDO_1P8"
-          ]
-        ],
-        "before_count": 6,
-        "after_count": 3
-      },
-      "VDD_SPI": {
-        "lost": [
-          [
-            "U2",
-            "39",
-            "VDD_SPI"
-          ]
-        ],
-        "before_count": 5,
-        "after_count": 4
-      },
-      "VREF_ADC": {
-        "lost": [
-          [
-            "U2",
-            "63",
-            "VREF_ADC"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N113": {
-        "lost": [
-          [
-            "U2",
             "2",
-            "VDDA3"
+            "GND"
           ],
           [
             "U2",
-            "3",
-            "VDDA4"
+            "7",
+            "AD0"
           ]
         ],
-        "before_count": 4,
-        "after_count": 2
+        "before_count": 21,
+        "after_count": 19
       },
-      "$1N142": {
-        "lost": [
-          [
-            "U2",
-            "37",
-            "SPIQ"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N140": {
-        "lost": [
-          [
-            "U2",
-            "36",
-            "SPICS"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N144": {
-        "lost": [
-          [
-            "U2",
-            "38",
-            "SPIWP"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N118": {
-        "lost": [
-          [
-            "U2",
-            "41",
-            "SPICLK"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N164": {
-        "lost": [
-          [
-            "U2",
-            "40",
-            "SPIHD"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 2
-      },
-      "$1N117": {
-        "lost": [
-          [
-            "U2",
-            "42",
-            "SPID"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO49": {
-        "lost": [
-          [
-            "U2",
-            "62",
-            "GPIO49"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 3
-      },
-      "XTAL_N": {
-        "lost": [
-          [
-            "U2",
-            "78",
-            "XTAL_N"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "XTAL_P": {
-        "lost": [
-          [
-            "U2",
-            "79",
-            "XTAL_P"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO60": {
-        "lost": [
-          [
-            "U2",
-            "75",
-            "GPIO60"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "$1N223": {
-        "lost": [
-          [
-            "U2",
-            "73",
-            "U0TXD"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "ESP_EN": {
-        "lost": [
-          [
-            "U2",
-            "4",
-            "CHIP_PU"
-          ]
-        ],
-        "before_count": 5,
-        "after_count": 4
-      },
-      "$1N272": {
+      "3V3": {
         "lost": [
           [
             "U2",
             "1",
-            "ANT"
+            "VCC"
           ]
         ],
-        "before_count": 3,
-        "after_count": 2
+        "before_count": 16,
+        "after_count": 15
       },
-      "$1N246": {
+      "I2C_SDA": {
         "lost": [
           [
             "U2",
-            "49",
-            "GPIO36"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "RX0": {
-        "lost": [
-          [
-            "U2",
-            "74",
-            "U0RXD"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO0": {
-        "lost": [
-          [
-            "U2",
-            "5",
-            "XTAL_32K_N/GPIO0"
-          ]
-        ],
-        "before_count": 7,
-        "after_count": 6
-      },
-      "GPIO1": {
-        "lost": [
-          [
-            "U2",
-            "6",
-            "XTAL_32K_P/GPIO1"
-          ]
-        ],
-        "before_count": 7,
-        "after_count": 6
-      },
-      "GPIO47": {
-        "lost": [
-          [
-            "U2",
-            "60",
-            "GPIO47"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO51": {
-        "lost": [
-          [
-            "U2",
-            "66",
-            "GPIO51"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO53": {
-        "lost": [
-          [
-            "U2",
-            "68",
-            "GPIO53"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO50": {
-        "lost": [
-          [
-            "U2",
-            "65",
-            "GPIO50"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO52": {
-        "lost": [
-          [
-            "U2",
-            "67",
-            "GPIO52"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "AD1": {
-        "lost": [
-          [
-            "U2",
-            "69",
-            "MTDO"
-          ]
-        ],
-        "before_count": 4,
-        "after_count": 3
-      },
-      "CAM_PWDN": {
-        "lost": [
-          [
-            "U2",
-            "22",
-            "GPIO15"
-          ]
-        ],
-        "before_count": 4,
-        "after_count": 3
-      },
-      "SD_CLK": {
-        "lost": [
-          [
-            "U2",
-            "32",
-            "SDIO_CLK"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "SD_CMD": {
-        "lost": [
-          [
-            "U2",
-            "33",
-            "SDIO_CMD"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "SD_D0": {
-        "lost": [
-          [
-            "U2",
-            "27",
-            "SDIO_DATA0"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "SD_D2": {
-        "lost": [
-          [
-            "U2",
-            "29",
-            "SDIO_DATA2"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "SD_D3": {
-        "lost": [
-          [
-            "U2",
-            "31",
-            "SDIO_DATA3"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "SD_D1": {
-        "lost": [
-          [
-            "U2",
-            "28",
-            "SDIO_DATA1"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO3": {
-        "lost": [
-          [
-            "U2",
-            "8",
-            "GPIO3"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO42": {
-        "lost": [
-          [
-            "U2",
-            "55",
-            "GPIO42"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO43": {
-        "lost": [
-          [
-            "U2",
-            "56",
-            "GPIO43"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "CAM_RST": {
-        "lost": [
-          [
-            "U2",
-            "24",
-            "GPIO17"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_VSYNC": {
-        "lost": [
-          [
-            "U2",
-            "23",
-            "GPIO16"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_HREF": {
-        "lost": [
-          [
-            "U2",
-            "21",
-            "GPIO14"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D7": {
-        "lost": [
-          [
-            "U2",
-            "20",
-            "GPIO13"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_XCLK": {
-        "lost": [
-          [
-            "U2",
-            "9",
-            "GPIO4"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D6": {
-        "lost": [
-          [
-            "U2",
-            "10",
-            "GPIO5"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D5": {
-        "lost": [
-          [
-            "U2",
-            "12",
-            "GPIO6"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_PCLK": {
-        "lost": [
-          [
-            "U2",
-            "13",
-            "GPIO7"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D4": {
-        "lost": [
-          [
-            "U2",
-            "14",
-            "GPIO8"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D0": {
-        "lost": [
-          [
-            "U2",
-            "15",
-            "GPIO9"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D3": {
-        "lost": [
-          [
-            "U2",
-            "16",
-            "GPIO10"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D1": {
-        "lost": [
-          [
-            "U2",
-            "17",
-            "GPIO11"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "DVP_D2": {
-        "lost": [
-          [
-            "U2",
-            "19",
-            "GPIO12"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO39": {
-        "lost": [
-          [
-            "U2",
-            "52",
-            "GPIO39"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO33": {
-        "lost": [
-          [
-            "U2",
-            "46",
-            "GPIO33"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO34": {
-        "lost": [
-          [
-            "U2",
-            "47",
-            "GPIO34"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO35": {
-        "lost": [
-          [
-            "U2",
-            "48",
-            "GPIO35"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO37": {
-        "lost": [
-          [
-            "U2",
-            "50",
-            "GPIO37"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO38": {
-        "lost": [
-          [
-            "U2",
-            "51",
-            "GPIO38"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO2": {
-        "lost": [
-          [
-            "U2",
-            "7",
-            "GPIO2"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "GPIO55": {
-        "lost": [
-          [
-            "U2",
-            "70",
-            "MTCK"
-          ]
-        ],
-        "before_count": 2,
-        "after_count": 1
-      },
-      "CAM_CTRL": {
-        "lost": [
-          [
-            "U2",
-            "25",
-            "GPIO18"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "AUD_CTRL": {
-        "lost": [
-          [
-            "U2",
-            "61",
-            "GPIO48"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 2
-      },
-      "GPIO45": {
-        "lost": [
-          [
-            "U2",
-            "58",
-            "GPIO45"
+            "4",
+            "SDA"
           ]
         ],
         "before_count": 5,
         "after_count": 4
       },
-      "GPIO46": {
+      "I2C_SCL": {
         "lost": [
           [
             "U2",
-            "59",
-            "GPIO46"
+            "3",
+            "SCL"
           ]
         ],
-        "before_count": 3,
-        "after_count": 2
+        "before_count": 5,
+        "after_count": 4
       },
-      "BAT_ADC": {
+      "IMU1_INT": {
         "lost": [
           [
             "U2",
-            "72",
-            "MTMS"
+            "8",
+            "INT"
+          ]
+        ],
+        "before_count": 2,
+        "after_count": 1
+      },
+      "NC": {
+        "lost": [
+          [
+            "U2",
+            "5",
+            "XDA"
+          ],
+          [
+            "U2",
+            "6",
+            "XCL"
           ]
         ],
         "before_count": 4,
-        "after_count": 3
-      },
-      "BAT_CTRL": {
-        "lost": [
-          [
-            "U2",
-            "71",
-            "MTDI"
-          ]
-        ],
-        "before_count": 3,
         "after_count": 2
       }
     },
@@ -1659,5 +199,5 @@
   },
   "can_save": false,
   "verdict": "ROLLBACK",
-  "finding": "schematic pins connect to wires by geometric coincidence; moving U2 without its wires detached 75 of 79 wired pins and changed the netlist"
+  "finding": "schematic pins connect to wires by geometric coincidence; moving U2 without its wires detached 8 of 8 wired pins and changed the netlist"
 }

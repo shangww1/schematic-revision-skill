@@ -1,0 +1,56 @@
+{
+  "schema": "eco/1",
+  "case": "eco_swap",
+  "mode": "B",
+  "reason": "C3 由 0.1uF 换成 1uF 同封装 0603 替料，提升去耦余量，料号 C15849，不改网络拓扑",
+  "source_refs": [
+    "C3"
+  ],
+  "identityPreserved": true,
+  "component_changes": [
+    {
+      "action": "replace",
+      "ref": "C3",
+      "part": "CAP_PM",
+      "lcsc": "",
+      "new_part": "CL10A105KB8NNNC",
+      "new_lcsc": "C15849"
+    }
+  ],
+  "pin_map": [
+    {
+      "ref": "C3",
+      "net": "3V3",
+      "from": "1(1)",
+      "to": "1",
+      "electrical_match": true,
+      "basis": "pin-name-semantic"
+    },
+    {
+      "ref": "C3",
+      "net": "GND",
+      "from": "2(2)",
+      "to": "2",
+      "electrical_match": true,
+      "basis": "pin-name-semantic"
+    }
+  ],
+  "net_changes": {
+    "removed": [],
+    "added": [],
+    "member_changed": []
+  },
+  "bom_delta": {
+    "removed": 1,
+    "added": 1,
+    "cost_delta_note": ""
+  },
+  "verification": {
+    "guard_pin": "PASS",
+    "diff_match": true,
+    "sch_drc": "PASS",
+    "netcheck": "SKIP",
+    "format_validate": "SKIP"
+  },
+  "verdict": "COMMIT"
+}

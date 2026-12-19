@@ -729,6 +729,104 @@ function parsePinRef(ref) {
   return m ? { part: m[1], pin: m[2] } : null;
 }
 
+// ------------------------------------------------------------ BGA helpers
+// Parametric Ball-Grid-Array footprint / symbol spec builders (S1-3).
+// A BGA package is just a regular grid of round SMD pads whose numbers are
+// <row letter><column number> (A1..L12, J is skipped like every JEDEC BGA).
+//
+//   bgaFootprint({ name:'UFBGA144', rows:12, cols:12, pitchMil:31.5,
+//                  ballDiaMil:15.7 })  -> inline footprint spec
+//   bgaSymbol({ name:'BGA144_SYM', rows:12, cols:12, pinsPerSide:36,
+//               pinPitch:20, pinLen:20 }) -> raw symbol spec
+//
+// Both are plain design specs — no files are written here.
+
+const BGA_ROW_LABELS = 'ABCDEFGHJKLMNPRTUVWY'; // JEDEC: no I, O, Q, S, X, Z
+
+function bgaPinNames(rows, cols) {
+  const out = [];
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < cols; c += 1) out.push(BGA_ROW_LABELS[r] + (c + 1));
+  }
+  return out;
+}
+
+/**
+ * Footprint spec for a rows×cols BGA: round SMD pads on a uniform grid.
+ * The pad number is <row letter><col number>; y is up (row A on top).
+ */
+function bgaFootprint(opts) {
+  const o = opts || {};
+  const rows = Math.max(1, Math.floor(Number(o.rows) || 12));
+  const cols = Math.max(1, Math.floor(Number(o.cols) || 12));
+  const pitch = Number(o.pitchMil) || 31.5;      // 0.8 mm
+  const dia = Number(o.ballDiaMil) || 15.7;      // 0.4 mm
+  const margin = o.outlineMarginMil === undefined ? dia : Number(o.outlineMarginMil);
+  const names = bgaPinNames(rows, cols);
+  const pads = [];
+  let i = 0;
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < cols; c += 1) {
+      const x = Math.round((-(cols - 1) * pitch / 2 + c * pitch) * 100) / 100;
+      const y = Math.round(((rows - 1) * pitch / 2 - r * pitch) * 100) / 100;
+      pads.push({ num: names[i++], x, y, w: dia, h: dia, padType: 'ELLIPSE' });
+    }
+  }
+  const hw = Math.round((cols - 1) * pitch / 2 + dia / 2 + margin);
+  const hh = Math.round((rows - 1) * pitch / 2 + dia / 2 + margin);
+  return {
+    name: String(o.name || `BGA${rows * cols}`),
+    title: String(o.title || o.name || `BGA${rows * cols}`),
+    designator: String(o.designator || 'U'),
+    pads,
+    outline: [-hw, -hh, hw, hh]
+  };
+}
+
+/**
+ * Raw schematic symbol for the same BGA: the balls are placed on the left and
+ * right edge in pin-number order, `pinsPerSide` per column. `pinNames` may
+ * override the displayed name of a ball (e.g. { A1: 'VDD', B3: 'USB_DM' }).
+ */
+function bgaSymbol(opts) {
+  const o = opts || {};
+  const rows = Math.max(1, Math.floor(Number(o.rows) || 12));
+  const cols = Math.max(1, Math.floor(Number(o.cols) || 12));
+  const names = bgaPinNames(rows, cols);
+  const perSide = Math.max(1, Math.floor(Number(o.pinsPerSide) || Math.ceil(names.length / 2)));
+  const pitch = Number(o.pinPitch) || 20;
+  const len = Number(o.pinLen) || 20;
+  const bodyW = Math.max(Number(o.bodyWidth) || 0, 80);
+  const left = names.slice(0, Math.min(perSide, names.length));
+  const right = names.slice(left.length);
+  const rowCount = Math.max(left.length, right.length);
+  const halfH = Math.max(Math.round(((rowCount - 1) * pitch) / 2 + pitch), 30);
+  const halfW = Math.round(bodyW / 2);
+  const pinNames = o.pinNames || {};
+  const pins = [];
+  const mk = (num, y, side) => ({
+    num,
+    name: pinNames[num] !== undefined ? String(pinNames[num]) : num,
+    x: side === 'L' ? -(halfW + len) : (halfW + len),
+    y,
+    rotation: side === 'L' ? 0 : 180,
+    length: len
+  });
+  left.forEach((n, i) => pins.push(mk(n, Math.round((halfH - i * pitch - pitch) * 100) / 100, 'L')));
+  right.forEach((n, i) => pins.push(mk(n, Math.round((halfH - i * pitch - pitch) * 100) / 100, 'R')));
+  return {
+    name: String(o.name || `BGA${rows * cols}_SYM`),
+    designator: String(o.designator || 'U'),
+    title: String(o.title || o.name || `BGA${rows * cols}_SYM`),
+    raw: true,
+    pins,
+    graphics: [{
+      type: 'RECT',
+      body: { dotX1: -halfW, dotY1: -halfH, dotX2: halfW, dotY2: halfH }
+    }]
+  };
+}
+
 module.exports = {
   PIN_LEN,
   DEFAULT_BODY_HALF_W,
@@ -749,5 +847,8 @@ module.exports = {
   parsePinRef,
   symbolBodyBox,
   autoPinLayout,
-  layoutSymbolPins
+  layoutSymbolPins,
+  bgaPinNames,
+  bgaFootprint,
+  bgaSymbol
 };

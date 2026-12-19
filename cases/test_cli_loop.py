@@ -74,7 +74,7 @@ def test_real_cli_closed_loop(monkeypatch):
         pytest.skip("CLI bridge unavailable: %s" % exc)
 
     report = run_real_revision(
-        bridge, project, "把 I2C 相关器件聚拢，其它别动", require_page_count=5,
+        bridge, project, "把 I2C 相关器件聚拢，其它别动", require_page_count=1,
         pristine_dir=pristine,
     )
     assert report["status"] == "PASS", json.dumps(report, ensure_ascii=False)[:2000]

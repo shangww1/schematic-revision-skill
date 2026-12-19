@@ -36,7 +36,7 @@ def _pristine() -> Path:
 
 @pytest.mark.skipif(not REAL, reason="RUN_REAL_CLI_ECO not set")
 def test_real_cli_eco_swap(tmp_path):
-    """C47 100nF → 1µF 同封装替料：应 COMMIT，且网表零变化、位号保留。
+    """C3 100nF → 1µF 同封装替料（pen_mb）：应 COMMIT，且网表零变化、位号保留。
 
     案例选择依据见 evidence/eco/S0_FINDINGS.md：
     `replace` 的容差是「引脚号集合一致 + 符号体宽/高偏差 ≤5%」，
@@ -77,7 +77,9 @@ def test_real_cli_eco_swap(tmp_path):
         pytest.skip("EDA not connected: %s" % str(exc)[:120])
 
     # 固定意图：型号由人给定（AI 不替人选题），只描述"换什么"
-    intent = ("C47 100nF 换成 CL05A105KA5NQNC（1uF）：同封装 0402 替料，"
+    # pen_mb 案例：C3 为 3V3 去耦电容（0603 100nF，自绘符号 CAP_PM，无立创料号）
+    intent = ("C3（当前器件 part=CAP_PM，0603 封装，100nF，无立创料号）换成 "
+              "CL10A105KB8NNNC（料号 C15849，1uF 0603）：同封装 0603 替料，"
               "提升去耦余量，不改网络拓扑")
 
     result = run_eco(

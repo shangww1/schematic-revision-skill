@@ -7,12 +7,12 @@
 面向已有原理图工程的两种改版场景，全程输出可逐项核验的证据链：
 
 - **Mode A 电气等价改版（安全网）**：用自然语言提出布局改版意图（如"把 I²C 相关器件聚拢，其它别动"），Agent 只改布局/走线/标注，改版前后网表成员级 diff=0——杜绝"改版改坏电气"。
-- **Mode B 受控电气变更（ECO）**：针对降本替料等需求（如"100nF 换 1µF"），LLM 只编译换型契约骨架（**禁止输出引脚编号**），引脚映射由代码按真实库引脚名自动求解并与实测网表核验，经 `sch_SourcePrimitiveComponent.replace` 同站替换（保持位号与 Unique ID），输出完整 **ECO 变更记录**并联动 BOM，逐项可核验。本轮已实现并通过真实闭环（G10–G12），案例为 `C47` 100nF→1µF 同封装替料。
+- **Mode B 受控电气变更（ECO）**：针对降本替料等需求（如"100nF 换 1µF"），LLM 只编译换型契约骨架（**禁止输出引脚编号**），引脚映射由代码按真实库引脚名自动求解并与实测网表核验，经 `sch_SourcePrimitiveComponent.replace` 同站替换（保持位号与 Unique ID），输出完整 **ECO 变更记录**并联动 BOM，逐项可核验。本轮已实现并通过真实闭环（G10–G12），案例为 `pen_mb` 板上的 `C3` 100nF→1µF 同封装 0603 替料（`CL10A105KB8NNNC` / C15849）。
 
 ## 真实工程与真实联调
 
 - 历史基线（脱敏 fixture，仅单元测试）：ESP32-C3FH4 / 双 MPU-6050 / ADS1115 的脱敏样例，**只用于单元测试，不构成真实 EDA 联调证据**；其规模数字不参与对外口径（真实工程数字见下一条）。
-- **本轮真实联调工程**：skill 自带示例 `esp32-s31.eprj3`（5 个原理图页）。母本真实导出 **244 元件 / 176 网络 / 759 绑定端**。每轮运行从只读母本（`EPRJ3_PRISTINE_DIR`）重置到独立工作目录，不入库、不改原件。
+- **本轮真实联调工程**：本仓库原创的「书写诊断笔主控板」`pen_mb.eprj3`（1 个原理图页，`examples/pen_mb/`，由 `scripts/build_pen_mb_demo.js` 生成：ESP32-S3 主控模块插座 + 双 MPU-6050 冗余 + AMS1117-3.3 电源 + 自绘 inline 符号/封装，非第三方示例）。母本真实导出 **24 元件 / 16 网络 / 77 绑定端**。每轮运行从只读母本（`EPRJ3_PRISTINE_DIR`）重置到独立工作目录，不改原件。
 - 数字口径唯一来源：`evidence/real_loop_report.json` 的 `netlistStats`（含 before / afterLayout / readback 三组）。本 README 不手写这些数字以外的新口径。
 
 ## 安装与真实联调前置
@@ -26,7 +26,7 @@ pip install pytest jsonschema httpx
 
 ```bash
 export LCEDA_PRO_EXE="/path/to/lceda-pro.exe"
-export EPRJ3_PRISTINE_DIR="/path/to/examples/esp32-s31"   # 只读母本
+export EPRJ3_PRISTINE_DIR="/path/to/examples/pen_mb"   # 只读母本（本仓库原创 pen_mb 板）
 
 # 模型 provider：任选一家（默认 DeepSeek，向后兼容）
 export DEEPSEEK_API_KEY="..."                              # 只从环境变量读取
@@ -85,7 +85,7 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py::test_real_m5_manufacture
 |---|---|
 | `evidence/netlist_before.json` / `netlist_after_*.json` | 真实 CLI 导出的 before/after/回退/读回网表 |
 | `evidence/negative_control.json` | 真实改位号使 diff≠0、can_save=False，打破循环论证 |
-| `evidence/layout_hazard_probe.json` | 单独移动 U2 使 79→4 个有线引脚，护栏正确 ROLLBACK |
+| `evidence/layout_hazard_probe.json` | 单独移动 U2（MPU-6050 模块）使有线引脚 8→0、77 端→69 端，护栏正确 ROLLBACK |
 | `evidence/guard_real_path.json` | 真实路径端点/读回/意图/落盘汇总门禁 |
 | `evidence/real_loop_report.json` | 真实闭环总报告（含 `netlistStats` 三组数字、DRC/结构相对基线判定、落盘判定） |
 | `evidence/disk_persistence.json` | 落盘证据：母本 / preRun / preSave / postSave 四重 sha256 指纹 |
@@ -98,12 +98,12 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py::test_real_m5_manufacture
 
 原理图引脚与导线按**坐标重合**连接。单独移动有引脚的元件会让引脚脱离导线：
 
-- U2（ESP32-S3）移动 200 单位：79 个有线引脚只剩 4 个，176 网络掉到 173，护栏正确 ROLLBACK。
-- 即使 R1 只移动 1 单位，netlist 仍不等价。
+- U2（MPU-6050 模块，8 个有线引脚）移动 200 单位：8 个有线引脚全部脱线（8→0），端点 77→69（网络数仍 16、其中 4 个网络成员缺失），护栏正确 ROLLBACK。
+- 同类现象在历史样例上也实测过：即使 R1 只移动 1 单位，netlist 也不等价。
 
-因此 Mode A 的安全布局改版必须**连同导线一起搬移**，或改用网络标签连接；绝不能用"只改元件坐标、网表必然不变"的离线模拟来证明电气等价。本轮 COMMIT 路径使用 `LCD1`（真实图元、0 电气引脚）作为布局载波，diff=0 且落盘可核验；危险路径单独作为安全探针留证。
+因此 Mode A 的安全布局改版必须**连同导线一起搬移**，或改用网络标签连接；绝不能用"只改元件坐标、网表必然不变"的离线模拟来证明电气等价。本轮 COMMIT 路径使用 `MH1`（安装孔，自绘 raw 符号矩形 + 空焊盘、0 电气引脚）作为布局载波，diff=0 且落盘可核验；危险路径单独作为安全探针留证。
 
-DRC/结构门禁采用**相对基线**口径：示例工程自带 `DIFFERENCEPAIRINPAIR` 等 DRC 错误和 1106 条结构告警，门禁拦的是"新增错误"，不谎称"绝对 0 错误"。
+DRC/结构门禁采用**相对基线**口径：pen_mb 母本基线为 DRC 0 / 结构 0，门禁仍只判"新增错误"；历史样例 `esp32-s31` 自带 `DIFFERENCEPAIRINPAIR` 等 DRC 错误与 1106 条结构告警，同样按相对基线口径处理，不谎称"绝对 0 错误"。
 
 ## 目录结构
 
@@ -123,10 +123,10 @@ PUSH_CHECKLIST.md        推送前检查清单与失败处理
 ## 已知限制
 
 - **决策边界与搜库字段边界**：本项目不做拓扑/芯片选型决策；器件必须来自用户给定型号并由真实商城搜库核验，搜不到即 REJECT。搜库结构化字段只有 `uuid / title / displayTitle / description / attributes / symbol / footprint`，`attributes` 含 `Supplier Part`（料号）、`Value`、`Package`，但**不含电压/容值/精度/库存/价格**，因此选型权衡无法从结构化字段自证。
-- **Mode B（ECO）的真实边界是「同封装替料」，不是「跨封装换型」**：`replace` 的容差为「引脚号集合完全一致 + 符号体宽/高偏差各 ≤5%」。实测 7 个 14 脚 IMU 无一同时满足（如 QMI8658C 高偏差 25%），跨封装（14 脚→25 脚）一律 `REPLACE_REJECTED`。本轮案例因此落在同封装无源件（C47 100nF→1µF，0402/2 脚）。另：所有器件 `pins[].direction` 实测均为 `Undefined`，故 G10 按引脚名语义 + 别名表判定，**未声称电气类型匹配**。证据见 `evidence/eco/`（`S0_FINDINGS.md` 记录容差实测过程）。
+- **Mode B（ECO）的真实边界是「同封装替料」，不是「跨封装换型」**：`replace` 的容差为「引脚号集合完全一致 + 符号体宽/高偏差各 ≤5%」。实测 7 个 14 脚 IMU 无一同时满足（如 QMI8658C 高偏差 25%），跨封装（14 脚→25 脚）一律 `REPLACE_REJECTED`。本轮案例因此落在同封装无源件（pen_mb 的 C3 100nF→1µF，0603/2 脚；自绘电容符号与官方 0603 电容符号同外框 21×17，满足 ≤5% 容差）。另：所有器件 `pins[].direction` 实测均为 `Undefined`，故 G10 按引脚名语义 + 别名表判定，**未声称电气类型匹配**。证据见 `evidence/eco/`（`S0_FINDINGS.md` 记录容差实测过程）。
 - 离线测试基于历史快照验证逻辑，不能替代真实 EDA 联调。
-- 多模型：本轮已实测 **8 个 model id** 的完整真实闭环 —— **4 家厂商官方网关直连**（DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`）+ **火山方舟聚合网关** 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）。逐条记录见 `evidence/cross_model.md`。
-  **口径**：按独立厂商官方网关计 **4**，按 model id 计 **8**；聚合网关的 model id 单独列示，不与厂商网关混算。
+- 多模型：在 pen_mb 上已实测 **4 家厂商官方网关直连**的完整真实闭环（DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`，4 个 model id）；**火山方舟聚合网关** 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）为历史样例 `esp32-s31` 上的证据，尚未在 pen_mb 复测。逐条记录见 `evidence/cross_model.md`。
+  **口径**：按独立厂商官方网关计 **4**（pen_mb 复测）/ model id 计 **4**；聚合网关 4 条单独列示为历史样例证据，不与厂商网关混算。
 - **刻意选用非最先进型号**：本项目看重普及性与兼容性，因此验证目标是"通用模型能否被护栏接住"，而非"最强模型能做什么"。设计上因此不强制结构化输出、不猜 `reasoning_effort`、不依赖 tool calling。
 - 各厂商参数差异是真实存在的，`chat()` 会**自动降级**（识别 400 后按阶梯退让，上限 4 步，全部记入证据 `adaptations`）：`kimi-k3.1-pro` 只接受 `temperature=1`；`MiniMax` 系不支持 `response_format=json_object`；智谱只给 base URL（需补 `/chat/completions`）。手动开关 `LLM_TEMPERATURE` / `LLM_NO_RESPONSE_FORMAT` 仍可强制覆盖，`LLM_ADAPTATIONS=0` 可关闭自动降级。
 - `onlyReasoning` 模型（思考不可关闭）存在截断风险：`chat()` 会读 `finish_reason`，`length` 时抛明确的 `truncated` 错误（区别于"返回的不是 JSON"），并可用 `LLM_MAX_TOKENS` / `LLM_TRUNCATION_RETRY=1` 兜底。

@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-19T14:55:35",
+  "summary": {
+    "total": 25,
+    "success": 25,
+    "warning": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "bga_items": [
+    {
+      "number": 17,
+      "group": "pcb",
+      "item": "BGA焊盘",
+      "actualValue": "最小直径0.399mm / 最小到线∞",
+      "standardValue": "直径≥0.2 / 到线≥0.1mm(双面板,仅限沉金工艺)",
+      "result": "success",
+      "violations_count": 0
+    },
+    {
+      "number": 7,
+      "group": "smt",
+      "item": "BGA球径间距",
+      "actualValue": "最小0.800mm",
+      "standardValue": "最小0.5mm",
+      "result": "success",
+      "violations_count": 0
+    }
+  ]
+}

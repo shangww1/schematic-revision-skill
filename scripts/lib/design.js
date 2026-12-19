@@ -26,6 +26,23 @@
  * `symbol`/`footprint` accept a library entry name, an inline symbol spec
  * (`{ "pins": ["1:A", "2:B"], "designator": "U" }`), or an inline footprint
  * spec (`{ "pads": [[1,-16,0,31,35], ...] }`).
+ *
+ * Multilayer + high-speed additions (all OPTIONAL; a design that omits them
+ * normalizes exactly as before):
+ *   "pcb": { "layers": 6,                       // 2..32 even; 2 = default
+ *            "stackup": [ { "layerId": 15, "kind": "copper", "thickness": 0.7 },
+ *                         { "layerId": 361, "kind": "dielectric",
+ *                           "material": "FR4", "thickness": 7.87,
+ *                           "permittivity": 4.5, "lossTangent": 0.02 } ],
+ *            "respectBoardSize": true },         // use the declared board box
+ *   "nets": { "USB_DP": { "diffPair": "USB", "diffPositive": true,
+ *                         "impedance": 90, "lengthGroup": "USB_HS" } },
+ *   "expect": { "highspeed": { "diffPairs": [ { "name": "USB",
+ *                         "positive": "USB_DP", "negative": "USB_DN",
+ *                         "targetImpedance": 90, "gapMil": 6 } ],
+ *                         "lengthGroups": [ { "name": "USB_HS",
+ *                         "nets": ["USB_DP", "USB_DN"], "toleranceMil": 5 } ],
+ *                         "referencePlanes": [ { "net": "GND", "layer": 15 } ] } }
  */
 
 const fs = require('fs');
@@ -179,6 +196,129 @@ function multiUnitBaseOf(multiUnits) {
   return m;
 }
 
+/**
+ * Multilayer + high-speed declaration, normalized to one shape:
+ *   { layers: 2, stackup: [], respectBoardSize: false,
+ *     diffPairs: [{name, positive, negative, gapMil, lengthToleranceMil,
+ *                  targetImpedance}],
+ *     lengthGroups: [{name, nets:[...], toleranceMil}],
+ *     impedance: [{net, targetOhm}],
+ *     referencePlanes: [{net, layer}] }
+ * Every field is optional — an old design.json yields an empty model and the
+ * rest of the pipeline behaves exactly as before.
+ */
+function normalizeHighspeed(d, raw) {
+  const pcb = (raw.pcb && typeof raw.pcb === 'object') ? raw.pcb : {};
+  const hs = {
+    layers: 2,
+    stackup: [],
+    respectBoardSize: pcb.respectBoardSize === true,
+    diffPairs: [],
+    lengthGroups: [],
+    impedance: [],
+    referencePlanes: []
+  };
+  // --- layer count (pcb.layers may be a number or {count})
+  const lc = typeof pcb.layers === 'object' && pcb.layers ? pcb.layers.count : pcb.layers;
+  if (lc !== undefined && lc !== null) {
+    const n = Number(lc);
+    if (!Number.isFinite(n)) fail(`pcb.layers must be a number (got ${JSON.stringify(lc)})`);
+    hs.layers = n;
+  }
+  // --- stackup rows (kept verbatim; validated below)
+  if (Array.isArray(pcb.stackup)) {
+    hs.stackup = pcb.stackup.map((row, i) => {
+      if (!row || typeof row !== 'object') fail(`pcb.stackup[${i}] must be an object`);
+      return Object.assign({}, row);
+    });
+  }
+  // --- per-net declarations: diffPair / diffPositive / impedance / lengthGroup
+  const pairByName = new Map();
+  const groupByName = new Map();
+  for (const [net, spec] of Object.entries(d.nets || {})) {
+    if (!spec || typeof spec !== 'object') continue;
+    if (spec.impedance !== undefined && spec.impedance !== null) {
+      const z = Number(spec.impedance);
+      if (!Number.isFinite(z)) fail(`net "${net}": impedance must be a number`);
+      hs.impedance.push({ net, targetOhm: z });
+    }
+    if (spec.diffPair !== undefined && spec.diffPair !== null) {
+      const name = String(spec.diffPair);
+      if (!pairByName.has(name)) {
+        pairByName.set(name, { name, positive: null, negative: null, gapMil: null, lengthToleranceMil: null, targetImpedance: null });
+        hs.diffPairs.push(pairByName.get(name));
+      }
+      const pair = pairByName.get(name);
+      const isPos = spec.diffPositive === true;
+      if (isPos) pair.positive = net; else pair.negative = net;
+      if (spec.gapMil !== undefined && spec.gapMil !== null) pair.gapMil = Number(spec.gapMil);
+      if (spec.lengthToleranceMil !== undefined && spec.lengthToleranceMil !== null) pair.lengthToleranceMil = Number(spec.lengthToleranceMil);
+    }
+    if (spec.lengthGroup !== undefined && spec.lengthGroup !== null) {
+      const name = String(spec.lengthGroup);
+      if (!groupByName.has(name)) {
+        groupByName.set(name, { name, nets: [], toleranceMil: null });
+        hs.lengthGroups.push(groupByName.get(name));
+      }
+      const g = groupByName.get(name);
+      if (!g.nets.includes(net)) g.nets.push(net);
+      if (spec.lengthToleranceMil !== undefined && spec.lengthToleranceMil !== null) g.toleranceMil = Number(spec.lengthToleranceMil);
+    }
+  }
+  // --- expect.highspeed (explicit declarations win over per-net shorthand)
+  const eh = (raw.expect && raw.expect.highspeed) || null;
+  if (eh && typeof eh === 'object') {
+    if (Array.isArray(eh.diffPairs)) {
+      for (const rawPair of eh.diffPairs) {
+        if (!rawPair || typeof rawPair !== 'object') fail('expect.highspeed.diffPairs[] must be objects');
+        const name = String(rawPair.name || '');
+        if (!name) fail('expect.highspeed.diffPairs[] needs a "name"');
+        let pair = pairByName.get(name);
+        if (!pair) {
+          pair = { name, positive: null, negative: null, gapMil: null, lengthToleranceMil: null, targetImpedance: null };
+          pairByName.set(name, pair);
+          hs.diffPairs.push(pair);
+        }
+        if (rawPair.positive) pair.positive = String(rawPair.positive);
+        if (rawPair.negative) pair.negative = String(rawPair.negative);
+        if (rawPair.gapMil !== undefined) pair.gapMil = Number(rawPair.gapMil);
+        if (rawPair.lengthToleranceMil !== undefined) pair.lengthToleranceMil = Number(rawPair.lengthToleranceMil);
+        if (rawPair.targetImpedance !== undefined) pair.targetImpedance = Number(rawPair.targetImpedance);
+      }
+    }
+    if (Array.isArray(eh.lengthGroups)) {
+      for (const rawGroup of eh.lengthGroups) {
+        if (!rawGroup || typeof rawGroup !== 'object') fail('expect.highspeed.lengthGroups[] must be objects');
+        const name = String(rawGroup.name || '');
+        if (!name) fail('expect.highspeed.lengthGroups[] needs a "name"');
+        let g = groupByName.get(name);
+        if (!g) { g = { name, nets: [], toleranceMil: null }; groupByName.set(name, g); hs.lengthGroups.push(g); }
+        for (const n of (rawGroup.nets || [])) {
+          const net = String(n);
+          if (!g.nets.includes(net)) g.nets.push(net);
+        }
+        if (rawGroup.toleranceMil !== undefined) g.toleranceMil = Number(rawGroup.toleranceMil);
+      }
+    }
+    if (Array.isArray(eh.referencePlanes)) {
+      for (const rp of eh.referencePlanes) {
+        if (!rp || typeof rp !== 'object' || !rp.net) fail('expect.highspeed.referencePlanes[] needs a "net"');
+        hs.referencePlanes.push({ net: String(rp.net), layer: rp.layer === undefined ? null : Number(rp.layer) });
+      }
+    }
+  }
+  // mirror per-net impedance targets into the diff pairs when omitted
+  for (const pair of hs.diffPairs) {
+    if (pair.targetImpedance === null) {
+      for (const net of [pair.positive, pair.negative]) {
+        const hit = hs.impedance.find((x) => x.net === net);
+        if (hit) { pair.targetImpedance = hit.targetOhm; break; }
+      }
+    }
+  }
+  return hs;
+}
+
 /** Apply defaults and resolve the shorthand forms into one canonical shape. */
 function normalize(raw, file) {
   if (!raw || typeof raw !== 'object') fail('design must be a JSON object');
@@ -236,6 +376,7 @@ function normalize(raw, file) {
     else if (spec.class && netClasses[spec.class]) netWidths[name] = netClasses[spec.class].width;
   }
   d.netWidths = netWidths;
+  d.highspeed = normalizeHighspeed(d, raw);
 
   const partsIn = rawParts;
   if (!partsIn.length) fail('design has no "parts" — nothing to build');
@@ -452,6 +593,37 @@ function validateDesign(d, lib) {
       errors.push(`net "${net}": track width ${width} mil is out of range (4–100)`);
     } else if (width > 40) {
       warnings.push(`net "${net}": track width ${width} mil is very wide — it is an annotation for the client; a plane (poured in the client) usually beats one fat trace`);
+    }
+  }
+  // ---- multilayer + high-speed declaration checks (S1-1)
+  const hs = d.highspeed || { layers: 2, stackup: [], diffPairs: [], lengthGroups: [], impedance: [], referencePlanes: [] };
+  if (!Number.isInteger(hs.layers) || hs.layers < 2 || hs.layers > 32 || hs.layers % 2 !== 0) {
+    errors.push(`pcb.layers must be an even integer in 2..32 (got ${hs.layers})`);
+  }
+  for (const z of hs.impedance) {
+    if (!(z.targetOhm >= 20 && z.targetOhm <= 150)) {
+      errors.push(`net "${z.net}": impedance ${z.targetOhm} Ω is out of range (20–150)`);
+    }
+  }
+  for (const pair of hs.diffPairs) {
+    if (!pair.positive || !pair.negative) {
+      errors.push(`diffPair "${pair.name}": needs both "positive" and "negative" nets`);
+    } else if (pair.positive === pair.negative) {
+      errors.push(`diffPair "${pair.name}": positive and negative must be different nets`);
+    }
+    if (pair.targetImpedance !== null && pair.targetImpedance !== undefined
+        && !(pair.targetImpedance >= 20 && pair.targetImpedance <= 150)) {
+      errors.push(`diffPair "${pair.name}": targetImpedance ${pair.targetImpedance} Ω is out of range (20–150)`);
+    }
+  }
+  for (const g of hs.lengthGroups) {
+    if (!Array.isArray(g.nets) || g.nets.length < 2) {
+      errors.push(`lengthGroup "${g.name}": needs at least 2 nets`);
+    }
+  }
+  for (const row of hs.stackup) {
+    if (row.kind !== undefined && !['copper', 'dielectric', 'other'].includes(String(row.kind))) {
+      errors.push(`stackup row: unknown kind "${row.kind}" (copper | dielectric | other)`);
     }
   }
   return { errors, warnings, netUsers };

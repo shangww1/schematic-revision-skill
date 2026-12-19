@@ -727,18 +727,25 @@ function buildFootprintDoc(spec) {
     const width = p.width === undefined ? p.w : p.width;
     const height = p.height === undefined ? p.h : p.height;
     const hole = p.hole ? { holeType: 'ROUND', width: p.hole, height: p.hole } : null;
+    // hs_bga: SMD pads may request a round (BGA ball) shape via padType:'ELLIPSE';
+    // default stays RECT so every existing board is byte-identical.
+    const wantEllipse = !hole && String(p.padType || '').toUpperCase() === 'ELLIPSE';
     const elemId = b.addElem('PAD', {
       groupId: 0, netName: '', layerId: hole ? 12 : 1,
       num: p.num, centerX: p.x, centerY: p.y, padAngle: 0,
       hole,
       defaultPad: hole
         ? { padType: 'ELLIPSE', width, height }
-        : { padType: 'RECT', width, height, radius: 0 },
+        : (wantEllipse
+          ? { padType: 'ELLIPSE', width, height }
+          : { padType: 'RECT', width, height, radius: 0 }),
       specialPad: [],
       padOffsetX: p.offsetX || 0, padOffsetY: p.offsetY || 0,
       relativeAngle: 90, plated: true, padType: 'NORMAL',
-      topSolderExpansion: null, bottomSolderExpansion: null,
-      topPasteExpansion: null, bottomPasteExpansion: null,
+      topSolderExpansion: p.topSolderExpansion === undefined ? null : p.topSolderExpansion,
+      bottomSolderExpansion: p.bottomSolderExpansion === undefined ? null : p.bottomSolderExpansion,
+      topPasteExpansion: p.topPasteExpansion === undefined ? null : p.topPasteExpansion,
+      bottomPasteExpansion: p.bottomPasteExpansion === undefined ? null : p.bottomPasteExpansion,
       locked: false, zIndex: zIndex(),
       connectMode: null, spokeSpace: null, spokeWidth: null, spokeAngle: null,
       padLen: 0
@@ -1434,10 +1441,15 @@ function pcbTrackLine(v) {
   });
 }
 
-function pcbNetLine(netName, ticket) {
+function pcbNetLine(netName, ticket, meta) {
+  // meta (optional): { differentialName, isPositiveNet, equalLengthGroupName }
+  // — the EDA client's own NET fields; declared by design.highspeed (S1-1).
+  const m = meta || {};
   return formatRecord({ type: 'NET', ticket, id: `["NET","${netName}"]` }, {
     netType: null, specialColor: null, retLine: true,
-    differentialName: null, isPositiveNet: false, equalLengthGroupName: null
+    differentialName: m.differentialName === undefined ? null : m.differentialName,
+    isPositiveNet: m.isPositiveNet === true,
+    equalLengthGroupName: m.equalLengthGroupName === undefined ? null : m.equalLengthGroupName
   });
 }
 
@@ -1632,7 +1644,7 @@ function nextUniqueId(lines) {
 
 // The example places named NET records right after the empty NET and before
 // the first component. Nets already present are skipped; returns inserted names.
-function ensurePcbNets(filePath, nets) {
+function ensurePcbNets(filePath, nets, netMeta) {
   const lines = readLines(filePath);
   let lastHead = -1;
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -1654,7 +1666,8 @@ function ensurePcbNets(filePath, nets) {
   }
   const add = (nets || []).filter((n) => n && !present.has(n));
   if (add.length) {
-    lines.splice(lastNet + 1, 0, ...add.map((n) => pcbNetLine(n, 0)));
+    const metaOf = (name) => (netMeta && netMeta[name]) || null;
+    lines.splice(lastNet + 1, 0, ...add.map((n) => pcbNetLine(n, 0, metaOf(n))));
     renumberMainDoc(lines, lastHead);
     writeLines(filePath, lines);
   }
@@ -1948,7 +1961,10 @@ class Project {
         board: pcb.board,
         client: this.client,
         ms: this.ms(),
-        outline: (opts && opts.outline) || rectPath(0, 0, 4000, 3000)
+        outline: (opts && opts.outline) || rectPath(0, 0, 4000, 3000),
+        // multilayer: copper layer count + optional LAYER_PHYS overrides
+        layers: opts && opts.layers !== undefined ? opts.layers : 2,
+        layerPhys: opts && Array.isArray(opts.layerPhys) ? opts.layerPhys : undefined
       });
       writeLines(file, lines);
     }

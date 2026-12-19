@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-12-19T15:28:22",
+  "source": "real lceda-pro client probe_stackup_full.js",
+  "copper": 6,
+  "total": 62.990799999999986,
+  "unit": "mil",
+  "rows": [
+    {
+      "id": 3,
+      "name": "Top Silkscreen Layer",
+      "type": "TOP_SILK",
+      "kind": "other",
+      "material": null,
+      "thickness": 0,
+      "er": 0,
+      "z": 1
+    },
+    {
+      "id": 7,
+      "name": "Top Paste Mask Layer",
+      "type": "TOP_PASTE_MASK",
+      "kind": "other",
+      "material": null,
+      "thickness": 0,
+      "er": 0,
+      "z": 2
+    },
+    {
+      "id": 5,
+      "name": "Top Solder Mask Layer",
+      "type": "TOP_SOLDER_MASK",
+      "kind": "other",
+      "material": "",
+      "thickness": 0.394,
+      "er": 3.3,
+      "z": 3
+    },
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "TOP",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.379,
+      "er": 0,
+      "z": 1000
+    },
+    {
+      "id": 361,
+      "name": "Dielectric1",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 13.5,
+      "er": 4.3,
+      "z": 1001
+    },
+    {
+      "id": 15,
+      "name": "Inner1",
+      "type": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "er": 0,
+      "z": 1001
+    },
+    {
+      "id": 362,
+      "name": "Dielectric2",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 8,
+      "er": 4.3,
+      "z": 1002
+    },
+    {
+      "id": 16,
+      "name": "Inner2",
+      "type": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "er": 0,
+      "z": 1003
+    },
+    {
+      "id": 363,
+      "name": "Dielectric3",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 8,
+      "er": 4.3,
+      "z": 1004
+    },
+    {
+      "id": 17,
+      "name": "Inner3",
+      "type": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "er": 0,
+      "z": 1005
+    },
+    {
+      "id": 364,
+      "name": "Dielectric4",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 8,
+      "er": 4.3,
+      "z": 1006
+    },
+    {
+      "id": 18,
+      "name": "Inner4",
+      "type": "SIGNAL",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.37795,
+      "er": 0,
+      "z": 1007
+    },
+    {
+      "id": 365,
+      "name": "Dielectric5",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "material": "FR4",
+      "thickness": 16.434,
+      "er": 4.5,
+      "z": 1008
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "BOTTOM",
+      "kind": "copper",
+      "material": null,
+      "thickness": 1.3779999999999997,
+      "er": 0,
+      "z": 9000
+    },
+    {
+      "id": 6,
+      "name": "Bottom Solder Mask Layer",
+      "type": "BOT_SOLDER_MASK",
+      "kind": "other",
+      "material": "",
+      "thickness": 0.394,
+      "er": 3.3,
+      "z": 10000
+    },
+    {
+      "id": 8,
+      "name": "Bottom Paste Mask Layer",
+      "type": "BOT_PASTE_MASK",
+      "kind": "other",
+      "material": null,
+      "thickness": 0,
+      "er": 0,
+      "z": 10001
+    },
+    {
+      "id": 4,
+      "name": "Bottom Silkscreen Layer",
+      "type": "BOT_SILK",
+      "kind": "other",
+      "material": null,
+      "thickness": 0,
+      "er": 0,
+      "z": 10002
+    }
+  ]
+}

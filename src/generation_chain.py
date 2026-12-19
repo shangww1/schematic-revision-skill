@@ -35,7 +35,7 @@ def _write_json(path: Path, obj: Any) -> None:
                                sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _export(bridge, session, out: Path, tag: str, *, timeout_ms: int = 420000) -> Path:
+def _export(bridge, session, out: Path, tag: str, *, timeout_ms: int = 420000, require_page_count: int = 1) -> Path:
     """导出实测网表。
 
     超时给到 420s 并重试一次：EDA 冷启动（刚打开工程、页还没渲染完）时
@@ -46,7 +46,7 @@ def _export(bridge, session, out: Path, tag: str, *, timeout_ms: int = 420000) -
     for attempt in (1, 2):
         try:
             bridge.invoke(session, "export_netlist.js",
-                          args={"requirePageCount": 5},
+                          args={"requirePageCount": require_page_count},
                           timeout_ms=timeout_ms,
                           log_name="cli_export_%s.json" % tag, out=out)
             return out
@@ -283,7 +283,7 @@ def run_generation(
     pool: dict,
     evidence_dir: Path,
     plan_builder: PlanBuilder | None = None,
-    require_page_count: int = 5,
+    require_page_count: int = 1,
     pristine: Path | None = None,
     require_llm: bool = True,
 ) -> dict:

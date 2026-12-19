@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/official-kimi-k3.1-pro-4731362/pen_mb/pen_mb.eprj3 --headless true
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"sessionId":"1506decb-69f8-4b3c-9668-2a61109472fb","renderId":72,"path":"<REPO>/.work/runs/official-kimi-k3.1-pro-4731362/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":495}
+
+---STDERR---
+[1219/123214.372:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

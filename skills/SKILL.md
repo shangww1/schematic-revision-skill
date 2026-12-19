@@ -7,7 +7,7 @@
 ## 输入
 
 - 自然语言改版意图（如"聚拢 I²C 模块，其它别动"）。
-- 真实工程：skill 自带示例 `esp32-s31.eprj3` 或用户提供的 `.eprj3`（复制到 `.work/` 操作，不改原件）。
+- 真实工程：本仓库原创的 `pen_mb.eprj3`（`examples/pen_mb/`，书写诊断笔主控板，24 元件 / 16 网 / 77 端）或用户提供的 `.eprj3`（复制到 `.work/` 操作，不改原件）。
 - 基线网表与图元快照（`fixtures/baseline/` 下，仅用于单元测试）。
 
 ## 铁律（不可违反）
@@ -18,7 +18,7 @@
 2. **先快照，后改动**：任何改动前由真实 CLI 导出基线网表。
 3. **电气等价**：真实 before/after 成员级 diff≠0 即回滚，不落盘。**离线模拟的 diff=0 不构成证据。**
 4. **写后必读回**：保存后重新由 CLI 导出网表比对，不能只看 `save()` 的布尔返回。
-5. **原理图连通性是几何的**：引脚靠坐标与导线重合连接。单独移动有引脚元件会脱线；安全布局改动必须连同导线一起搬移，或使用网络标签。无引脚图元（如 LCD1）可作为 netlist-equivalent 布局载波。
+5. **原理图连通性是几何的**：引脚靠坐标与导线重合连接。单独移动有引脚元件会脱线；安全布局改动必须连同导线一起搬移，或使用网络标签。无电气引脚的图元（pen_mb 的 `MH1` 安装孔）可作为 netlist-equivalent 布局载波。
 6. **负对照是硬门**：必须做一次真实可逆改动并证明 diff≠0，否则说明 diff 是循环论证。
 7. **落盘以磁盘指纹为准**：headless `save()` 可能假成功，目录式 `.eprj3` 的双向同步还会在
    mutate 阶段提前写盘，导致 `preSave→postSave` 窗口为空。权威判据是 **postSave 工作副本与只读母本的
@@ -37,7 +37,7 @@
 3. `EXPORT_BEFORE` → `invoke --code-file scripts/export_netlist.js`（逐页打开并等待就绪，`getNetlistFile('eco_probe','JLCEDA')`）。
 4. `COMPILE_INTENT` → `compile_intent()` LLM-first（OpenAI 兼容，provider 可切换：DeepSeek / 火山方舟 / 通义 / Kimi / 智谱，或任意兼容端点）+ 契约校验 + 确定性兜底；运行时断言 locked_nets/scope_refs 均来自真实网表。
 5. `NEGATIVE_CONTROL` → `scripts/mutate_designator.js` 真实改位号 → 导出 → 必须 diff≠0 且 can_save=False → 回退 → diff=0。
-6. `APPLY` → `scripts/mutate_layout.js` 做安全布局改动（默认 LCD1；有引脚元件仅作危险探针）→ 导出 → diff=0 + stub 通过。
+6. `APPLY` → `scripts/mutate_layout.js` 做安全布局改动（默认 MH1；有引脚元件仅作危险探针）→ 导出 → diff=0 + stub 通过。
 7. `SAVE_AND_VERIFY` → `scripts/save_and_probe.js` + 磁盘指纹比对（`evidence/disk_persistence.json`）→ 再导出读回 → readback 哈希一致。
 8. `DRC_AND_STRUCTURE` → `scripts/drc_probe.js` + `scripts/validate.js --dir <工程> --json`（已随仓库分发）；按"不得新增错误"判定。
 9. `CLOSE` → `session close --session <id> --destroy true`，并确认无 alive 会话泄漏。
@@ -55,8 +55,8 @@ pytest cases/ -q
 
 # 全部真实门（路径全部走环境变量，无个人绝对路径；<EDA_EXE>/<PRISTINE>/<WORKSPACE> 为占位符，按需替换为实际路径）
 export LCEDA_PRO_EXE="<EDA_EXE>"
-export EPRJ3_PRISTINE_DIR="/path/to/examples/esp32-s31"
-export EPRJ3_WORKSPACE="$PWD/.work/eprj3/esp32-s31"
+export EPRJ3_PRISTINE_DIR="/path/to/examples/pen_mb"
+export EPRJ3_WORKSPACE="$PWD/.work/eprj3/pen_mb"
 export DEEPSEEK_API_KEY="..."          # 只从环境变量读取
 # 或切换 provider：LLM_PROVIDER=kimi|zhipu|minimax|ark + 对应 *_API_KEY/*_MODEL
 # 或从 models.json 注入：python scripts/load_models_env.py --provider glm-5.3 -- pytest cases/ -q
@@ -75,7 +75,7 @@ pytest cases/test_no_secrets.py -q
 
 - 边界：不做拓扑与芯片选型决策；器件必须由真实商城搜库（`batchSearchDevices` / `getByLcscIds`）核验，搜不到即 REJECT。搜库结构化字段不含电压/容值/精度/库存/价格。
 - Mode B（ECO）已实现并通过真实闭环：`replace` 同站替换保持位号与 Unique ID，引脚映射由代码按真实引脚名求解。**边界是同封装替料**——容差为「引脚号集合一致 + 符号体宽/高偏差各 ≤5%」，跨封装换型会被 `REPLACE_REJECTED`；引脚方向实测全为 `Undefined`，故按引脚名语义判定，不声称电气类型匹配。用例：`eco_cases/test_eco_guards.py`（离线 21 例）+ `eco_cases/test_real_cli_eco.py`（真实门，`RUN_REAL_CLI_ECO=1`）。
-- 多模型：8 个 model id 已完成真实闭环 —— 4 家厂商官方网关直连（DeepSeek / Kimi / 智谱 / MiniMax）+ 方舟聚合网关 4 个 model id。口径：按独立厂商官方网关计 4、按 model id 计 8，聚合网关 model id 不与厂商网关混算。逐条记录见 `evidence/cross_model.md`。
+- 多模型：pen_mb 上已完成 4 家厂商官方网关直连真实闭环（DeepSeek / Kimi / 智谱 / MiniMax，4 个 model id）；方舟聚合网关 4 个 model id 为历史样例 esp32-s31 证据，未复测。逐条记录见 `evidence/cross_model.md`。
 - 刻意选用非最先进型号：验证目标是"通用模型能否被护栏接住"，不依赖先进能力。
 - 示例工程自带 DRC/结构基线问题，门禁口径为"不得新增错误"。
 - 需嘉立创 EDA 专业版 v4.1.70+ 做真实联调；本机实测 4.1.128.eafc08c8。

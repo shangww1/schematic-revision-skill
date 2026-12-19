@@ -10,36 +10,29 @@
         "type": "member_change",
         "details": [
           {
-            "net": "$4N231",
+            "net": "3V3",
             "lost": [
               [
                 "U7",
-                "4",
-                "4"
+                "1",
+                "VCC"
+              ],
+              [
+                "U7",
+                "7",
+                "AD0"
               ]
             ],
             "gained": [
               [
                 "U7_PROBE",
-                "4",
-                "4"
-              ]
-            ]
-          },
-          {
-            "net": "$4N232",
-            "lost": [
-              [
-                "U7",
-                "5",
-                "5"
-              ]
-            ],
-            "gained": [
+                "1",
+                "VCC"
+              ],
               [
                 "U7_PROBE",
-                "5",
-                "5"
+                "7",
+                "AD0"
               ]
             ]
           },
@@ -48,79 +41,103 @@
             "lost": [
               [
                 "U7",
-                "3",
-                "3"
-              ],
-              [
-                "U7",
-                "6",
-                "6"
-              ],
-              [
-                "U7",
-                "7",
-                "7"
-              ]
-            ],
-            "gained": [
-              [
-                "U7_PROBE",
-                "3",
-                "3"
-              ],
-              [
-                "U7_PROBE",
-                "6",
-                "6"
-              ],
-              [
-                "U7_PROBE",
-                "7",
-                "7"
-              ]
-            ]
-          },
-          {
-            "net": "GPIO42",
-            "lost": [
-              [
-                "U7",
-                "1",
-                "1"
-              ]
-            ],
-            "gained": [
-              [
-                "U7_PROBE",
-                "1",
-                "1"
-              ]
-            ]
-          },
-          {
-            "net": "GPIO43",
-            "lost": [
-              [
-                "U7",
                 "2",
-                "2"
+                "GND"
               ]
             ],
             "gained": [
               [
                 "U7_PROBE",
                 "2",
-                "2"
+                "GND"
+              ]
+            ]
+          },
+          {
+            "net": "I2C_SCL",
+            "lost": [
+              [
+                "U7",
+                "3",
+                "SCL"
+              ]
+            ],
+            "gained": [
+              [
+                "U7_PROBE",
+                "3",
+                "SCL"
+              ]
+            ]
+          },
+          {
+            "net": "I2C_SDA",
+            "lost": [
+              [
+                "U7",
+                "4",
+                "SDA"
+              ]
+            ],
+            "gained": [
+              [
+                "U7_PROBE",
+                "4",
+                "SDA"
+              ]
+            ]
+          },
+          {
+            "net": "IMU2_INT",
+            "lost": [
+              [
+                "U7",
+                "8",
+                "INT"
+              ]
+            ],
+            "gained": [
+              [
+                "U7_PROBE",
+                "8",
+                "INT"
+              ]
+            ]
+          },
+          {
+            "net": "NC",
+            "lost": [
+              [
+                "U7",
+                "5",
+                "XDA"
+              ],
+              [
+                "U7",
+                "6",
+                "XCL"
+              ]
+            ],
+            "gained": [
+              [
+                "U7_PROBE",
+                "5",
+                "XDA"
+              ],
+              [
+                "U7_PROBE",
+                "6",
+                "XCL"
               ]
             ]
           }
         ]
       }
     ],
-    "net_count_before": 176,
-    "net_count_after": 176,
-    "endpoint_count_before": 759,
-    "endpoint_count_after": 759
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
   },
   "can_save": false,
   "stub": {
@@ -129,66 +146,77 @@
         "lost": [
           [
             "U7",
-            "3",
-            "3"
-          ],
-          [
-            "U7",
-            "6",
-            "6"
-          ],
-          [
-            "U7",
-            "7",
-            "7"
+            "2",
+            "GND"
           ]
         ],
-        "before_count": 165,
-        "after_count": 165
+        "before_count": 21,
+        "after_count": 21
       },
-      "GPIO42": {
+      "3V3": {
         "lost": [
           [
             "U7",
             "1",
-            "1"
-          ]
-        ],
-        "before_count": 3,
-        "after_count": 3
-      },
-      "GPIO43": {
-        "lost": [
+            "VCC"
+          ],
           [
             "U7",
-            "2",
-            "2"
+            "7",
+            "AD0"
           ]
         ],
-        "before_count": 3,
-        "after_count": 3
+        "before_count": 16,
+        "after_count": 16
       },
-      "$4N231": {
+      "I2C_SDA": {
         "lost": [
           [
             "U7",
             "4",
-            "4"
+            "SDA"
           ]
         ],
-        "before_count": 3,
-        "after_count": 3
+        "before_count": 5,
+        "after_count": 5
       },
-      "$4N232": {
+      "I2C_SCL": {
+        "lost": [
+          [
+            "U7",
+            "3",
+            "SCL"
+          ]
+        ],
+        "before_count": 5,
+        "after_count": 5
+      },
+      "IMU2_INT": {
+        "lost": [
+          [
+            "U7",
+            "8",
+            "INT"
+          ]
+        ],
+        "before_count": 2,
+        "after_count": 2
+      },
+      "NC": {
         "lost": [
           [
             "U7",
             "5",
-            "5"
+            "XDA"
+          ],
+          [
+            "U7",
+            "6",
+            "XCL"
           ]
         ],
-        "before_count": 3,
-        "after_count": 3
+        "before_count": 4,
+        "after_count": 4
       }
     },
     "passed": false

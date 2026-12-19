@@ -1,0 +1,75 @@
+{
+  "schema": "hs-diffpair/1",
+  "file": "examples/hs_bga/pcb/PCB1.epcb2",
+  "rows": [
+    {
+      "name": "USB",
+      "positive": "USB_DP",
+      "negative": "USB_DN",
+      "targetZdiff": 90,
+      "gapMil": 6,
+      "lengthToleranceMil": 5,
+      "status": "no_copper",
+      "tier": "declared only",
+      "declaredWidthMil": 10,
+      "solvedPerLayer": [
+        {
+          "layerId": 1,
+          "mode": "microstrip",
+          "widthMil": 14.96,
+          "gapMil": 6,
+          "z0Single": 65.53,
+          "zdiff": 90
+        },
+        {
+          "layerId": 2,
+          "mode": "microstrip",
+          "widthMil": 16.66,
+          "gapMil": 6,
+          "z0Single": 67.98,
+          "zdiff": 90
+        },
+        {
+          "layerId": 18,
+          "mode": "stripline",
+          "widthMil": 2.84,
+          "gapMil": 6,
+          "z0Single": 72.49,
+          "zdiff": 90
+        },
+        {
+          "layerId": 15,
+          "mode": "stripline",
+          "widthMil": 2.65,
+          "gapMil": 6,
+          "z0Single": 71.11,
+          "zdiff": 90
+        },
+        {
+          "layerId": 16,
+          "mode": "stripline",
+          "widthMil": 1.94,
+          "gapMil": 6,
+          "z0Single": 67.66,
+          "zdiff": 90
+        },
+        {
+          "layerId": 17,
+          "mode": "stripline",
+          "widthMil": 1.94,
+          "gapMil": 6,
+          "z0Single": 67.66,
+          "zdiff": 90
+        }
+      ],
+      "solved": {
+        "layerId": 1,
+        "mode": "microstrip",
+        "widthMil": 14.96,
+        "gapMil": 6,
+        "z0Single": 65.53,
+        "zdiff": 90
+      }
+    }
+  ]
+}
