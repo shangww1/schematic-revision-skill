@@ -1,6 +1,6 @@
 {
   "schema": "pcb-mfg-consistency/1",
-  "generatedAt": "2026-12-19T18:58:23+0800",
+  "generatedAt": "2026-12-19T22:22:02+0800",
   "tier": "offline-parse+eda-export",
   "config": {
     "material": "FR4",
@@ -10,8 +10,8 @@
   "board": {
     "boardId": "hs_bga",
     "pcb": "PCB1.epcb2",
-    "sha256": "0a83408567efc0808f061cfe673639808b239463a334f1513a59683feaee1418",
-    "size": 973376
+    "sha256": "e097a8c2d80fb1d16b3bad13d07b8871ec1eae4b7030d65f8488f87e5fbda30e",
+    "size": 974851
   },
   "checks": {
     "L1": {
@@ -121,23 +121,23 @@
           {
             "name": "Gerber_TopLayer.GTL",
             "layerId": 1,
-            "bytes": 11890,
-            "draws": 66,
-            "flashes": 345,
+            "bytes": 12517,
+            "draws": 87,
+            "flashes": 340,
             "hasContent": true
           },
           {
             "name": "Gerber_BottomLayer.GBL",
             "layerId": 2,
-            "bytes": 1555,
-            "draws": 4,
-            "flashes": 26,
+            "bytes": 1363,
+            "draws": 2,
+            "flashes": 21,
             "hasContent": true
           },
           {
             "name": "Gerber_TopSilkscreenLayer.GTO",
             "layerId": 3,
-            "bytes": 87076,
+            "bytes": 87555,
             "draws": 2814,
             "flashes": 0,
             "hasContent": true
@@ -153,7 +153,7 @@
           {
             "name": "Gerber_TopSolderMaskLayer.GTS",
             "layerId": 5,
-            "bytes": 9770,
+            "bytes": 9783,
             "draws": 0,
             "flashes": 328,
             "hasContent": true
@@ -161,7 +161,7 @@
           {
             "name": "Gerber_BottomSolderMaskLayer.GBS",
             "layerId": 6,
-            "bytes": 887,
+            "bytes": 880,
             "draws": 0,
             "flashes": 9,
             "hasContent": true
@@ -169,7 +169,7 @@
           {
             "name": "Gerber_TopPasteMaskLayer.GTP",
             "layerId": 7,
-            "bytes": 19913,
+            "bytes": 20059,
             "draws": 456,
             "flashes": 281,
             "hasContent": true
@@ -185,41 +185,41 @@
           {
             "name": "Gerber_InnerLayer1.G1",
             "layerId": 15,
-            "bytes": 1582,
-            "draws": 5,
-            "flashes": 26,
+            "bytes": 1233,
+            "draws": 0,
+            "flashes": 21,
             "hasContent": true
           },
           {
             "name": "Gerber_InnerLayer2.G2",
             "layerId": 16,
-            "bytes": 1462,
-            "draws": 1,
-            "flashes": 26,
+            "bytes": 1363,
+            "draws": 2,
+            "flashes": 21,
             "hasContent": true
           },
           {
             "name": "Gerber_InnerLayer3.G3",
             "layerId": 17,
-            "bytes": 1674,
-            "draws": 7,
-            "flashes": 26,
+            "bytes": 1435,
+            "draws": 4,
+            "flashes": 21,
             "hasContent": true
           },
           {
             "name": "Gerber_InnerLayer4.G4",
             "layerId": 18,
-            "bytes": 1356,
-            "draws": 0,
-            "flashes": 26,
+            "bytes": 1363,
+            "draws": 2,
+            "flashes": 21,
             "hasContent": true
           },
           {
             "name": "Gerber_DrillDrawingLayer.GDD",
             "layerId": 56,
-            "bytes": 52303,
-            "draws": 1739,
-            "flashes": 26,
+            "bytes": 52430,
+            "draws": 1750,
+            "flashes": 21,
             "hasContent": true
           }
         ],
@@ -231,23 +231,23 @@
       "passed": true,
       "detail": {
         "criterion": "Excellon PTH 孔数（跨 .drl 按 (x,y,孔径) 去重后）== EDA 过孔数 + 离线 THT 焊盘孔数，且逐孔径(mm)比对一致；PnP THT 引脚数仅旁证（决策 B）",
-        "edaVias": 17,
-        "rawPlatedHoles": 43,
-        "duplicatesRemoved": 17,
-        "offlineViasCount": 17,
-        "onlineViasCount": 17,
+        "edaVias": 12,
+        "rawPlatedHoles": 33,
+        "duplicatesRemoved": 12,
+        "offlineViasCount": 12,
+        "onlineViasCount": 12,
         "onlineViasEqual": true,
         "offlineThtPads": 9,
-        "expectedHoles": 26,
-        "drillPlatedHoles": 26,
+        "expectedHoles": 21,
+        "drillPlatedHoles": 21,
         "drillNonPlatedHoles": 0,
         "countEqual": true,
         "expectedByDiameterMm": {
-          "0.305": 17,
+          "0.305": 12,
           "1.016": 9
         },
         "actualByDiameterMm": {
-          "0.305": 17,
+          "0.305": 12,
           "1.016": 9
         },
         "diameterEqual": true,
@@ -261,15 +261,15 @@
             "name": "Drill_PTH_Through.DRL",
             "plated": true,
             "layer": "PTH_Through",
-            "holes": 26,
-            "bytes": 707
+            "holes": 21,
+            "bytes": 621
           },
           {
             "name": "Drill_PTH_Through_Via.DRL",
             "plated": true,
             "layer": "PTH_Through_Via",
-            "holes": 17,
-            "bytes": 548
+            "holes": 12,
+            "bytes": 463
           }
         ],
         "reasons": [],
@@ -310,12 +310,12 @@
   "sources": {
     "gerber": {
       "path": "manufacture/gerber.zip",
-      "sha256": "a72bcc4165e473968986467f06ec9bcdc59b0c5a50a13f31982c90504ccdd048",
-      "bytes": 46655,
+      "sha256": "13b711f73dde31ab7ef19700775b25107260431026c9a6a610d45005198ac86a",
+      "bytes": 47628,
       "zipEntries": 16,
       "meta": {
         "name": "M5_GERBER",
-        "size": 46655,
+        "size": 47628,
         "type": "application/zip"
       }
     },
@@ -325,20 +325,20 @@
     },
     "pnp": {
       "path": "manufacture/pnp.csv",
-      "sha256": "b7b4f55c3fa38c08985334ad6da842b9a2475a5dece5645a0380b7dadace1a54"
+      "sha256": "47b2ecf6c9879ab16274bdc5e547bfb1725743e21540e87ae8deee20f9ca8335"
     },
     "netlistOnline": {
       "path": "manufacture/netlist_online.json",
-      "sha256": "8504e9c3736c1431a2e79122a8593aca698b443aef4a8fc302b63218db6a4558",
+      "sha256": "dccfc37081912d4237620a212812013d2721f63c65cd91dd8ee8e99435a97f42",
       "version": "2.0.0"
     },
     "offlinePadNetlist": {
       "path": "manufacture/offline_pad_netlist.json",
-      "sha256": "da23b640a8d7959224aba915860bd66865c48380ec549d36bbbefd7bb814f54a"
+      "sha256": "b7d9e3e43749208e2b2f5c2807d8d7fe8546f3812bd6698f1b3e66f8f57f74e4"
     },
     "offlineFacts": {
       "path": "manufacture/offline_facts.json",
-      "sha256": "6dc490790fef3b70b23af974e616181de564ea124539d1346a19fd9121c71f7d"
+      "sha256": "e91263b44d5c212951ee1b9a6be076a400e08b3d5d84e41dddb5ad20e39726ab"
     }
   }
 }

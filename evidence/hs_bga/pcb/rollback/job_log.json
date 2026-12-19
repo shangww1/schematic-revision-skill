@@ -1,23 +1,16 @@
 {
   "schema": "pcb-job-log/1",
-  "jobId": "fe-auto-mxuapor1-msy1e2",
+  "jobId": "fe-auto-mxui7qbx-6scuhq",
   "polls": [
     {
-      "t_ms": 2252,
+      "t_ms": 1757,
       "state": "running",
       "progress": 20,
       "partial": null,
       "found": true
     },
     {
-      "t_ms": 9559,
-      "state": "running",
-      "progress": 20,
-      "partial": null,
-      "found": true
-    },
-    {
-      "t_ms": 16888,
+      "t_ms": 8669,
       "state": "completed",
       "progress": 100,
       "partial": false,
@@ -32,7 +25,7 @@
     "tail": [
       {
         "level": "info",
-        "message": "写回-createLines 98%"
+        "message": "写回-createLines 97%"
       },
       {
         "level": "info",
@@ -44,7 +37,7 @@
       },
       {
         "level": "info",
-        "message": "已写回：过孔 11、导线 80、新建铺铜 0、重建铺铜 0"
+        "message": "已写回：过孔 6、导线 96、新建铺铜 0、重建铺铜 0"
       },
       {
         "level": "info",
@@ -53,7 +46,7 @@
     ]
   },
   "lastStatus": {
-    "jobId": "fe-auto-mxuapor1-msy1e2",
+    "jobId": "fe-auto-mxui7qbx-6scuhq",
     "state": "completed",
     "progress": 100,
     "partial": false

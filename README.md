@@ -28,10 +28,12 @@
 
 - 唯一事实表：`evidence/hs_bga/facts.json`；证据索引 `evidence/hs_bga/README.md`，全树哈希 `evidence/hs_bga/MANIFEST.sha256.json`。
 - 板卡规模：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出；3 页原理图 `POWER_USB` / `MCU_CLK` / `IO_MECH`）；**6 铜层**（层 id `[1,2,15,16,17,18]`，叠层总厚 62.99 mil = 1.6 mm）；`U4` STM32F446ZET6 UFBGA144 共 **144 球**（12×12，pitch 31.5 mil，球径 15.7 mil）；板框 2800×2200 mil。
-- 真实 PCB 闭环：**`verdict=COMMIT`**，关键网布通率 **11/14 = 78.57%**（P5），P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1、违规 148→0，落盘 `persisted=true`；强制回滚 **`ROLLBACK`** 且 P7 通过（字节 sha256 / 语义指纹 / 叠层摘要均回到 before）。
+- 真实 PCB 闭环：**`verdict=COMMIT`**，关键网布通率 **9/14 = 64.29%**（P5；重排后下降，余 `SD_D0`/`SD_D1`），P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1、违规 148→0，落盘 `persisted=true`；强制回滚 **`ROLLBACK`** 且 P7 通过（字节 sha256 / 语义指纹 / 叠层摘要均回到 before）。
 - 制造一致性：M5 L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 存在且非空，负对照 **17/17**。
 - 高速能力：阻抗 / 差分 / 等长 / 参考平面 / 串扰五份报告；当前无铺铜，档位诚实标为 `declared only`。
 - 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+- 布局整改（2026-12-19）：去耦电容改为贴 U4 四周的环带（R3 24 对距离 **39.9–198.8 mil，全部 ≤200，告警 24→0**），晶振/串阻/卡座/Flash/ADC 就近摆放；
+  原理图 10 个模块框选并按功能标注中文类型与说明（3 页 10 框 / 10 中文标题 / 20 行中文说明 / 3 条页面注记，真实客户端截图 `evidence/hs_bga/schematic/views/`）。
 - 未声称：全板 100% 布通、自动铺铜（R1/R2 skip）、高速规则被 EDA 强制、下单打板验证；详见 `evidence/hs_bga/s3/s3_report.md` 与 `evidence/hs_bga/README.md` §5。
 
 ## 安装与真实联调前置

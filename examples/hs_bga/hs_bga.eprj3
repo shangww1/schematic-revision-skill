@@ -1,10 +1,10 @@
 {
   "name": "hs_bga",
-  "owner_uuid": "ecaf80a9be6dd371f96d7066021a05ab",
-  "creator_uuid": "ecaf80a9be6dd371f96d7066021a05ab",
-  "created_at": "2026-12-19 18:32:07",
-  "updated_at": "2026-12-19 18:32:09",
-  "modifier_uuid": "ecaf80a9be6dd371f96d7066021a05ab",
+  "owner_uuid": "3d9143f0834261e01d4b90c9dfac7984",
+  "creator_uuid": "3d9143f0834261e01d4b90c9dfac7984",
+  "created_at": "2026-12-19 22:05:55",
+  "updated_at": "2026-12-19 22:05:56",
+  "modifier_uuid": "3d9143f0834261e01d4b90c9dfac7984",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,66 +19,66 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "9ba022be34edac2a": {
-        "uuid": "9ba022be34edac2a",
+      "4822351405a0fb1a": {
+        "uuid": "4822351405a0fb1a",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "86343a05405ba091": {
-        "uuid": "86343a05405ba091",
+      "858e1abaebffe6ab": {
+        "uuid": "858e1abaebffe6ab",
         "name": "Schematic1",
-        "board": "9ba022be34edac2a",
+        "board": "4822351405a0fb1a",
         "source": "",
-        "version": "1797676327980",
-        "updateTime": 1797676327980
+        "version": "1797689155630",
+        "updateTime": 1797689155630
       }
     },
     "sheets": {
-      "2a9726484c96cbe1": {
-        "uuid": "2a9726484c96cbe1",
+      "07a41472e7d384b5": {
+        "uuid": "07a41472e7d384b5",
         "title": "POWER_USB",
-        "schematic_uuid": "86343a05405ba091",
+        "schematic_uuid": "858e1abaebffe6ab",
         "zIndex": 1,
         "source": "",
-        "version": "1797676327988",
-        "updateTime": 1797676327988
+        "version": "1797689155633",
+        "updateTime": 1797689155633
       },
-      "e25c51b15030d05a": {
-        "uuid": "e25c51b15030d05a",
+      "73a0e87c56b146b5": {
+        "uuid": "73a0e87c56b146b5",
         "title": "MCU_CLK",
-        "schematic_uuid": "86343a05405ba091",
+        "schematic_uuid": "858e1abaebffe6ab",
         "zIndex": 2,
         "source": "",
-        "version": "1797676328005",
-        "updateTime": 1797676328005
+        "version": "1797689155635",
+        "updateTime": 1797689155635
       },
-      "050f3d65c77f3908": {
-        "uuid": "050f3d65c77f3908",
+      "99b1e5bbfa8ba810": {
+        "uuid": "99b1e5bbfa8ba810",
         "title": "IO_MECH",
-        "schematic_uuid": "86343a05405ba091",
+        "schematic_uuid": "858e1abaebffe6ab",
         "zIndex": 3,
         "source": "",
-        "version": "1797676328015",
-        "updateTime": 1797676328015
+        "version": "1797689155648",
+        "updateTime": 1797689155648
       }
     },
     "pcbs": {
-      "82358c7cd0578bd3": {
-        "uuid": "82358c7cd0578bd3",
+      "e24c851e00716039": {
+        "uuid": "e24c851e00716039",
         "title": "PCB1",
-        "board": "9ba022be34edac2a",
+        "board": "4822351405a0fb1a",
         "parent_uuid": "",
         "source": "",
-        "version": "1797676327111",
-        "updateTime": 1797676327111
+        "version": "1797689155140",
+        "updateTime": 1797689155140
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "ecaf80a9be6dd371f96d7066021a05ab"
+      "uuid": "3d9143f0834261e01d4b90c9dfac7984"
     },
     "simSchematics": {},
     "simulations": {}

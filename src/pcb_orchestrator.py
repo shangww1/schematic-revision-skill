@@ -309,8 +309,10 @@ def props_from_key_nets(board: dict[str, Any], key_nets: list[str] | None = None
         "skipNets": skip,
     }
     if layers:
+        # 客户端实测（2026-12-19）：engineConfig.layers[].dir 只接受 'H' / 'V' / null，
+        # 传 "ANY" 会 INVALID_PARAM（错误：engineConfig.layers[0].dir 只能是 'H' / 'V' / null）。
         engine_config["layers"] = [
-            x if isinstance(x, dict) else {"id": int(x), "dir": "ANY"} for x in layers
+            x if isinstance(x, dict) else {"id": int(x), "dir": None} for x in layers
         ]
     return {
         "optimization": optimization,

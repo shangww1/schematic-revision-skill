@@ -1,7 +1,7 @@
 {
   "schema": "pcb-review/1",
   "pcb": "PCB1.epcb2",
-  "generatedAt": "2026-12-19T10:50:41.237Z",
+  "generatedAt": "2026-12-19T14:20:29.143Z",
   "rules": {
     "R1": {
       "id": "R1",
@@ -20,178 +20,9 @@
     "R3": {
       "id": "R3",
       "name": "去耦距离",
-      "status": "fail",
-      "violations_count": 24,
-      "violations": [
-        {
-          "cap": "C6",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 512.1,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C7",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 364.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C8",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 314.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C9",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 314.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C10",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 339.8,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C11",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 469.8,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C12",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 608.1,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C13",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 490.2,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C14",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 454.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C15",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 454.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C16",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 472.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C17",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 573,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C18",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 516.4,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C19",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 370.4,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C20",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 321.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C21",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 352.8,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C22",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 375.7,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C23",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 496.4,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C24",
-          "target": "U4",
-          "net": "1V8",
-          "distance_mil": 702.8,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C25",
-          "target": "U4",
-          "net": "1V8",
-          "distance_mil": 555.9,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C26",
-          "target": "U4",
-          "net": "1V2",
-          "distance_mil": 429.8,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C27",
-          "target": "U4",
-          "net": "1V2",
-          "distance_mil": 431.2,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C32",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 747.3,
-          "max_distance_mil": 200
-        },
-        {
-          "cap": "C33",
-          "target": "U4",
-          "net": "3V3",
-          "distance_mil": 751,
-          "max_distance_mil": 200
-        }
-      ],
+      "status": "pass",
+      "violations_count": 0,
+      "violations": [],
       "max_distance_mil": 200,
       "pairs_declared": 24,
       "pairs_checked": 24
@@ -224,15 +55,15 @@
     }
   },
   "summary": {
-    "pass": 1,
-    "fail": 1,
+    "pass": 2,
+    "fail": 0,
     "skip": 3
   },
-  "pcbSha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+  "pcbSha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
   "geometry": {
     "pads": 328,
-    "tracks": 83,
-    "vias": 17,
+    "tracks": 97,
+    "vias": 12,
     "strings": 0,
     "outline": {
       "x1": 0,

@@ -1,8 +1,8 @@
 {
   "schema": "pcb-drc-full/1",
   "pcb": "PCB1.epcb2",
-  "pcbSha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
-  "generatedAt": "2026-12-19T10:50:41.741Z",
+  "pcbSha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
+  "generatedAt": "2026-12-19T14:20:29.600Z",
   "rules": {
     "clearance": 3.94,
     "minTrack": 3.75
@@ -12,8 +12,8 @@
     "skipped": [],
     "counts": {
       "pads": 328,
-      "tracks": 83,
-      "vias": 17,
+      "tracks": 97,
+      "vias": 12,
       "pours": 0
     },
     "errors": 35,

@@ -1,0 +1,168 @@
+{
+  "schema": "pcb-layout-check/1",
+  "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
+  "counts": {
+    "pads": 328,
+    "refs": 78,
+    "tracks": 0,
+    "vias": 0
+  },
+  "anchor": {
+    "ref": "U4",
+    "center": [
+      1400,
+      1100
+    ],
+    "bbox": {
+      "x1": 1219,
+      "y1": 919,
+      "x2": 1581,
+      "y2": 1281
+    }
+  },
+  "overlaps": {
+    "count": 0,
+    "pairs": []
+  },
+  "edges": {
+    "minPadMarginMil": 110.2,
+    "minAt": "TP1.1",
+    "padsOutside": 0,
+    "outline": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 2800,
+      "y2": 2200
+    }
+  },
+  "focus": {
+    "Y1": {
+      "center": [
+        1850,
+        920
+      ],
+      "nearestPadToU4": 232
+    },
+    "Y2": {
+      "center": [
+        1010,
+        930
+      ],
+      "nearestPadToU4": 177
+    },
+    "R3": {
+      "center": [
+        1470,
+        830
+      ],
+      "nearestPadToU4": 97
+    },
+    "R4": {
+      "center": [
+        1590,
+        830
+      ],
+      "nearestPadToU4": 98
+    },
+    "U5": {
+      "center": [
+        1750,
+        745
+      ],
+      "nearestPadToU4": 215
+    },
+    "U7": {
+      "center": [
+        1450,
+        560
+      ],
+      "nearestPadToU4": 322
+    },
+    "U8": {
+      "center": [
+        2039,
+        691
+      ],
+      "nearestPadToU4": 493
+    },
+    "J3": {
+      "center": [
+        780,
+        640
+      ],
+      "nearestPadToU4": 395
+    },
+    "U6": {
+      "center": [
+        1069,
+        711
+      ],
+      "nearestPadToU4": 207
+    },
+    "R12": {
+      "center": [
+        1640,
+        600
+      ],
+      "nearestPadToU4": 329
+    },
+    "C28": {
+      "center": [
+        1980,
+        880
+      ],
+      "nearestPadToU4": 382
+    },
+    "C29": {
+      "center": [
+        1980,
+        960
+      ],
+      "nearestPadToU4": 379
+    },
+    "R1": {
+      "center": [
+        2110,
+        920
+      ],
+      "nearestPadToU4": 507
+    },
+    "C30": {
+      "center": [
+        1010,
+        850
+      ],
+      "nearestPadToU4": 204
+    },
+    "C31": {
+      "center": [
+        1010,
+        1010
+      ],
+      "nearestPadToU4": 190
+    }
+  },
+  "netDist": {
+    "R3@USB_DP": 164,
+    "R4@USB_DN": 167,
+    "Y1@OSC_IN": 266,
+    "Y2@RTC_XI": 257,
+    "C6@3V3": 133,
+    "C26@1V2": 155,
+    "C24@1V8": 166,
+    "C32@3V3": 199
+  },
+  "decapR3": {
+    "checked": 24,
+    "violations": 0,
+    "min": 39.9,
+    "max": 198.8,
+    "median": 154.9,
+    "pairsOver200": []
+  },
+  "utilisation": {
+    "componentBboxArea": 565875,
+    "boardArea": 6160000,
+    "percent": 9.2
+  }
+}

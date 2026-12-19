@@ -26,7 +26,8 @@
 - 叠层：6 层 1.6 mm（总厚 **62.99 mil**），`LAYER_PHYS` 17 条，`AUTO_ROUTER.layers=[1,15,16,17,18,2,12]`
 - 真实网表（`schematic/loop_report.json`）：**82 元件 / 43 网 / 328 引脚**，before 与 readback 哈希相等
 - 高速声明（`s2/summary.json`）：12 单端阻抗目标 / 1 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对；档位 **`declared only`**（无铺铜）
-- PCB 真实闭环（`pcb/commit/pcb_run_report.json`）：**`verdict=COMMIT`**，P5 布通率 **11/14 = 78.57%**，P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1（BGA 项 success），落盘 `persisted=true`
+- PCB 真实闭环（`pcb/commit/pcb_run_report.json`）：**`verdict=COMMIT`**，P5 布通率 **9/14 = 64.29%**（重排后），P6 网表 digest 相等且 DRC 44→36，P10 DFM error 2→1（BGA 项 success），落盘 `persisted=true`；审查器 R3 去耦 **pass（0 违例）**
+- 布局与原理图标注（2026-12-19 重排）：去耦电容贴 U4 四周环带（R3 24 对 **39.9–198.8 mil**，全部 ≤200，告警 24→0）；0 个器件重叠；最小焊盘边距 110.2 mil；原理图 3 页 **10 个模块框 / 10 个中文标题 / 20 行中文说明 / 3 条页面注记**（真实客户端截图 `schematic/views/{POWER_USB,MCU_CLK,IO_MECH}.png`）
 - 回滚（`pcb/rollback/pcb_run_report.json`）：**`verdict=ROLLBACK`**、`P7 passed=true`，字节 sha256 / 语义指纹 / 叠层摘要均回到 before
 - 制造一致性（`pcb/m5/`）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 有 Gerber 且非空；负对照 **17/17**
 
@@ -52,7 +53,10 @@
 | `pcb/m5/` | 制造数据导出（`manufacture/gerber.zip` 等）与 L1–L4 校验、17 例负对照、`MANIFEST.sha256.json` |
 | `s4/regression_report.json` | `cases/` + `pcb_cases/` 全量回归结果 |
 | `s4/frozen_check.json` | `pen_mb` 母本/证据与 B01–B14 视频冻结校验（sha256 / mtime） |
-| `s4/s4_report.md` | S4 报告 |
+| `s4/s4_report.md` | S4 报告（含 2026-12-19 原理图标注 + PCB 重排整改记录） |
+| `schematic/views/POWER_USB.png` 等 3 张 | 真实 `lceda-pro` 渲染的三页原理图（含模块框 + 中文标题/说明 + 页面注记） |
+| `pcb/layout_check.json` | 新布局量化检查（重叠、边距、去耦距离、关键器件到 U4 距离） |
+| `probes/api_dump.json` | 客户端 `eda.*` 全量 API 枚举（确认存在 `sch_PrimitiveRectangle/Text.create`、`sch_ManufactureData.getPngFile`） |
 | `cost/README.md` | S6 成本模型产出位置说明（尚未生成） |
 
 ## 4. 重跑方式
@@ -77,8 +81,8 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py -q
 ## 5. 诚实边界（未声称的能力）
 
 - 自动铺铜（GND/3V3 平面）未落地：R1/R2 为 skip，P10 的 D006 恒为 1 条 warn；高速五报告为 `declared only`。
-- 关键网布通率 **78.57%**（不是全板 100%）；`QSPI_CS`、`SD_D0` 各剩 1 段未通；P5 只要求 `rate>0` 且目标网 present。
+- 关键网布通率 **64.29%**（不是全板 100%）；重排后 `SD_D0`、`SD_D1` 未全通（`SD_D0` 0/3、`SD_D1` 1/3）；P5 只要求 `rate>0` 且目标网 present。
 - BGA 入口缩颈线宽 3.75 mil（0.095 mm）属工艺折衷，R5 阈值如实标 `router-measured`。
-- R3 去耦距离 24 条告警（warn 级，不阻断门禁），属 S1 布局遗留。
+- 层约束未能在引擎层生效：`engineConfig.layers[].dir` 仅接受 H/V/null（`ANY` 被拒），三层列表只是方向提示而非白名单；`LAYER.layerType=PLANE` 被布线器拒绝（"top and bottom layer must be signal layers"）；因此布线仍可能用到 L18（本轮 2 段），L15 本轮未用（0 段）；见 `s4/s4_report.md` §D。
 - M5 未实际下单/打板；L3 只比孔数+孔径，不逐孔比坐标。
 - 视频 B15–B21 属 S5（尚未录制）；`cost/` 属 S6（尚未生成）。

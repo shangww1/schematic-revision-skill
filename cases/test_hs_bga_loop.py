@@ -73,6 +73,47 @@ def _netlist_stats(doc: dict) -> dict:
     return {"components": len(comps), "pins": pins, "nets": len(nets)}
 
 
+def _scan_sch_labels(sch_dir: Path) -> dict:
+    """统计 .esch2 里的模块框（zIndex>=90 的 RECT）、中文标题/说明 TEXT、页面注记。"""
+    import re as _re
+    cjk = _re.compile(r"[\u4e00-\u9fff]")
+    frames = titles = desc_lines = notes = cjk_texts = 0
+    rects_total = 0
+    per_page = {}
+    for p in sorted(sch_dir.glob("*.esch2")):
+        page = {"frames": 0, "titles": 0, "descLines": 0, "notes": 0, "rects": 0}
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            parts = line.split("||")
+            if len(parts) < 2:
+                continue
+            try:
+                head = json.loads(parts[0])
+                body = json.loads(parts[1].rstrip("|"))
+            except Exception:  # noqa: BLE001
+                continue
+            typ = head.get("type")
+            if typ == "RECT":
+                page["rects"] += 1
+                if (body.get("zIndex") or 0) >= 90:
+                    page["frames"] += 1
+            elif typ == "TEXT":
+                val = str(body.get("value") or "")
+                if cjk.search(val):
+                    cjk_texts += 1
+                fs = body.get("fontSize")
+                if fs == 14 and cjk.search(val):
+                    page["titles"] += 1
+                elif fs == 9 and cjk.search(val):
+                    page["descLines"] += 1
+                elif fs == 10 and val.startswith("注："):
+                    page["notes"] += 1
+        frames += page["frames"]; titles += page["titles"]; desc_lines += page["descLines"]
+        notes += page["notes"]; rects_total += page["rects"]
+        per_page[p.name] = page
+    return {"frames": frames, "titles": titles, "descLines": desc_lines, "notes": notes,
+            "cjkTexts": cjk_texts, "rectsTotal": rects_total, "perPage": per_page}
+
+
 # --------------------------------------------------------------------------- 离线：设计事实
 
 
@@ -174,7 +215,7 @@ def test_hs_bga_facts_match_evidence_reports():
                                     "bga": {"U4": EXPECT_BGA_BALLS}}
     rr = json.loads((EVID / "pcb" / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))
     assert rr["totals"]["required"] == facts["pcbRoute"]["required"] == 14
-    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"] == 11
+    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"] == 9
     assert rr["totals"]["rate"] == pytest.approx(facts["pcbRoute"]["routeRate"], abs=1e-4)
     m5 = json.loads((EVID / "pcb" / "m5" / "manufacture_consistency.json").read_text(encoding="utf-8"))
     assert m5["verdict"] == "PASS" and m5["config"]["layerCount"] == 6
@@ -232,7 +273,7 @@ def test_real_cli_schematic_loop():
                                log_name="cli_export_before.json",
                                out=SCHEM_EVID / "netlist_before.json")
         structure_before = bridge.validate_structure(work, logs / "validate_before.txt")
-        disk_file = work / "sch" / "Schematic1" / "P1.esch2"
+        disk_file = work / "sch" / "Schematic1" / "POWER_USB.esch2"
         save_probe = bridge.invoke(session, "save_and_probe.js",
                                    args={"diskFile": str(disk_file)},
                                    log_name="cli_save.json",
@@ -241,6 +282,8 @@ def test_real_cli_schematic_loop():
                                  log_name="cli_export_readback.json",
                                  out=SCHEM_EVID / "netlist_readback.json")
         structure_after = bridge.validate_structure(work, logs / "validate_after.txt")
+        # 保存后核对原理图模块框/中文标题/说明/页面注记（客户端重写文件后仍须在）
+        module_frames = _scan_sch_labels(work / "sch" / "Schematic1")
         pcb_path = work / "pcb" / "PCB1.epcb2"
         pad_counts = po.pad_netlist(pcb_path)["counts"]
         pcb_text = pcb_path.read_text(encoding="utf-8", errors="replace")
@@ -278,6 +321,13 @@ def test_real_cli_schematic_loop():
     assert pad_counts["tracks"] == 0 and pad_counts["vias"] == 0
     assert footprint_attrs == EXPECT_FOOTPRINT_ATTRS and pad_test_types == 0
     assert closed, "session leaked after close"
+    # 模块框与中文标注（保存后文件里仍存在）
+    assert module_frames["frames"] == 10, module_frames
+    assert module_frames["titles"] == 10, module_frames
+    # 每个模块至少 1 行中文说明（长说明自动折行，故按行数 >= 10 判）
+    assert module_frames["descLines"] >= 10, module_frames
+    assert module_frames["notes"] == 3, module_frames
+    assert module_frames["cjkTexts"] >= 10, module_frames
 
     report = {
         "schema": "hs-bga-cli-loop/1",
@@ -301,9 +351,10 @@ def test_real_cli_schematic_loop():
         "padCountsAfterSave": pad_counts,
         "footprintAttrsAfterSave": footprint_attrs,
         "padTypeTestCount": pad_test_types,
+        "moduleFrames": module_frames,
         "sessionClosed": closed,
         "steps": ["doctor", "open", "export_before", "validate_before", "save", "export_readback",
-                  "validate_after", "pad_netlist_after_save", "close"],
+                  "validate_after", "pad_netlist_after_save", "sch_labels_after_save", "close"],
     }
     (SCHEM_EVID / "loop_report.json").write_text(
         json.dumps(redact_mod.redact(report), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

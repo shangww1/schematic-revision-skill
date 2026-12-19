@@ -1,7 +1,7 @@
 {
   "saved": true,
-  "diskFile": "<REPO>//.work//runs//hs-s4-loop-20261219-194315//hs_bga//sch//Schematic1//P1.esch2",
-  "existsInFileSystem": false,
+  "diskFile": "<REPO>//.work//runs//hs-s4-loop-20261219-214816//hs_bga//sch//Schematic1//POWER_USB.esch2",
+  "existsInFileSystem": true,
   "probeError": null,
   "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
 }

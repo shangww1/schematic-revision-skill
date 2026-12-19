@@ -4,8 +4,8 @@
   "counts": {
     "pads": 328,
     "nets": 43,
-    "tracks": 83,
-    "vias": 17
+    "tracks": 97,
+    "vias": 12
   },
   "nets": {
     "1V2": 12,
@@ -2022,8 +2022,8 @@
       "layer": 1
     }
   ],
-  "semantic_sha256": "6b5c02ddfe8a191dbfd0638d758d06bd8949404049b386a9eed3a539ae8466f9",
-  "file_sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+  "semantic_sha256": "f27b512080a80b52c4c8a3137b593b0f83c98733d05c8b7d8725665d2de5af48",
+  "file_sha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
   "stackup_sha256": "bfc210b60524a4f0ba387ab2b5f156cb63c49bf7db0f3fa4ac1e83647a66ce60",
   "stackup": {
     "copper": [

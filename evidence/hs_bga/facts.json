@@ -1,7 +1,7 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-19T19:44:38+0800",
+  "generatedAt": "2026-12-19T22:23:52+0800",
   "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",
@@ -9,6 +9,7 @@
     "pcbCommit": "evidence/hs_bga/pcb/commit/pcb_run_report.json",
     "pcbRollback": "evidence/hs_bga/pcb/rollback/pcb_run_report.json",
     "pcbM5": "evidence/hs_bga/pcb/m5/manufacture_consistency.json",
+    "layout": "evidence/hs_bga/pcb/layout_check.json",
     "highspeed": "evidence/hs_bga/s2/summary.json"
   },
   "design": {
@@ -28,6 +29,40 @@
     "bgaRef": "U4",
     "bgaBalls": 144,
     "decouplingCaps": 22
+  },
+  "schematicLabels": {
+    "frames": 10,
+    "titles": 10,
+    "descLines": 20,
+    "notes": 3,
+    "perPage": {
+      "IO_MECH.esch2": {
+        "frames": 4,
+        "titles": 4,
+        "descLines": 7,
+        "notes": 1,
+        "rects": 13
+      },
+      "MCU_CLK.esch2": {
+        "frames": 4,
+        "titles": 4,
+        "descLines": 8,
+        "notes": 1,
+        "rects": 9
+      },
+      "POWER_USB.esch2": {
+        "frames": 2,
+        "titles": 2,
+        "descLines": 5,
+        "notes": 1,
+        "rects": 10
+      }
+    },
+    "views": [
+      "schematic/views/POWER_USB.png",
+      "schematic/views/MCU_CLK.png",
+      "schematic/views/IO_MECH.png"
+    ]
   },
   "netlist": {
     "components": 82,
@@ -57,7 +92,14 @@
     "dfmTotal": 25,
     "dfmSuccess": 25,
     "r5ClearanceMil": 3.94,
-    "r5MinTrackMil": 3.75
+    "r5MinTrackMil": 3.75,
+    "layoutOverlaps": 0,
+    "layoutMinPadMarginMil": 110.2,
+    "decapPairsChecked": 24,
+    "decapDistMinMil": 39.9,
+    "decapDistMaxMil": 198.8,
+    "decapDistMedianMil": 154.9,
+    "r3Violations": 0
   },
   "highspeed": {
     "impedanceTargets": 12,
@@ -81,11 +123,11 @@
     ],
     "keyNetCount": 8,
     "required": 14,
-    "routed": 11,
-    "routeRate": 0.7857,
+    "routed": 9,
+    "routeRate": 0.6429,
     "unroutedNets": [
-      "QSPI_CS",
-      "SD_D0"
+      "SD_D0",
+      "SD_D1"
     ],
     "drcBefore": 44,
     "drcAfter": 36,
@@ -110,7 +152,7 @@
     "m5Verdict": "PASS",
     "m5LayerCount": 6,
     "negativeControlCases": 17,
-    "decapWarningCount": 24
+    "decapWarningCount": 0
   },
   "frozenPenMb": {
     "components": 24,

@@ -80,7 +80,8 @@ def test_props_from_key_nets_profile_and_layers_shape():
     assert set(ec["skipNets"]) == {"GND", "3V3"}
     assert "layers" not in ec or ec["layers"] is None or all(isinstance(x, dict) for x in ec["layers"])
     props2 = po.props_from_key_nets(board, ["USB_DP"], layers=[1, 15, 16, 17, 18, 2])
-    assert props2["engineConfig"]["layers"][0] == {"id": 1, "dir": "ANY"}
+    # 2026-12-19 客户端实测：layers[].dir 只接受 'H'/'V'/null（"ANY" 会 INVALID_PARAM），这里改断言 null
+    assert props2["engineConfig"]["layers"][0] == {"id": 1, "dir": None}
     assert [x["id"] for x in props2["engineConfig"]["layers"]] == [1, 15, 16, 17, 18, 2]
     # 模块里不再有 INA199 关键网的硬编码默认值
     src = (ROOT / "src" / "pcb_orchestrator.py").read_text(encoding="utf-8")
@@ -277,9 +278,12 @@ def test_commit_and_rollback_evidence_consistent():
         assert need in st, need
     assert c["keyNets"] == KEY_NETS
     assert c["P10"]["detail"]["bgaCheck"]["after"] == "success"
+    # 2026-12-19 重排后的 R3：24 对去耦全部 ≤200 mil（原 24 条告警清零）
+    rv = json.loads((EVID / "commit" / "review_after.json").read_text(encoding="utf-8"))
+    assert rv["rules"]["R3"]["status"] == "pass" and rv["rules"]["R3"]["violations_count"] == 0
     rr = json.loads((EVID / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))
-    assert rr["totals"]["required"] == 14 and rr["totals"]["routed"] == 11
-    assert rr["totals"]["rate"] == pytest.approx(0.7857, abs=1e-4)
+    assert rr["totals"]["required"] == 14 and rr["totals"]["routed"] == 9
+    assert rr["totals"]["rate"] == pytest.approx(0.6429, abs=1e-4)
     fan = json.loads((EVID / "commit" / "fanout_plan.json").read_text(encoding="utf-8"))
     assert fan["inject"]["stubs"] == 6 and fan["inject"]["vias"] == 6
 

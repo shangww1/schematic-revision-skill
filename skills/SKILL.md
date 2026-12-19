@@ -95,7 +95,7 @@ pytest cases/test_no_secrets.py -q
 - 适用对象：`examples/hs_bga/` 高阶板（生成器 `scripts/build_hs_bga_demo.js`；`rules/board-profile.hs_bga.json` 为 PCB 编排入口）。
 - 规模口径：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页原理图）；**6 铜层**（层 id `[1,2,15,16,17,18]`，62.99 mil = 1.6 mm）；`U4` UFBGA144 共 **144 球**；板框 2800×2200 mil。
 - PCB 工作流：`run_pcb_route(profile=rules/board-profile.hs_bga.json)` → 确定性 BGA 扇出（`scripts/pcb_bga_fanout_plan.js`）→ 官方自动布线 → P5/P6/P10 门禁 → 提交或字节级回滚（P7 含叠层摘要）。
-- 实测结果：**`verdict=COMMIT`**，布通率 **11/14 = 78.57%**，DRC 44→36，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
+- 实测结果：**`verdict=COMMIT`**，布通率 **9/14 = 64.29%**（重排后），DRC 44→36，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）；布局 R3 去耦 24 对全部 ≤200 mil（告警 0）；原理图 10 个模块框 + 中文标题/说明/页面注记。
 - 验证入口：`pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py cases/test_multilayer_preamble.py pcb_cases/test_mfg_6layer.py -q`；真实闭环 `RUN_REAL_CLI=1 pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q`。
 - 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；视频分段 **B15–B21** 属 S5 录制计划（尚未生成）。
 

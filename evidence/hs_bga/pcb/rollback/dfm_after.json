@@ -1,6 +1,6 @@
 {
   "schema": "pcb-dfm/1",
-  "generatedAt": "2026-12-19T10:50:42.194Z",
+  "generatedAt": "2026-12-19T14:20:30.040Z",
   "pcb": "PCB1.epcb2",
   "config": {
     "material": "FR4",
@@ -79,7 +79,7 @@
       "number": 7,
       "group": "pcb",
       "item": "过孔类型",
-      "actualValue": "通孔 11 + 埋孔 6 (当前板材不支持盲埋孔)",
+      "actualValue": "通孔 6 + 埋孔 6 (当前板材不支持盲埋孔)",
       "standardValue": "仅通孔",
       "result": "error",
       "violations_count": 0,
@@ -139,7 +139,7 @@
       "number": 13,
       "group": "pcb",
       "item": "最小线距",
-      "actualValue": "线对线0.681mm",
+      "actualValue": "线对线0.362mm",
       "standardValue": "最小0.09mm (多层板)",
       "result": "success",
       "violations_count": 0,
@@ -149,7 +149,7 @@
       "number": 14,
       "group": "pcb",
       "item": "焊盘/过孔到线间距",
-      "actualValue": "最小0.124mm",
+      "actualValue": "最小0.125mm",
       "standardValue": "最小0.1mm",
       "result": "success",
       "violations_count": 0,
@@ -179,7 +179,7 @@
       "number": 17,
       "group": "pcb",
       "item": "BGA焊盘",
-      "actualValue": "最小直径0.399mm / 最小到线0.124mm",
+      "actualValue": "最小直径0.399mm / 最小到线0.125mm",
       "standardValue": "直径≥0.2 / 到线≥0.09mm(多层板,仅限沉金工艺)",
       "result": "success",
       "violations_count": 0,
@@ -266,7 +266,7 @@
       "violations": []
     }
   ],
-  "pcbSha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+  "pcbSha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
   "standardsSource": "https://github.com/easyeda/eext-jlc-order-dfm-checker @a384a0f42dcd9a2305ca348106b9cf03fba3ae67",
   "tier": "offline-parse"
 }

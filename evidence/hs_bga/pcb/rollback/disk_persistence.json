@@ -1,41 +1,41 @@
 {
   "schema": "pcb-disk-persistence/1",
   "before": {
-    "file_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
-    "size": 951799,
+    "file_sha256": "00421a89d2533940556ca06247dc9270bd8a8d80b164197e9047dd515d402479",
+    "size": 951803,
     "tracks": 6
   },
   "after": {
-    "file_sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
-    "size": 973376,
-    "tracks": 83
+    "file_sha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
+    "size": 974851,
+    "tracks": 97
   },
   "stableReads": [
     {
       "t_ms": 1,
-      "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
-      "size": 973376,
-      "mtime_ns": 1797677431024765300
+      "sha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
+      "size": 974851,
+      "mtime_ns": 1797690020737254800
     },
     {
       "t_ms": 505,
-      "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
-      "size": 973376,
-      "mtime_ns": 1797677431024765300
+      "sha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
+      "size": 974851,
+      "mtime_ns": 1797690020737254800
     },
     {
-      "t_ms": 1008,
-      "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
-      "size": 973376,
-      "mtime_ns": 1797677431024765300
+      "t_ms": 1007,
+      "sha256": "329fbaacd5201ae4abe4bb1d85691dc1f2672f949f2266c19f2640df8d4278ec",
+      "size": 974851,
+      "mtime_ns": 1797690020737254800
     }
   ],
   "stable": true,
   "changed": true,
   "persisted": true,
   "crossCheck": {
-    "onlineLines": 89,
-    "offlineTracks": 83,
+    "onlineLines": 108,
+    "offlineTracks": 97,
     "equal": false
   }
 }

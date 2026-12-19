@@ -115,6 +115,52 @@ function safeClean(dir) {
   }
 }
 
+/**
+ * Wrap a module description to a frame width. Units: CJK/fullwidth = 2,
+ * ASCII = 1. Greedy fill; prefers breaking after a space or CJK punctuation;
+ * caps at 4 lines (extra text is folded into the last line rather than dropped).
+ */
+function wrapDesc(text, maxHalfUnits) {
+  const src = String(text);
+  const wOf = (ch) => {
+    const c = ch.codePointAt(0);
+    return c >= 0x2E80 && c <= 0x9FFF || c >= 0xF900 && c <= 0xFAFF || c >= 0xFF00 && c <= 0xFFEF ? 2 : 1;
+  };
+  const chars = Array.from(src);
+  const lines = [];
+  let cur = ''; let curW = 0;
+  const isBreak = (ch) => /[\s、，。；：,.;:）)】」』]/.test(ch);
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    const w = wOf(ch);
+    if (curW + w > maxHalfUnits && cur.length) {
+      // try to back up to the last break candidate
+      let cut = -1;
+      for (let j = cur.length - 1; j >= Math.max(0, cur.length - 8); j -= 1) {
+        if (isBreak(cur[j])) { cut = j; break; }
+      }
+      if (cut >= 0 && cut < cur.length - 1) {
+        lines.push(cur.slice(0, cut + 1).trim());
+        cur = cur.slice(cut + 1).trim();
+      } else {
+        lines.push(cur.trim());
+        cur = '';
+      }
+      curW = Array.from(cur).reduce((a, c) => a + wOf(c), 0);
+      if (/^\s$/.test(ch) && !cur.length) continue;
+    }
+    cur += ch; curW += w;
+  }
+  if (cur.trim()) lines.push(cur.trim());
+  const MAX = 4;
+  if (lines.length > MAX) {
+    const head = lines.slice(0, MAX - 1);
+    head.push(lines.slice(MAX - 1).join(''));
+    return head;
+  }
+  return lines;
+}
+
 class Emitter {
   constructor(filePath) {
     this.filePath = filePath;
@@ -1190,7 +1236,8 @@ function main() {
     const MARGIN = 60;
     const needW = Math.ceil((x2 - x1) + 2 * MARGIN);
     const needH = Math.ceil((y2 - y1) + 2 * MARGIN
-      + (design.frame && design.frame.titleBlock === true ? 100 : 0));
+      + (design.frame && design.frame.titleBlock === true ? 100 : 0)
+      + (design.sheetNotes && design.sheetNotes[s] ? 110 : 0));
     const stds = [['A4', 1170, 825], ['A3', 1680, 1170], ['A2', 2360, 1656], ['A1', 3350, 2360], ['A0', 4740, 3350]];
     const a4 = stds[0];
     let fit;
@@ -1226,7 +1273,10 @@ function main() {
   for (let s = 1; s <= design.sheets; s += 1) emitters.set(s, new Emitter(sheetDocs.get(s).file));
 
   // block frames first (lowest z, so components draw on top) + the block's
-  // one-line functional description under its title
+  // functional description under its title. A description is wrapped to the
+  // frame width: CJK glyphs count as 2 half-width units, ASCII as 1; at most
+  // MAX_DESC_LINES lines (the frame reserves TITLE_H=60 on top of FRAME_PAD=110,
+  // which fits a 14pt title plus four 9pt lines).
   for (const b of blocks) {
     const em = emitters.get(b.sheet);
     // a rectangle frame wraps the module (human style: a thin border groups the
@@ -1241,12 +1291,37 @@ function main() {
       zIndex: em.nextZ(), ticketBase: em.nextTicket()
     })]);
     if (b.desc) {
-      em.addLines([E.schTextLine({
-        x: b.rect.x1 + 10, y: b.rect.y2 - 40,
-        value: b.desc, fontSize: 9,
-        zIndex: em.nextZ(), ticketBase: em.nextTicket()
-      })]);
+      const lines = wrapDesc(b.desc, Math.max(16, Math.floor((b.rect.x2 - b.rect.x1 - 20) / 9.0)));
+      lines.forEach((ln, i) => {
+        em.addLines([E.schTextLine({
+          x: b.rect.x1 + 10, y: b.rect.y2 - 42 - 18 * i,
+          value: ln, fontSize: 9,
+          zIndex: em.nextZ(), ticketBase: em.nextTicket()
+        })]);
+      });
     }
+  }
+
+  // page-level annotation: one TEXT line under the page's content box
+  // (design.sheetNotes[s]; absent → nothing is emitted)
+  for (let s = 1; s <= design.sheets; s += 1) {
+    const note = design.sheetNotes && design.sheetNotes[s];
+    if (!note) continue;
+    let nx1 = Infinity; let ny1 = Infinity;
+    for (const b of blocks) if ((b.sheet || 1) === s) {
+      nx1 = Math.min(nx1, b.rect.x1); ny1 = Math.min(ny1, b.rect.y1);
+    }
+    for (const pl of placements) if ((pl.sheet || 1) === s) {
+      nx1 = Math.min(nx1, pl.extent.x1); ny1 = Math.min(ny1, pl.extent.y1);
+    }
+    if (!Number.isFinite(nx1)) { nx1 = 60; ny1 = 60; }
+    const em = emitters.get(s);
+    const snap = (v) => Math.round(v / 10) * 10;
+    em.addLines([E.schTextLine({
+      x: snap(nx1), y: snap(ny1) - 55,
+      value: note, fontSize: 10,
+      zIndex: em.nextZ(), ticketBase: em.nextTicket()
+    })]);
   }
 
   const librarySch = [];

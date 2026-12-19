@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-cli-loop/1",
-  "generatedAt": "2026-12-19T19:43:51+0800",
+  "generatedAt": "2026-12-19T21:48:45+0800",
   "verdict": "PASS",
   "tier": "real-cli",
   "board": "hs_bga",
@@ -29,7 +29,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "existsInFileSystem": false
+    "existsInFileSystem": true
   },
   "padCountsBeforeSave": {
     "pads": 328,
@@ -43,6 +43,37 @@
   },
   "footprintAttrsAfterSave": 104,
   "padTypeTestCount": 0,
+  "moduleFrames": {
+    "frames": 10,
+    "titles": 10,
+    "descLines": 20,
+    "notes": 3,
+    "cjkTexts": 33,
+    "rectsTotal": 32,
+    "perPage": {
+      "IO_MECH.esch2": {
+        "frames": 4,
+        "titles": 4,
+        "descLines": 7,
+        "notes": 1,
+        "rects": 13
+      },
+      "MCU_CLK.esch2": {
+        "frames": 4,
+        "titles": 4,
+        "descLines": 8,
+        "notes": 1,
+        "rects": 9
+      },
+      "POWER_USB.esch2": {
+        "frames": 2,
+        "titles": 2,
+        "descLines": 5,
+        "notes": 1,
+        "rects": 10
+      }
+    }
+  },
   "sessionClosed": true,
   "steps": [
     "doctor",
@@ -53,6 +84,7 @@
     "export_readback",
     "validate_after",
     "pad_netlist_after_save",
+    "sch_labels_after_save",
     "close"
   ]
 }

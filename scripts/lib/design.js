@@ -350,6 +350,14 @@ function normalize(raw, file) {
     sheetNames: Array.isArray(raw.sheetNames)
       ? raw.sheetNames.map((x) => String(x)).filter(Boolean)
       : [],
+    // optional per-page annotation text: { 1: "注：…", 2: "注：…" } (1-based page).
+    // Rendered as one TEXT record at the bottom-left of the page's content box.
+    // Absent → no note is emitted (older design.json files stay byte-identical).
+    sheetNotes: (raw.sheetNotes && typeof raw.sheetNotes === 'object' && !Array.isArray(raw.sheetNotes))
+      ? Object.fromEntries(Object.entries(raw.sheetNotes)
+        .filter(([k, v]) => Number.isInteger(Number(k)) && v !== null && v !== undefined && String(v).trim() !== '')
+        .map(([k, v]) => [String(Number(k)), String(v)]))
+      : {},
     expect: raw.expect && typeof raw.expect === 'object' ? raw.expect : null,
     // requirement metadata carried over from intake (function / input power /
     // rails / interfaces / current): the project report turns it into the

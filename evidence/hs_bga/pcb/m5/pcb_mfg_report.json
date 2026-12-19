@@ -1,12 +1,12 @@
 {
   "schema": "pcb-mfg-report/1",
-  "generatedAt": "2026-12-19T18:58:23+0800",
+  "generatedAt": "2026-12-19T22:22:02+0800",
   "runId": "m5",
   "board": {
     "boardId": "hs_bga",
     "pcb": "PCB1.epcb2",
-    "sha256": "0a83408567efc0808f061cfe673639808b239463a334f1513a59683feaee1418",
-    "size": 973376
+    "sha256": "e097a8c2d80fb1d16b3bad13d07b8871ec1eae4b7030d65f8488f87e5fbda30e",
+    "size": 974851
   },
   "tier": "offline-parse+eda-export",
   "verdict": "PASS",
@@ -31,12 +31,12 @@
   "sources": {
     "gerber": {
       "path": "manufacture/gerber.zip",
-      "sha256": "a72bcc4165e473968986467f06ec9bcdc59b0c5a50a13f31982c90504ccdd048",
-      "bytes": 46655,
+      "sha256": "13b711f73dde31ab7ef19700775b25107260431026c9a6a610d45005198ac86a",
+      "bytes": 47628,
       "zipEntries": 16,
       "meta": {
         "name": "M5_GERBER",
-        "size": 46655,
+        "size": 47628,
         "type": "application/zip"
       }
     },
@@ -46,21 +46,21 @@
     },
     "pnp": {
       "path": "manufacture/pnp.csv",
-      "sha256": "b7b4f55c3fa38c08985334ad6da842b9a2475a5dece5645a0380b7dadace1a54"
+      "sha256": "47b2ecf6c9879ab16274bdc5e547bfb1725743e21540e87ae8deee20f9ca8335"
     },
     "netlistOnline": {
       "path": "manufacture/netlist_online.json",
-      "sha256": "8504e9c3736c1431a2e79122a8593aca698b443aef4a8fc302b63218db6a4558",
+      "sha256": "dccfc37081912d4237620a212812013d2721f63c65cd91dd8ee8e99435a97f42",
       "version": "2.0.0"
     },
     "offlinePadNetlist": {
       "path": "manufacture/offline_pad_netlist.json",
-      "sha256": "da23b640a8d7959224aba915860bd66865c48380ec549d36bbbefd7bb814f54a"
+      "sha256": "b7d9e3e43749208e2b2f5c2807d8d7fe8546f3812bd6698f1b3e66f8f57f74e4"
     },
     "offlineFacts": {
       "path": "manufacture/offline_facts.json",
-      "sha256": "6dc490790fef3b70b23af974e616181de564ea124539d1346a19fd9121c71f7d"
+      "sha256": "e91263b44d5c212951ee1b9a6be076a400e08b3d5d84e41dddb5ad20e39726ab"
     }
   },
-  "timingMs": 31605
+  "timingMs": 40252
 }

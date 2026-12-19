@@ -80,3 +80,51 @@
 - 未布通 2 段（`QSPI_CS`、`SD_D0`）：可在 S4 优化扇出方向/关键网顺序或换更高优化档重试；当前证据如实保留。
 - 去耦布局 24 条 R3 告警：建议把 C6–C27 移近 U4 四周（BGA 边缘 150–250 mil 内）后再跑一轮。
 - 铺铜（GND/3V3 平面）未做：R1/R2 无法评估、P10 的 D006 恒为 1 条 warn；属 P1 增强项。
+
+---
+
+## 8. 2026-12-19 二期整改（原理图模块标注 + PCB 布局重排）
+
+> 详细记录见 `evidence/hs_bga/s4/s4_report.md` §D；权威数字 `facts.json`。下面 §1–§7 为 S3 首次闭环记录（保留历史），以下为整改后的现状数字。
+
+### 8.1 原理图模块分组框选与中文标注（真实客户端渲染 + 保存后保留）
+
+- 三页共 **10 个模块框**（RECT，zIndex≥90）：`电源 POWER`、`USB 接口 USB`、`主控 MCU`、`时钟 CLOCK`、`QSPI 闪存 QSPI`、`去耦电容 DECOUP`、`SD 卡接口 SDIO`、`调试与交互 DEBUG`、`模拟采集 ADC`、`机械与测试点 MECH`；
+- 每框左上为中文标题 + 英文代号（fontSize 14），标题下方为中文说明（fontSize 9，按框宽自动折行，共 20 行）；每页底部有 1 条「注：…」页面注记（fontSize 10，共 3 条）；
+- 真实 `lceda-pro` 打开/保存/读回后这些 RECT/TEXT 记录均保留（`schematic/loop_report.json` 的 `moduleFrames`：frames=10 / titles=10 / descLines=20 / notes=3）；
+- 真实客户端渲染截图：`schematic/views/POWER_USB.png`、`MCU_CLK.png`、`IO_MECH.png`（`sch_ManufactureData.getPngFile` 导出）。
+
+### 8.2 PCB 布局重排（去耦环 + 信号就近）
+
+| 指标 | 整改前（S3 首跑） | 整改后（二期） |
+|---|---|---|
+| 去耦 24 对到 U4 距离 | 157–512 mil，**24 条 >200**（R3 fail） | **39.9–198.8 mil，0 条 >200**（R3 pass）；中位 154.9 |
+| 器件 bbox 重叠 | 0 | 0 |
+| 焊盘到板框最小边距 | 120 mil | 110.2 mil（TP1） |
+| 工艺器件就近：R3/R4 到 U4 最近焊盘 | ~1240 mil | **97 / 98 mil** |
+| Y1 25MHz / Y2 32.768kHz 到 U4 | 702 / 577 mil | **232 / 177 mil** |
+| 内置 DRC（build，placed-only） | 100/100 | 100/100 |
+| 布局验算证据 | — | `pcb/layout_check.json` |
+
+布局验算脚本：`node scripts/pcb_layout_check.js --pcb examples/hs_bga/pcb/PCB1.epcb2 --rules rules/pcb-rules.hs_bga.json`。
+
+### 8.3 重排后的真实 PCB 闭环（新证据覆盖 `pcb/commit`、`pcb/rollback`、`pcb/m5`）
+
+| 判据 | 实测（2026-12-19 22:18 运行） |
+|---|---|
+| P5 | `COMMIT`，关键网 8 网 14 段 required 布通 **9/14 = 64.29%**（余 `SD_D0` 0/3、`SD_D1` 1/3）；`copperLayers=6`、`U4=144`、`pads=328` |
+| P6 | 网表 digest 相等；DRC 44 → 36（D004 43→35、D006 1→1）；阻断/告警均无新增 |
+| P7 | 强制回滚 `ROLLBACK`，`P7 passed`，字节 sha256 / 语义 / 叠层摘要相等 |
+| P10 | DFM error 2→1、violations 148→0；BGA 项 17 `success`（最小到线 0.125 mm） |
+| R3 | **pass**（24 对全部 ≤200 mil） |
+| 落盘 | `persisted=true`，tracks 6 → 97，vias 12 |
+| M5 | L1–L4 **PASS**，`layerCount=6`，负对照 17/17 |
+
+### 8.4 层约束（C1）实测结论（如实记录未达成项）
+
+- 目标是禁止信号走 L15(GND 预留) / L18(3V3 预留)。三次真实试验：
+  1. `engineConfig.layers=[{id:1},{id:16},{id:17},{id:2}]`（dir=null）：被客户端接受，但 **L18 仍被走了 2 段**（`SD_CLK`）→ 该字段只是允许层/方向提示，不是白名单；
+  2. `dir:"ANY"`：被拒 `INVALID_PARAM`（只接受 `'H'`/`'V'`/null）→ `pcb_orchestrator.props_from_key_nets` 已改为 null；
+  3. 把 L15/L18 的 `LAYER.layerType` 改为 `PLANE`（内电层）：真实客户端拒绝布线（`"top and bottom layer must be signal layers"`）。
+- 结论：当前客户端引擎不支持"禁止某些信号层走线"；本轮 COMMIT 的层分布：L1 87 段 / L2 2 / L16 2 / L17 4 / **L18 2 段** / L15 0 段。**未达"L15/L18 零信号"目标，如实记录**。
+- 等长/差分：重排后 `SD_CMD`、`QSPI_CLK`、`USB_DP`、`USB_DN` 等布通但等长容限（±5 / ±20 mil）未达标，仍如实标"未达"；详见 `s2/length_match.json` 与 `pcb/commit/route_rate_after.json`。

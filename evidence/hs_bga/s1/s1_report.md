@@ -92,3 +92,10 @@
 - 复测：真实客户端保存后 Footprint 属性 104 条不变、焊盘 328 不变，TP1–TP4 均在几何中。
 - 随之刷新：`hs_bga_design.json`、`s1_client_stackup.json`、`s1_dfm_on_hs_bga.json` 与 `../s2/*`
   （数值口径不变：6 铜层 / 62.99 mil / 144 球 / 43 网）。
+
+## 8. 2026-12-19 二期修订：原理图模块分组框选 + 中文标注
+
+- 生成器 `blocks` 的 `title` 改为「中文类型 + 英文代号」（如 `电源 POWER`），并补中文 `desc`；新增 `sheetNotes`（3 条页面注记）；
+- 三页共 10 个模块框（原有机制，每块一个 RECT）、10 个中文标题、20 行中文说明、3 条页面注记；
+- 证据：`../schematic/views/{POWER_USB,MCU_CLK,IO_MECH}.png`（真实 `lceda-pro` 渲染）、`../schematic/loop_report.json`（`moduleFrames`）、`../probes/api_dump.json`（API 枚举）；
+- 布局变更带来的数字修改见 `../s3/s3_report.md` §8 与 `../s4/s4_report.md` §8。

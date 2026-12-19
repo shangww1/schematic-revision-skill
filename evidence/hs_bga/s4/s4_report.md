@@ -78,3 +78,46 @@
 3. **真实门未在默认回归中执行**：`RUN_REAL_CLI`/`RUN_REAL_CLI_PCB` 类用例默认 skip（26 / 17 条）；hs_bga 真实原理图闭环已单独留证，S3 的真实 PCB 闭环/M5 证据保持不变。
 4. **S5（B15–B21 视频）与 S6（成本模型）尚未开始**：`evidence/hs_bga/cost/` 仅有说明，无任何成本数字。
 5. 既有诚实边界（S3 延续）：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；关键网布通率 78.57% 非全板；BGA 入口 3.75 mil 工艺折衷；R3 去耦告警 24 条；M5 未下单打板。
+
+---
+
+## 8. 2026-12-19 二期整改记录（原理图中文标注 + PCB 布局重排）
+
+> 本节为 S4 完成后的追加整改；实现细节见 `s3/s3_report.md` §8，证据目录变化见 `README.md` §3。
+
+### 8.1 改动清单（按用户确认的修改计划）
+
+| 编号 | 改什么 | 改哪里 | 改成什么 | 结果 |
+|---|---|---|---|---|
+| A1 | 设计 schema 支持每页注记 | `scripts/lib/design.js` `normalize()` | 新增可选 `sheetNotes`（page→中文注记）；缺省不产生记录 | 已实现 |
+| A2 | 模块说明 CJK 折行 | `scripts/build.js`（`wrapDesc` + 块循环） | `b.desc` 按框宽折行（CJK=2、ASCII=1，≤4 行），逐行 fontSize 9 TEXT | 20 行（10 块） |
+| A3 | 页面级注记 | `scripts/build.js`（needH += 110，页底部 TEXT） | 在每页内容框下方画 1 条「注：…」fontSize 10 | 3 条 |
+| A4 | 10 个模块中文标题 + 中文说明 | `scripts/build_hs_bga_demo.js` `blocks` | 标题「中文 类型 + 英文代号」；`desc` 为中文说明（逐字按计划文案表） | 10 框 / 10 标题 / 10 块说明 |
+| A5 | 三页页面注记 | `scripts/build_hs_bga_demo.js` `design.sheetNotes` | 按计划 A5 文案表 | 3 条 |
+| A6 | 重建母本 | `node scripts/build_hs_bga_demo.js --out … --force` | 82 件 / 328 引脚 / 43 网 / 3 页 / 6 层不变；build DRC 100/100 | 完成 |
+| A7 | 真实客户端验证 + 渲染图 | `scripts/probe_api_dump.js`、`probe_sch_primitive.js`、`probe_sch_png.js` | 真实 `lceda-pro`：API 枚举 → 实测客户端居然**可以**用 `eda.sch_PrimitiveRectangle.create` / `eda.sch_PrimitiveText.create` 创建矩形/文本，`sch_ManufactureData.getPngFile` 导出 PNG；`cases/test_hs_bga_loop.py` 真实门加保存后模块框校验；三页截图落 `schematic/views/` | API 探针结论：客户端**有**矩形/文本 API（先前调研探针筛词太窄而漏判）；最终框/文字由生成器写入 `.esch2`（与 pen_mb 同一机制），真实客户端打开/保存/读回均保留 |
+| B1–B9 | PCB 布局重排 | `scripts/build_hs_bga_demo.js` `place` | 去耦环绕 U4 四周；晶振/串阻/卡座/Flash/ADC/调试/电源就近；新布局 0 重叠、R3 24 对 39.9–198.8 mil | 完成，`pcb/layout_check.json` |
+| B10 | 布局验算脚本 | `scripts/pcb_layout_check.js`（新） | 重叠/边距/去耦/关键器件/U 利用率量化 | 完成 |
+| C1 | 层约束 | `rules/board-profile.hs_bga.json`、`src/pcb_orchestrator.py` | 3 次真实试验后结论：客户端不支持禁止指定信号层（详见 s3 §8.4）；`props_from_key_nets` 的 dir 改为 null（`ANY` 被拒）；profile 未保留 layers（如实回退） | **部分达成**：L15 0 段、L18 2 段（未清零） |
+| C2 | 等长/差分复核 | `scripts/highspeed_report.js` 重跑 | 如实标未达标 | 未达标 |
+| C3 | 全网增补 | — | 本轮未扩 key_nets（重排后 64.29% 已下降，扩网无意义）；如实记录 | 未做 |
+| C4 | 铺铜 | 探针 `probe_api_dump.js` | 客户端无铺铜 API（`pcb_*` 无 pour 创建接口） | 未做，如实标注 |
+| D1–D2 | S1/S2 证据重跑 | `evidence/hs_bga/s1/*`、`s2/*` | design JSON、client stackup、DFM、高速五报告 | 已重跑 |
+| D3 | S3/M5 证据重跑 | `pcb/{commit,rollback,m5}` | 新布局真实闭环：COMMIT（P5 9/14=64.29%、P6 44→36、P10 2→1、R3 pass）+ ROLLBACK（P7 pass）+ M5 PASS（layerCount=6，负对照 17/17） | 已重跑 |
+| D4 | 权威数字与清单 | `facts.json`、`MANIFEST.sha256.json` | 按新实测更新；清单重建 | 已更新 |
+| D5 | 测试更新/新增 | `cases/test_hs_bga_s3.py`、`test_hs_bga_loop.py`、`test_numbers_consistency.py`、`test_sch_module_labels.py`（新） | 新数字断言 + 原理图标注测试 | 全绿 |
+| D6 | 文档数字同步 | `README.md`、`ACCEPTANCE.md`、`skills/SKILL.md`、`evidence/README.md`、`hs_bga/README.md`、`s3_report.md` | 口径 B 数字更新（64.29%、R3=0 等）；口径 A（pen_mb）未动 | 已更新 |
+| D7 | 全量回归 + 冻结校验 | `cases/`、`pcb_cases/`、`scripts/check_frozen.py` | 见 §8.3 | 通过 |
+
+### 8.2 真实客户端 API 探针结论（`evidence/hs_bga/probes/api_dump.json`）
+
+- `eda.*` 共 117 个命名空间；**存在** `sch_PrimitiveRectangle.create(topLeftX, topLeftY, width, height, …)`、`sch_PrimitiveText.create(x, y, content, …)`、`sch_ManufactureData.getPngFile`（导出 PNG zip）、`dmt_EditorControl.getCurrentRenderedAreaImage`。
+- 实测：真实客户端在页面上创建矩形 + 中文文本成功（`probe_sch_logs/probe_primitive.json`），保存后落盘为 `RECT` / `TEXT` 记录，字段与生成器一致（`dotX1/dotY1/dotX2/dotY2` 为左上+右下两点，`strokeColor` 可为 null）。
+- 无铺铜创建 API（`pcb_*` 检索仅多边形工具）；`top and bottom layer must be signal layers` 说明内电层 PLANE 不能参与自动布线。
+
+### 8.3 二期回归与边界
+
+- `cases/` **140 passed / 26 skipped**（含 S4+ 新增 `test_sch_module_labels.py` 3 项；其中真实门 `test_real_cli_schematic_loop` 已以 `RUN_REAL_CLI=1` 实跑通过：82 件 / 43 网 / 328 引脚、哈希相等、结构 0/0、moduleFrames 10/10/20/3）；
+- `pcb_cases/` **137 passed / 17 skipped**；
+- `python scripts/check_frozen.py` → PASS（`examples/pen_mb`、pen_mb 证据与 B01–B14 视频未动）；
+- 仍未达成（如实）：关键网布通 9/14（低于整改前 11/14）；等长/差分容限未达；L18 仍有 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip、D006=1）；未下单打板。

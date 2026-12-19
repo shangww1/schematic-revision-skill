@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/hs-s4-loop-20261219-194315/hs_bga/hs_bga.eprj3 --headless true
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/hs-s4-loop-20261219-214816/hs_bga/hs_bga.eprj3 --headless true
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"sessionId":"79990c56-6f48-4e2a-95a9-e802d50d0c11","renderId":116,"path":"<REPO>/.work/runs/hs-s4-loop-20261219-194315/hs_bga/hs_bga.eprj3","headless":true},"logs":[],"durationMs":719}
+{"ok":true,"value":{"sessionId":"5f084b9e-3190-4ace-ab77-1ace6dbe73be","renderId":10,"path":"<REPO>/.work/runs/hs-s4-loop-20261219-214816/hs_bga/hs_bga.eprj3","headless":true},"logs":[],"durationMs":593}
 
 ---STDERR---
-[1219/194316.784:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1219/214817.861:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 
