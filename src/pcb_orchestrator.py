@@ -21,10 +21,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -41,11 +43,22 @@ INVOKE_JS = "pcb_autoroute_invoke.js"
 PAD_NETLIST_SCRIPT = ROOT / "scripts" / "pcb_pad_netlist.js"
 ROUTE_RATE_SCRIPT = ROOT / "scripts" / "pcb_route_rate.js"
 DRC_FULL_SCRIPT = ROOT / "scripts" / "pcb_drc_full.js"
-INA_RULES = ROOT / "rules" / "pcb-rules.ina199.json"
+LEGACY_RULES = ROOT / "rules" / "pcb-rules.ina199.json"
+INA_RULES = LEGACY_RULES  # 向后兼容别名（历史调用方）；hs_bga 走 profile 的 rules
 EVIDENCE_DIR = ROOT / "evidence" / "pcb" / "M4"
+FANOUT_SCRIPT = ROOT / "scripts" / "pcb_bga_fanout_plan.js"
 
-# M4 首跑参数（M4 计划 §4）：4 个关键网 + skipNets 其余 10 网（INA199 after 板）
-KEY_NETS_DEFAULT = ["ADC_IN", "INA_OUT", "SENSE_IN_N", "SENSE_IN_P"]
+# S3-1 配置驱动：关键网 / 线宽 / 规则 / 超时 / 期望全部来自 board profile
+# （rules/board-profile.<board>.json）或显式参数——不再内置任何板级网名。
+DEFAULT_TIMEOUT_MS = 1_800_000
+DEFAULT_POLL_INTERVAL_MS = 5_000
+# 通用兜底：识别电源/地/空脚类网名（仅当既未给 key_nets 也无 profile / constraints 时使用）
+_POWER_NET_RE = re.compile(
+    r"^(GND|AGND|PGND|VSS|VCC|VDD|VEE|VBUS|VIN|VOUT|NC|N/?C|V\d+V\d*|[+-]?\d+V\d*|D\d+V\d*|"
+    r"[A-Za-z0-9_]*_?GND|[A-Za-z0-9_]*_?VDD[A-Za-z0-9_]*|[A-Za-z0-9_]*_?VCC[A-Za-z0-9_]*|"
+    r"[A-Za-z0-9_]*V\d+V\d*)$",
+    re.IGNORECASE,
+)
 
 # P6 逐码门禁口径：默认只拦 error 级新增；warn 码默认只记录不拦（D012 折角即 warn）。
 # 若后续要把某 warn 纳入门禁，在此集合里按码加入即可（不传 level 的合成记录按 error 处理）。
@@ -118,7 +131,7 @@ def find_project(board_dir: str | Path) -> Path:
 
 
 def semantic_fingerprint(pcb_path: str | Path) -> dict[str, Any]:
-    """语义指纹 + 焊盘级网表摘要（调 scripts/pcb_pad_netlist.js；离线只读）。"""
+    """语义指纹 + 焊盘级网表摘要 + 叠层摘要（调 scripts/pcb_pad_netlist.js；离线只读）。"""
     doc = _run_node_json(PAD_NETLIST_SCRIPT, ["--pcb", str(pcb_path)])
     sem = doc.get("semantic") or {}
     st = Path(pcb_path).stat()
@@ -128,6 +141,7 @@ def semantic_fingerprint(pcb_path: str | Path) -> dict[str, Any]:
         "parts": sem.get("parts") or {},
         "pad_digest": doc.get("digest"),
         "file_sha256": doc.get("pcbSha256"),
+        "stackup_sha256": doc.get("stackupSha256"),
         "size": st.st_size,
     }
 
@@ -144,6 +158,8 @@ def pad_netlist(pcb_path: str | Path) -> dict[str, Any]:
         "items": doc.get("items") or [],
         "semantic_sha256": sem.get("sha256"),
         "file_sha256": doc.get("pcbSha256"),
+        "stackup_sha256": doc.get("stackupSha256"),
+        "stackup": doc.get("stackup"),
         "tier": doc.get("tier"),
     }
 
@@ -203,23 +219,145 @@ def drc_summary_from_full(full_doc: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def props_from_key_nets(board: dict[str, Any], key_nets: list[str] | None = None, *,
-                        width: float = 8, priority: int = 50, name: str = "M4_KEY") -> dict[str, Any]:
-    """按关键网构造最小 props（不传 layers/pairClasses/extraPairs/gap —— 未实测项不污染首跑）。"""
+def board_dfm_config(rules_path: str | Path | None) -> dict[str, Any]:
+    """从规则文件的 board 段取 DFM 参数（S3-5：板厚/板材不再写死默认值）。"""
+    cfg = {"material": "FR4", "thickness_mm": 1.6, "smt_standard": "economy"}
+    if rules_path:
+        try:
+            doc = json.loads(Path(rules_path).read_text(encoding="utf-8"))
+            b = doc.get("board") or {}
+            if b.get("material"):
+                cfg["material"] = str(b["material"])
+            if b.get("thickness_mm") is not None:
+                cfg["thickness_mm"] = float(b["thickness_mm"])
+            if b.get("smt_standard"):
+                cfg["smt_standard"] = str(b["smt_standard"])
+        except Exception:  # noqa: BLE001 - 规则文件缺 board 段时回落默认值
+            pass
+    return cfg
+
+
+def load_profile(profile: dict[str, Any] | str | Path | None) -> dict[str, Any]:
+    """板级 profile：dict 直接用；str/Path 相对仓库根解析为 JSON 文件；None → {}。"""
+    if profile is None:
+        return {}
+    if isinstance(profile, dict):
+        return dict(profile)
+    p = Path(profile)
+    if not p.is_absolute():
+        p = ROOT / p
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def resolve_key_nets(board: dict[str, Any], *, key_nets: list[str] | None = None,
+                     profile: dict[str, Any] | None = None,
+                     constraints: dict[str, Any] | None = None) -> list[str]:
+    """解析关键网（S3-1 配置驱动，优先级从高到低）：
+
+    1. 显式 `key_nets`；
+    2. board profile 的 `key_nets`；
+    3. constraints 的 net_classes + diff_pairs 成员网；
+    4. 通用兜底：板网名去掉电源/地/NC 类后取字母序前 8 个（仅保证不内置任何板级硬编码）。
+
+    所有解析结果必须存在于 board["nets"]，否则抛 ValueError。
+    """
     nets = [str(n) for n in (board.get("nets") or [])]
-    keys = [str(n) for n in (key_nets or KEY_NETS_DEFAULT)]
+    keys: list[str] = []
+    if key_nets:
+        keys = [str(n) for n in key_nets]
+    elif profile and profile.get("key_nets"):
+        keys = [str(n) for n in profile["key_nets"]]
+    elif constraints:
+        for cls in constraints.get("net_classes") or []:
+            if not isinstance(cls, dict):
+                continue
+            for n in cls.get("nets") or []:
+                if str(n) not in keys:
+                    keys.append(str(n))
+        for dp in constraints.get("diff_pairs") or []:
+            if not isinstance(dp, dict):
+                continue
+            for n in (dp.get("positive_net"), dp.get("negative_net")):
+                if isinstance(n, str) and n and n not in keys:
+                    keys.append(n)
+    if not keys:
+        keys = [n for n in sorted(nets) if not _POWER_NET_RE.match(n) and n.upper() != "NC"][:8]
+    if not keys:
+        raise ValueError("unable to derive key_nets: board has no signal-like nets; pass key_nets or a board profile")
     missing = [n for n in keys if n not in nets]
     if missing:
         raise ValueError("key_nets not in board nets: %s" % missing)
+    return keys
+
+
+def props_from_key_nets(board: dict[str, Any], key_nets: list[str] | None = None, *,
+                        width: float = 8, priority: int = 50, name: str = "M4_KEY",
+                        optimization: int = 2, existing_copper: str = "remove",
+                        layers: list[Any] | None = None,
+                        profile: dict[str, Any] | None = None) -> dict[str, Any]:
+    """按关键网构造最小 props（不传 pairClasses/extraPairs/gap —— 未实测项不污染首跑）。
+
+    S3-1：key_nets 缺省不再硬编码任何板；改由 profile / constraints / 通用兜底解析。
+    `layers` 传数字列表时按 engineConfig.layers 的对象形状 `{id, dir}` 包装
+    （S3 实测：直接传 number 会被客户端拒绝 INVALID_PARAM）。
+    """
+    nets = [str(n) for n in (board.get("nets") or [])]
+    keys = resolve_key_nets(board, key_nets=key_nets, profile=profile)
     skip = [n for n in nets if n not in keys]
-    return {
-        "optimization": 2,
-        "existingPrimitiveMode": "remove",
-        "engineConfig": {
-            "classes": [{"name": name, "nets": keys, "width": width, "priority": priority}],
-            "skipNets": skip,
-        },
+    engine_config: dict[str, Any] = {
+        "classes": [{"name": name, "nets": keys, "width": width, "priority": priority}],
+        "skipNets": skip,
     }
+    if layers:
+        engine_config["layers"] = [
+            x if isinstance(x, dict) else {"id": int(x), "dir": "ANY"} for x in layers
+        ]
+    return {
+        "optimization": optimization,
+        "existingPrimitiveMode": existing_copper,
+        "engineConfig": engine_config,
+    }
+
+
+def board_facts(pcb_path: str | Path, *, expect: dict[str, Any] | None = None) -> dict[str, Any]:
+    """离线板况事实（POSTCHECK 用）：启用铜层数/层 id、焊盘数、BGA 指定位号的焊盘数。"""
+    nl = pad_netlist(pcb_path)
+    board = load_board_summary(pcb_path)
+    by_ref = Counter(str(it.get("ref")) for it in (nl.get("items") or []))
+    layer_ids = [int(l.get("id")) for l in (board.get("layers") or []) if l.get("id") is not None]
+    out: dict[str, Any] = {
+        "copperLayers": len(layer_ids),
+        "copperLayerIds": layer_ids,
+        "pads": (nl.get("counts") or {}).get("pads"),
+        "nets": (nl.get("counts") or {}).get("nets"),
+        "bga": {},
+    }
+    bga = ((expect or {}).get("bga") or {})
+    ref = bga.get("ref")
+    if ref:
+        out["bga"][str(ref)] = int(by_ref.get(str(ref), 0))
+    return out
+
+
+def bga_fanout_plan(pcb_path: str | Path, cfg: dict[str, Any], targets: list[str]) -> dict[str, Any]:
+    """确定性 BGA 扇出计划（S3-2）：调 scripts/pcb_bga_fanout_plan.js 输出逃逸路径计划。
+
+    不写板文件（只读）；--inject 由脚本命令行单独触发并留证。
+    """
+    if not FANOUT_SCRIPT.is_file():
+        raise RuntimeError("fanout script missing: %s" % FANOUT_SCRIPT.name)
+    args = ["--pcb", str(pcb_path), "--ref", str(cfg.get("ref") or "U4"),
+            "--nets", ",".join(str(n) for n in targets)]
+    return _run_node_json(FANOUT_SCRIPT, args, timeout=300)
+
+
+def _inject_fanout(pcb_path: str | Path, cfg: dict[str, Any], targets: list[str]) -> dict[str, Any]:
+    """把确定性扇出记录（短桩 LINE + 过孔 VIA）追加写入工作副本（仅工作副本）。"""
+    args = ["--pcb", str(pcb_path), "--ref", str(cfg.get("ref") or "U4"),
+            "--nets", ",".join(str(n) for n in targets), "--inject", str(pcb_path)]
+    doc = _run_node_json(FANOUT_SCRIPT, args, timeout=300)
+    inj = doc.get("inject") or {}
+    return {"stubs": inj.get("stubs"), "vias": inj.get("vias"), "ticketBase": inj.get("ticketBase")}
 
 
 # ---------------------------------------------------------------------------
@@ -267,10 +405,14 @@ def _dfm_stats(doc: dict[str, Any] | None) -> dict[str, int]:
     }
 
 
-def evaluate_p5(route_rate_doc: dict[str, Any] | None, job_final: dict[str, Any] | None) -> dict[str, Any]:
+def evaluate_p5(route_rate_doc: dict[str, Any] | None, job_final: dict[str, Any] | None, *,
+                facts: dict[str, Any] | None = None,
+                expect: dict[str, Any] | None = None) -> dict[str, Any]:
     """P5：官方 autoRouting 在板上跑通 + 布通率可量化（>0，且目标网全部 present）。
 
     数据源：离线解析磁盘 `.epcb2` 的 route_rate（不用作业自述的 progress/partial 当布通率）。
+    S3-3：可选 expect（profile.expect）—— `copper_layers` 必须等于实际启用铜层数；
+           `bga.ref/pins` 必须等于该位号焊盘数（BGA 球数完整）。
     """
     jf = job_final or {}
     state = jf.get("state")
@@ -296,6 +438,19 @@ def evaluate_p5(route_rate_doc: dict[str, Any] | None, job_final: dict[str, Any]
     if missing:
         reasons.append("目标网无焊盘/缺失: %s" % missing)
 
+    # S3-3：板况期望（仅在 profile 显式声明时生效；不声明则与历史行为完全一致）
+    exp = expect or {}
+    fct = facts or {}
+    if exp.get("copper_layers") is not None:
+        actual_layers = fct.get("copperLayers")
+        if actual_layers is not None and int(actual_layers) != int(exp["copper_layers"]):
+            reasons.append("启用铜层数 %s != 期望 %s" % (actual_layers, exp["copper_layers"]))
+    bga = exp.get("bga") or {}
+    if bga.get("ref") and bga.get("pins") is not None and fct.get("bga"):
+        got = (fct.get("bga") or {}).get(str(bga["ref"]))
+        if got is not None and int(got) != int(bga["pins"]):
+            reasons.append("BGA %s 焊盘数 %s != 期望 %s" % (bga["ref"], got, bga["pins"]))
+
     return {"P5": {"passed": not reasons, "detail": {
         "criterion": "autoRouting state=completed 且 partial!=true 且 布通率(离线几何 routed/required)>0 且 目标网全部 present",
         "jobState": state, "partial": partial,
@@ -304,14 +459,23 @@ def evaluate_p5(route_rate_doc: dict[str, Any] | None, job_final: dict[str, Any]
         "targets": [{"net": n.get("net"), "pads": n.get("pads"), "required": n.get("required"),
                      "routed": n.get("routed"), "rate": n.get("rate")} for n in targets],
         "reasons": reasons,
+        "expect": exp or None,
+        "facts": fct or None,
         "dataSource": "offline-parse (scripts/pcb_route_rate.js ← drc.pcbGeometry)",
         "tier": "offline-parse",
     }}}
 
 
 def evaluate_p6(drc_before: dict[str, Any] | None, drc_after: dict[str, Any] | None,
-                netlist_before: dict[str, Any] | None, netlist_after: dict[str, Any] | None) -> dict[str, Any]:
-    """P6：布线后 DRC 违规数不增、焊盘级网表成员级 diff=0（digest 相等）。"""
+                netlist_before: dict[str, Any] | None, netlist_after: dict[str, Any] | None, *,
+                facts_before: dict[str, Any] | None = None,
+                facts_after: dict[str, Any] | None = None,
+                expect: dict[str, Any] | None = None) -> dict[str, Any]:
+    """P6：布线后 DRC 违规数不增、焊盘级网表成员级 diff=0（digest 相等）。
+
+    S3-3：可选 expect——焊盘总数 before==after==expect.pads；BGA 位号焊盘数
+          before==after==expect.bga.pins（digest 已覆盖全部焊盘，这里再做显式口径断言）。
+    """
     nb = (netlist_before or {}).get("digest")
     na = (netlist_after or {}).get("digest")
     tb = int((drc_before or {}).get("total") or 0)
@@ -344,6 +508,23 @@ def evaluate_p6(drc_before: dict[str, Any] | None, drc_after: dict[str, Any] | N
     for code, d in sorted(blocking.items()):
         reasons.append("DRC 阻断类 %s 增加 %d 条（不允许用 D004 等降幅抵消）" % (code, d))
 
+    exp = expect or {}
+    fct_b = facts_before or {}
+    fct_a = facts_after or {}
+    if exp.get("pads") is not None and fct_a:
+        if fct_b.get("pads") != fct_a.get("pads"):
+            reasons.append("焊盘数 before/after 不一致：%s → %s" % (fct_b.get("pads"), fct_a.get("pads")))
+        if int(fct_a.get("pads") or 0) != int(exp["pads"]):
+            reasons.append("焊盘数 %s != 期望 %s" % (fct_a.get("pads"), exp["pads"]))
+    bga = exp.get("bga") or {}
+    if bga.get("ref") and bga.get("pins") is not None and (fct_a.get("bga") or fct_b.get("bga")):
+        gb = (fct_b.get("bga") or {}).get(str(bga["ref"]))
+        ga = (fct_a.get("bga") or {}).get(str(bga["ref"]))
+        if gb is not None and ga is not None and gb != ga:
+            reasons.append("BGA %s 焊盘数 before/after 不一致：%s → %s" % (bga["ref"], gb, ga))
+        if ga is not None and int(ga) != int(bga["pins"]):
+            reasons.append("BGA %s 焊盘数 %s != 期望 %s" % (bga["ref"], ga, bga["pins"]))
+
     return {"P6": {"passed": not reasons, "detail": {
         "criterion": "焊盘级网表 digest 相等（成员级 diff=0）且 离线 DRC 各 error 码不得新增（warn 默认只记录；before/after 同一 routed 规则集口径）",
         "netlistDigestBefore": nb, "netlistDigestAfter": na,
@@ -354,6 +535,8 @@ def evaluate_p6(drc_before: dict[str, Any] | None, drc_after: dict[str, Any] | N
         "warnDelta": warn_only,
         "drcLevelsAfter": levels_a,
         "drcBeforeCodes": cb, "drcAfterCodes": ca,
+        "expect": exp or None,
+        "factsBefore": fct_b or None, "factsAfter": fct_a or None,
         "reasons": reasons,
         "tier": "offline-parse",
     }}}
@@ -374,6 +557,8 @@ def evaluate_p7(fp_before: dict[str, Any] | None, fp_after: dict[str, Any] | Non
     sa = (fp_after or {}).get("semantic_sha256")
     fb = (fp_before or {}).get("file_sha256")
     fa = (fp_after or {}).get("file_sha256")
+    stb = (fp_before or {}).get("stackup_sha256")
+    sta = (fp_after or {}).get("stackup_sha256")
 
     reasons: list[str] = []
     if not performed:
@@ -384,21 +569,33 @@ def evaluate_p7(fp_before: dict[str, Any] | None, fp_after: dict[str, Any] | Non
         reasons.append("语义指纹不一致（回滚后 != before）")
     if performed and method == "byte-level restore" and not (fb and fa and fb == fa):
         reasons.append("字节 sha256 不一致（字节级恢复路径要求相等）")
+    # S3-3：叠层摘要（启用铜层 + LAYER_PHYS 厚度/Er）也必须回到 before（双方都有该字段时判）
+    stackup_checked = bool(stb and sta)
+    if stackup_checked and stb != sta:
+        reasons.append("叠层摘要不一致（回滚后 != before）")
 
     return {"P7": {"passed": performed and ok and sb == sa
-                   and (method != "byte-level restore" or (fb and fa and fb == fa)),
+                   and (method != "byte-level restore" or (fb and fa and fb == fa))
+                   and (not stackup_checked or stb == sta),
                    "detail": {
-                       "criterion": "回滚已执行且 rollback_ok 且 语义指纹==before（字节级路径另要求 file sha256==before）",
+                       "criterion": "回滚已执行且 rollback_ok 且 语义指纹==before（字节级路径另要求 file sha256==before；"
+                                    "有叠层摘要时另要求 stackup_sha256==before）",
                        "performed": performed, "rollbackOk": ok, "method": method,
                        "semanticBefore": sb, "semanticAfter": sa,
                        "fileShaBefore": fb, "fileShaAfter": fa,
+                       "stackupShaBefore": stb, "stackupShaAfter": sta,
                        "reasons": reasons,
                        "tier": "offline-parse",
                    }}}
 
 
-def evaluate_p10(dfm_before: dict[str, Any] | None, dfm_after: dict[str, Any] | None) -> dict[str, Any]:
-    """P10（DFM 硬门）：before/after 25 项结构化 DFM，违规数不增；板材/板厚由代码配置写入证据。"""
+def evaluate_p10(dfm_before: dict[str, Any] | None, dfm_after: dict[str, Any] | None, *,
+                 expect: dict[str, Any] | None = None) -> dict[str, Any]:
+    """P10（DFM 硬门）：before/after 25 项结构化 DFM，违规数不增；板材/板厚由代码配置写入证据。
+
+    S3-3：可选 expect.dfm_bga_item（默认 None 不启用）——该编号的 DFM 项 after 不得为 error
+          （BGA 球径/球距在 6 层板上必须被 DFM 成功识别而非报错）。
+    """
     b = _dfm_stats(dfm_before)
     a = _dfm_stats(dfm_after)
     cfg_b = (dfm_before or {}).get("config") or {}
@@ -415,10 +612,34 @@ def evaluate_p10(dfm_before: dict[str, Any] | None, dfm_after: dict[str, Any] | 
     if a["warning"] > b["warning"]:
         reasons.append("DFM warning 项增加：%d → %d" % (b["warning"], a["warning"]))
 
+    exp = expect or {}
+    bga_item_no = exp.get("dfm_bga_item")
+    bga_check = None
+    if bga_item_no is not None:
+        def _find(doc: dict[str, Any] | None) -> dict[str, Any] | None:
+            for it in ((doc or {}).get("items") or []):
+                if isinstance(it, dict) and it.get("number") == bga_item_no:
+                    return it
+            return None
+        it_a = _find(dfm_after)
+        it_b = _find(dfm_before)
+        bga_check = {
+            "item": bga_item_no,
+            "before": (it_b or {}).get("result") if it_b else None,
+            "after": (it_a or {}).get("result") if it_a else None,
+            "actualAfter": (it_a or {}).get("actualValue") if it_a else None,
+            "violationsAfter": (it_a or {}).get("violations_count") if it_a else None,
+        }
+        if it_a is None:
+            reasons.append("DFM 缺少 BGA 检查项 %s" % bga_item_no)
+        elif str(it_a.get("result")).lower() == "error":
+            reasons.append("DFM BGA 项 %s after=error（%s）" % (bga_item_no, it_a.get("actualValue")))
+
     return {"P10": {"passed": not reasons, "detail": {
         "criterion": "25 项结构化 DFM（18 PCB + 7 SMT）；violations_count 总和与 warning/error 项数不增；config 齐备",
         "before": b, "after": a,
         "configBefore": cfg_b, "configAfter": cfg_a,
+        "bgaCheck": bga_check,
         "reasons": reasons,
         "tier": "offline-parse",
     }}}
@@ -812,20 +1033,34 @@ def _p7_not_exercised() -> dict[str, Any]:
 
 def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any] | None = None, *,
                   evidence_dir: str | Path, key_nets: list[str] | None = None,
-                  timeout_ms: int = 600_000, poll_interval_ms: int = 3000,
+                  timeout_ms: int | None = None, poll_interval_ms: int | None = None,
                   dry_run: bool = False, rules_path: str | Path | None = None,
-                  force_rollback: bool = False, board_id: str | None = None) -> dict[str, Any]:
+                  force_rollback: bool = False, board_id: str | None = None,
+                  profile: dict[str, Any] | str | Path | None = None) -> dict[str, Any]:
     """M4 一次完整运行：离线 before → EDA 布线 → 落盘核验 → 离线 after → 判 P5/P6/P10 → 回滚/提交。
 
     返回 `pcb_run_report.json` 的内容（同时写 evidence_dir）。
     verdict ∈ {"COMMIT", "ROLLBACK", "ABORTED", "DRY_RUN"}。
+
+    S3-1 配置驱动：`profile`（dict 或 rules/board-profile.<board>.json 路径）提供
+    key_nets / width / priority / rules / fanout / expect / timeout_ms / poll_interval_ms；
+    缺省 timeout 1800s、poll 5s（6 层 BGA 板留足时间）。
     """
     t_start = time.time()
-    rd = Path(rules_path) if rules_path else INA_RULES
+    prof = load_profile(profile)
+    if rules_path is None and prof.get("rules"):
+        rp = Path(prof["rules"])
+        rules_path = rp if rp.is_absolute() else (ROOT / rp)
+    rd = Path(rules_path) if rules_path else LEGACY_RULES
     ev = Path(evidence_dir)
     ev.mkdir(parents=True, exist_ok=True)
     pcb_path = find_pcb(board_dir)
-    targets = [str(n) for n in (key_nets or KEY_NETS_DEFAULT)]
+    if timeout_ms is None:
+        timeout_ms = int(prof.get("timeout_ms") or DEFAULT_TIMEOUT_MS)
+    if poll_interval_ms is None:
+        poll_interval_ms = int(prof.get("poll_interval_ms") or DEFAULT_POLL_INTERVAL_MS)
+    expect = dict(prof.get("expect") or {})
+    targets: list[str] = []
     states: list[dict[str, Any]] = []
 
     def mark(name: str, ok: bool, **detail: Any) -> None:
@@ -833,7 +1068,40 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
         e.update(detail)
         states.append(e)
 
-    # 1) LOAD：语义指纹 + before 副本（临时目录，供回滚用）+ 证据目录的 before.epcb2.gz
+    # 1) BOARD + key_nets 解析：显式 key_nets > profile > constraints > 通用兜底
+    board = load_board_summary(pcb_path, board_id=board_id, rules_path=rd)
+    targets = resolve_key_nets(board, key_nets=key_nets, profile=prof, constraints=constraints)
+    facts_before = board_facts(pcb_path, expect=expect)
+
+    # 1b) FANOUT（S3-2）：确定性 BGA 扇出计划；profile.fanout.inject=true 时把内圈 ball 的
+    #     dog-bone 短桩 + 过孔注入工作副本（拒绝写 examples/ 母本）。注入必须在 LOAD 指纹之前：
+    #     "before" 必须已包含扇出铜（P6 网表 digest 不受影响；P7 回滚目标即注入后状态）。
+    fanout_plan: dict[str, Any] | None = None
+    fanout_injected: dict[str, Any] | None = None
+    fanout_cfg = prof.get("fanout")
+    if fanout_cfg:
+        try:
+            fanout_plan = bga_fanout_plan(pcb_path, fanout_cfg, targets)
+            if fanout_cfg.get("inject") and not dry_run:
+                rp_pcb = pcb_path.resolve()
+                if (ROOT / "examples").resolve() in rp_pcb.parents:
+                    raise RuntimeError("refuse to inject fanout into examples/ (保护示例母本)")
+                fanout_injected = _inject_fanout(pcb_path, fanout_cfg, targets)
+                fanout_plan["inject"] = fanout_injected
+            _write_json(ev / "fanout_plan.json", fanout_plan)
+            mark("FANOUT", bool(fanout_plan.get("ok")),
+                 ref=fanout_cfg.get("ref"), balls=fanout_plan.get("ballCount"),
+                 innerBalls=fanout_plan.get("innerBallCount"),
+                 escaped=fanout_plan.get("escapedCount"),
+                 keyNetsSupported=len(fanout_plan.get("keyNetsSupported") or []),
+                 injected=bool(fanout_injected),
+                 injectedStubs=(fanout_injected or {}).get("stubs"),
+                 injectedVias=(fanout_injected or {}).get("vias"))
+        except Exception as exc:  # noqa: BLE001 - 扇出失败不直接终止布线，记录如实
+            mark("FANOUT", False, error=str(exc)[:200])
+            fanout_plan = None
+
+    # 2) LOAD：语义指纹 + before 副本（临时目录，供回滚用）+ 证据目录的 before.epcb2.gz
     import tempfile
 
     before_fp = semantic_fingerprint(pcb_path)
@@ -846,16 +1114,27 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
     before_copy = tmp_dir / "before.epcb2"
     shutil.copyfile(pcb_path, before_copy)
     _write_snapshot_gz(pcb_path, ev / "before.epcb2.gz")
-    mark("LOAD", True, pcb=pcb_path.name, tracks=(before_fp.get("counts") or {}).get("tracks"))
+    mark("LOAD", True, pcb=pcb_path.name, tracks=(before_fp.get("counts") or {}).get("tracks"),
+         stackup=(before_fp.get("stackup_sha256") or "")[:16])
 
-    # 2) PROPS：constraints=None → 按 key_nets 构造最小 props；否则走 translate
-    board = load_board_summary(pcb_path, board_id=board_id, rules_path=rd)
+    # 3) PROPS：constraints=None → 按 key_nets 构造最小 props；否则走 translate
     if constraints is None:
-        props = props_from_key_nets(board, targets)
+        existing_mode = "keep" if fanout_injected else str(prof.get("existing_copper") or "remove")
+        props = props_from_key_nets(
+            board, targets,
+            width=float(prof.get("width") or 8),
+            priority=int(prof.get("priority") or 50),
+            name=str(prof.get("class_name") or "M4_KEY"),
+            optimization=int(prof.get("optimization") or 2),
+            existing_copper=existing_mode,
+            layers=prof.get("layers"),
+        )
+        ws = ["constraints=None：按 key_nets 构造最小 props（未走 LLM/翻译链）"]
+        if fanout_injected:
+            ws.append("FANOUT 已注入：existingPrimitiveMode 强制 keep（保留扇出铜）")
         translation: dict[str, Any] = {
             "schema": "pcb-translation/1", "source": "key_nets", "boardId": board.get("board_id"),
-            "props": props,
-            "warnings": ["constraints=None：按 key_nets 构造最小 props（未走 LLM/翻译链）"],
+            "props": props, "warnings": ws,
         }
     else:
         tr = pcb_translate.translate(constraints, board)
@@ -878,7 +1157,9 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
         report = _finalize(ev, "DRY_RUN", states,
                            {"P5": None, "P6": None, "P7": None, "P10": None},
                            t_start=t_start, targets=targets,
-                           extra={"dryRun": True, "props": props})
+                           extra={"dryRun": True, "props": props, "expect": expect or None,
+                                  "factsBefore": facts_before,
+                                  "fanout": (fanout_plan or {}).get("summary") if fanout_plan else None})
         return report
 
     # 3) BEFORE（离线）
@@ -888,7 +1169,10 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
     # P6 同口径比较：0 走线的 before 板也按 routed 规则集评（含 D004/D006），与 after 可比
     before_drc_full = run_drc_full(pcb_path, rd, placed_only=False)
     before_drc = drc_summary_from_full(before_drc_full)
-    before_dfm = pv.run_dfm(pcb_path, out=ev / "dfm_before.json")
+    dfm_cfg = board_dfm_config(rd)
+    before_dfm = pv.run_dfm(pcb_path, out=ev / "dfm_before.json",
+                            material=dfm_cfg["material"], thickness_mm=dfm_cfg["thickness_mm"],
+                            smt_standard=dfm_cfg["smt_standard"])
     _write_json(ev / "netlist_before.json", before_netlist)
     _write_json(ev / "route_rate_before.json", before_rate)
     _write_json(ev / "drc_before.json", before_drc)
@@ -908,6 +1192,7 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
     cg_aux: dict[str, Any] | None = None
     disk: dict[str, Any] | None = None
     evals: dict[str, Any] = {"P5": None, "P6": None, "P7": None, "P10": None}
+    facts_after: dict[str, Any] | None = None
 
     try:
         session = bridge.open_project(find_project(board_dir))
@@ -995,7 +1280,9 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
             after_review = pv.run_review(pcb_path, rd, out=ev / "review_after.json")
             after_drc_full = run_drc_full(pcb_path, rd)
             after_drc = drc_summary_from_full(after_drc_full)
-            after_dfm = pv.run_dfm(pcb_path, out=ev / "dfm_after.json")
+            after_dfm = pv.run_dfm(pcb_path, out=ev / "dfm_after.json",
+                                   material=dfm_cfg["material"], thickness_mm=dfm_cfg["thickness_mm"],
+                                   smt_standard=dfm_cfg["smt_standard"])
             # 布线后板快照（回滚前留档：P6 争议需能复核几何；直接写 .gz）
             _write_snapshot_gz(pcb_path, ev / "after.epcb2.gz")
             _write_json(ev / "netlist_after.json", after_netlist)
@@ -1009,9 +1296,21 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
             job_final = {"state": pj.get("state") if pj else None,
                          "partial": pj.get("partial") if pj else None,
                          "jobId": job_id}
-            evals.update(evaluate_p5(after_rate, job_final))
-            evals.update(evaluate_p6(before_drc, after_drc, before_netlist, after_netlist))
-            evals.update(evaluate_p10(before_dfm, after_dfm))
+            facts_after = board_facts(pcb_path, expect=expect)
+            evals.update(evaluate_p5(after_rate, job_final, facts=facts_after, expect=expect))
+            evals.update(evaluate_p6(before_drc, after_drc, before_netlist, after_netlist,
+                                     facts_before=facts_before, facts_after=facts_after,
+                                     expect=expect))
+            evals.update(evaluate_p10(before_dfm, after_dfm, expect=expect))
+            mark("POSTCHECK", bool(facts_after),
+                 copperLayers=facts_after.get("copperLayers"), pads=facts_after.get("pads"),
+                 bga=facts_after.get("bga"), expect=expect or None)
+            _write_json(ev / "postcheck.json", {
+                "schema": "pcb-postcheck/1", "generatedAt": _now(),
+                "expect": expect or None,
+                "factsBefore": facts_before, "factsAfter": facts_after,
+                "fanout": (fanout_plan or {}).get("summary") if fanout_plan else None,
+            })
             mark("EVAL", True, P5=evals["P5"]["passed"], P6=evals["P6"]["passed"],
                  P10=evals["P10"]["passed"])
             if not (evals["P5"]["passed"] and evals["P6"]["passed"] and evals["P10"]["passed"]):
@@ -1040,7 +1339,9 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
         _drop_tmp()
         mark("CLEANUP", True)
         return _finalize(ev, "COMMIT", states, evals, t_start=t_start, targets=targets,
-                         extra={"props": props, "diskPersistence": disk})
+                         extra={"props": props, "diskPersistence": disk,
+                                "expect": expect or None, "factsBefore": facts_before,
+                                "factsAfter": facts_after})
 
     # 回滚（主路径 = 字节级恢复：会话已关）
     if evals.get("P5") is None:
@@ -1091,4 +1392,5 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
     mark("CLEANUP", True)
     return _finalize(ev, "ROLLBACK", states, evals, t_start=t_start, targets=targets,
                      extra={"props": props, "reason": failed_reason,
-                            "forcedRollback": rec["forced"], "diskPersistence": disk})
+                            "forcedRollback": rec["forced"], "diskPersistence": disk,
+                            "expect": expect or None, "factsBefore": facts_before})

@@ -913,6 +913,9 @@ function checkBgaPad(data) {
       }
       for (const lc of data.tracks) {
         if (String(lc.layer) !== String(p.layer)) continue;
+        // 同网出线不是间距问题（与 drc D001 的 a.net===b.net 豁免同口径）：
+        // BGA 球从球心引出的同网 trace，其边到边必然贴球；否则会误报（S3 实测：SD_CMD 同网出线 0.050mm）
+        if (lc.net && p.net && lc.net === p.net) continue;
         const centerDistMil = pointToLineSegmentDistance({ x: p.x, y: p.y },
           { x1: lc.x1, y1: lc.y1, x2: lc.x2, y2: lc.y2 });
         const edgeSpacingMil = centerDistMil - padRadiusMil - (lc.width || 0) / 2;

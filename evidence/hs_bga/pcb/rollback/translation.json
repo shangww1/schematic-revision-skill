@@ -1,0 +1,69 @@
+{
+  "schema": "pcb-translation/1",
+  "source": "key_nets",
+  "boardId": "pcb1",
+  "props": {
+    "optimization": 2,
+    "existingPrimitiveMode": "keep",
+    "engineConfig": {
+      "classes": [
+        {
+          "name": "HS_KEY",
+          "nets": [
+            "USB_DP",
+            "USB_DN",
+            "SD_CLK",
+            "SD_CMD",
+            "SD_D0",
+            "SD_D1",
+            "QSPI_CLK",
+            "QSPI_CS"
+          ],
+          "width": 8.0,
+          "priority": 60
+        }
+      ],
+      "skipNets": [
+        "1V2",
+        "1V8",
+        "3V3",
+        "ADC_FB",
+        "ADC_IN1",
+        "ADC_MID",
+        "ADC_OUT",
+        "BOOT0",
+        "BTN_USER",
+        "CC1",
+        "CC2",
+        "CONN_DN",
+        "CONN_DP",
+        "GND",
+        "LEDP",
+        "LED_DRV",
+        "LED_STAT",
+        "NRST",
+        "OSC_IN",
+        "OSC_OUT",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3",
+        "RTC_XI",
+        "RTC_XO",
+        "SD_D2",
+        "SD_D3",
+        "SWCLK",
+        "SWDIO",
+        "SWO",
+        "UART_RX",
+        "UART_TX",
+        "VBUS_5V",
+        "VBUS_CON"
+      ]
+    }
+  },
+  "warnings": [
+    "constraints=None：按 key_nets 构造最小 props（未走 LLM/翻译链）",
+    "FANOUT 已注入：existingPrimitiveMode 强制 keep（保留扇出铜）"
+  ]
+}

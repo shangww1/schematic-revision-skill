@@ -1,0 +1,207 @@
+{
+  "schema": "pcb-rules/1",
+  "board": {
+    "name": "hs_bga",
+    "material": "FR4",
+    "thickness_mm": 1.6,
+    "copper_oz": 1,
+    "layers": 6,
+    "stackup": "L1 Top / L2 Inner1(GND 参考) / L3 Inner2(信号) / L4 Inner3(信号) / L5 Inner4(3V3) / L6 Bottom",
+    "source": "S3 案例板（examples/hs_bga，脚本生成，6 层 2800x2200 mil，82 件，144 球 UFBGA）；板材/板厚与 DFM 参数一致；叠层总厚 62.99 mil = 1.6 mm（S1 实测）"
+  },
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "环路面积",
+      "enabled": true,
+      "level": "warn",
+      "scope": "rules.high_dit 声明的网",
+      "high_dit": [
+        "USB_DP",
+        "USB_DN",
+        "SD_CLK",
+        "SD_CMD",
+        "SD_D0",
+        "SD_D1",
+        "SD_D2",
+        "SD_D3",
+        "QSPI_CLK",
+        "QSPI_CS",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3",
+        "OSC_IN",
+        "OSC_OUT"
+      ],
+      "ground_nets": [
+        "GND"
+      ],
+      "max_loop_area_mil2": 50000,
+      "source": "阈值沿用 pcb-rules.json（2026-12-15 在 2 层样例板标定 50000 mil² ≈ 32 mm²）；high_dit 清单按 hs_bga 高速接口派生：USB2.0 HS 差分、SDIO 4-bit、QSPI、25MHz 晶振",
+      "tier": "calibrated"
+    },
+    "R2": {
+      "id": "R2",
+      "name": "回流连续性",
+      "enabled": true,
+      "level": "warn",
+      "ground_nets": [
+        "GND"
+      ],
+      "coverage_radius_mil": 30,
+      "source": "阈值沿用 30 mil；本板 6 层，L2(Inner1) 计划作 GND 参考平面（当前 placement-only 无铺铜 → 预期大量无参考告警，S4 铺铜后复评）",
+      "tier": "calibrated"
+    },
+    "R3": {
+      "id": "R3",
+      "name": "去耦距离",
+      "enabled": true,
+      "level": "warn",
+      "max_distance_mil": 200,
+      "pairs": [
+        {
+          "cap": "C6",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C7",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C8",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C9",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C10",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C11",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C12",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C13",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C14",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C15",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C16",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C17",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C18",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C19",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C20",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C21",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C22",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C23",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C24",
+          "target": "U4",
+          "net": "1V8"
+        },
+        {
+          "cap": "C25",
+          "target": "U4",
+          "net": "1V8"
+        },
+        {
+          "cap": "C26",
+          "target": "U4",
+          "net": "1V2"
+        },
+        {
+          "cap": "C27",
+          "target": "U4",
+          "net": "1V2"
+        },
+        {
+          "cap": "C32",
+          "target": "U4",
+          "net": "3V3"
+        },
+        {
+          "cap": "C33",
+          "target": "U4",
+          "net": "3V3"
+        }
+      ],
+      "source": "阈值沿用经验值 200 mil；配对为 hs_bga 的 U4 去耦电容（C6–C23 3V3 / C24–C25 1V8 / C26–C27 1V2 / C32–C33 3V3）；实测 157–506 mil，>200 mil 的属已知布局缺陷（S3 报告 §去耦）",
+      "tier": "needs-improvement"
+    },
+    "R4": {
+      "id": "R4",
+      "name": "开尔文接法",
+      "enabled": true,
+      "level": "warn",
+      "groups": [],
+      "source": "hs_bga 无分流采样电路（开尔文相关），无声明组 → 规则自动 skip",
+      "tier": "not-applicable"
+    },
+    "R5": {
+      "id": "R5",
+      "name": "线宽/间距",
+      "enabled": true,
+      "level": "error",
+      "clearance_mil": 3.94,
+      "min_track_mil": 3.75,
+      "source": "clearance 3.94 mil = 0.1 mm（JLC 6 层标准工艺）；min_track 3.75 mil = 0.09525 mm 系实测 EDA 自动布线器在 BGA 焊盘入口（pad-entry 缩颈）使用的最小线宽（S3 实测：8 mil 类宽在线路主体，BGA 逃逸段缩至 3.75 mil）——位于 JLC 6 层高级工艺 0.09 mm 以内、但低于标准 0.1 mm，列为已知工艺折衷（报告如实记录）",
+      "tier": "router-measured"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "pcb-route-rate/1",
+  "pcb": "PCB1.epcb2",
+  "pcbSha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+  "generatedAt": "2026-12-19T10:49:40.086Z",
+  "toleranceMil": 0.51,
+  "targetNets": [
+    "QSPI_CLK",
+    "QSPI_CS",
+    "SD_CLK",
+    "SD_CMD",
+    "SD_D0",
+    "SD_D1",
+    "USB_DN",
+    "USB_DP"
+  ],
+  "nets": [
+    {
+      "net": "QSPI_CLK",
+      "present": true,
+      "pads": 2,
+      "tracks": 1,
+      "vias": 1,
+      "components": 2,
+      "required": 1,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "QSPI_CS",
+      "present": true,
+      "pads": 3,
+      "tracks": 1,
+      "vias": 1,
+      "components": 3,
+      "required": 2,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_CLK",
+      "present": true,
+      "pads": 2,
+      "tracks": 1,
+      "vias": 1,
+      "components": 2,
+      "required": 1,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_CMD",
+      "present": true,
+      "pads": 3,
+      "tracks": 0,
+      "vias": 0,
+      "components": 3,
+      "required": 2,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_D0",
+      "present": true,
+      "pads": 4,
+      "tracks": 0,
+      "vias": 0,
+      "components": 4,
+      "required": 3,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_D1",
+      "present": true,
+      "pads": 4,
+      "tracks": 1,
+      "vias": 1,
+      "components": 4,
+      "required": 3,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "USB_DN",
+      "present": true,
+      "pads": 2,
+      "tracks": 1,
+      "vias": 1,
+      "components": 2,
+      "required": 1,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    },
+    {
+      "net": "USB_DP",
+      "present": true,
+      "pads": 2,
+      "tracks": 1,
+      "vias": 1,
+      "components": 2,
+      "required": 1,
+      "routed": 0,
+      "rate": 0,
+      "fullyRouted": false
+    }
+  ],
+  "totals": {
+    "required": 14,
+    "routed": 0,
+    "rate": 0,
+    "unroutedNets": [
+      "QSPI_CLK",
+      "QSPI_CS",
+      "SD_CLK",
+      "SD_CMD",
+      "SD_D0",
+      "SD_D1",
+      "USB_DN",
+      "USB_DP"
+    ]
+  },
+  "counts": {
+    "pads": 328,
+    "tracks": 6,
+    "vias": 6
+  },
+  "method": "connectivity union-find over pad/track/via copper contact (same net); copper pours (FILL/POUR/POURED) not counted",
+  "tier": "offline-parse"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "pcb-route-rate/1",
+  "pcb": "PCB1.epcb2",
+  "pcbSha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+  "generatedAt": "2026-12-19T10:50:40.294Z",
+  "toleranceMil": 0.51,
+  "targetNets": [
+    "QSPI_CLK",
+    "QSPI_CS",
+    "SD_CLK",
+    "SD_CMD",
+    "SD_D0",
+    "SD_D1",
+    "USB_DN",
+    "USB_DP"
+  ],
+  "nets": [
+    {
+      "net": "QSPI_CLK",
+      "present": true,
+      "pads": 2,
+      "tracks": 8,
+      "vias": 1,
+      "components": 1,
+      "required": 1,
+      "routed": 1,
+      "rate": 1,
+      "fullyRouted": true
+    },
+    {
+      "net": "QSPI_CS",
+      "present": true,
+      "pads": 3,
+      "tracks": 8,
+      "vias": 2,
+      "components": 2,
+      "required": 2,
+      "routed": 1,
+      "rate": 0.5,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_CLK",
+      "present": true,
+      "pads": 2,
+      "tracks": 6,
+      "vias": 2,
+      "components": 1,
+      "required": 1,
+      "routed": 1,
+      "rate": 1,
+      "fullyRouted": true
+    },
+    {
+      "net": "SD_CMD",
+      "present": true,
+      "pads": 3,
+      "tracks": 13,
+      "vias": 2,
+      "components": 1,
+      "required": 2,
+      "routed": 2,
+      "rate": 1,
+      "fullyRouted": true
+    },
+    {
+      "net": "SD_D0",
+      "present": true,
+      "pads": 4,
+      "tracks": 22,
+      "vias": 2,
+      "components": 3,
+      "required": 3,
+      "routed": 1,
+      "rate": 0.3333,
+      "fullyRouted": false
+    },
+    {
+      "net": "SD_D1",
+      "present": true,
+      "pads": 4,
+      "tracks": 15,
+      "vias": 4,
+      "components": 1,
+      "required": 3,
+      "routed": 3,
+      "rate": 1,
+      "fullyRouted": true
+    },
+    {
+      "net": "USB_DN",
+      "present": true,
+      "pads": 2,
+      "tracks": 6,
+      "vias": 2,
+      "components": 1,
+      "required": 1,
+      "routed": 1,
+      "rate": 1,
+      "fullyRouted": true
+    },
+    {
+      "net": "USB_DP",
+      "present": true,
+      "pads": 2,
+      "tracks": 5,
+      "vias": 2,
+      "components": 1,
+      "required": 1,
+      "routed": 1,
+      "rate": 1,
+      "fullyRouted": true
+    }
+  ],
+  "totals": {
+    "required": 14,
+    "routed": 11,
+    "rate": 0.7857,
+    "unroutedNets": [
+      "QSPI_CS",
+      "SD_D0"
+    ]
+  },
+  "counts": {
+    "pads": 328,
+    "tracks": 83,
+    "vias": 17
+  },
+  "method": "connectivity union-find over pad/track/via copper contact (same net); copper pours (FILL/POUR/POURED) not counted",
+  "tier": "offline-parse"
+}

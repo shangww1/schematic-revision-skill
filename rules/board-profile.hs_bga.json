@@ -1,0 +1,41 @@
+{
+  "schema": "pcb-board-profile/1",
+  "board_id": "hs_bga",
+  "description": "S3 高阶板 profile：6 层 / 144 球 UFBGA / 高速接口关键网；编排器（pcb_orchestrator.run_pcb_route）配置驱动入口",
+  "key_nets": [
+    "USB_DP",
+    "USB_DN",
+    "SD_CLK",
+    "SD_CMD",
+    "SD_D0",
+    "SD_D1",
+    "QSPI_CLK",
+    "QSPI_CS"
+  ],
+  "key_nets_note": "8 网（S3 降级上限）：USB2.0 差分对 + SDIO 4 线 + QSPI 2 线；全部落在 U4 第 K/L 行（内圈球），需扇出逃逸",
+  "class_name": "HS_KEY",
+  "width": 8,
+  "priority": 60,
+  "optimization": 2,
+  "existing_copper": "remove",
+  "rules": "rules/pcb-rules.hs_bga.json",
+  "fanout": {
+    "ref": "U4",
+    "pitch_mil": 31.5,
+    "ball_dia_mil": 15.7,
+    "min_clearance_mil": 3.94,
+    "inject": true,
+    "note": "inject=true：内圈关键球（6 个）注入 dog-bone 短桩+过孔；重布前会把 existingPrimitiveMode 自动切 keep；实测布通率 57.14%→78.57%"
+  },
+  "expect": {
+    "copper_layers": 6,
+    "pads": 328,
+    "bga": {
+      "ref": "U4",
+      "pins": 144
+    },
+    "dfm_bga_item": 17
+  },
+  "timeout_ms": 1800000,
+  "poll_interval_ms": 5000
+}

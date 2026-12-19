@@ -1,0 +1,90 @@
+{
+  "schema": "pcb-manifest/1",
+  "generatedAt": "2026-12-19T18:58:23+0800",
+  "files": {
+    "logs/cli_doctor.json": {
+      "sha256": "a64d7bc23f4e128976badcc66331bf56496326d31d48d988a900b0f971f6127f",
+      "size": 401
+    },
+    "logs/cli_open.json": {
+      "sha256": "8d4e97ca54e2f74ab68882d90658c63a167b0cb647f4164c493ce57c5b1781a6",
+      "size": 470
+    },
+    "logs/cli_session_close.json": {
+      "sha256": "78860cb8cab4ea364fd5664739968d81e99543c5668856ceb5eba53571b286be",
+      "size": 430
+    },
+    "logs/cli_session_list_after.json": {
+      "sha256": "d1aa4f28eab39a7386aa1b8bdd3794d633a3f39c75a6ea136f3c751830741166",
+      "size": 12306
+    },
+    "logs/m5_bom.json": {
+      "sha256": "99188c7f32a6d25b486cc5dc3672c79d77c2e670fbdfb5a75d15025e375df1c1",
+      "size": 2052
+    },
+    "logs/m5_gerber.json": {
+      "sha256": "5aa23d344b358a00a1660cb9d9bb84044c28b6c3f19650955751c031d17c509b",
+      "size": 62933
+    },
+    "logs/m5_layers.json": {
+      "sha256": "a69e162d53206a4b95db07bd960b0386803a18c42e3824cda9f7c2e0c067c98e",
+      "size": 17004
+    },
+    "logs/m5_netlist.json": {
+      "sha256": "c7569964a692d68d918da9925451d8c338c61734e82c705432fe7bdef6e74a23",
+      "size": 129748
+    },
+    "logs/m5_pnp.json": {
+      "sha256": "38401d1b5aae5aa48c70f50a3f5c93b47a6e448302fe1d514a1ca58fc7f97def",
+      "size": 15850
+    },
+    "logs/m5_vias.json": {
+      "sha256": "f408ecb361bced2c65abccd3457904b543e3938ed715c74965f3dcb13226ee5c",
+      "size": 809
+    },
+    "manufacture/bom.csv": {
+      "sha256": "a0aece2993e8e1b58a725a22a3a64997e5afef610bda1ece167d37337aff0aec",
+      "size": 1136
+    },
+    "manufacture/gerber.zip": {
+      "sha256": "a72bcc4165e473968986467f06ec9bcdc59b0c5a50a13f31982c90504ccdd048",
+      "size": 46655
+    },
+    "manufacture/layers.json": {
+      "sha256": "94eda31972174358691abb51838242bb86438d96c9e3c0e1a77d329ba7f14c3d",
+      "size": 29336
+    },
+    "manufacture/netlist_online.json": {
+      "sha256": "8504e9c3736c1431a2e79122a8593aca698b443aef4a8fc302b63218db6a4558",
+      "size": 115456
+    },
+    "manufacture/offline_facts.json": {
+      "sha256": "6dc490790fef3b70b23af974e616181de564ea124539d1346a19fd9121c71f7d",
+      "size": 3376
+    },
+    "manufacture/offline_pad_netlist.json": {
+      "sha256": "da23b640a8d7959224aba915860bd66865c48380ec549d36bbbefd7bb814f54a",
+      "size": 38905
+    },
+    "manufacture/pnp.csv": {
+      "sha256": "b7b4f55c3fa38c08985334ad6da842b9a2475a5dece5645a0380b7dadace1a54",
+      "size": 10699
+    },
+    "manufacture/vias_online.json": {
+      "sha256": "878b9ef24c0eeea3de21e632af8c66543d5fe4a552f7bb404f31f4303c1d54fe",
+      "size": 620
+    },
+    "manufacture_consistency.json": {
+      "sha256": "69822f3df3b59cd6e825d2d3b86978f3faaa81ea27a6a32d71d8e529338b6cd2",
+      "size": 9155
+    },
+    "negative_control.json": {
+      "sha256": "f87caee7da36fc2c15b1b310eadb45cf8112eaa3076125cd38fa76c68859aace",
+      "size": 4565
+    },
+    "pcb_mfg_report.json": {
+      "sha256": "5cff8b57e60386ce59b6fbaccce268bc71f0857b32332266039e865f5ee05b3e",
+      "size": 1830
+    }
+  }
+}

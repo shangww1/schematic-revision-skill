@@ -1,0 +1,512 @@
+{
+  "schema": "pcb-run-report/1",
+  "runId": "rollback",
+  "generatedAt": "2026-12-19T18:51:09+0800",
+  "verdict": "ROLLBACK",
+  "keyNets": [
+    "USB_DP",
+    "USB_DN",
+    "SD_CLK",
+    "SD_CMD",
+    "SD_D0",
+    "SD_D1",
+    "QSPI_CLK",
+    "QSPI_CS"
+  ],
+  "P5": {
+    "passed": true,
+    "detail": {
+      "criterion": "autoRouting state=completed 且 partial!=true 且 布通率(离线几何 routed/required)>0 且 目标网全部 present",
+      "jobState": "completed",
+      "partial": false,
+      "rate": 0.7857,
+      "required": 14,
+      "routed": 11,
+      "unroutedNets": [
+        "QSPI_CS",
+        "SD_D0"
+      ],
+      "targets": [
+        {
+          "net": "QSPI_CLK",
+          "pads": 2,
+          "required": 1,
+          "routed": 1,
+          "rate": 1
+        },
+        {
+          "net": "QSPI_CS",
+          "pads": 3,
+          "required": 2,
+          "routed": 1,
+          "rate": 0.5
+        },
+        {
+          "net": "SD_CLK",
+          "pads": 2,
+          "required": 1,
+          "routed": 1,
+          "rate": 1
+        },
+        {
+          "net": "SD_CMD",
+          "pads": 3,
+          "required": 2,
+          "routed": 2,
+          "rate": 1
+        },
+        {
+          "net": "SD_D0",
+          "pads": 4,
+          "required": 3,
+          "routed": 1,
+          "rate": 0.3333
+        },
+        {
+          "net": "SD_D1",
+          "pads": 4,
+          "required": 3,
+          "routed": 3,
+          "rate": 1
+        },
+        {
+          "net": "USB_DN",
+          "pads": 2,
+          "required": 1,
+          "routed": 1,
+          "rate": 1
+        },
+        {
+          "net": "USB_DP",
+          "pads": 2,
+          "required": 1,
+          "routed": 1,
+          "rate": 1
+        }
+      ],
+      "reasons": [],
+      "expect": {
+        "copper_layers": 6,
+        "pads": 328,
+        "bga": {
+          "ref": "U4",
+          "pins": 144
+        },
+        "dfm_bga_item": 17
+      },
+      "facts": {
+        "copperLayers": 6,
+        "copperLayerIds": [
+          1,
+          2,
+          15,
+          16,
+          17,
+          18
+        ],
+        "pads": 328,
+        "nets": 43,
+        "bga": {
+          "U4": 144
+        }
+      },
+      "dataSource": "offline-parse (scripts/pcb_route_rate.js ← drc.pcbGeometry)",
+      "tier": "offline-parse"
+    }
+  },
+  "P6": {
+    "passed": true,
+    "detail": {
+      "criterion": "焊盘级网表 digest 相等（成员级 diff=0）且 离线 DRC 各 error 码不得新增（warn 默认只记录；before/after 同一 routed 规则集口径）",
+      "netlistDigestBefore": "184fdd210581563ccf1e878da687e88140a9a0acd2686c327088c936da87bc84",
+      "netlistDigestAfter": "184fdd210581563ccf1e878da687e88140a9a0acd2686c327088c936da87bc84",
+      "netlistEqual": true,
+      "drcTotalBefore": 44,
+      "drcTotalAfter": 36,
+      "drcDelta": {
+        "D004": -8
+      },
+      "blockingDelta": {},
+      "warnDelta": {},
+      "drcLevelsAfter": {
+        "D004": "error",
+        "D006": "warn"
+      },
+      "drcBeforeCodes": {
+        "D004": 43,
+        "D006": 1
+      },
+      "drcAfterCodes": {
+        "D004": 35,
+        "D006": 1
+      },
+      "expect": {
+        "copper_layers": 6,
+        "pads": 328,
+        "bga": {
+          "ref": "U4",
+          "pins": 144
+        },
+        "dfm_bga_item": 17
+      },
+      "factsBefore": {
+        "copperLayers": 6,
+        "copperLayerIds": [
+          1,
+          2,
+          15,
+          16,
+          17,
+          18
+        ],
+        "pads": 328,
+        "nets": 43,
+        "bga": {
+          "U4": 144
+        }
+      },
+      "factsAfter": {
+        "copperLayers": 6,
+        "copperLayerIds": [
+          1,
+          2,
+          15,
+          16,
+          17,
+          18
+        ],
+        "pads": 328,
+        "nets": 43,
+        "bga": {
+          "U4": 144
+        }
+      },
+      "reasons": [],
+      "tier": "offline-parse"
+    }
+  },
+  "P7": {
+    "passed": true,
+    "detail": {
+      "criterion": "回滚已执行且 rollback_ok 且 语义指纹==before（字节级路径另要求 file sha256==before；有叠层摘要时另要求 stackup_sha256==before）",
+      "performed": true,
+      "rollbackOk": true,
+      "method": "byte-level restore",
+      "semanticBefore": "0a785fda00c780e19259214876eb5a5619df8777488db588b0937a879113952e",
+      "semanticAfter": "0a785fda00c780e19259214876eb5a5619df8777488db588b0937a879113952e",
+      "fileShaBefore": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+      "fileShaAfter": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+      "stackupShaBefore": "bfc210b60524a4f0ba387ab2b5f156cb63c49bf7db0f3fa4ac1e83647a66ce60",
+      "stackupShaAfter": "bfc210b60524a4f0ba387ab2b5f156cb63c49bf7db0f3fa4ac1e83647a66ce60",
+      "reasons": [],
+      "tier": "offline-parse"
+    }
+  },
+  "P10": {
+    "passed": true,
+    "detail": {
+      "criterion": "25 项结构化 DFM（18 PCB + 7 SMT）；violations_count 总和与 warning/error 项数不增；config 齐备",
+      "before": {
+        "total": 25,
+        "success": 23,
+        "warning": 0,
+        "error": 2,
+        "skip": 0,
+        "violations": 148
+      },
+      "after": {
+        "total": 25,
+        "success": 24,
+        "warning": 0,
+        "error": 1,
+        "skip": 0,
+        "violations": 0
+      },
+      "configBefore": {
+        "material": "FR4",
+        "thickness_mm": 1.6,
+        "smtStandard": "economy"
+      },
+      "configAfter": {
+        "material": "FR4",
+        "thickness_mm": 1.6,
+        "smtStandard": "economy"
+      },
+      "bgaCheck": {
+        "item": 17,
+        "before": "success",
+        "after": "success",
+        "actualAfter": "最小直径0.399mm / 最小到线0.124mm",
+        "violationsAfter": 0
+      },
+      "reasons": [],
+      "tier": "offline-parse"
+    }
+  },
+  "states": [
+    {
+      "state": "FANOUT",
+      "ok": true,
+      "t_ms": 2052,
+      "ref": "U4",
+      "balls": 144,
+      "innerBalls": 100,
+      "escaped": 8,
+      "keyNetsSupported": 8,
+      "injected": true,
+      "injectedStubs": 6,
+      "injectedVias": 6
+    },
+    {
+      "state": "LOAD",
+      "ok": true,
+      "t_ms": 2509,
+      "pcb": "PCB1.epcb2",
+      "tracks": 6,
+      "stackup": "bfc210b60524a4f0"
+    },
+    {
+      "state": "PROPS",
+      "ok": true,
+      "t_ms": 2515,
+      "classes": 1,
+      "skipNets": 35
+    },
+    {
+      "state": "BEFORE",
+      "ok": true,
+      "t_ms": 4757,
+      "drcTotal": 44,
+      "dfmViolations": 148
+    },
+    {
+      "state": "OPEN",
+      "ok": true,
+      "t_ms": 28204,
+      "tabId": "82358c7cd0578bd3@adb66b732820d904cc1a0f21b21f916fce2d2c60bdd7403aa617655e924e4e17"
+    },
+    {
+      "state": "GROUP",
+      "ok": true,
+      "t_ms": 28204,
+      "groupId": "apigroup-82358c7cd0578bd3-1797677404852-1",
+      "error": null
+    },
+    {
+      "state": "START",
+      "ok": true,
+      "t_ms": 30447,
+      "jobId": "fe-auto-mxuapor1-msy1e2"
+    },
+    {
+      "state": "POLL",
+      "ok": true,
+      "t_ms": 49512,
+      "jobState": "completed",
+      "partial": false,
+      "polls": 3,
+      "timedOut": false
+    },
+    {
+      "state": "COMMIT",
+      "ok": true,
+      "t_ms": 51723,
+      "groupId": "apigroup-82358c7cd0578bd3-1797677404852-1",
+      "error": null
+    },
+    {
+      "state": "SAVE",
+      "ok": true,
+      "t_ms": 54686,
+      "error": null
+    },
+    {
+      "state": "VERIFY_DISK",
+      "ok": true,
+      "t_ms": 63128,
+      "stable": true,
+      "persisted": true
+    },
+    {
+      "state": "REVIEW",
+      "ok": true,
+      "t_ms": 65494,
+      "rate": 0.7857,
+      "drcTotal": 36,
+      "tracks": true
+    },
+    {
+      "state": "POSTCHECK",
+      "ok": true,
+      "t_ms": 66271,
+      "copperLayers": 6,
+      "pads": 328,
+      "bga": {
+        "U4": 144
+      },
+      "expect": {
+        "copper_layers": 6,
+        "pads": 328,
+        "bga": {
+          "ref": "U4",
+          "pins": 144
+        },
+        "dfm_bga_item": 17
+      }
+    },
+    {
+      "state": "EVAL",
+      "ok": true,
+      "t_ms": 66289,
+      "P5": true,
+      "P6": true,
+      "P10": true
+    },
+    {
+      "state": "ROLLBACK",
+      "ok": true,
+      "t_ms": 92629,
+      "trigger": "forced",
+      "forced": true
+    },
+    {
+      "state": "EVIDENCE",
+      "ok": true,
+      "t_ms": 92629
+    },
+    {
+      "state": "CLEANUP",
+      "ok": true,
+      "t_ms": 92632
+    }
+  ],
+  "timingMs": 92632,
+  "props": {
+    "optimization": 2,
+    "existingPrimitiveMode": "keep",
+    "engineConfig": {
+      "classes": [
+        {
+          "name": "HS_KEY",
+          "nets": [
+            "USB_DP",
+            "USB_DN",
+            "SD_CLK",
+            "SD_CMD",
+            "SD_D0",
+            "SD_D1",
+            "QSPI_CLK",
+            "QSPI_CS"
+          ],
+          "width": 8.0,
+          "priority": 60
+        }
+      ],
+      "skipNets": [
+        "1V2",
+        "1V8",
+        "3V3",
+        "ADC_FB",
+        "ADC_IN1",
+        "ADC_MID",
+        "ADC_OUT",
+        "BOOT0",
+        "BTN_USER",
+        "CC1",
+        "CC2",
+        "CONN_DN",
+        "CONN_DP",
+        "GND",
+        "LEDP",
+        "LED_DRV",
+        "LED_STAT",
+        "NRST",
+        "OSC_IN",
+        "OSC_OUT",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3",
+        "RTC_XI",
+        "RTC_XO",
+        "SD_D2",
+        "SD_D3",
+        "SWCLK",
+        "SWDIO",
+        "SWO",
+        "UART_RX",
+        "UART_TX",
+        "VBUS_5V",
+        "VBUS_CON"
+      ]
+    }
+  },
+  "reason": null,
+  "forcedRollback": true,
+  "diskPersistence": {
+    "schema": "pcb-disk-persistence/1",
+    "before": {
+      "file_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+      "size": 951799,
+      "tracks": 6
+    },
+    "after": {
+      "file_sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+      "size": 973376,
+      "tracks": 83
+    },
+    "stableReads": [
+      {
+        "t_ms": 1,
+        "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+        "size": 973376,
+        "mtime_ns": 1797677431024765300
+      },
+      {
+        "t_ms": 505,
+        "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+        "size": 973376,
+        "mtime_ns": 1797677431024765300
+      },
+      {
+        "t_ms": 1008,
+        "sha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+        "size": 973376,
+        "mtime_ns": 1797677431024765300
+      }
+    ],
+    "stable": true,
+    "changed": true,
+    "persisted": true,
+    "crossCheck": {
+      "onlineLines": 89,
+      "offlineTracks": 83,
+      "equal": false
+    }
+  },
+  "expect": {
+    "copper_layers": 6,
+    "pads": 328,
+    "bga": {
+      "ref": "U4",
+      "pins": 144
+    },
+    "dfm_bga_item": 17
+  },
+  "factsBefore": {
+    "copperLayers": 6,
+    "copperLayerIds": [
+      1,
+      2,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pads": 328,
+    "nets": 43,
+    "bga": {
+      "U4": 144
+    }
+  }
+}

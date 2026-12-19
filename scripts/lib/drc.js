@@ -235,7 +235,12 @@ function pcbGeometry(file) {
         w: swapWH ? (d.height || 20) : (d.width || 20),
         h: swapWH ? (d.width || 20) : (d.height || 20),
         hole: holeWidth > 0 ? holeWidth : null,
-        layer: Number(pb.layerId) === 12 ? 12 : (compOnBottom ? 2 : 1)
+        layer: Number(pb.layerId) === 12 ? 12 : (compOnBottom ? 2 : 1),
+        // 焊盘形状：ELLIPSE 且宽高一致 = 圆焊盘（BGA 球 / 测试点）。D001 对圆焊盘
+        // 按圆（而不是外接正方形）算间距，否则 BGA 区域会系统性高估 ~3.2 mil 误报。
+        shape: (String(d.padType || '').toUpperCase() === 'ELLIPSE'
+          && Math.abs((Number(d.width) || 0) - (Number(d.height) || 0)) < 0.01) ? 'circle' : 'rect',
+        r: (Number(d.width) || 20) / 2
       });
     }
   }
@@ -366,18 +371,31 @@ function copperGap(a, b) {
     const v = a.kind === 'via' ? a : b;
     const o = a.kind === 'via' ? b : a;
     if (o.kind === 'pad') {
+      if (o.shape === 'circle') {
+        // 圆焊盘（BGA/椭圆）：按圆心距离 − 半径（与 via↔via 同口径）
+        return Math.max(0, Math.hypot(v.cx - o.cx, v.cy - o.cy) - v.r - o.r);
+      }
       return Math.max(0, ptRectDist({ x: v.cx, y: v.cy }, o.rect) - v.r);
     }
     if (o.kind === 'track') {
       return Math.max(0, G.pointSegDist({ x: v.cx, y: v.cy }, o.seg) - v.r - o.half);
     }
   }
-  if (a.kind === 'pad' && b.kind === 'pad') return rectGap(a.rect, b.rect);
+  if (a.kind === 'pad' && b.kind === 'pad') {
+    if (a.shape === 'circle' && b.shape === 'circle') {
+      return Math.max(0, Math.hypot(a.cx - b.cx, a.cy - b.cy) - a.r - b.r);
+    }
+    return rectGap(a.rect, b.rect);
+  }
   if (a.kind === 'track' && b.kind === 'track') {
     return Math.max(0, segSegDist(a.seg, b.seg) - a.half - b.half);
   }
   const t = a.kind === 'track' ? a : b;
   const p = a.kind === 'pad' ? a : b;
+  if (p.shape === 'circle') {
+    // 圆焊盘：线段到圆心距离 − 线宽一半 − 半径
+    return Math.max(0, G.pointSegDist({ x: p.cx, y: p.cy }, t.seg) - t.half - p.r);
+  }
   return Math.max(0, segRectDist(t.seg, p.rect) - t.half);
 }
 
@@ -467,7 +485,8 @@ function runDrc(file, opts) {
     copper.push({ net: t.net, rect: segRect(t), kind: 'track', layer: t.layer, seg: t, half: (t.width || 10) / 2 });
   }
   for (const p of geo.pads) {
-    copper.push({ net: p.net, rect: padRect(p), kind: 'pad', ref: p.ref, num: p.num, layer: p.layer });
+    copper.push({ net: p.net, rect: padRect(p), kind: 'pad', ref: p.ref, num: p.num, layer: p.layer,
+      shape: p.shape, r: p.r, cx: p.x, cy: p.y });
   }
   // M4 评审修订：过孔也是铜，必须参与 D001 间距 / D003 板边间距。
   // layer=12(MULTI) 使其对所有层生效（onSameLayer 已支持 12）。

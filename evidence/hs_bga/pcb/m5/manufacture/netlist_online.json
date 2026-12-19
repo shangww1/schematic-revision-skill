@@ -1,0 +1,4679 @@
+{
+  "version": "2.0.0",
+  "projectId": "3db35fdf725242f586bb135ce200e17a7ed6d85296fa371a217b5ee635063dd5",
+  "components": {
+    "gge1": {
+      "props": {
+        "Footprint": "9e5a33fffe40e0de",
+        "Designator": "J1",
+        "Name": "USB_C_6P",
+        "Description": "",
+        "Unique ID": "gge1",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "USB_C_6P",
+        "FootprintName": "USB_C_6P",
+        "Device": "dbafdfe0676ac965",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBUS_CON",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "CC1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "CC2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "CONN_DP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "CONN_DN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge2": {
+      "props": {
+        "Footprint": "5189febd07df6235",
+        "Designator": "U1",
+        "Name": "SOT-223_AMS1117",
+        "Description": "",
+        "Unique ID": "gge2",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-223_AMS1117",
+        "FootprintName": "SOT-223_AMS1117",
+        "Device": "d0d5fe9530caa57f",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "VBUS_5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge3": {
+      "props": {
+        "Footprint": "acb1ba25f69c59ba",
+        "Designator": "U2",
+        "Name": "SOT-23-3_LDO18",
+        "Description": "",
+        "Unique ID": "gge3",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-23-3_LDO18",
+        "FootprintName": "SOT-23-3_LDO18",
+        "Device": "dae55b66906154bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge4": {
+      "props": {
+        "Footprint": "4d7f64417741081e",
+        "Designator": "U3",
+        "Name": "SOT-23-3_LDO12",
+        "Description": "",
+        "Unique ID": "gge4",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-23-3_LDO12",
+        "FootprintName": "SOT-23-3_LDO12",
+        "Device": "43c2ca362e7c6892",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge5": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C1",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge5",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "6a67d8b456fc91a3",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBUS_5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C2",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge6",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "702085fa1ad79afd",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge7": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C3",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge7",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "0c1bda4eb5f3f22b",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge8": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C4",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge8",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "484e465a853e057b",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge9": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C5",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge9",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "061990e04f8c17ed",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge10": {
+      "props": {
+        "Footprint": "103d032a6ee9db15",
+        "Designator": "D1",
+        "Name": "SOD123_TVS",
+        "Description": "",
+        "Unique ID": "gge10",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOD123_TVS",
+        "FootprintName": "SOD123_TVS",
+        "Device": "ac9c812d2397c770",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBUS_5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge11": {
+      "props": {
+        "Footprint": "535328179710db45",
+        "Designator": "L1",
+        "Name": "L0603_BEAD",
+        "Description": "",
+        "Unique ID": "gge11",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "L0603_BEAD",
+        "FootprintName": "L0603_BEAD",
+        "Device": "cef600f3a04c78fe",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBUS_CON",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VBUS_5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge12": {
+      "props": {
+        "Footprint": "c5f53bb3d5e29ded",
+        "Designator": "U5",
+        "Name": "SOT-23-3_USB_ESD",
+        "Description": "",
+        "Unique ID": "gge12",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-23-3_USB_ESD",
+        "FootprintName": "SOT-23-3_USB_ESD",
+        "Device": "ab1dc9bc7d1a825b",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "CONN_DP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "CONN_DN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge13": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R3",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge13",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "041d40c89c5a87fc",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "USB_DP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "CONN_DP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge14": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R4",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge14",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "e4ea4800eff22791",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "USB_DN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "CONN_DN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge15": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R5",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge15",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "f893486b5db09b57",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "CC1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge16": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R6",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge16",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "cb1dd092c2cdc31c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "CC2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge17": {
+      "props": {
+        "Footprint": "6b1a98dcf33e062e",
+        "Designator": "U4",
+        "Name": "UFBGA144_P0P8",
+        "Description": "",
+        "Unique ID": "gge17",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "UFBGA144_P0P8",
+        "FootprintName": "UFBGA144_P0P8",
+        "Device": "b1daa026d1fdcbe6",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "A1": {
+          "name": "",
+          "number": "A1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A2": {
+          "name": "",
+          "number": "A2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A3": {
+          "name": "",
+          "number": "A3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A4": {
+          "name": "",
+          "number": "A4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A5": {
+          "name": "",
+          "number": "A5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A6": {
+          "name": "",
+          "number": "A6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A7": {
+          "name": "",
+          "number": "A7",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A8": {
+          "name": "",
+          "number": "A8",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A9": {
+          "name": "",
+          "number": "A9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A10": {
+          "name": "",
+          "number": "A10",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A11": {
+          "name": "",
+          "number": "A11",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A12": {
+          "name": "",
+          "number": "A12",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B1": {
+          "name": "",
+          "number": "B1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B2": {
+          "name": "",
+          "number": "B2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B3": {
+          "name": "",
+          "number": "B3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B4": {
+          "name": "",
+          "number": "B4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B5": {
+          "name": "",
+          "number": "B5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B6": {
+          "name": "",
+          "number": "B6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B7": {
+          "name": "",
+          "number": "B7",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B8": {
+          "name": "",
+          "number": "B8",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B9": {
+          "name": "",
+          "number": "B9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B10": {
+          "name": "",
+          "number": "B10",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B11": {
+          "name": "",
+          "number": "B11",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B12": {
+          "name": "",
+          "number": "B12",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C1": {
+          "name": "",
+          "number": "C1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C2": {
+          "name": "",
+          "number": "C2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C3": {
+          "name": "",
+          "number": "C3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C4": {
+          "name": "",
+          "number": "C4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C5": {
+          "name": "",
+          "number": "C5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C6": {
+          "name": "",
+          "number": "C6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C7": {
+          "name": "",
+          "number": "C7",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C8": {
+          "name": "",
+          "number": "C8",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C9": {
+          "name": "",
+          "number": "C9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C10": {
+          "name": "",
+          "number": "C10",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C11": {
+          "name": "",
+          "number": "C11",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "C12": {
+          "name": "",
+          "number": "C12",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D1": {
+          "name": "",
+          "number": "D1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D2": {
+          "name": "",
+          "number": "D2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D3": {
+          "name": "",
+          "number": "D3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D4": {
+          "name": "",
+          "number": "D4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D5": {
+          "name": "",
+          "number": "D5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D6": {
+          "name": "",
+          "number": "D6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D7": {
+          "name": "",
+          "number": "D7",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D8": {
+          "name": "",
+          "number": "D8",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D9": {
+          "name": "",
+          "number": "D9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D10": {
+          "name": "",
+          "number": "D10",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D11": {
+          "name": "",
+          "number": "D11",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "D12": {
+          "name": "",
+          "number": "D12",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E1": {
+          "name": "",
+          "number": "E1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E2": {
+          "name": "",
+          "number": "E2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E3": {
+          "name": "",
+          "number": "E3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E4": {
+          "name": "",
+          "number": "E4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E5": {
+          "name": "",
+          "number": "E5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E6": {
+          "name": "",
+          "number": "E6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E7": {
+          "name": "",
+          "number": "E7",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E8": {
+          "name": "",
+          "number": "E8",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E9": {
+          "name": "",
+          "number": "E9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E10": {
+          "name": "",
+          "number": "E10",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E11": {
+          "name": "",
+          "number": "E11",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "E12": {
+          "name": "",
+          "number": "E12",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F1": {
+          "name": "",
+          "number": "F1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F2": {
+          "name": "",
+          "number": "F2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F3": {
+          "name": "",
+          "number": "F3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F4": {
+          "name": "",
+          "number": "F4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F5": {
+          "name": "",
+          "number": "F5",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F6": {
+          "name": "",
+          "number": "F6",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F7": {
+          "name": "",
+          "number": "F7",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F8": {
+          "name": "",
+          "number": "F8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F9": {
+          "name": "",
+          "number": "F9",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F10": {
+          "name": "",
+          "number": "F10",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F11": {
+          "name": "",
+          "number": "F11",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "F12": {
+          "name": "",
+          "number": "F12",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G1": {
+          "name": "",
+          "number": "G1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G2": {
+          "name": "",
+          "number": "G2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G3": {
+          "name": "",
+          "number": "G3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G4": {
+          "name": "",
+          "number": "G4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G5": {
+          "name": "",
+          "number": "G5",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G6": {
+          "name": "",
+          "number": "G6",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G7": {
+          "name": "",
+          "number": "G7",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G8": {
+          "name": "",
+          "number": "G8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G9": {
+          "name": "",
+          "number": "G9",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G10": {
+          "name": "",
+          "number": "G10",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G11": {
+          "name": "",
+          "number": "G11",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "G12": {
+          "name": "",
+          "number": "G12",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H1": {
+          "name": "",
+          "number": "H1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H2": {
+          "name": "",
+          "number": "H2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H3": {
+          "name": "",
+          "number": "H3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H4": {
+          "name": "",
+          "number": "H4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H5": {
+          "name": "",
+          "number": "H5",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H6": {
+          "name": "",
+          "number": "H6",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H7": {
+          "name": "",
+          "number": "H7",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H8": {
+          "name": "",
+          "number": "H8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H9": {
+          "name": "",
+          "number": "H9",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H10": {
+          "name": "",
+          "number": "H10",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H11": {
+          "name": "",
+          "number": "H11",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "H12": {
+          "name": "",
+          "number": "H12",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J1": {
+          "name": "",
+          "number": "J1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J2": {
+          "name": "",
+          "number": "J2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J3": {
+          "name": "",
+          "number": "J3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J4": {
+          "name": "",
+          "number": "J4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J5": {
+          "name": "",
+          "number": "J5",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J6": {
+          "name": "",
+          "number": "J6",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J7": {
+          "name": "",
+          "number": "J7",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J8": {
+          "name": "",
+          "number": "J8",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J9": {
+          "name": "",
+          "number": "J9",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J10": {
+          "name": "",
+          "number": "J10",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J11": {
+          "name": "",
+          "number": "J11",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "J12": {
+          "name": "",
+          "number": "J12",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K1": {
+          "name": "",
+          "number": "K1",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K2": {
+          "name": "",
+          "number": "K2",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K3": {
+          "name": "",
+          "number": "K3",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K4": {
+          "name": "",
+          "number": "K4",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K5": {
+          "name": "",
+          "number": "K5",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K6": {
+          "name": "",
+          "number": "K6",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K7": {
+          "name": "",
+          "number": "K7",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K8": {
+          "name": "",
+          "number": "K8",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K9": {
+          "name": "",
+          "number": "K9",
+          "net": "USB_DP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K10": {
+          "name": "",
+          "number": "K10",
+          "net": "USB_DN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K11": {
+          "name": "",
+          "number": "K11",
+          "net": "SD_CLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "K12": {
+          "name": "",
+          "number": "K12",
+          "net": "SD_CMD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L1": {
+          "name": "",
+          "number": "L1",
+          "net": "SD_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L2": {
+          "name": "",
+          "number": "L2",
+          "net": "SD_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L3": {
+          "name": "",
+          "number": "L3",
+          "net": "SD_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L4": {
+          "name": "",
+          "number": "L4",
+          "net": "SD_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L5": {
+          "name": "",
+          "number": "L5",
+          "net": "QSPI_CLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L6": {
+          "name": "",
+          "number": "L6",
+          "net": "QSPI_CS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L7": {
+          "name": "",
+          "number": "L7",
+          "net": "QSPI_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L8": {
+          "name": "",
+          "number": "L8",
+          "net": "QSPI_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L9": {
+          "name": "",
+          "number": "L9",
+          "net": "QSPI_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L10": {
+          "name": "",
+          "number": "L10",
+          "net": "QSPI_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L11": {
+          "name": "",
+          "number": "L11",
+          "net": "OSC_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "L12": {
+          "name": "",
+          "number": "L12",
+          "net": "OSC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M1": {
+          "name": "",
+          "number": "M1",
+          "net": "RTC_XI",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M2": {
+          "name": "",
+          "number": "M2",
+          "net": "RTC_XO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M3": {
+          "name": "",
+          "number": "M3",
+          "net": "SWDIO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M4": {
+          "name": "",
+          "number": "M4",
+          "net": "SWCLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M5": {
+          "name": "",
+          "number": "M5",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M6": {
+          "name": "",
+          "number": "M6",
+          "net": "UART_TX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M7": {
+          "name": "",
+          "number": "M7",
+          "net": "UART_RX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M8": {
+          "name": "",
+          "number": "M8",
+          "net": "BTN_USER",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M9": {
+          "name": "",
+          "number": "M9",
+          "net": "LED_STAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M10": {
+          "name": "",
+          "number": "M10",
+          "net": "ADC_IN1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M11": {
+          "name": "",
+          "number": "M11",
+          "net": "BOOT0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "M12": {
+          "name": "",
+          "number": "M12",
+          "net": "SWO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge18": {
+      "props": {
+        "Footprint": "e24f0c8d160c5b3c",
+        "Designator": "Y1",
+        "Name": "XTAL_3225_4P",
+        "Description": "",
+        "Unique ID": "gge18",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "XTAL_3225_4P",
+        "FootprintName": "XTAL_3225_4P",
+        "Device": "38125a58c10af118",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "OSC_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "OSC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C28",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge19",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "f4e383a5368ccf33",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "OSC_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge20": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C29",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge20",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "4ea7433a61bcf25b",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "OSC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge21": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C30",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge21",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "3e803460001f79e6",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "RTC_XI",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge22": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C31",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge22",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "7c20cfcd0fe308a0",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "RTC_XO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge23": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R1",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge23",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "e804ab1de5ae7f44",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "OSC_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "OSC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge24": {
+      "props": {
+        "Footprint": "8fcfe0588ea7f9d8",
+        "Designator": "Y2",
+        "Name": "XTAL_3215_2P",
+        "Description": "",
+        "Unique ID": "gge24",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "XTAL_3215_2P",
+        "FootprintName": "XTAL_3215_2P",
+        "Device": "04c164da8aa32fbd",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "RTC_XI",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "RTC_XO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge25": {
+      "props": {
+        "Footprint": "699dabc5eddfc9c0",
+        "Designator": "U7",
+        "Name": "WSON-8_6X5",
+        "Description": "",
+        "Unique ID": "gge25",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "WSON-8_6X5",
+        "FootprintName": "WSON-8_6X5",
+        "Device": "3d32026770af77cf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "QSPI_CS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "QSPI_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "QSPI_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "QSPI_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "QSPI_CLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "QSPI_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge26": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C33",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge26",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "2ea41b6e3ae745a9",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge27": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R12",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge27",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "c8cb418ea95ecf61",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "QSPI_CS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge28": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C10",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge28",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "5a75ed8bc8546d83",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge29": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C11",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge29",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "a8d949c0ecc17d4e",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge30": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C12",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge30",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "cd14b78e5507ec01",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge31": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C13",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge31",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "35d8bbf05029adee",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge32": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C14",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge32",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "a7f0dd8480d96c20",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge33": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C15",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge33",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "a1e8841957685c49",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge34": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C16",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge34",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "2414423948038b68",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge35": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C17",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge35",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "8c77d0f6e0612d18",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge36": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C18",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge36",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "ff3c6b85cf822e35",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge37": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C19",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge37",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "236cba6452b95dbb",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge38": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C20",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge38",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "61c018ec2de786aa",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge39": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C21",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge39",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "7efa3b7fa47bfd80",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge40": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C22",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge40",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "fa521be64a340d45",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge41": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C23",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge41",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "9b16e9d9b9bc1b4e",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge42": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C24",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge42",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "4d7c45caa0e56285",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge43": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C25",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge43",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "a5a4a938aacf755e",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge44": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C26",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge44",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "3e7519362042450a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge45": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C27",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge45",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "1581c812bde04c2e",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge46": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C6",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge46",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "9e8adb0932621885",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge47": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C7",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge47",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "c74d2b3ee9bfb948",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge48": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C8",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge48",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "f99d98dd87dd9204",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge49": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C9",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge49",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "add5222dd68af3fb",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge50": {
+      "props": {
+        "Footprint": "a109dcff5887d127",
+        "Designator": "J3",
+        "Name": "MICROSD_8P",
+        "Description": "",
+        "Unique ID": "gge50",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "MICROSD_8P",
+        "FootprintName": "MICROSD_8P",
+        "Device": "1f58fef8fdada50c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "SD_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SD_CMD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "SD_CLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "SD_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "SD_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge51": {
+      "props": {
+        "Footprint": "fa30faec83ac3fb1",
+        "Designator": "U6",
+        "Name": "SOT-23-5_ESD4",
+        "Description": "",
+        "Unique ID": "gge51",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-23-5_ESD4",
+        "FootprintName": "SOT-23-5_ESD4",
+        "Device": "6fa3240c434fbf3b",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "SD_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SD_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "SD_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge52": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C32",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge52",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "f89d025ca84d6d44",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge53": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R10",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge53",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "cb86ccf3441dc57a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge54": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R11",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge54",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "7f14ecdbd4a9abff",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge55": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R7",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge55",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "1c1474eb814041f1",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_CMD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge56": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R8",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge56",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "0e0e5ead267ea816",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge57": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R9",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge57",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "081b35294944ba27",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "SD_D1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge58": {
+      "props": {
+        "Footprint": "77aedf18d3cbc5ec",
+        "Designator": "J4",
+        "Name": "HDR_6P_SWD",
+        "Description": "",
+        "Unique ID": "gge58",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "HDR_6P_SWD",
+        "FootprintName": "HDR_6P_SWD",
+        "Device": "d33014b9da957723",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "SWDIO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SWCLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "SWO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge59": {
+      "props": {
+        "Footprint": "2d8dfd80ddf4d8a2",
+        "Designator": "J5",
+        "Name": "HDR_3P_UART",
+        "Description": "",
+        "Unique ID": "gge59",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "HDR_3P_UART",
+        "FootprintName": "HDR_3P_UART",
+        "Device": "7c27cfa3a4966569",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "UART_TX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "UART_RX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge60": {
+      "props": {
+        "Footprint": "b157e921d148c061",
+        "Designator": "D2",
+        "Name": "LED0603",
+        "Description": "",
+        "Unique ID": "gge60",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "LED0603",
+        "FootprintName": "LED0603",
+        "Device": "4b0517ecf84e6832",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "LED_DRV",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge61": {
+      "props": {
+        "Footprint": "b157e921d148c061",
+        "Designator": "D3",
+        "Name": "LED0603",
+        "Description": "",
+        "Unique ID": "gge61",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "LED0603",
+        "FootprintName": "LED0603",
+        "Device": "c50235d0b9031d13",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "LEDP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge62": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R13",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge62",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "1494cfe249450049",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "LED_STAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "LED_DRV",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge63": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R14",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge63",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "77d4a4e2e019acef",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "LEDP",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge64": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R15",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge64",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "e4aa84847cc81aba",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BTN_USER",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge65": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R2",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge65",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "d969ad7bcb37e57a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BOOT0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge66": {
+      "props": {
+        "Footprint": "23892c1a41e7129a",
+        "Designator": "SW1",
+        "Name": "SW_6X6_SMD",
+        "Description": "",
+        "Unique ID": "gge66",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SW_6X6_SMD",
+        "FootprintName": "SW_6X6_SMD",
+        "Device": "8b59175280e6c754",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge67": {
+      "props": {
+        "Footprint": "23892c1a41e7129a",
+        "Designator": "SW2",
+        "Name": "SW_6X6_SMD",
+        "Description": "",
+        "Unique ID": "gge67",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SW_6X6_SMD",
+        "FootprintName": "SW_6X6_SMD",
+        "Device": "b8b0b3961b5e4dee",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BTN_USER",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge68": {
+      "props": {
+        "Footprint": "f1c1e456e9b987a3",
+        "Designator": "U8",
+        "Name": "SOT-23-5_OPAMP",
+        "Description": "",
+        "Unique ID": "gge68",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "SOT-23-5_OPAMP",
+        "FootprintName": "SOT-23-5_OPAMP",
+        "Device": "bd30554bc716e7f0",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "ADC_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "ADC_FB",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge69": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C34",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge69",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "450268fabd869485",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge70": {
+      "props": {
+        "Footprint": "f11fd053052c204d",
+        "Designator": "C35",
+        "Name": "C0603",
+        "Description": "",
+        "Unique ID": "gge70",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "C0603",
+        "FootprintName": "C0603",
+        "Device": "83d703e7fb30f0d5",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge71": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R16",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge71",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "63680ce8b765d0d3",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_IN1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge72": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R17",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge72",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "2c7108930c9903a8",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge73": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R18",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge73",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "3dfe71552938ade3",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_FB",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge74": {
+      "props": {
+        "Footprint": "6fc3a9e2015d7e9d",
+        "Designator": "R19",
+        "Name": "R0603",
+        "Description": "",
+        "Unique ID": "gge74",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "R0603",
+        "FootprintName": "R0603",
+        "Device": "ec5efac3869778f4",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_FB",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge75": {
+      "props": {
+        "Footprint": "8cda34a888769d8c",
+        "Designator": "MH1",
+        "Name": "MH_3MM",
+        "Description": "",
+        "Unique ID": "gge75",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "MH_3MM",
+        "FootprintName": "MH_3MM",
+        "Device": "8ddfc4932e19462f",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {},
+      "altLibs": {}
+    },
+    "gge76": {
+      "props": {
+        "Footprint": "8cda34a888769d8c",
+        "Designator": "MH2",
+        "Name": "MH_3MM",
+        "Description": "",
+        "Unique ID": "gge76",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "MH_3MM",
+        "FootprintName": "MH_3MM",
+        "Device": "c5527edf63c2269c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {},
+      "altLibs": {}
+    },
+    "gge77": {
+      "props": {
+        "Footprint": "8cda34a888769d8c",
+        "Designator": "MH3",
+        "Name": "MH_3MM",
+        "Description": "",
+        "Unique ID": "gge77",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "MH_3MM",
+        "FootprintName": "MH_3MM",
+        "Device": "e0b7136e83f48de1",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {},
+      "altLibs": {}
+    },
+    "gge78": {
+      "props": {
+        "Footprint": "8cda34a888769d8c",
+        "Designator": "MH4",
+        "Name": "MH_3MM",
+        "Description": "",
+        "Unique ID": "gge78",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "MH_3MM",
+        "FootprintName": "MH_3MM",
+        "Device": "b1eeff6348234bd5",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {},
+      "altLibs": {}
+    },
+    "gge79": {
+      "props": {
+        "Footprint": "e1ab7f954c69e497",
+        "Designator": "TP1",
+        "Name": "TP_0P5",
+        "Description": "",
+        "Unique ID": "gge79",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "TP_0P5",
+        "FootprintName": "TP_0P5",
+        "Device": "78fcfa0b78663154",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge80": {
+      "props": {
+        "Footprint": "e1ab7f954c69e497",
+        "Designator": "TP2",
+        "Name": "TP_0P5",
+        "Description": "",
+        "Unique ID": "gge80",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "TP_0P5",
+        "FootprintName": "TP_0P5",
+        "Device": "09e99f1396eeaf1c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "1V8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge81": {
+      "props": {
+        "Footprint": "e1ab7f954c69e497",
+        "Designator": "TP3",
+        "Name": "TP_0P5",
+        "Description": "",
+        "Unique ID": "gge81",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "TP_0P5",
+        "FootprintName": "TP_0P5",
+        "Device": "2d299ecfff4f8990",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge82": {
+      "props": {
+        "Footprint": "e1ab7f954c69e497",
+        "Designator": "TP4",
+        "Name": "TP_0P5",
+        "Description": "",
+        "Unique ID": "gge82",
+        "Add into BOM": "yes",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "DeviceName": "TP_0P5",
+        "FootprintName": "TP_0P5",
+        "Device": "5d6c85bfe9477a95",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.20299934,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {
+      "VBUS_CON": {
+        "net": "VBUS_CON",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "GND": {
+        "net": "GND",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "CC1": {
+        "net": "CC1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "CC2": {
+        "net": "CC2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "CONN_DP": {
+        "net": "CONN_DP",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "CONN_DN": {
+        "net": "CONN_DN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "3V3": {
+        "net": "3V3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VBUS_5V": {
+        "net": "VBUS_5V",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "1V8": {
+        "net": "1V8",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "1V2": {
+        "net": "1V2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "USB_DP": {
+        "net": "USB_DP",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "USB_DN": {
+        "net": "USB_DN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_CLK": {
+        "net": "SD_CLK",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_CMD": {
+        "net": "SD_CMD",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_D0": {
+        "net": "SD_D0",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_D1": {
+        "net": "SD_D1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_D2": {
+        "net": "SD_D2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SD_D3": {
+        "net": "SD_D3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_CLK": {
+        "net": "QSPI_CLK",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_CS": {
+        "net": "QSPI_CS",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_D0": {
+        "net": "QSPI_D0",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_D1": {
+        "net": "QSPI_D1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_D2": {
+        "net": "QSPI_D2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "QSPI_D3": {
+        "net": "QSPI_D3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "OSC_IN": {
+        "net": "OSC_IN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "OSC_OUT": {
+        "net": "OSC_OUT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RTC_XI": {
+        "net": "RTC_XI",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RTC_XO": {
+        "net": "RTC_XO",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SWDIO": {
+        "net": "SWDIO",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SWCLK": {
+        "net": "SWCLK",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "NRST": {
+        "net": "NRST",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "UART_TX": {
+        "net": "UART_TX",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "UART_RX": {
+        "net": "UART_RX",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BTN_USER": {
+        "net": "BTN_USER",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LED_STAT": {
+        "net": "LED_STAT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_IN1": {
+        "net": "ADC_IN1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BOOT0": {
+        "net": "BOOT0",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SWO": {
+        "net": "SWO",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LED_DRV": {
+        "net": "LED_DRV",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LEDP": {
+        "net": "LEDP",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_OUT": {
+        "net": "ADC_OUT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_MID": {
+        "net": "ADC_MID",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_FB": {
+        "net": "ADC_FB",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {
+    "USB_HS": {
+      "name": "USB_HS",
+      "nets": [
+        "USB_DP",
+        "USB_DN"
+      ],
+      "useRuleName": ""
+    },
+    "SDIO": {
+      "name": "SDIO",
+      "nets": [
+        "SD_CLK",
+        "SD_CMD",
+        "SD_D0",
+        "SD_D1",
+        "SD_D2",
+        "SD_D3"
+      ],
+      "useRuleName": ""
+    },
+    "QSPI": {
+      "name": "QSPI",
+      "nets": [
+        "QSPI_CLK",
+        "QSPI_CS",
+        "QSPI_D0",
+        "QSPI_D1",
+        "QSPI_D2",
+        "QSPI_D3"
+      ],
+      "useRuleName": ""
+    }
+  },
+  "differentialPair": {
+    "USB": {
+      "name": "USB",
+      "positiveNet": "USB_DP",
+      "negativeNet": "USB_DN"
+    }
+  },
+  "differentialPairGroups": {}
+}

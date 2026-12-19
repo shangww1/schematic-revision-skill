@@ -134,6 +134,16 @@ function sw2(name) {
 function mh(name) {
   return { name, designator: 'MH', pads: [], outline: [-120, -120, 120, 120] };
 }
+function tp(name) {
+  // 测试点封装：inline 自绘圆焊盘（0.5mm = 19.685 mil）。不用库模板 TP0.5：
+  // 真实客户端打开该模板生成的 footprint 文档后保存时，会把引用它的 4 个元件的
+  // Footprint 属性清掉（2026-12-19 与 S3 实测，pads 328→324）；inline 封装无此问题。
+  return {
+    name, designator: 'TP',
+    pads: [{ num: '1', x: 0, y: 0, w: 19.685, h: 19.685, padType: 'ELLIPSE' }],
+    outline: [-20, -20, 20, 20]
+  };
+}
 
 /* ---------- 器件定义 ---------- */
 const parts = [];
@@ -342,7 +352,7 @@ const TP_NETS = { TP1: '3V3', TP2: '1V8', TP3: 'NRST', TP4: 'ADC_OUT' };
 for (const [id, net] of Object.entries(TP_NETS)) {
   add({
     id, symbol: { name: 'TP', designator: 'TP', pins: ['1:TP'] },
-    footprint: 'TP0.5', value: 'TP_' + net, pins: { 1: net }
+    footprint: tp('TP_0P5'), value: 'TP_' + net, pins: { 1: net }
   });
 }
 

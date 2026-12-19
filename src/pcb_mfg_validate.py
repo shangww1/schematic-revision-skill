@@ -47,7 +47,13 @@ HEADER_LAYER_TO_ID = {
 }
 GERBER_PROD_LAYERS = (1, 2, 3, 4, 5, 6, 7, 8, 11)  # 会产出 Gerber 的启用层（9/10 装配层不出）
 OPTIONAL_LAYERS = (56,)  # 钻孔图（GDD）可选，出现时须非空
-COPPER_LAYERS = (1, 2)
+COPPER_LAYERS = (1, 2)  # 2 层基线；多层板的启用内层由 evaluate_l2 从 layers.json 动态派生
+INNER_LAYER_ID_BASE = 14  # Inner1=15, Inner2=16 ...（EDA 层 id 约定）
+
+# S3-4 多层参数化：内层 Gerber 扩展名 .G1/.G2/... 与 G04 头 InnerLayerN（实测 4 层内层导出）
+for _k in range(1, 33):
+    GERBER_EXT_TO_LAYER[".g%d" % _k] = INNER_LAYER_ID_BASE + _k
+    HEADER_LAYER_TO_ID["InnerLayer%d" % _k] = INNER_LAYER_ID_BASE + _k
 OUTLINE_LAYER = 11
 PASTE_TOP, PASTE_BOTTOM = 7, 8
 ENABLED_LAYER_STATUS = 1
@@ -428,8 +434,28 @@ def evaluate_l2(gerber: dict[str, Any], layers_doc: Any, offline_facts: dict[str
     has_top_comp = has_top_smd or n_l12 > 0
     has_bottom_comp = has_bottom_smd
 
+    # S3-4：启用内层铜（id ≥ 15、type=SIGNAL、layerStatus=1）也必须有对应 Gerber，与层集合一一对应。
+    # 不能只看 id≥15：layers.json 里还有 47/53/54/55/57 等特殊层同样带 layerStatus=1，但不是铜层。
+    inner_ids: set[int] = set()
+    for l in (layers or []):
+        if not isinstance(l, dict):
+            continue
+        try:
+            lid = int(l.get("id"))
+            st = int(l.get("layerStatus"))
+        except Exception:  # noqa: BLE001
+            continue
+        if st != ENABLED_LAYER_STATUS or lid < INNER_LAYER_ID_BASE + 1:
+            continue
+        typ = str(l.get("type") or "").upper()
+        name = str(l.get("name") or "").lower()
+        if typ == "SIGNAL" or (typ == "" and name.startswith("inner")):
+            inner_ids.add(lid)
+    enabled_inner = sorted(inner_ids)
+    prod_layers = set(GERBER_PROD_LAYERS) | set(enabled_inner)
+
     expected: set[int] = set()
-    for lid in GERBER_PROD_LAYERS:
+    for lid in sorted(prod_layers):
         if lid not in enabled:
             continue
         if lid == PASTE_TOP and not has_top_smd:
@@ -443,6 +469,8 @@ def evaluate_l2(gerber: dict[str, Any], layers_doc: Any, offline_facts: dict[str
 
     def needs_content(lid: int) -> bool:
         if lid in (1, 2, OUTLINE_LAYER):
+            return True
+        if lid >= INNER_LAYER_ID_BASE + 1:  # 启用内层铜层
             return True
         if lid == 3:
             return has_top_comp
@@ -485,9 +513,12 @@ def evaluate_l2(gerber: dict[str, Any], layers_doc: Any, offline_facts: dict[str
         reasons.append("板框层(GKO)缺失或线段不足")
 
     return {"L2": {"passed": not reasons, "detail": {
-        "criterion": "Gerber 文件层集合 ↔ 启用层一一对应；G04 Layer 头与扩展名一致；必需层非空"
+        "criterion": "Gerber 文件层集合 ↔ 启用层一一对应（含启用内层铜 .G1.. 与 G04 InnerLayerN 头）；"
+                     "G04 Layer 头与扩展名一致；必需层非空"
                      "（本机导出无 %TF.FileFunction，用 G04 Layer 头+扩展名校验）",
         "enabledLayerIds": sorted(enabled),
+        "copperLayers": sorted(({1, 2} & enabled) | set(enabled_inner)),
+        "copperLayerCount": len(({1, 2} & enabled) | set(enabled_inner)),
         "expectedLayers": sorted(expected),
         "presentLayers": sorted(present_ids),
         "missing": missing, "extra": extra, "empty": empty,
@@ -804,6 +835,41 @@ def negative_control() -> dict[str, Any]:
                                     "headerLayerId": 8, "bytes": 50, "draws": 0, "flashes": 1,
                                     "hasContent": True})
     add("NC_L2_extra_layer", "L2", _run_fixture(fx), "底部无表贴却出底层钢网层")
+
+    # ---- S3-4 多层（6 层）负对照：内层铜 Gerber 参与 L2 层集合一一对应
+    def _with_inner(fx, n=4):
+        for k in range(1, n + 1):
+            lid = mv_inner_base + k
+            fx["layers"]["layers"].append({"id": lid, "name": "Inner%d" % k, "type": "SIGNAL",
+                                           "layerStatus": 1})
+            fx["gerber"]["gerbers"].append({
+                "name": "i.g%d" % k, "layerId": lid, "headerLayer": "InnerLayer%d" % k,
+                "headerLayerId": lid, "bytes": 100, "draws": 1, "flashes": 26, "hasContent": True})
+        return fx
+
+    mv_inner_base = INNER_LAYER_ID_BASE
+    fx6 = _with_inner(_valid_fixture())
+    base6 = _run_fixture(fx6)
+    cases.append({"id": "NC_BASE_multilayer_valid", "criterion": "baseline",
+                  "blocked": base6["verdict"] != "PASS", "expectedBlock": False,
+                  "blocked_criteria": [k for k, v in base6["checks"].items() if not v.get("passed")],
+                  "note": "6 层合法夹具（含 Inner1..4 Gerber）应 PASS（verdict=%s）" % base6["verdict"]})
+
+    fx = _with_inner(_valid_fixture())
+    fx["gerber"]["gerbers"] = [g for g in fx["gerber"]["gerbers"] if g["layerId"] != 16]
+    add("NC_L2_missing_inner_layer", "L2", _run_fixture(fx), "6 层板缺 Inner2(.G2) Gerber")
+
+    fx = _with_inner(_valid_fixture())
+    for g in fx["gerber"]["gerbers"]:
+        if g["layerId"] == 17:
+            g["hasContent"] = False
+    add("NC_L2_empty_inner_layer", "L2", _run_fixture(fx), "6 层板 Inner3(.G3) Gerber 无铜图元")
+
+    fx = _with_inner(_valid_fixture())
+    for g in fx["gerber"]["gerbers"]:
+        if g["layerId"] == 15:
+            g["headerLayer"] = "InnerLayer2"; g["headerLayerId"] = 16
+    add("NC_L2_inner_header_mismatch", "L2", _run_fixture(fx), "G1 文件头写成 InnerLayer2")
 
     # L3：钻孔少一个
     fx = _valid_fixture()

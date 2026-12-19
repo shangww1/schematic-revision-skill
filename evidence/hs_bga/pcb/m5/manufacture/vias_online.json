@@ -1,0 +1,33 @@
+{
+  "action": "vias",
+  "generatedAt": "2026-12-19T10:58:18.889Z",
+  "open": {
+    "pcbCount": 1,
+    "tabId": "82358c7cd0578bd3@3db35fdf725242f586bb135ce200e17a7ed6d85296fa371a217b5ee635063dd5",
+    "ready": true,
+    "activated": true,
+    "pcbName": "PCB1"
+  },
+  "count": 17,
+  "sample": [
+    {
+      "net": "USB_DP",
+      "x": 1494.5,
+      "y": 974,
+      "diameter": 20
+    },
+    {
+      "net": "USB_DN",
+      "x": 1526,
+      "y": 974,
+      "diameter": 20
+    },
+    {
+      "net": "SD_CLK",
+      "x": 1557.5,
+      "y": 974,
+      "diameter": 20
+    }
+  ],
+  "ok": true
+}

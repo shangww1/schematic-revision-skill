@@ -82,3 +82,13 @@
 | `s1_dfm_on_hs_bga.json` | 25 项 DFM 全量结果（含 BGA 两项） |
 | `hs_bga_design.json` | 干跑输出的设计 JSON（可复现） |
 | `../p0/*` | S0 探针报告与数据 |
+
+## 7. 2026-12-19 S3 期间修订（TP 封装）
+
+- 现象：真实客户端打开 `hs_bga` 并保存后，`TP1–TP4` 四个测试点元件的 `Footprint` 属性被清掉
+  （共享的库模板 `TP0.5` 封装文档生成后被客户端重写时解绑）→ 离线焊盘数 328→324。
+- 修复：生成器 `build_hs_bga_demo.js` 改为 inline 自绘测试点封装 `TP_0P5`（圆焊盘 19.685 mil），
+  不再用库模板 `TP0.5`；重建 `examples/hs_bga/`（仍为 82 件 / 328 焊盘 / 43 网 / 3 页 / 6 层）。
+- 复测：真实客户端保存后 Footprint 属性 104 条不变、焊盘 328 不变，TP1–TP4 均在几何中。
+- 随之刷新：`hs_bga_design.json`、`s1_client_stackup.json`、`s1_dfm_on_hs_bga.json` 与 `../s2/*`
+  （数值口径不变：6 铜层 / 62.99 mil / 144 球 / 43 网）。

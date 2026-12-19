@@ -4508,7 +4508,26 @@
           "1:TP"
         ]
       },
-      "footprint": "TP0.5",
+      "footprint": {
+        "name": "TP_0P5",
+        "designator": "TP",
+        "pads": [
+          {
+            "num": "1",
+            "x": 0,
+            "y": 0,
+            "w": 19.685,
+            "h": 19.685,
+            "padType": "ELLIPSE"
+          }
+        ],
+        "outline": [
+          -20,
+          -20,
+          20,
+          20
+        ]
+      },
       "value": "TP_3V3",
       "pins": {
         "1": "3V3"
@@ -4523,7 +4542,26 @@
           "1:TP"
         ]
       },
-      "footprint": "TP0.5",
+      "footprint": {
+        "name": "TP_0P5",
+        "designator": "TP",
+        "pads": [
+          {
+            "num": "1",
+            "x": 0,
+            "y": 0,
+            "w": 19.685,
+            "h": 19.685,
+            "padType": "ELLIPSE"
+          }
+        ],
+        "outline": [
+          -20,
+          -20,
+          20,
+          20
+        ]
+      },
       "value": "TP_1V8",
       "pins": {
         "1": "1V8"
@@ -4538,7 +4576,26 @@
           "1:TP"
         ]
       },
-      "footprint": "TP0.5",
+      "footprint": {
+        "name": "TP_0P5",
+        "designator": "TP",
+        "pads": [
+          {
+            "num": "1",
+            "x": 0,
+            "y": 0,
+            "w": 19.685,
+            "h": 19.685,
+            "padType": "ELLIPSE"
+          }
+        ],
+        "outline": [
+          -20,
+          -20,
+          20,
+          20
+        ]
+      },
       "value": "TP_NRST",
       "pins": {
         "1": "NRST"
@@ -4553,7 +4610,26 @@
           "1:TP"
         ]
       },
-      "footprint": "TP0.5",
+      "footprint": {
+        "name": "TP_0P5",
+        "designator": "TP",
+        "pads": [
+          {
+            "num": "1",
+            "x": 0,
+            "y": 0,
+            "w": 19.685,
+            "h": 19.685,
+            "padType": "ELLIPSE"
+          }
+        ],
+        "outline": [
+          -20,
+          -20,
+          20,
+          20
+        ]
+      },
       "value": "TP_ADC_OUT",
       "pins": {
         "1": "ADC_OUT"

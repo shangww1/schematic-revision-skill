@@ -185,7 +185,11 @@ def test_validate_positive_and_negative_control():
                  "NC_L3_diameter_mismatch", "NC_L4_bom_missing_ref", "NC_L4_qty_mismatch",
                  "NC_L4_footprint_mismatch", "NC_L4_bad_coords"):
         assert need in ids, need
-    assert len(nc["cases"]) == 13
+    # 13 原用例 + S3-4 新增 4 例（6 层合法基线 + 缺内层 + 内层空 + 内层头错）
+    for need in ("NC_BASE_multilayer_valid", "NC_L2_missing_inner_layer",
+                 "NC_L2_empty_inner_layer", "NC_L2_inner_header_mismatch"):
+        assert need in ids, need
+    assert len(nc["cases"]) == 17
 
 
 def test_l3_online_vias_mismatch_blocks():

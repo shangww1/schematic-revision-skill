@@ -1,0 +1,248 @@
+{
+  "schema": "pcb-review/1",
+  "pcb": "PCB1.epcb2",
+  "generatedAt": "2026-12-19T10:50:41.237Z",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "环路面积",
+      "status": "skip",
+      "reason": "无地铜（GND/AGND 多边形缺失）→ 不判环路",
+      "violations": []
+    },
+    "R2": {
+      "id": "R2",
+      "name": "回流连续性",
+      "status": "skip",
+      "reason": "无地铜多边形（FILL/POUR/POURED 解析不到）→ 不判",
+      "violations": []
+    },
+    "R3": {
+      "id": "R3",
+      "name": "去耦距离",
+      "status": "fail",
+      "violations_count": 24,
+      "violations": [
+        {
+          "cap": "C6",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 512.1,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C7",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 364.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C8",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 314.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C9",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 314.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C10",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 339.8,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C11",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 469.8,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C12",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 608.1,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C13",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 490.2,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C14",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 454.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C15",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 454.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C16",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 472.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C17",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 573,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C18",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 516.4,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C19",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 370.4,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C20",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 321.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C21",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 352.8,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C22",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 375.7,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C23",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 496.4,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C24",
+          "target": "U4",
+          "net": "1V8",
+          "distance_mil": 702.8,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C25",
+          "target": "U4",
+          "net": "1V8",
+          "distance_mil": 555.9,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C26",
+          "target": "U4",
+          "net": "1V2",
+          "distance_mil": 429.8,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C27",
+          "target": "U4",
+          "net": "1V2",
+          "distance_mil": 431.2,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C32",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 747.3,
+          "max_distance_mil": 200
+        },
+        {
+          "cap": "C33",
+          "target": "U4",
+          "net": "3V3",
+          "distance_mil": 751,
+          "max_distance_mil": 200
+        }
+      ],
+      "max_distance_mil": 200,
+      "pairs_declared": 24,
+      "pairs_checked": 24
+    },
+    "R4": {
+      "id": "R4",
+      "name": "开尔文接法",
+      "status": "skip",
+      "reason": "无 shunt/sense/current 声明组（三方齐备才判）",
+      "violations": []
+    },
+    "R5": {
+      "id": "R5",
+      "name": "线宽/间距",
+      "status": "pass",
+      "violations_count": 0,
+      "violations": [],
+      "counts": {
+        "D001": 0,
+        "D002": 0
+      },
+      "thresholds": {
+        "clearance_mil": 3.94,
+        "min_track_mil": 3.75
+      },
+      "drc_all_codes": {
+        "D004": 35,
+        "D006": 1
+      }
+    }
+  },
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "skip": 3
+  },
+  "pcbSha256": "5404037693c7b69d58aa6e171dd3ecacf2fcabffa14c598c63d9c35b9c247ce1",
+  "geometry": {
+    "pads": 328,
+    "tracks": 83,
+    "vias": 17,
+    "strings": 0,
+    "outline": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 2800,
+      "y2": 2200
+    },
+    "copper_polygons": 0,
+    "unmatched_poured": 0,
+    "parse_errors": 0
+  },
+  "rulesPath": "rules/pcb-rules.hs_bga.json"
+}

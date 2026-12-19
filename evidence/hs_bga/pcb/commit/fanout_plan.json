@@ -1,0 +1,188 @@
+{
+  "schema": "pcb-bga-fanout/1",
+  "pcb": ".work/runs/pcb-hs-s3-commit-184823/hs_bga/pcb/PCB1.epcb2",
+  "ref": "U4",
+  "generatedAt": "2026-12-19T10:48:24.936Z",
+  "method": "deterministic dog-bone plan (grid reconstructed from pad centres; no LLM)",
+  "grid": {
+    "cols": 12,
+    "rows": 12,
+    "pitchX": 31.5,
+    "pitchY": 31.5
+  },
+  "pitchMil": 31.5,
+  "ballDiaMil": 15.7,
+  "via": {
+    "diaMil": 20,
+    "holeMil": 12,
+    "rule": "NORMAL through via",
+    "viaR": 10
+  },
+  "stubWidthMil": 5,
+  "clearanceMil": 3.94,
+  "ballCount": 144,
+  "outerBallCount": 44,
+  "innerBallCount": 100,
+  "keyBallCount": 8,
+  "innerKeyBallCount": 6,
+  "escapedCount": 8,
+  "keyNetsSupported": [
+    "USB_DP",
+    "USB_DN",
+    "SD_CLK",
+    "SD_CMD",
+    "SD_D0",
+    "SD_D1",
+    "QSPI_CLK",
+    "QSPI_CS"
+  ],
+  "keyNetsUnsupported": [],
+  "ok": true,
+  "balls": [
+    {
+      "num": "K9",
+      "net": "USB_DP",
+      "x": 1478.75,
+      "y": 989.75,
+      "row": 2,
+      "col": 8,
+      "depth": 2,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1494.5,
+        974
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "K10",
+      "net": "USB_DN",
+      "x": 1510.25,
+      "y": 989.75,
+      "row": 2,
+      "col": 9,
+      "depth": 2,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1526,
+        974
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "K11",
+      "net": "SD_CLK",
+      "x": 1541.75,
+      "y": 989.75,
+      "row": 2,
+      "col": 10,
+      "depth": 1,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1557.5,
+        974
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "K12",
+      "net": "SD_CMD",
+      "x": 1573.25,
+      "y": 989.75,
+      "row": 2,
+      "col": 11,
+      "depth": 0,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "direct",
+      "site": null,
+      "clearanceMil": null
+    },
+    {
+      "num": "L1",
+      "net": "SD_D0",
+      "x": 1226.75,
+      "y": 958.25,
+      "row": 1,
+      "col": 0,
+      "depth": 0,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "direct",
+      "site": null,
+      "clearanceMil": null
+    },
+    {
+      "num": "L2",
+      "net": "SD_D1",
+      "x": 1258.25,
+      "y": 958.25,
+      "row": 1,
+      "col": 1,
+      "depth": 1,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1242.5,
+        942.5
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "L5",
+      "net": "QSPI_CLK",
+      "x": 1352.75,
+      "y": 958.25,
+      "row": 1,
+      "col": 4,
+      "depth": 1,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1337,
+        942.5
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "L6",
+      "net": "QSPI_CS",
+      "x": 1384.25,
+      "y": 958.25,
+      "row": 1,
+      "col": 5,
+      "depth": 1,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1368.5,
+        942.5
+      ],
+      "clearanceMil": 4.42
+    }
+  ],
+  "summary": {
+    "ballCount": 144,
+    "outerBalls": 44,
+    "innerBalls": 100,
+    "keyBalls": 8,
+    "keyInnerBalls": 6,
+    "escaped": 8,
+    "viasNeeded": 6
+  },
+  "tier": "offline-geometry",
+  "inject": {
+    "stubs": 6,
+    "vias": 6,
+    "ticketBase": 862
+  }
+}

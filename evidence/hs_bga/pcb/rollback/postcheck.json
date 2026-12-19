@@ -1,0 +1,54 @@
+{
+  "schema": "pcb-postcheck/1",
+  "generatedAt": "2026-12-19T18:50:43+0800",
+  "expect": {
+    "copper_layers": 6,
+    "pads": 328,
+    "bga": {
+      "ref": "U4",
+      "pins": 144
+    },
+    "dfm_bga_item": 17
+  },
+  "factsBefore": {
+    "copperLayers": 6,
+    "copperLayerIds": [
+      1,
+      2,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pads": 328,
+    "nets": 43,
+    "bga": {
+      "U4": 144
+    }
+  },
+  "factsAfter": {
+    "copperLayers": 6,
+    "copperLayerIds": [
+      1,
+      2,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pads": 328,
+    "nets": 43,
+    "bga": {
+      "U4": 144
+    }
+  },
+  "fanout": {
+    "ballCount": 144,
+    "outerBalls": 44,
+    "innerBalls": 100,
+    "keyBalls": 8,
+    "keyInnerBalls": 6,
+    "escaped": 8,
+    "viasNeeded": 6
+  }
+}

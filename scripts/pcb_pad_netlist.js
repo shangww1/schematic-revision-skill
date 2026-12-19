@@ -34,9 +34,50 @@ if (!pcbPath) {
   process.exit(2);
 }
 
+/**
+ * 叠层摘要（S3-3 P7）：启用铜层列表 + LAYER_PHYS 叠层行（顺序、厚度、介电常数）的规范化 sha256。
+ * 语义指纹只覆盖几何/网表；叠层（层数/厚度/Er）是另一维度的改版面，回滚比对须单独覆盖。
+ */
+function stackupDigest(filePath) {
+  const text = fs.readFileSync(filePath, 'utf8');
+  const copper = [];
+  const phys = [];
+  for (const line of text.split(/\r?\n/)) {
+    const i = line.indexOf('||');
+    if (i < 0) continue;
+    let head; let body;
+    try {
+      head = JSON.parse(line.slice(0, i));
+      body = JSON.parse(line.slice(i + 2).replace(/\|\s*$/, ''));
+    } catch (e) { continue; }
+    if (!body || !head) continue;
+    if (head.type === 'LAYER' && ['TOP', 'BOTTOM', 'SIGNAL'].indexOf(body.layerType) >= 0 && body.use === true) {
+      copper.push({ id: body.layerId, name: body.layerName, type: body.layerType });
+    } else if (head.type === 'LAYER_PHYS') {
+      let lid = null;
+      try { const arr = JSON.parse(head.id); lid = arr && arr[1] !== undefined ? arr[1] : null; } catch (e) { lid = null; }
+      phys.push({
+        layerId: lid,
+        thickness: body.thickness === undefined ? null : body.thickness,
+        material: body.material === undefined ? null : body.material,
+        permittivity: body.permittivity === undefined ? null : body.permittivity,
+        zIndex: body.zIndex === undefined ? null : body.zIndex
+      });
+    }
+  }
+  copper.sort((a, b) => a.id - b.id);
+  phys.sort((a, b) => ((a.zIndex || 0) - (b.zIndex || 0)) || ((a.layerId || 0) - (b.layerId || 0)));
+  const canonical = JSON.stringify({ copper, phys });
+  return {
+    copper, phys,
+    sha256: crypto.createHash('sha256').update(canonical).digest('hex')
+  };
+}
+
 const geo = drc.pcbGeometry(pcbPath);
 const nl = netlistLib.computePadNetlist(geo);
 const fp = netlistLib.semanticFingerprint(geo);
+const stackup = stackupDigest(pcbPath);
 
 const result = {
   schema: 'pcb-pad-netlist/1',
@@ -53,6 +94,8 @@ const result = {
   digest: nl.digest,
   items: nl.items,
   semantic: fp,
+  stackup: { copper: stackup.copper, phys: stackup.phys },
+  stackupSha256: stackup.sha256,
   tier: 'offline-parse'
 };
 

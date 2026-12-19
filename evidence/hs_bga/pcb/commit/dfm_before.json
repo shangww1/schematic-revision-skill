@@ -1,0 +1,393 @@
+{
+  "schema": "pcb-dfm/1",
+  "generatedAt": "2026-12-19T10:48:26.319Z",
+  "pcb": "PCB1.epcb2",
+  "config": {
+    "material": "FR4",
+    "thickness_mm": 1.6,
+    "smtStandard": "economy"
+  },
+  "summary": {
+    "total": 25,
+    "success": 23,
+    "warning": 0,
+    "error": 2,
+    "skip": 0
+  },
+  "items": [
+    {
+      "number": 1,
+      "group": "pcb",
+      "item": "板材类型",
+      "actualValue": "FR4",
+      "standardValue": "FR4 / HDI板 / 高频板 / 铝基板 / 铜基板",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 2,
+      "group": "pcb",
+      "item": "层数",
+      "actualValue": "1层",
+      "standardValue": "1-64层",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 3,
+      "group": "pcb",
+      "item": "纵横尺寸",
+      "actualValue": "71.12x55.88mm",
+      "standardValue": "3x3 - 606x510mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 4,
+      "group": "pcb",
+      "item": "板厚",
+      "actualValue": "1.6mm",
+      "standardValue": "0.4-4.8mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 5,
+      "group": "pcb",
+      "item": "外层铜厚",
+      "actualValue": "1oz",
+      "standardValue": "（1oz，2oz，2.5oz，3.5oz，4.5oz，5oz，6oz）",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 6,
+      "group": "pcb",
+      "item": "内层铜厚",
+      "actualValue": "1oz",
+      "standardValue": "0.5oz / 1oz / 2oz",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 7,
+      "group": "pcb",
+      "item": "过孔类型",
+      "actualValue": "埋孔 6 (当前板材不支持盲埋孔)",
+      "standardValue": "仅通孔",
+      "result": "error",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 8,
+      "group": "pcb",
+      "item": "钻孔直径",
+      "actualValue": "0.305-1.016mm",
+      "standardValue": "0.3-6.3mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 9,
+      "group": "pcb",
+      "item": "过孔/焊盘外径",
+      "actualValue": "最小0.399mm",
+      "standardValue": "最小0.5mm",
+      "result": "error",
+      "violations_count": 148,
+      "violations": [
+        {
+          "x": 1226.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1258.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1289.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1321.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1352.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1384.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1415.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1447.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1478.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1510.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1541.75,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1573.25,
+          "y": 1273.25,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1226.75,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1258.25,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1289.75,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1321.25,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1352.75,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1384.25,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1415.75,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        },
+        {
+          "x": 1447.25,
+          "y": 1241.75,
+          "reason": "焊盘外径 0.399mm 小于最小值 0.5mm",
+          "type": "pad"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "group": "pcb",
+      "item": "有铜槽孔",
+      "actualValue": "无槽孔",
+      "standardValue": "最小槽宽0.35mm, 槽长0.7mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 11,
+      "group": "pcb",
+      "item": "无铜槽孔",
+      "actualValue": "无槽孔",
+      "standardValue": "最小槽宽1mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 12,
+      "group": "pcb",
+      "item": "最小线宽",
+      "actualValue": "最小0.127mm",
+      "standardValue": "最小0.1mm (单双面板)",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 13,
+      "group": "pcb",
+      "item": "最小线距",
+      "actualValue": "符合要求",
+      "standardValue": "最小0.1mm (单双面板)",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 14,
+      "group": "pcb",
+      "item": "焊盘/过孔到线间距",
+      "actualValue": "最小0.248mm",
+      "standardValue": "最小0.1mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 15,
+      "group": "pcb",
+      "item": "有铜插件焊盘焊环",
+      "actualValue": "最小0.254mm",
+      "standardValue": "建议≥0.25 / 极限0.18mm(双面板)",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 16,
+      "group": "pcb",
+      "item": "无铜插件焊盘焊环",
+      "actualValue": "无无铜插件焊盘",
+      "standardValue": "建议≥0.45mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 17,
+      "group": "pcb",
+      "item": "BGA焊盘",
+      "actualValue": "最小直径0.399mm / 最小到线0.303mm",
+      "standardValue": "直径≥0.2 / 到线≥0.1mm(双面板,仅限沉金工艺)",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 18,
+      "group": "pcb",
+      "item": "丝印字符",
+      "actualValue": "检查82个字符,最小高度1.143/粗细0.152mm",
+      "standardValue": "高度≥0.8mm, 粗细≥0.15mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 1,
+      "group": "smt",
+      "item": "焊接面",
+      "actualValue": "TOP（单面）",
+      "standardValue": "仅支持单面",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 2,
+      "group": "smt",
+      "item": "层数",
+      "actualValue": "6层",
+      "standardValue": "支持2/4/6层",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 3,
+      "group": "smt",
+      "item": "板厚",
+      "actualValue": "1.6mm",
+      "standardValue": "0.8-1.6mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 4,
+      "group": "smt",
+      "item": "纵横尺寸",
+      "actualValue": "71.12x55.88mm",
+      "standardValue": "10x10 - 470x570mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 5,
+      "group": "smt",
+      "item": "最小封装",
+      "actualValue": "0603",
+      "standardValue": "最小0402",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 6,
+      "group": "smt",
+      "item": "最小IC引脚间距",
+      "actualValue": "最小0.930mm",
+      "standardValue": "最小0.4mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    },
+    {
+      "number": 7,
+      "group": "smt",
+      "item": "BGA球径间距",
+      "actualValue": "最小0.800mm",
+      "standardValue": "最小0.5mm",
+      "result": "success",
+      "violations_count": 0,
+      "violations": []
+    }
+  ],
+  "pcbSha256": "7e9daec02fea26d83c66450e7d33b6f25b48b546d7267694517f8f5c6c086b07",
+  "standardsSource": "https://github.com/easyeda/eext-jlc-order-dfm-checker @a384a0f42dcd9a2305ca348106b9cf03fba3ae67",
+  "tier": "offline-parse"
+}

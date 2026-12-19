@@ -1,0 +1,71 @@
+{
+  "schema": "pcb-rollback/1",
+  "generatedAt": "2026-12-19T18:50:43+0800",
+  "performed": true,
+  "trigger": "forced",
+  "forced": true,
+  "method": "byte-level restore",
+  "commandGroup": null,
+  "restore": {
+    "before_copy_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+    "restored_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+    "sha_equal": true,
+    "size": 951799
+  },
+  "before_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+  "restored_sha256": "7fc2bbca30ba5457b1aa378a58a712dfa83294bb9cce36fc727502f1b6770a71",
+  "semantic_before": "0a785fda00c780e19259214876eb5a5619df8777488db588b0937a879113952e",
+  "semantic_after": "0a785fda00c780e19259214876eb5a5619df8777488db588b0937a879113952e",
+  "sha_equal": true,
+  "semantic_equal": true,
+  "rollback_ok": true,
+  "edaReadback": {
+    "ok": true,
+    "skipped": false,
+    "attempted": true,
+    "counts": {
+      "lines": 6,
+      "vias": 6,
+      "pads": 328,
+      "nets": 43,
+      "byNet": {
+        "USB_DP": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
+        "USB_DN": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
+        "SD_CLK": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
+        "SD_D1": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
+        "QSPI_CLK": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
+        "QSPI_CS": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -148,10 +148,17 @@ def export_manufacture(bridge: Any, board_dir: str | Path, out_dir: str | Path, 
     }
     board = {"boardId": board_id, "pcb": pcb.name, "sha256": pcb_sha, "size": pcb.stat().st_size}
 
+    # S3-4：层数从在线 layers 清单派生（type=SIGNAL 的启用层），不再写死 2 层
+    _enabled_layers = [l for l in (r_layers.get("layers") or [])
+                       if isinstance(l, dict) and l.get("layerStatus") == 1]
+    _copper = [l for l in _enabled_layers if str(l.get("type") or "").upper() == "SIGNAL"]
+    _layer_count = len(_copper) if _copper else 2
+
     doc = mv.evaluate_all(
         gerber=gerber, layers=r_layers, online_netlist=online_nl,
         offline_pad_netlist=offline_nl, bom=bom, pnp=pnp, offline_facts=offline_facts,
         board=board, sources=sources, online_vias_count=online_vias,
+        config={"layerCount": _layer_count},
     )
     _write_json(out / "manufacture_consistency.json", doc)
     neg = mv.negative_control()
