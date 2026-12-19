@@ -1,7 +1,7 @@
 {
   "schema": "pcb-review/1",
   "pcb": "PCB1.epcb2",
-  "generatedAt": "2026-12-19T14:18:50.435Z",
+  "generatedAt": "2026-12-19T16:51:31.414Z",
   "rules": {
     "R1": {
       "id": "R1",
@@ -59,7 +59,7 @@
     "fail": 0,
     "skip": 3
   },
-  "pcbSha256": "1551e76ad9ee27836de960635768d85f8f88435f8521fe0d00efc8187e416870",
+  "pcbSha256": "dfa03e3f83b71a9602caabc7d020ce55163f5fcce499d10c79e787b50e3a9505",
   "geometry": {
     "pads": 328,
     "tracks": 6,

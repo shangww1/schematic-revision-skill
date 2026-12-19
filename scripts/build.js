@@ -161,6 +161,9 @@ function wrapDesc(text, maxHalfUnits) {
   return lines;
 }
 
+// 当前构建的文字避让结果（由 main 在布线完成后赋值；元件/旗标/端口/导线发射时读取）
+let ACTIVE_FIT = { parts: new Map(), flags: new Map(), ports: new Map(), wires: new Map() };
+
 class Emitter {
   constructor(filePath) {
     this.filePath = filePath;
@@ -677,6 +680,7 @@ function placeSchematicComponent(em, project, pl, lib, design) {
     // the unit suffix itself (U34.1 …), exactly like the reference project
     refdes: pl.part.multiUnitBase || pl.part.id,
     uniqueId: E.nextUniqueId(em.lines),
+    rowsOverride: ACTIVE_FIT.parts.get(pl) || null,
     nameZ: placement.nameZ,
     designatorZ: placement.designatorZ,
     symbolZ: placement.symbolZ,
@@ -699,6 +703,7 @@ function placePowerFlag(em, project, flag, entry) {
     deviceUuid: entry.deviceUuid,
     net: flag.net,
     style: flag.style,
+    namePos: ACTIVE_FIT.flags.get(flag) || null,
     ticketBase: em.nextTicket() - 1
   });
   em.addLines(block.lines);
@@ -722,6 +727,7 @@ function placeNetPort(em, project, port, entry) {
     symbolUuid: entry.symbolUuid,
     deviceUuid: entry.deviceUuid,
     net: port.net,
+    namePos: ACTIVE_FIT.ports.get(port) || null,
     ticketBase: em.nextTicket() - 1
   });
   em.addLines(block.lines);
@@ -1088,14 +1094,14 @@ function main() {
 
   function makeCandidate(kind, scale, rotatedNote, patternOpts) {
     const passDesign = scale === 1 ? design : Object.assign({}, design, {
-      layout: {
+      layout: Object.assign({}, design.layout, {
         cols: design.layout.cols,
         cellW: Math.round(design.layout.cellW * scale),
         cellH: Math.round(design.layout.cellH * scale),
         blockGapX: Math.round(design.layout.blockGapX * scale),
         blockGapY: Math.round(design.layout.blockGapY * scale),
         margin: design.layout.margin
-      }
+      })
     });
     let { placements, blocks } = layoutFor(kind, passDesign);
     if (!opts['no-tidy']) {
@@ -1266,6 +1272,13 @@ function main() {
   // the page is chosen to fit the content, so center the circuit in it — a
   // small design must not sit in the bottom-left corner of an A4 sheet
   centerSheetsInPage(placements, blocks, routed, sheetFrames);
+
+  // 文字避让：位号/名称、导线网络名、旗标名、端口名 逐个试候选落点，避开
+  // 元件体/旗标体/端口体/导线/已放文字（只改文字锚点，不动电气几何）
+  const labelFit = opts['no-label-fit']
+    ? { parts: new Map(), flags: new Map(), ports: new Map(), wires: new Map() }
+    : require('./lib/sch-label-fit').fitLabels(design, placements, routed, blocks);
+  ACTIVE_FIT = labelFit;
 
   // one emitter per sheet; blocks/components/flags/ports/wires land on the
   // sheet their block was assigned to
@@ -1483,6 +1496,7 @@ function main() {
       segs: w.segs.map((s) => ({ startX: s.x1, startY: s.y1, endX: s.x2, endY: s.y2 })),
       net: w.net,
       netVisible: nameShown,
+      netOverride: ACTIVE_FIT.wires.get(w) || null,
       zIndex: em.nextZ(),
       ticketBase: em.nextTicket() - 1
     });

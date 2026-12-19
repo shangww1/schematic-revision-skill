@@ -1,8 +1,8 @@
 {
   "schema": "pcb-drc-full/1",
   "pcb": "PCB1.epcb2",
-  "pcbSha256": "e097a8c2d80fb1d16b3bad13d07b8871ec1eae4b7030d65f8488f87e5fbda30e",
-  "generatedAt": "2026-12-19T14:19:36.837Z",
+  "pcbSha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
+  "generatedAt": "2026-12-19T16:52:08.843Z",
   "rules": {
     "clearance": 3.94,
     "minTrack": 3.75
@@ -12,11 +12,11 @@
     "skipped": [],
     "counts": {
       "pads": 328,
-      "tracks": 97,
-      "vias": 12,
+      "tracks": 109,
+      "vias": 15,
       "pours": 0
     },
-    "errors": 35,
+    "errors": 36,
     "warnings": 1,
     "score": 0,
     "findings": [
@@ -88,6 +88,13 @@
         "level": "error",
         "msg": "net \"1V2\" is not fully routed (0/12 pads have copper)",
         "net": "1V2",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"SD_D0\" is not fully routed (3/4 pads have copper)",
+        "net": "SD_D0",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {

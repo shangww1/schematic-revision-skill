@@ -121,3 +121,51 @@
 - `pcb_cases/` **137 passed / 17 skipped**；
 - `python scripts/check_frozen.py` → PASS（`examples/pen_mb`、pen_mb 证据与 B01–B14 视频未动）；
 - 仍未达成（如实）：关键网布通 9/14（低于整改前 11/14）；等长/差分容限未达；L18 仍有 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip、D006=1）；未下单打板。
+
+---
+
+## 9. 2026-12-19 二次整改（PCB 布通回到 11/14 + 原理图去重合）
+
+> 按用户补充需求：「PCB 布通率拉回 11/14」「原理图元素/文字重合分开排布」「框选标记与中文文案不得删改」。本节为最终状态，§8 中 9/14、64.29%、20 行等为过渡记录。
+
+### 9.1 PCB：SDIO 组回到板右，布通 11/14
+
+- 变更：`scripts/build_hs_bga_demo.js` 的 `place` 表把 SDIO 组 8 个器件移回板右开阔区——J3 `[2350,420]`、U6 `[2020,520]`、R7–R11 `y=230`（x=1880…2460）、C32 保持去耦环内；其余（去耦环、时钟、USB 串阻、QSPI、ADC、调试、电源）不变。
+- 新布局仍满足：0 个器件重叠、最小焊盘边距 110.2 mil、R3 去耦 24 对 39.9–198.8 mil 全部 ≤200（告警 0）、内置 DRC 100/100。
+- 真实 `lceda-pro` 闭环（`pcb/commit`、`pcb/rollback`、`pcb/m5` 全部重跑）：
+  - P5 关键网 **11/14 = 78.57%**（QSPI_CLK 1/1、QSPI_CS 2/2、SD_CLK 1/1、SD_CMD 2/2、SD_D0 2/3、SD_D1 1/3、USB_DP 1/1、USB_DN 1/1）；
+  - P6 网表 digest 相等、DRC 44→37（D004 43→36、D006 1→1）、焊盘 328 不丢；
+  - P10 DFM error 2→1、违规 148→0、BGA 项 success；R3/R5 pass；
+  - 强制回滚 `ROLLBACK` 且 P7 通过（字节 sha256 / 语义 / 叠层摘要相等）；`persisted=true`（tracks 6→109）；
+  - M5 L1–L4 PASS、`layerCount=6`、负对照 17/17。
+
+### 9.2 原理图：去重合 + 对齐参考图纸风格（文案零改动）
+
+#### 改动（代码）
+
+| 编号 | 改什么 | 改哪里 | 改成什么 |
+|---|---|---|---|
+| R1 | 去耦 22 颗改 2 行 × 11（避免 3550 mil 超宽单行把图幅撑大） | `scripts/lib/sch-patterns.js` `layoutBank(bank, byId, maxCols)` + `build_hs_bga_demo.js` `layout.bankMaxCols=11` | bank 每满 11 个折到下一行，行间 `BANK_GAP`；`build.js` 放大候选保留 `layout` 额外字段 |
+| R2 | 文字避让（位号/名称、导线网络名、旗标名、端口名） | 新增 `scripts/lib/sch-label-fit.js`；`build.js` 布线完成后 `ACTIVE_FIT`；`eprj3.js` 的 `attrRows`/`powerComponentBlock`/`portComponentBlock`/`wireBlock` 接受落点覆盖 | 每个文字按候选方位（上/下/左/右/侧向…）逐个试，选第一个与「符号体 / 旗标体 / 端口体 / 导线 / 已放文字」零相交的锚点，全冲突取相交面积最小；只改文字锚点，不动电气几何 |
+| R3 | 端口/旗标符号体不再压元件 | `scripts/lib/sch-route.js` `portBodyBox`/`flagBodyBox`/`symBodyRect`/`bodyCollides`；跨页/多组端口选位加体碰撞检查；端口后处理：若两侧都压体则回退为「短桩 + 同名网络标签」，若仅一侧压体则翻转 dir | 端口体不再盖在连接器/电阻上；`IN` 端口压回自身符号体时改 `BI` |
+| R4 | 页/块重排 | `build_hs_bga_demo.js` sheet2 块序：主控 MCU → 去耦电容 → 时钟 → QSPI | 去耦块变矮变宽后与 MCU 并排，MCU 页尺寸由 A0（3670×3940）收到 **2430×2650** |
+| R5 | 文案零改动 | `build_hs_bga_demo.js` 的 10 个 `title`、10 条 `desc`、3 条 `sheetNotes` 字符串未改 | `cases/test_sch_layout_clean.py` 逐字断言 |
+
+#### 重合度量（`scripts/sch_layout_metrics.py`，与 `.esch2` 记录同口径）
+
+| 页 | 图幅（改前→改后） | TT | TB | TW | WB | BB | 越框 |
+|---|---|---|---|---|---|---|---|
+| POWER_USB | 1300×1050 → 1300×1050 | 2→**0** | 5→**0** | 5→**0** | 6→4 | 1→**0** | 0 |
+| MCU_CLK | 3670×3940 → **2430×2650** | 0→0 | 3→**0** | 6→**0** | 7→**0** | 2→**0** | 0 |
+| IO_MECH | 1710×1810 → 1710×1810 | 2→**0** | 4→**0** | 8→**0** | 8→2 | 4→**0** | 0 |
+| 合计 | — | 4→**0** | 12→**0** | 19→**0** | 21→**6** | 7→**0** | 0 |
+
+- 残余 WB=6 为 GND 旗标短桩贴着旗标符号体边缘 1–4 mil 的「贴边」（POWER_USB 4、IO_MECH 2），不是文字/元件重叠；如实保留并写入 `cases/test_sch_layout_clean.py` 上限（≤6）。
+- 框/标题/说明/注记：**10 框 / 10 中文标题 / 19 行中文说明（原文不变，仅折行）/ 3 条页面注记**；真实客户端保存读回后 `moduleFrames` 仍为 10/10/19/3。
+
+### 9.3 测试与证据
+
+- 新增 `cases/test_sch_layout_clean.py`：TT/TB/TW/BB/越框全 0、WB≤6、10 框/10 标题/3 注记逐字保留、说明文字拼接后与原 `desc` 一致、页面尺寸不超上限。
+- 更新 `cases/test_hs_bga_s3.py`、`test_hs_bga_loop.py`、`test_numbers_consistency.py` 到 11/14、78.57%、DRC 44→37。
+- 证据：`schematic/loop_report.json`（真实闭环 PASS，hash 相等，结构 0/0，pads 328，closed）、`schematic/views/*.png`（真实客户端渲染三页）、`pcb/{commit,rollback,m5}`（重跑）、`pcb/layout_check.json`、`pcb/s3_views/*`、`s1/*`、`s2/*`、`facts.json`、`MANIFEST.sha256.json`。
+- 仍未达成（如实）：关键网 11/14（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；WB 贴边 6 处；等长/差分容限未达；L18 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip）；未下单打板。

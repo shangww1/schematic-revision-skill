@@ -282,8 +282,8 @@ def test_commit_and_rollback_evidence_consistent():
     rv = json.loads((EVID / "commit" / "review_after.json").read_text(encoding="utf-8"))
     assert rv["rules"]["R3"]["status"] == "pass" and rv["rules"]["R3"]["violations_count"] == 0
     rr = json.loads((EVID / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))
-    assert rr["totals"]["required"] == 14 and rr["totals"]["routed"] == 9
-    assert rr["totals"]["rate"] == pytest.approx(0.6429, abs=1e-4)
+    assert rr["totals"]["required"] == 14 and rr["totals"]["routed"] == 11
+    assert rr["totals"]["rate"] == pytest.approx(0.7857, abs=1e-4)
     fan = json.loads((EVID / "commit" / "fanout_plan.json").read_text(encoding="utf-8"))
     assert fan["inject"]["stubs"] == 6 and fan["inject"]["vias"] == 6
 

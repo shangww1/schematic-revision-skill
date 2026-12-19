@@ -1,6 +1,6 @@
 {
   "schema": "pcb-dfm/1",
-  "generatedAt": "2026-12-19T14:19:37.241Z",
+  "generatedAt": "2026-12-19T16:52:09.074Z",
   "pcb": "PCB1.epcb2",
   "config": {
     "material": "FR4",
@@ -79,7 +79,7 @@
       "number": 7,
       "group": "pcb",
       "item": "过孔类型",
-      "actualValue": "通孔 6 + 埋孔 6 (当前板材不支持盲埋孔)",
+      "actualValue": "通孔 9 + 埋孔 6 (当前板材不支持盲埋孔)",
       "standardValue": "仅通孔",
       "result": "error",
       "violations_count": 0,
@@ -266,7 +266,7 @@
       "violations": []
     }
   ],
-  "pcbSha256": "e097a8c2d80fb1d16b3bad13d07b8871ec1eae4b7030d65f8488f87e5fbda30e",
+  "pcbSha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
   "standardsSource": "https://github.com/easyeda/eext-jlc-order-dfm-checker @a384a0f42dcd9a2305ca348106b9cf03fba3ae67",
   "tier": "offline-parse"
 }

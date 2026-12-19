@@ -1,8 +1,8 @@
 {
   "schema": "pcb-drc-full/1",
   "pcb": "PCB1.epcb2",
-  "pcbSha256": "1551e76ad9ee27836de960635768d85f8f88435f8521fe0d00efc8187e416870",
-  "generatedAt": "2026-12-19T14:18:50.881Z",
+  "pcbSha256": "dfa03e3f83b71a9602caabc7d020ce55163f5fcce499d10c79e787b50e3a9505",
+  "generatedAt": "2026-12-19T16:51:31.640Z",
   "rules": {
     "clearance": 3.94,
     "minTrack": 3.75

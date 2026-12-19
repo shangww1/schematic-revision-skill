@@ -219,7 +219,7 @@ add({
   id: 'U4',
   symbol: P.bgaSymbol({
     name: 'BGA144_STM32F446', designator: 'U', rows: 12, cols: 12,
-    pinsPerSide: 36, pinPitch: 20, pinLen: 20
+    pinsPerSide: 72, pinPitch: 20, pinLen: 20
   }),
   footprint: P.bgaFootprint({
     name: 'UFBGA144_P0P8', rows: 12, cols: 12, pitchMil: 31.5, ballDiaMil: 15.7
@@ -384,9 +384,9 @@ const place = {
   Y2: [1010, 930, 0], C30: [1010, 850, 0], C31: [1010, 1010, 0],
   // 5) QSPI（U4 正下方）
   U7: [1450, 560, 0], R12: [1640, 600, 0],
-  // 6) SDIO 卡座组（左下，贴近 U4 L1–L4 球）
-  J3: [780, 640, 0], U6: [1080, 720, 0],
-  R7: [480, 560, 0], R8: [590, 560, 0], R9: [700, 560, 0], R10: [810, 560, 0], R11: [920, 560, 0],
+  // 6) SDIO 卡座组（候选1：回到板右原落点——板右下开阔区，L1/L2 出线通道无遮挡）
+  J3: [2350, 420, 0], U6: [2020, 520, 0],
+  R7: [1880, 230, 0], R8: [2030, 230, 0], R9: [2180, 230, 0], R10: [2330, 230, 0], R11: [2460, 230, 0],
   // 7) 调试与交互（下方中左）
   J4: [1150, 360, 0], J5: [1150, 240, 0],
   SW1: [1600, 360, 0], SW2: [1600, 240, 0],
@@ -423,6 +423,8 @@ const design = {
   name: 'hs_bga',
   board: { width: 2800, height: 2200 },
   sheets: 3,
+  // 去耦 22 颗的并排电容 bank 每行 11 个（两行），避免 3550 mil 的超宽单行把图幅撑到 A0
+  layout: { bankMaxCols: 11 },
   sheetNames: ['POWER_USB', 'MCU_CLK', 'IO_MECH'],
   sheet: { schematic: 'Schematic1', name: 'P1' },
   powers: { GND: 'down', '3V3': 'up', '1V8': 'up', '1V2': 'up', VBUS_5V: 'up', VBUS_CON: 'up' },
@@ -435,12 +437,12 @@ const design = {
       parts: ['R3', 'R4', 'R5', 'R6', 'U5'] },
     { title: '主控 MCU', sheet: 2, desc: 'STM32F446ZET6（U4，UFBGA144，12×12 球阵）；GND/3V3/1V8/1V2 电源球与 USB/SD/QSPI 信号球见引脚表',
       parts: ['U4'] },
+    { title: '去耦电容 DECOUP', sheet: 2, desc: 'C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）、C26/C27 100nF（1V2）；要求贴近 U4 四周 ≤200 mil',
+      parts: Array.from({ length: 22 }, (_, i) => 'C' + (6 + i)) },
     { title: '时钟 CLOCK', sheet: 2, desc: 'Y1 25MHz 主晶振（C28/C29 20pF、R1 1MΩ）；Y2 32.768kHz RTC 晶振（C30/C31 12pF）',
       parts: ['Y1', 'Y2', 'C28', 'C29', 'C30', 'C31', 'R1'] },
     { title: 'QSPI 闪存 QSPI', sheet: 2, desc: 'W25Q128JV（U7）四线 QSPI；R12 10kΩ 上拉 CS，C33 100nF 去耦；50Ω ±20 mil 等长',
       parts: ['U7', 'R12', 'C33'] },
-    { title: '去耦电容 DECOUP', sheet: 2, desc: 'C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）、C26/C27 100nF（1V2）；要求贴近 U4 四周 ≤200 mil',
-      parts: Array.from({ length: 22 }, (_, i) => 'C' + (6 + i)) },
     { title: 'SD 卡接口 SDIO', sheet: 3, desc: 'microSD 卡座 J3；R7–R11 10kΩ 上拉，U6（ESD4）保护，C32 1uF 去耦；50Ω 4-bit ±20 mil 等长',
       parts: ['J3', 'R7', 'R8', 'R9', 'R10', 'R11', 'U6', 'C32'] },
     { title: '调试与交互 DEBUG', sheet: 3, desc: 'SWD（J4 6P）、UART（J5 3P）、复位键 SW1、用户键 SW2、电源/状态灯 D2/D3 及 R13–R15、BOOT0 下拉 R2',

@@ -87,9 +87,9 @@
 
 - 适用验收：高阶板 `hs_bga` 的生成/叠层/高速声明与 PCB 真实闭环；证据入口 `evidence/hs_bga/README.md`，权威数字 `evidence/hs_bga/facts.json`。
 - 规模事实：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`，1.6 mm / 62.99 mil）；`U4` UFBGA144 共 **144 球**；板框 2800×2200 mil。
-- PCB 闭环验收（真实 EDA）：**`verdict=COMMIT`**；P5 布通率 **9/14 = 64.29%**（重排后下降，余 `SD_D0`、`SD_D1`）；P6 网表 digest 相等、DRC 44→36、焊盘 328 不丢；P7 强制回滚 `ROLLBACK` + 叠层摘要相等；P10 DFM error 2→1、违规 148→0、BGA 项 success；落盘 `persisted=true`。
+- PCB 闭环验收（真实 EDA）：**`verdict=COMMIT`**；P5 布通率 **11/14 = 78.57%**（余 `SD_D0`、`SD_D1` 部分段）；P6 网表 digest 相等、DRC 44→37、焊盘 328 不丢；P7 强制回滚 `ROLLBACK` + 叠层摘要相等；P10 DFM error 2→1、违规 148→0、BGA 项 success；落盘 `persisted=true`。
 - 制造一致性（P8 六层）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 非空，负对照 17/17。
-- 布局与标注：去耦电容贴 U4 四周（R3 24 对 39.9–198.8 mil 全部 ≤200，告警 **0**）；原理图 3 页 10 个模块框 + 中文类型标题 + 中文说明 + 页面注记（真实客户端截图见 `evidence/hs_bga/schematic/views/`）。
+- 布局与标注：去耦电容贴 U4 四周（R3 24 对 39.9–198.8 mil 全部 ≤200，告警 **0**）；SDIO 组回到板右（布通 11/14）；原理图 3 页 10 个模块框 + 中文类型标题 + 19 行中文说明 + 3 条页面注记（真实客户端截图见 `evidence/hs_bga/schematic/views/`）；`scripts/sch_layout_metrics.py` 实测 文字/元件/走线 重合 TT=0、TB=0、TW=0。
 - 高危声明：高速五报告为 `declared only`（无铺铜）；入口缩颈 3.75 mil 属工艺折衷；等长未达标（见 s3 报告）。
 - 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
 

@@ -507,6 +507,7 @@ function buildInlineSymbolEntry(spec, ctx) {
     const showLabels = rawPins.length > 2;
     if (showLabels) {
       for (const p of rawPins) {
+        if (p.nameX !== undefined && p.nameX !== null) continue;   // 符号自带标签位（四边 BGA 等）
         if (p.rotation === 180) {
           p.nameX = p.x - p.length - 2; p.nameY = p.y - 4.9; p.numX = p.x - 5; p.numY = p.y - 0.9;
         } else if (p.rotation === 0) {
@@ -793,6 +794,59 @@ function bgaSymbol(opts) {
   const rows = Math.max(1, Math.floor(Number(o.rows) || 12));
   const cols = Math.max(1, Math.floor(Number(o.cols) || 12));
   const names = bgaPinNames(rows, cols);
+  // 四边方形符号（sides:4）：144 脚 = 左 36 / 右 36 / 上 36 / 下 36，body 约 720×720，
+  // 替代 2 列 108+36 行的长条（长条会把图幅撑到 A0、右半页全空）。
+  if (Number(o.sides) === 4) {
+    const pitch = Number(o.pinPitch) || 20;
+    const len = Number(o.pinLen) || 20;
+    const per = Math.max(1, Math.ceil(names.length / 4));
+    const groups = [
+      names.slice(0, per), names.slice(per, 2 * per),
+      names.slice(2 * per, 3 * per), names.slice(3 * per, 4 * per),
+    ];
+    const span = ((per - 1) * pitch) / 2;
+    const half = Math.round(span + 10);
+    const pinNames = o.pinNames || {};
+    const pins = [];
+    const label = (num, key) => (pinNames[num] !== undefined ? String(pinNames[num]) : num);
+    // 左 / 右：名字在体左侧/右侧内缘（沿用既有转 0/180 的标法）
+    groups[0].forEach((n, i) => {
+      const y = half - 10 - i * pitch;
+      pins.push({ num: n, name: label(n), hideName: true, x: -(half + len), y, rotation: 0, length: len,
+        nameX: -half + 2, nameY: y - 4.9, nameAlign: 'LEFT_BOTTOM',
+        numX: -(half + 5), numY: y - 0.9, numAlign: 'RIGHT_BOTTOM' });
+    });
+    groups[2].forEach((n, i) => {
+      const y = half - 10 - i * pitch;
+      pins.push({ num: n, name: label(n), hideName: true, x: half + len, y, rotation: 180, length: len,
+        nameX: half - 2, nameY: y - 4.9, nameAlign: 'RIGHT_BOTTOM',
+        numX: half + 5, numY: y - 0.9, numAlign: 'LEFT_BOTTOM' });
+    });
+    // 上 / 下：名字在体内贴边、按引脚 x 居中（3 字符 "A12" 宽 ~18 < 20 pitch）；
+    // 编号在体外短桩上居中
+    groups[1].forEach((n, i) => {
+      const x = -span + i * pitch;
+      const y = half + len;
+      pins.push({ num: n, name: label(n), hideName: true, x, y, rotation: 270, length: len,
+        nameX: x, nameY: half - 13, nameAlign: 'CENTER_BOTTOM',
+        numX: x, numY: y - 15, numAlign: 'CENTER_BOTTOM' });
+    });
+    groups[3].forEach((n, i) => {
+      const x = -span + i * pitch;
+      const y = -(half + len);
+      pins.push({ num: n, name: label(n), hideName: true, x, y, rotation: 90, length: len,
+        nameX: x, nameY: -half + 2, nameAlign: 'CENTER_BOTTOM',
+        numX: x, numY: y + 4, numAlign: 'CENTER_BOTTOM' });
+    });
+    return {
+      name: String(o.name || `BGA${rows * cols}_SYM`),
+      designator: String(o.designator || 'U'),
+      title: String(o.title || o.name || `BGA${rows * cols}_SYM`),
+      raw: true,
+      pins,
+      graphics: [{ type: 'RECT', body: { dotX1: -half, dotY1: -half, dotX2: half, dotY2: half } }]
+    };
+  }
   const perSide = Math.max(1, Math.floor(Number(o.pinsPerSide) || Math.ceil(names.length / 2)));
   const pitch = Number(o.pinPitch) || 20;
   const len = Number(o.pinLen) || 20;

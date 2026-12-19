@@ -404,7 +404,7 @@ function buildSymbolDoc(spec) {
       ['Pin Number', p.num, numAlign, p.numX, p.numY],
       ['Pin Type', p.type || 'Undefined', 'LEFT_BOTTOM', null, null]
     ]) {
-      const visible = shown && key !== 'Pin Type';
+      const visible = shown && key !== 'Pin Type' && !(key === 'Pin Name' && p.hideName === true);
       b.add('ATTR', {
         partId: PART_ID, groupId: '', locked: false, yAxisDirection: 'up',
         zIndex: zIndex(), parentId: pinId,
@@ -1002,7 +1002,7 @@ function schComponentBlock(v) {
   // rewrites them for library symbols.
   const ext = v.extent;
   const body = v.bodyExtent || ext;
-  const rows = attrRows(body, Number(v.pinCount || 0) <= 2, v.x, v.y, v.twoPinVertical);
+  const rows = v.rowsOverride || attrRows(body, Number(v.pinCount || 0) <= 2, v.x, v.y, v.twoPinVertical);
   const desPos = rows.Designator;
   const namePos = rows.Name;
   line('ATTR', attrStyled({
@@ -1048,11 +1048,12 @@ function powerComponentBlock(v) {
   // below a ground flag's last bar (-19), exactly like the client's saves
   const nameAlign = down ? 'CENTER_TOP' : 'CENTER_BOTTOM';
   const nameY = down ? v.y - 19 : v.y + 10;
+  const np = v.namePos || { x: v.x, y: nameY, align: nameAlign };
   line('ATTR', attrNull('Name', v.net, down ? 3 : 9, v.compId, {
-    x: v.x, y: nameY, align: nameAlign
+    x: np.x, y: np.y, align: np.align
   }), randId());
   line('ATTR', attrNull('Global Net Name', v.net, down ? 17 : 11, v.compId, {
-    x: v.x, y: nameY, align: nameAlign
+    x: np.x, y: np.y, align: np.align
   }), randId());
   return { lines, nextTicket: t };
 }
@@ -1158,6 +1159,7 @@ function portComponentBlock(v) {
   else if (dir.x < 0) namePos = { x: v.x - OUT, y: v.y, align: 'RIGHT_MIDDLE' };
   // +12 clears the body's ~5-unit half width; ±20 is the 40-long body's centre
   else namePos = { x: v.x + 12, y: v.y + dir.y * 20, align: 'LEFT_MIDDLE' };
+  if (v.namePos) namePos = { x: v.namePos.x, y: v.namePos.y, align: v.namePos.align };
   const lines = [];
   let t = v.ticketBase;
   const line = (type, body, id) => lines.push(formatRecord({ type, ticket: ++t, id }, body));
@@ -1254,6 +1256,10 @@ function wireBlock(v) {
   const snap5 = (n) => Math.round(n / 5) * 5;
   midX = snap5(midX);
   midY = snap5(midY);
+  if (v.netOverride) {
+    midX = v.netOverride.x; midY = v.netOverride.y;
+    netAlign = v.netOverride.align || null;
+  }
   const lines = [];
   let t = v.ticketBase;
   const line = (type, body, id) => lines.push(formatRecord({ type, ticket: ++t, id }, body));

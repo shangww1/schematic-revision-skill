@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 5f084b9e-3190-4ace-ab77-1ace6dbe73be --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//hs-s4-loop-20261219-214816//hs_bga//sch//Schematic1//POWER_USB.esch2"}
+COMMAND: <EDA_EXE> invoke --session c359f3c9-2f83-4615-bcc3-d18d257c5b83 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//hs-s4-loop-20261220-004918//hs_bga//sch//Schematic1//POWER_USB.esch2"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//hs-s4-loop-20261219-214816//hs_bga//sch//Schematic1//POWER_USB.esch2","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":9}
+{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//hs-s4-loop-20261220-004918//hs_bga//sch//Schematic1//POWER_USB.esch2","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":7}
 
 ---STDERR---
-[1219/214837.370:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1220/004943.498:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

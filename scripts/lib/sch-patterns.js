@@ -196,10 +196,14 @@ function blockBank(design, members) {
  * Lay a bank as one row: every member aligned on its common pin, the common
  * side flat (north for a supply/signal, south for a ground), partners outward.
  */
-function layoutBank(bank, byId) {
+function layoutBank(bank, byId, maxCols) {
   const alignSouth = !bank.north && !!bank.south;
   const steps = [];
   let cursor = 0;
+  let rowY = 0;        // 当前行的基线（y-UP，下一行向下递减）
+  let rowH = 0;        // 当前行已放元件的高度
+  let inRow = 0;
+  const wrapAt = Math.max(0, Math.floor(Number(maxCols) || 0));   // 0 = 不换行（旧默认）
   for (const pl of bank.parts) {
     const sym = pl.sym;
     const commonNet = bank.common || (bank.north || bank.south);
@@ -220,11 +224,19 @@ function layoutBank(bank, byId) {
     }
     if (!pick) return null;
     const x = cursor - pick.aligned.x;
-    const y = -pick.aligned.y;
+    const y = rowY - pick.aligned.y;
     steps.push({ pl, sym, x, y, rot: pick.rot });
     const extent = partExtent(sym, x, y, pick.rot);
     steps[steps.length - 1].extent = extent;
     cursor = extent.x2 + BANK_GAP;
+    rowH = Math.max(rowH, extent.y2 - extent.y1);
+    inRow += 1;
+    if (wrapAt && inRow >= wrapAt) {          // 满一行：折到下一行（左对齐）
+      cursor = 0;
+      rowY -= rowH + BANK_GAP;
+      rowH = 0;
+      inRow = 0;
+    }
   }
   let bbox = null;
   for (const s of steps) bbox = bbox ? unionRect(bbox, s.extent) : s.extent;
@@ -468,7 +480,7 @@ function tryPatternsOn(design, members) {
   }
   const bank = blockBank(design, members);
   if (bank) {
-    const g = layoutBank(bank, byId);
+    const g = layoutBank(bank, byId, design.layout && design.layout.bankMaxCols);
     if (g) {
       const shared = bank.common ? [bank.common] : [bank.north, bank.south];
       return { groups: [pack(g, shared.some((n) => n && design.powers && design.powers[n]))], memberIds: members.map((pl) => pl.part.id) };
@@ -883,7 +895,7 @@ function findSubBanks(design, pls) {
     seen.add(key);
     const bank = blockBank(design, list);
     if (!bank) continue;
-    const g = layoutBank(bank, null);
+    const g = layoutBank(bank, null, design.layout && design.layout.bankMaxCols);
     if (!g) continue;
     // a bank tied to a declared supply/ground is a decoupling bank: its row is
     // worth a larger frame because the router can then collapse the shared
@@ -1072,7 +1084,7 @@ function applyPatterns(design, placements, blocks, options) {
     if (!laid) {
       const bank = blockBank(design, pls);
       if (bank) {
-        const g = layoutBank(bank, byId);
+        const g = layoutBank(bank, byId, design.layout && design.layout.bankMaxCols);
         if (g) {
           laid = [g];
           if (process.env.SCH_PATTERN_DEBUG && chains) {

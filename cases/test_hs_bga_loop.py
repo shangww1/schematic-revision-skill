@@ -215,7 +215,7 @@ def test_hs_bga_facts_match_evidence_reports():
                                     "bga": {"U4": EXPECT_BGA_BALLS}}
     rr = json.loads((EVID / "pcb" / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))
     assert rr["totals"]["required"] == facts["pcbRoute"]["required"] == 14
-    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"] == 9
+    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"] == 11
     assert rr["totals"]["rate"] == pytest.approx(facts["pcbRoute"]["routeRate"], abs=1e-4)
     m5 = json.loads((EVID / "pcb" / "m5" / "manufacture_consistency.json").read_text(encoding="utf-8"))
     assert m5["verdict"] == "PASS" and m5["config"]["layerCount"] == 6

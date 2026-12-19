@@ -127,7 +127,7 @@ def test_m5_p8_stage_marked_done_and_evidence_consistent():
 DUAL_DOCS = ["README.md", "ACCEPTANCE.md", "skills/SKILL.md", "evidence/README.md"]
 CALIBER_A_REQUIRED = ["pen_mb", "24 元件", "16 网络", "77 绑定端", "16 网 / 77 端", "B01–B08"]
 CALIBER_A_FORBIDDEN = ["hs_bga", "82 元件", "328", "144", "B15"]
-CALIBER_B_REQUIRED = ["hs_bga", "82 元件", "43 网", "328 引脚", "6 铜层", "144 球", "64.29%", "B15–B21"]
+CALIBER_B_REQUIRED = ["hs_bga", "82 元件", "43 网", "328 引脚", "6 铜层", "144 球", "78.57%", "B15–B21"]
 CALIBER_B_FORBIDDEN = ["pen_mb", "24 元件", "16 网", "77 端", "B01"]
 
 
@@ -151,9 +151,9 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
     assert facts["pcb"]["stackupTotalMil"] == 62.99
     assert facts["highspeed"]["tier"] == "declared only"
     r = facts["pcbRoute"]
-    assert (r["required"], r["routed"], r["routeRate"]) == (14, 9, 0.6429)
+    assert (r["required"], r["routed"], r["routeRate"]) == (14, 11, 0.7857)
     assert r["decapWarningCount"] == 0  # 2026-12-19 重排：去耦环 24 对全部 ≤200 mil
-    assert (r["drcBefore"], r["drcAfter"]) == (44, 36)
+    assert (r["drcBefore"], r["drcAfter"]) == (44, 37)
     assert (r["dfmErrorBefore"], r["dfmErrorAfter"]) == (2, 1)
     assert r["verdict"] == "COMMIT" and r["p5"] is True and r["p6"] is True and r["p10"] is True
     assert r["rollbackVerdict"] == "ROLLBACK" and r["rollbackP7"] is True
@@ -174,8 +174,8 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
     assert commit["factsAfter"] == {"copperLayers": 6, "copperLayerIds": [1, 2, 15, 16, 17, 18],
                                     "pads": 328, "nets": 43, "bga": {"U4": 144}}
     rr = json.loads(_text("evidence/hs_bga/pcb/commit/route_rate_after.json"))
-    assert (rr["totals"]["required"], rr["totals"]["routed"]) == (14, 9)
-    assert abs(rr["totals"]["rate"] - 0.6429) < 1e-4
+    assert (rr["totals"]["required"], rr["totals"]["routed"]) == (14, 11)
+    assert abs(rr["totals"]["rate"] - 0.7857) < 1e-4
     roll = json.loads(_text("evidence/hs_bga/pcb/rollback/pcb_run_report.json"))
     assert roll["verdict"] == "ROLLBACK" and roll["P7"]["passed"] is True
     m5 = json.loads(_text("evidence/hs_bga/pcb/m5/manufacture_consistency.json"))

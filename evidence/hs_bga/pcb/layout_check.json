@@ -87,17 +87,17 @@
     },
     "J3": {
       "center": [
-        780,
-        640
+        2350,
+        420
       ],
-      "nearestPadToU4": 395
+      "nearestPadToU4": 787
     },
     "U6": {
       "center": [
-        1069,
-        711
+        2009,
+        511
       ],
-      "nearestPadToU4": 207
+      "nearestPadToU4": 561
     },
     "R12": {
       "center": [

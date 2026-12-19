@@ -132,6 +132,6 @@ python scripts/pack_evidence.py --all              # 重新压缩（幂等）
 ## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
 
 - 全部证据在 `evidence/hs_bga/`：索引见 `evidence/hs_bga/README.md`，权威事实 `evidence/hs_bga/facts.json`，全树哈希 `evidence/hs_bga/MANIFEST.sha256.json`（`python scripts/hs_bga_evidence_manifest.py --verify` 可复核）。
-- 规模与实测：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`）；`U4` UFBGA144 共 **144 球**；`pcb/commit` 为 **`verdict=COMMIT`**（布通率 **9/14 = 64.29%**，DRC 44→36，DFM error 2→1，布局 R3 告警 0），`pcb/rollback` 为 `ROLLBACK` 且 P7 通过，`pcb/m5` 为 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
+- 规模与实测：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`）；`U4` UFBGA144 共 **144 球**；`pcb/commit` 为 **`verdict=COMMIT`**（布通率 **11/14 = 78.57%**，DRC 44→37，DFM error 2→1，布局 R3 告警 0），`pcb/rollback` 为 `ROLLBACK` 且 P7 通过，`pcb/m5` 为 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
 - `schematic/` 为真实 CLI 原理图闭环（3 页 / 82 件 / 328 引脚 / 43 网，before 与 readback 哈希相等）；`s4/` 为全量回归与冻结校验。
 - 视频分段：**B15–B21**（S5 录制计划，尚未生成）。

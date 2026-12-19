@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 0b05a29d-499a-4cc8-983e-851a67f5d498 --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "readback"}
+COMMAND: <EDA_EXE> invoke --session b96669c9-9aa9-4e80-9e0c-be6f99eff31a --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "readback"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"action":"readback","generatedAt":"2026-12-19T14:19:29.673Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"e24c851e00716039","tabId":"e24c851e00716039@67d094200e214f5086c14a6e61accc7a394c662feca3282dc2560a8120b457e5","ready":true,"activated":true},"counts":{"lines":108,"vias":12,"pads":328,"nets":43,"byNet":{"USB_DP":{"count":10,"widths":{"5":1,"8":7,"3.75":2}},"USB_DN":{"count":13,"widths":{"5":1,"8":7,"3.75":5}},"SD_CLK":{"count":5,"widths":{"5":1,"8":4}},"SD_D1":{"count":16,"widths":{"5":1,"8":15}},"QSPI_CS":{"count":10,"widths":{"5":1,"8":9}},"QSPI_CLK":{"count":16,"widths":{"5":2,"8":11,"3.75":3}},"SD_CMD":{"count":18,"widths":{"8":16,"3.75":2}},"SD_D0":{"count":20,"widths":{"8":20}}}}},"logs":[],"durationMs":242}
+{"ok":true,"value":{"action":"readback","generatedAt":"2026-12-19T16:52:04.357Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"12cf3ced34b3c96b","tabId":"12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515","ready":true,"activated":true},"counts":{"lines":115,"vias":15,"pads":328,"nets":43,"byNet":{"USB_DP":{"count":10,"widths":{"5":1,"8":7,"3.75":2}},"USB_DN":{"count":13,"widths":{"5":1,"8":7,"3.75":5}},"SD_CLK":{"count":6,"widths":{"5":1,"8":5}},"SD_D1":{"count":16,"widths":{"5":1,"8":15}},"QSPI_CS":{"count":10,"widths":{"5":1,"8":9}},"QSPI_CLK":{"count":16,"widths":{"5":2,"8":11,"3.75":3}},"SD_CMD":{"count":17,"widths":{"8":17}},"SD_D0":{"count":27,"widths":{"8":21,"3.75":6}}}}},"logs":[],"durationMs":246}
 
 ---STDERR---
-[1219/221928.189:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1220/005203.474:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

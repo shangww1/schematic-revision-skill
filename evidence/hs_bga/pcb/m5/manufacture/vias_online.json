@@ -1,14 +1,14 @@
 {
   "action": "vias",
-  "generatedAt": "2026-12-19T14:21:55.180Z",
+  "generatedAt": "2026-12-19T16:54:10.271Z",
   "open": {
     "pcbCount": 1,
-    "tabId": "e24c851e00716039@67d094200e214f5086c14a6e61accc7a394c662feca3282dc2560a8120b457e5",
+    "tabId": "12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515",
     "ready": true,
     "activated": true,
     "pcbName": "PCB1"
   },
-  "count": 12,
+  "count": 15,
   "sample": [
     {
       "net": "USB_DP",

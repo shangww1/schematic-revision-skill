@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-cli-loop/1",
-  "generatedAt": "2026-12-19T21:48:45+0800",
+  "generatedAt": "2026-12-20T00:49:52+0800",
   "verdict": "PASS",
   "tier": "real-cli",
   "board": "hs_bga",
@@ -46,9 +46,9 @@
   "moduleFrames": {
     "frames": 10,
     "titles": 10,
-    "descLines": 20,
+    "descLines": 19,
     "notes": 3,
-    "cjkTexts": 33,
+    "cjkTexts": 32,
     "rectsTotal": 32,
     "perPage": {
       "IO_MECH.esch2": {
@@ -61,7 +61,7 @@
       "MCU_CLK.esch2": {
         "frames": 4,
         "titles": 4,
-        "descLines": 8,
+        "descLines": 7,
         "notes": 1,
         "rects": 9
       },

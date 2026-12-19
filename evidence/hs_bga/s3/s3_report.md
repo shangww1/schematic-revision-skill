@@ -90,7 +90,7 @@
 ### 8.1 原理图模块分组框选与中文标注（真实客户端渲染 + 保存后保留）
 
 - 三页共 **10 个模块框**（RECT，zIndex≥90）：`电源 POWER`、`USB 接口 USB`、`主控 MCU`、`时钟 CLOCK`、`QSPI 闪存 QSPI`、`去耦电容 DECOUP`、`SD 卡接口 SDIO`、`调试与交互 DEBUG`、`模拟采集 ADC`、`机械与测试点 MECH`；
-- 每框左上为中文标题 + 英文代号（fontSize 14），标题下方为中文说明（fontSize 9，按框宽自动折行，共 20 行）；每页底部有 1 条「注：…」页面注记（fontSize 10，共 3 条）；
+- 每框左上为中文标题 + 英文代号（fontSize 14），标题下方为中文说明（fontSize 9，按框宽自动折行，共 19 行）；每页底部有 1 条「注：…」页面注记（fontSize 10，共 3 条）；
 - 真实 `lceda-pro` 打开/保存/读回后这些 RECT/TEXT 记录均保留（`schematic/loop_report.json` 的 `moduleFrames`：frames=10 / titles=10 / descLines=20 / notes=3）；
 - 真实客户端渲染截图：`schematic/views/POWER_USB.png`、`MCU_CLK.png`、`IO_MECH.png`（`sch_ManufactureData.getPngFile` 导出）。
 
@@ -112,8 +112,8 @@
 
 | 判据 | 实测（2026-12-19 22:18 运行） |
 |---|---|
-| P5 | `COMMIT`，关键网 8 网 14 段 required 布通 **9/14 = 64.29%**（余 `SD_D0` 0/3、`SD_D1` 1/3）；`copperLayers=6`、`U4=144`、`pads=328` |
-| P6 | 网表 digest 相等；DRC 44 → 36（D004 43→35、D006 1→1）；阻断/告警均无新增 |
+| P5 | `COMMIT`，关键网 8 网 14 段 required 布通 **11/14 = 78.57%**（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；`copperLayers=6`、`U4=144`、`pads=328` |
+| P6 | 网表 digest 相等；DRC 44 → 37（D004 43→36、D006 1→1）；阻断/告警均无新增 |
 | P7 | 强制回滚 `ROLLBACK`，`P7 passed`，字节 sha256 / 语义 / 叠层摘要相等 |
 | P10 | DFM error 2→1、violations 148→0；BGA 项 17 `success`（最小到线 0.125 mm） |
 | R3 | **pass**（24 对全部 ≤200 mil） |

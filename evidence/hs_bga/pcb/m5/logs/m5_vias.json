@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 7c8504f8-6f3e-43e6-b2a5-2d5be5be29e3 --code-file <REPO>/scripts/pcb_mfg_invoke.js --timeout 240000 --args {"action": "vias"}
+COMMAND: <EDA_EXE> invoke --session b0971c14-48bb-4805-99e3-0d3694cb09c7 --code-file <REPO>/scripts/pcb_mfg_invoke.js --timeout 240000 --args {"action": "vias"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"action":"vias","generatedAt":"2026-12-19T14:21:55.180Z","open":{"pcbCount":1,"tabId":"e24c851e00716039@67d094200e214f5086c14a6e61accc7a394c662feca3282dc2560a8120b457e5","ready":true,"activated":true,"pcbName":"PCB1"},"count":12,"sample":[{"net":"USB_DP","x":1494.5,"y":974,"diameter":20},{"net":"USB_DN","x":1526,"y":974,"diameter":20},{"net":"SD_CLK","x":1557.5,"y":974,"diameter":20}],"ok":true},"logs":[],"durationMs":9}
+{"ok":true,"value":{"action":"vias","generatedAt":"2026-12-19T16:54:10.271Z","open":{"pcbCount":1,"tabId":"12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515","ready":true,"activated":true,"pcbName":"PCB1"},"count":15,"sample":[{"net":"USB_DP","x":1494.5,"y":974,"diameter":20},{"net":"USB_DN","x":1526,"y":974,"diameter":20},{"net":"SD_CLK","x":1557.5,"y":974,"diameter":20}],"ok":true},"logs":[],"durationMs":53}
 
 ---STDERR---
-[1219/222153.667:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1220/005409.399:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

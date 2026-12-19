@@ -1,7 +1,7 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-19T22:23:52+0800",
+  "generatedAt": "2026-12-20T00:55:04+0800",
   "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",
@@ -33,7 +33,7 @@
   "schematicLabels": {
     "frames": 10,
     "titles": 10,
-    "descLines": 20,
+    "descLines": 19,
     "notes": 3,
     "perPage": {
       "IO_MECH.esch2": {
@@ -46,7 +46,7 @@
       "MCU_CLK.esch2": {
         "frames": 4,
         "titles": 4,
-        "descLines": 8,
+        "descLines": 7,
         "notes": 1,
         "rects": 9
       },
@@ -57,6 +57,15 @@
         "notes": 1,
         "rects": 10
       }
+    },
+    "overlaps": {
+      "TT": 0,
+      "TB": 0,
+      "TW": 0,
+      "WB": 6,
+      "BB": 0,
+      "outParts": 0,
+      "outTexts": 0
     },
     "views": [
       "schematic/views/POWER_USB.png",
@@ -123,20 +132,20 @@
     ],
     "keyNetCount": 8,
     "required": 14,
-    "routed": 9,
-    "routeRate": 0.6429,
+    "routed": 11,
+    "routeRate": 0.7857,
     "unroutedNets": [
       "SD_D0",
       "SD_D1"
     ],
     "drcBefore": 44,
-    "drcAfter": 36,
+    "drcAfter": 37,
     "drcCodesBefore": {
       "D004": 43,
       "D006": 1
     },
     "drcCodesAfter": {
-      "D004": 35,
+      "D004": 36,
       "D006": 1
     },
     "dfmErrorBefore": 2,
@@ -158,5 +167,9 @@
     "components": 24,
     "nets": 16,
     "endpoints": 77
+  },
+  "layoutRevision": {
+    "date": "2026-12-19",
+    "note": "二次整改：SDIO 组回到板右，布通 11/14；原理图 10 框/10 中文标题/19 行中文说明/3 条注记，文字/元件/走线重合 TT TB TW BB=0，WB=6（贴边）"
   }
 }

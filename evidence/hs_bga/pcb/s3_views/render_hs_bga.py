@@ -50,7 +50,7 @@ def draw_designators(ax, attrs, fontsize=4.6, skip=("MH", "U4")):
 
 
 MASTER_EPCB2 = "examples/hs_bga/pcb/PCB1.epcb2"
-ROUTED_EPCB2 = ".work/runs/pcb-hs-s4-commit-221845/hs_bga/pcb/PCB1.epcb2"
+ROUTED_EPCB2 = ".work/runs/pcb-hs-v3-commit-005128/hs_bga/pcb/PCB1.epcb2"
 
 LAYER_COLOR = {1: "#d62728", 2: "#1f77b4", 15: "#ff7f0e", 16: "#2ca02c", 17: "#9467bd"}
 LAYER_NAME = {1: "L1 Top", 2: "L2 Bottom", 15: "L15 Inner1", 16: "L16 Inner2", 17: "L17 Inner3"}
@@ -130,7 +130,7 @@ fig.savefig(OUT + "hs_bga_placement.png"); plt.close(fig)
 
 # ---------- 2) S3 COMMIT 布线后板 ----------
 fig, ax = plt.subplots(figsize=(15, 12), dpi=150)
-base_board(ax, routed, "hs_bga 布线后（新布局 COMMIT 工作副本，真实 lceda-pro 自动布线 8 关键网：9/14 = 64.29%）")
+base_board(ax, routed, "hs_bga 布线后（新布局 COMMIT 工作副本，真实 lceda-pro 自动布线 8 关键网：11/14 = 78.57%）")
 draw_pads(ax, routed["pads"], alpha=0.85)
 draw_tracks(ax, routed["tracks"])
 draw_vias(ax, routed["vias"])

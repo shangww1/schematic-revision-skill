@@ -768,13 +768,16 @@ function placeNodePort(node, net, ctx, kind, strict) {
     // two nets when that pin's stub is later drawn there
     const pinHit = (ctx.pinPoints || []).some((f) => f.net !== net && G.pointSegDist({ x: f.x, y: f.y }, seg) < 0.01);
     const partHit = overlapsAny(box, ctx.obstacles, new Set([node.part]));
+    const pbody = portBodyBox(pos, portDir);
     if (!wireHit && !portHit && !pinHit && !partHit) {
       const labelBox = portLabelBox(net, pos, portDir);
-      if (!boxClash(ctx, labelBox)) { chosen = seg; ctx.flagBoxes.push(labelBox); break; }
-      if (!fallback) fallback = { seg, labelBox };
+      if (!boxClash(ctx, labelBox) && !bodyCollides(ctx, pbody, net)) {
+        chosen = seg; ctx.flagBoxes.push(labelBox); ctx.bodyBoxes.push(pbody); break;
+      }
+      if (!fallback) fallback = { seg, labelBox, body: pbody };
     }
   }
-  if (!chosen && fallback && !strict) { chosen = fallback.seg; ctx.flagBoxes.push(fallback.labelBox); }
+  if (!chosen && fallback && !strict) { chosen = fallback.seg; ctx.flagBoxes.push(fallback.labelBox); if (fallback.body) (ctx.bodyBoxes || []).push(fallback.body); }
   if (!chosen && !strict) {
     chosen = { x1: node.tip.x, y1: node.tip.y, x2: node.tip.x, y2: node.tip.y, anchor: true };
     ctx.flagBoxes.push(portLabelBox(net, { x: node.tip.x, y: node.tip.y }, portDir));
@@ -824,7 +827,8 @@ function routeSignalNet(net, nodes, ctx) {
           labels.push(...enc.labels);
           continue;
         }
-        const pr = placeNodePort(grp[0], net, ctx, kind, true);
+        const pdir0 = (ctx.patternPortNets && ctx.patternPortNets.has(net)) ? { x: 1, y: 0 } : grp[0].dir;
+        const pr = placeNodePort(grp[0], net, ctx, portKindAwayFromBody(kind, grp[0], pdir0, ctx), true);
         if (pr) {
           if (pr.wire.length) { wires.push(pr.wire); commitSegs(pr.wire, net, used, committed); }
           ports.push(pr.port);
@@ -850,18 +854,26 @@ function routeSignalNet(net, nodes, ctx) {
       // already occupies (the client merges two nets wherever they touch).
       const portDirOf = (n) => ((ctx.patternPortNets && ctx.patternPortNets.has(net)) ? { x: 1, y: 0 } : n.dir);
       let site = null;
+      let firstOk = null;
       for (const n of grp) {
         const p = stubPoint(n);
         const pt = { x1: p.x, y1: p.y, x2: p.x, y2: p.y };
         const hitWire = committed.some((c) => c.net !== net && G.pointSegDist(p, c.seg) < 0.01);
         const hitOther = foreignContacts([pt], ctx, net) !== 0
           || (ctx.portPoints || []).some((f) => f.net !== net && Math.hypot(f.x - p.x, f.y - p.y) < 34);
-        if (!hitWire && !hitOther) { site = { p, dir: portDirOf(n) }; break; }
+        if (hitWire || hitOther) continue;
+        const dir = portDirOf(n);
+        const cand = { p, dir, body: portBodyBox(p, dir), label: portLabelBox(net, p, dir) };
+        if (!firstOk) firstOk = cand;
+        if (!bodyCollides(ctx, cand.body, net) && !boxClash(ctx, cand.label)) { site = cand; break; }
       }
+      if (!site) site = firstOk;   // 都不干净时保留原落点（电气行为与之前一致）
       if (site) {
-        ports.push({ net, x: site.p.x, y: site.p.y, dir: site.dir, kind });
+        ports.push({ net, x: site.p.x, y: site.p.y, dir: site.dir, kind: portKindAwayFromBody(kind, grp[0], site.dir, ctx) });
+        ctx.flagBoxes.push(site.label || portLabelBox(net, site.p, site.dir));
+        (ctx.bodyBoxes || (ctx.bodyBoxes = [])).push(site.body || portBodyBox(site.p, site.dir));
       } else {
-        const pr = placeNodePort(grp[0], net, ctx, kind);
+        const pr = placeNodePort(grp[0], net, ctx, portKindAwayFromBody(kind, grp[0], grp[0].dir, ctx));
         if (pr.wire.length) { wires.push(pr.wire); commitSegs(pr.wire, net, used, committed); }
         ports.push(pr.port);
       }
@@ -1102,7 +1114,9 @@ function routeNet(net, nodes, ctx) {
         // (or zero-length) stub the segment test alone misses it — the client
         // merges the two nets at any contact (ESP32 AUD_3V3 on a GND stub)
         const onForeignWire = committed.some((c) => c.net !== net && G.pointSegDist(pos, c.seg) < 0.01);
-        if (!onForeignWire && !wireClash(seg) && !flagClash(pos) && foreign === 0 && !overlapsAny(box, obstacles, ignore)) {
+        const fbody = flagBodyBox(pos, style);
+        const fbodyClash = (ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b)) || segHitsBox(seg, ctx.bodyBoxes);
+        if (!onForeignWire && !fbodyClash && !wireClash(seg) && !flagClash(pos) && foreign === 0 && !overlapsAny(box, obstacles, ignore)) {
           if (!labelClash(pos) && !labelHitsPart(pos)) {
             placed = pos;
             wire = seg;
@@ -1161,6 +1175,7 @@ function routeNet(net, nodes, ctx) {
       flags.push({ net, x: placed.x, y: placed.y, style });
       (ctx.flagPoints || []).push({ net, x: placed.x, y: placed.y });
       if (ctx.flagBoxes) ctx.flagBoxes.push(labelBox(placed));
+      if (ctx.bodyBoxes) ctx.bodyBoxes.push(flagBodyBox(placed, style));
       if (wire && (wire.anchor || Math.abs(wire.x2 - node.tip.x) > G.EPS || Math.abs(wire.y2 - node.tip.y) > G.EPS)) {
         wires.push([wire]);
         commitSegs([wire], net, used, committed);
@@ -1208,6 +1223,61 @@ function boxClash(ctx, box) {
 }
 
 /**
+ * IN 端口符号体画在 -dir 一侧（朝回元件）。若会压到自己的符号体（连接器引脚很短时
+ * 常见：端口体直接盖在连接器框上），改用 BI —— BI/OUT 的体画在 +dir 一侧，离开元件。
+ */
+function portKindAwayFromBody(kind, node, dir, ctx) {
+  if (kind !== 'IN') return kind;
+  const own = ((ctx && ctx.bodies) || []).find((o) => o.part === node.part);
+  if (!own) return kind;
+  const p = stubPoint(node);
+  if (G.rectsOverlap(portBodyBox(p, { x: -dir.x, y: -dir.y }), own.rect)) return 'BI';
+  return kind;
+}
+
+/**
+ * IN 端口符号体画在 -dir 一侧（朝回元件）。若会压到自己的符号体（连接器引脚很短时
+ * 常见：端口体直接盖在连接器框上），改用 BI —— BI/OUT 的体画在 +dir 一侧，离开元件。
+ */
+
+/** 端口符号的矩形体：热点沿 dir 偏移 3..40 mil，半宽 5.5。 */
+function portBodyBox(pos, dir) {
+  if (dir.x > 0) return G.rect(pos.x + 3, pos.y - 5.5, pos.x + 40, pos.y + 5.5);
+  if (dir.x < 0) return G.rect(pos.x - 40, pos.y - 5.5, pos.x - 3, pos.y + 5.5);
+  if (dir.y > 0) return G.rect(pos.x - 5.5, pos.y + 3, pos.x + 5.5, pos.y + 40);
+  return G.rect(pos.x - 5.5, pos.y - 40, pos.x + 5.5, pos.y - 3);
+}
+
+/** 电源旗标符号的矩形体（down 在热点下方 5..20，up 在上方 5..20）。 */
+function flagBodyBox(pos, style) {
+  return style === 'down'
+    ? G.rect(pos.x - 10, pos.y - 20, pos.x + 10, pos.y - 5)
+    : G.rect(pos.x - 10, pos.y + 5, pos.x + 10, pos.y + 20);
+}
+
+/** 元件符号体（symbol bbox，不含引脚桩）在图纸上的包围盒。 */
+function symBodyRect(pl) {
+  const bb = pl.sym && pl.sym.bbox;
+  if (!bb) return pl.extent;
+  const pts = [[bb.x1, bb.y1], [bb.x2, bb.y1], [bb.x2, bb.y2], [bb.x1, bb.y2]]
+    .map(([x, y]) => G.rotate(x, y, pl.rotation || 0));
+  const xs = pts.map((p) => pl.x + p.x); const ys = pts.map((p) => pl.y + p.y);
+  return G.rect(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
+}
+
+/** 端口/旗标体是否压到符号体、已占用的端口/旗标体、或别的网络的导线。 */
+function bodyCollides(ctx, box, net) {
+  if ((ctx.bodies || []).some((o) => G.rectsOverlap(box, o.rect))) return true;
+  if ((ctx.bodyBoxes || []).some((b) => G.rectsOverlap(box, b))) return true;
+  if ((ctx.committedSegs || []).some((c) => c.net !== net && segHitsRect(c.seg, box))) return true;
+  return false;
+}
+
+function segHitsBox(seg, boxes) {
+  return (boxes || []).some((b) => segHitsRect(seg, b));
+}
+
+/**
  * Route every net. Power nets get flags, everything else gets wires/labels.
  * A shared point registry keeps two nets from ever touching.
  */
@@ -1241,10 +1311,12 @@ function routeSchematic(d, placements, opts) {
     }
     const ctx = {
       obstacles: pls.map((pl) => ({ part: pl.part.id, rect: pl.extent })),
+      bodies: pls.map((pl) => ({ part: pl.part.id, rect: symBodyRect(pl) })),
       usedPoints: new Set(),
       committedSegs: [],
       flagPoints: [],
       flagBoxes: [],
+      bodyBoxes: [],
       portPoints: [],
       pinPoints,
       // chain-internal nets get a sideways port (the pattern pass marks them)
@@ -1308,21 +1380,34 @@ function routeSchematic(d, placements, opts) {
             const wireHit = ctx.committedSegs.some((c) => c.net !== net && G.segsIntersect(seg, c.seg, true));
             const foreign = foreignContacts([seg], ctx, net);
             if (wireHit || foreign) continue;
-            const cand = { p, seg, box: portLabelBox(net, p, portDir) };
-            if (!boxClash(ctx, cand.box)) { chosen = cand; break; }
+            const cand = { p, seg, box: portLabelBox(net, p, portDir), body: portBodyBox(p, portDir) };
+            if (!boxClash(ctx, cand.box) && !bodyCollides(ctx, cand.body, net)) { chosen = cand; break; }
             if (!fallback) fallback = cand;
           }
           if (!chosen) chosen = fallback;
+          // 端口体放在两个方向都会压到元件（串联/上拉链间隙里塞不下 37mil 的端口体）时，
+          // 改用「短桩 + 同名网络标签」——人类画法，连接关系按网络名跨页合并，电气不变。
+          if (chosen) {
+            const cbody = portBodyBox(chosen.p, portDir);
+            if (bodyCollides(ctx, cbody, net)) {
+              const enc = labelEncoding([node], net, out.issues, null, ctx);
+              for (const segs of enc.wires) { out.wires.push({ net, sheet, segs }); commitSegs(segs, net, ctx.usedPoints, ctx.committedSegs); }
+              out.labels.push(...enc.labels);
+              continue;
+            }
+          }
           if (chosen) {
             out.wires.push({ net, sheet, segs: [chosen.seg] });
             commitSegs([chosen.seg], net, ctx.usedPoints, ctx.committedSegs);
-            out.ports.push({ net, x: chosen.p.x, y: chosen.p.y, sheet, dir: portDir, kind: portKind([node]) });
+            out.ports.push({ net, x: chosen.p.x, y: chosen.p.y, sheet, dir: portDir, kind: portKindAwayFromBody(portKind([node]), node, portDir, ctx) });
             ctx.portPoints.push({ net, x: chosen.p.x, y: chosen.p.y });
             ctx.flagBoxes.push(chosen.box);
+            ctx.bodyBoxes.push(chosen.body || portBodyBox(chosen.p, portDir));
           } else {
             out.ports.push({ net, x: node.tip.x, y: node.tip.y, sheet, dir: portDir, kind: portKind([node]) });
             ctx.portPoints.push({ net, x: node.tip.x, y: node.tip.y });
             ctx.flagBoxes.push(portLabelBox(net, { x: node.tip.x, y: node.tip.y }, portDir));
+            ctx.bodyBoxes.push(portBodyBox({ x: node.tip.x, y: node.tip.y }, portDir));
             // anchor the on-pin port: the client only connects a net port that
             // sits on a wire endpoint, so a zero-length wire is mandatory
             out.wires.push({
@@ -1351,9 +1436,43 @@ function routeSchematic(d, placements, opts) {
       }
       out.flags.push(...r.flags.map((f) => Object.assign({ sheet }, f)));
       out.ports.push(...r.ports.map((p) => Object.assign({ sheet }, p)));
-      for (const p of r.ports) ctx.portPoints.push({ net: p.net, x: p.x, y: p.y });
+      for (const p of r.ports) {
+        ctx.portPoints.push({ net: p.net, x: p.x, y: p.y });
+        ctx.flagBoxes.push(portLabelBox(p.net, p, p.dir));
+        ctx.bodyBoxes.push(portBodyBox(p, p.dir));
+      }
       out.labels.push(...r.labels);
       out.issues.push(...r.issues);
+    }
+  }
+  // 端口符号体朝向修正：热点位置不动（连接关系不变），若符号体压到本页任一元件
+  // 的符号体，就把 dir 取反（体翻到热点另一侧），直到不压为止。
+  {
+    const sheetBodies = new Map();
+    for (const sheet of sheets) {
+      const pls = placements.filter((p) => (p.sheet || 1) === sheet);
+      sheetBodies.set(sheet, pls.map((pl) => symBodyRect(pl)));
+    }
+    // 图纸上端口符号体的实际位置：rotation = base(dir) + (IN ? 180 : 0)，
+    // 符号 RECT 从热点沿自身 +x 方向延伸 3..40 → OUT/BI 在 dir 侧，IN 在 −dir 侧。
+    // 端口符号体始终在 dir 一侧（建筑上 rotation=base(dir)+(IN?180:0)，二者相互抵消）
+    const portBoxFor = (pt, dir) => portBodyBox(pt, dir);
+    for (const port of out.ports) {
+      const bodies = sheetBodies.get(port.sheet || 1) || [];
+      const d = port.dir || { x: 1, y: 0 };
+      let best = d; let bestHit = Infinity;
+      for (const cand of [d, { x: -d.x, y: -d.y }]) {
+        const box = portBoxFor(port, cand);
+        let hit = bodies.filter((b) => G.rectsOverlap(box, b)).length;
+        hit += out.ports.filter((q) => q !== port && (q.sheet || 1) === (port.sheet || 1))
+          .filter((q) => G.rectsOverlap(box, portBoxFor(q, q.dir || { x: 1, y: 0 }))).length;
+        hit += out.flags.filter((f) => (f.sheet || 1) === (port.sheet || 1))
+          .filter((f) => G.rectsOverlap(box, flagBodyBox(f, f.style))).length;
+        // 端口符号体不能跨过自己的连线端点别的引脚：只在「当前也压着东西」时才允许翻
+        if (hit < bestHit) { bestHit = hit; best = cand; }
+        if (hit === 0) break;
+      }
+      port.dir = best;
     }
   }
   out.stats = {

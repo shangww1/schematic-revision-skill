@@ -1,6 +1,6 @@
 {
   "schema": "pcb-dfm/1",
-  "generatedAt": "2026-12-19T14:18:51.303Z",
+  "generatedAt": "2026-12-19T16:51:31.840Z",
   "pcb": "PCB1.epcb2",
   "config": {
     "material": "FR4",
@@ -387,7 +387,7 @@
       "violations": []
     }
   ],
-  "pcbSha256": "1551e76ad9ee27836de960635768d85f8f88435f8521fe0d00efc8187e416870",
+  "pcbSha256": "dfa03e3f83b71a9602caabc7d020ce55163f5fcce499d10c79e787b50e3a9505",
   "standardsSource": "https://github.com/easyeda/eext-jlc-order-dfm-checker @a384a0f42dcd9a2305ca348106b9cf03fba3ae67",
   "tier": "offline-parse"
 }
