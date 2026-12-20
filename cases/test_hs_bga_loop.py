@@ -200,7 +200,8 @@ def test_hs_bga_evidence_manifest_matches_files():
         "pcb/commit/pcb_run_report.json",
         "pcb/rollback/pcb_run_report.json",
         "pcb/m5/pcb_mfg_report.json",
-        "cost/README.md",
+        "cost/cost_report.md",
+        "cost/cost_model.json",
         "s4/s4_report.md",
     ):
         assert (EVID / rel).is_file(), "missing evidence entry: %s" % rel

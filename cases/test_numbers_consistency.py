@@ -158,6 +158,11 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
     assert r["verdict"] == "COMMIT" and r["p5"] is True and r["p6"] is True and r["p10"] is True
     assert r["rollbackVerdict"] == "ROLLBACK" and r["rollbackP7"] is True
     assert r["m5Verdict"] == "PASS" and r["m5LayerCount"] == 6 and r["negativeControlCases"] == 17
+    cm = json.loads(_text("evidence/hs_bga/cost/cost_model.json"))
+    assert cm["caliber"].startswith("AI 直接成本")
+    assert cm["measured"]["llm"]["hs_bga_calls"] == 0
+    assert cm["scenarios"]["baseline"]["total_cny_hs_bga"] < cm["scenarios"]["high"]["total_cny_hs_bga"]
+    assert facts["costModel"]["unitPricesAreAssumptions"] is True
     assert facts["frozenPenMb"] == {"components": 24, "nets": 16, "endpoints": 77}
 
     loop = json.loads(_text("evidence/hs_bga/schematic/loop_report.json"))

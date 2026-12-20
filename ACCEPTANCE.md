@@ -89,6 +89,7 @@
 - 规模事实：**81 元件 / 45 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`，1.6 mm / 62.99 mil）；`U4` STM32F446ZEJ6 UFBGA144（ST 官方球位）共 **144 球**；`U5` 为 USBLC6-2SC6（SOT-23-6）；板框 2800×2200 mil。
 - PCB 闭环验收（真实 EDA）：**`verdict=COMMIT`**；P5 布通率 **11/14 = 78.57%**（余 `SD_D0`、`SD_D1` 部分段）；P6 网表 digest 相等、DRC 46→38（D004 45→37、D006 1→1）、焊盘 328 不丢；P7 强制回滚 `ROLLBACK` + 叠层摘要相等；P10 DFM error 2→1、违规 148→0、BGA 项 success；落盘 `persisted=true`。
 - 制造一致性（P8 六层）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 非空，负对照 17/17。
+- 成本模型（S6）：`evidence/hs_bga/cost/{cost_model.json,cost_report.md}`；实测 LLM 0 次 / 算力 136.27 s，`C_total` 基准 ¥0.114、高假设 ¥1.136（单价为假设，非报价；不含 EDA 授权与人工工时）。
 - 布局与标注：去耦 20 对（C6–C23 3V3 / C32 / C33，按真实 VDD 球位）39–196.4 mil 全部 ≤200，告警 **0**；SDIO 组在板右（布通 11/14）；原理图 3 页 10 个模块框 + 中文类型标题 + 19 行中文说明 + 3 条页面注记（真实客户端截图见 `evidence/hs_bga/schematic/views/`）；`scripts/sch_layout_metrics.py` 实测 TT/TB/TW/WB/BB/PT/PX/LA/LO/越框全部为 0，可见电源文本标签 0。
 - 高危声明：高速五报告为 `declared only`（无铺铜）；入口缩颈 3.75 mil 属工艺折衷；等长未达标（见 s3 报告）；PCB 客户端 DRC 除 328 条未布线 No Connection 外，另有 1 条 Netlist Error（rule=Import Changes）——生成工程未经客户端「导入变更」同步的聚合提示，逐引脚网表 0 差异已复核（见 facts.json clientDrc.pcb.note）。
 - 视频分段：**B15–B21**（S5 录制计划，尚未生成）。

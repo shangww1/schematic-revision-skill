@@ -17,7 +17,7 @@
 | S3 PCB 闭环 | `pcb/commit/`、`pcb/rollback/`、`pcb/m5/` | 真实自动布线 COMMIT 证据、强制回滚 P7 证据、M5 六层制造一致性（计划 `pcb/M4`、`M5`） |
 | S4 原理图闭环 | `schematic/` | 真实 `lceda-pro` 打开/导出/校验/保存/读回闭环（81 件 / 328 引脚 / 45 网 / 3 页） |
 | S4 收尾 | `s4/` | 全量回归报告、冻结校验、S4 报告 |
-| S6 成本模型 | `cost/` | 尚未开始（S6 产出后落此目录，当前仅说明） |
+| S6 成本模型 | `cost/` | `cost_model.json` + `cost_report.md`（AI 直接成本 `C_llm + C_compute`，单价标注为假设） |
 
 ## 2. 权威数字（`facts.json` 摘要）
 
@@ -57,7 +57,7 @@
 | `schematic/views/POWER_USB.png` 等 3 张 | 真实 `lceda-pro` 渲染的三页原理图（含模块框 + 中文标题/说明 + 页面注记） |
 | `pcb/layout_check.json` | 新布局量化检查（重叠、边距、去耦距离、关键器件到 U4 距离） |
 | `probes/api_dump.json` | 客户端 `eda.*` 全量 API 枚举（确认存在 `sch_PrimitiveRectangle/Text.create`、`sch_ManufactureData.getPngFile`） |
-| `cost/README.md` | S6 成本模型产出位置说明（尚未生成） |
+| `cost/cost_model.json`、`cost/cost_report.md` | S6 成本模型：实测算力 136.27 s、LLM 0 次；基准/高假设两档 + 敏感性分析（单价为假设，非报价） |
 
 ## 4. 重跑方式
 
@@ -85,4 +85,4 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py -q
 - BGA 入口缩颈线宽 3.75 mil（0.095 mm）属工艺折衷，R5 阈值如实标 `router-measured`。
 - 层约束未能在引擎层生效：`engineConfig.layers[].dir` 仅接受 H/V/null（`ANY` 被拒），三层列表只是方向提示而非白名单；`LAYER.layerType=PLANE` 被布线器拒绝（"top and bottom layer must be signal layers"）；因此布线仍可能用到 L18（本轮 2 段），L15 本轮未用（0 段）；见 `s4/s4_report.md` §D。
 - M5 未实际下单/打板；L3 只比孔数+孔径，不逐孔比坐标。
-- 视频 B15–B21 属 S5（尚未录制）；`cost/` 属 S6（尚未生成）。
+- 视频 B15–B21 属 S5（尚未录制）；`cost/` 属 S6（已生成 `cost_model.json` / `cost_report.md`：AI 直接成本口径，基准 ¥0.114 / 高假设 ¥1.136，不含 EDA 授权与人工工时）。

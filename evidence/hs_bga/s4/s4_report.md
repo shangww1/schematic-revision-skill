@@ -232,6 +232,7 @@
 | `s1/s1_dfm_on_hs_bga.json` | 25 项全部 success（丝印字符数 82→81） |
 | `s2/*.json` | 五份报告重算，计数不变（12 / 2 / 3 / 2 / 0）；`constraints_sample` / `translation_sample` 里的 1V2 已改为 VCAP_1 |
 | `facts.json` / `MANIFEST.sha256.json` | 已按新证据重建 |
+| `cost/cost_model.json` / `cost_report.md` | S6 成本模型：实测算力 136.27 s、LLM 0 次；`C_total` 基准 ¥0.114 / 高假设 ¥1.136（单价为假设，非报价） |
 
 ### 6. 测试与守卫同步
 

@@ -1,0 +1,116 @@
+{
+  "schema": "hs-bga-cost-model/1",
+  "generatedAt": "2026-12-20T18:05:48+0800",
+  "board": "hs_bga",
+  "caliber": "AI 直接成本（C_llm + C_compute）；不含 EDA 商业授权、不含人工工时；全部单价为【假设】，不是任何厂商报价",
+  "measured": {
+    "llm": {
+      "hs_bga_calls": 0,
+      "evidence": [
+        "evidence/hs_bga/pcb/commit/translation.json (source=key_nets, constraints=None)",
+        "evidence/hs_bga/schematic/loop_report.json (确定性生成器，无 LLM  step)"
+      ],
+      "note": "hs_bga 本轮生成链（生成器 → 原理图 → 真实闭环 → PCB 路由 → M5 → DRC）实测未发任何 LLM 请求，token = 0"
+    },
+    "llm_reference_call": {
+      "source": "evidence/llm_call.json（仓库内一次真实 intent 编译调用）",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "prompt_tokens": 1115,
+      "cached_tokens": 896,
+      "completion_tokens": 474,
+      "total_tokens": 1589
+    },
+    "compute": {
+      "steps": [
+        {
+          "step": "build (node scripts/build_hs_bga_demo.js --force)",
+          "seconds": 4.2,
+          "source": "本轮实测 (time)"
+        },
+        {
+          "step": "sch_layout_metrics（离线几何度量）",
+          "seconds": 0.45,
+          "source": "本轮实测 (time)"
+        },
+        {
+          "step": "真实 lceda-pro 原理图闭环（pytest test_real_cli_schematic_loop）",
+          "seconds": 29.95,
+          "source": "本轮 pytest 实测"
+        },
+        {
+          "step": "真实 DRC 双跑（run_client_drc.py：SCH_Drc 逐页 + PCB_Drc）",
+          "seconds": 35.3,
+          "source": "本轮实测 (time)"
+        },
+        {
+          "step": "真实 PCB 闭环 COMMIT（run_pcb_route）",
+          "seconds": 35.444,
+          "source": "pcb/commit/pcb_run_report.json timingMs=35444"
+        },
+        {
+          "step": "真实 M5 制造导出（pcb_mfg.run_mfg）",
+          "seconds": 30.93,
+          "source": "pcb/m5/pcb_mfg_report.json timingMs=30930"
+        }
+      ],
+      "total_seconds": 136.27,
+      "total_minutes": 2.271
+    }
+  },
+  "scenarios": {
+    "baseline": {
+      "name": "基准假设",
+      "input_cny_per_mtok": 0.5,
+      "cached_input_cny_per_mtok": 0.1,
+      "output_cny_per_mtok": 2.0,
+      "compute_cny_per_min": 0.05,
+      "llm_cost_cny_hs_bga": 0.0,
+      "llm_cost_cny_if_one_call": 0.0011471,
+      "compute_cost_cny_hs_bga": 0.113558,
+      "total_cny_hs_bga": 0.113558
+    },
+    "high": {
+      "name": "高假设（保守上限）",
+      "input_cny_per_mtok": 2.0,
+      "cached_input_cny_per_mtok": 0.5,
+      "output_cny_per_mtok": 8.0,
+      "compute_cny_per_min": 0.5,
+      "llm_cost_cny_hs_bga": 0.0,
+      "llm_cost_cny_if_one_call": 0.004678,
+      "compute_cost_cny_hs_bga": 1.135583,
+      "total_cny_hs_bga": 1.135583
+    }
+  },
+  "sensitivity": [
+    {
+      "factor": "LLM 单价（仅当链路改用 LLM 编译意图时才有此项）",
+      "baseline": "0.5/2.0 元每百万 token（假设）",
+      "high": "2.0/8.0 元每百万 token（假设）",
+      "why": "hs_bga 实测 0 次 LLM 调用 ⇒ 该项对 hs_bga 结果无影响；参考单次调用 1589 token 量级即 0.001 元级"
+    },
+    {
+      "factor": "compute 单价",
+      "baseline": "0.05 元/分钟（假设：自有设备电费+折旧）",
+      "high": "0.5 元/分钟（假设上限）",
+      "effect": "C_compute 随单价线性变化，其余不变"
+    },
+    {
+      "factor": "墙钟耗时",
+      "baseline": "136.3 s（本轮实测合计）",
+      "high": "×2（慢机/冷启动，假设）",
+      "effect": "C_compute 与耗时线性"
+    }
+  ],
+  "excluded_costs": [
+    "EDA 商业授权（lceda-pro 专业版）",
+    "人工设计/评审工时",
+    "打板与器件采购",
+    "网络与设备折旧以外的固定成本"
+  ],
+  "limits": [
+    "所有单价均为假设值，不是任何厂商的报价，不得用于对外报价",
+    "compute 仅按墙钟×假设单价计，未计模型侧 GPU 折旧（本链路无 LLM、无训练）",
+    "结论只在『仅 AI 直接成本』口径下成立；计入 EDA 授权与人工工时后不可比"
+  ]
+}
