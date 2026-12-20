@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-20T13:40:45+0800",
+  "generatedAt": "2026-12-20T13:50:48+0800",
   "root": "evidence/hs_bga",
   "fileCount": 146,
   "excludedRuntimeOutputs": [
@@ -654,9 +654,9 @@
       "mtime": "2026-12-19T16:55:38Z"
     },
     "s4/s4_report.md": {
-      "sha256": "98b655d6d56ec940541ccc33058953905d2649adaacedfca5c6d7b344215322d",
-      "size": 20007,
-      "mtime": "2026-12-20T05:40:45Z"
+      "sha256": "70a1a264a63c545a892ac6fae41d2326368886c3b4ff216490aeeb4dbe758036",
+      "size": 20989,
+      "mtime": "2026-12-20T05:50:48Z"
     },
     "schematic/logs/cli_doctor.json": {
       "sha256": "6d21c05c5ea09199aab501cc716083b85b6ef663f3688e2e6fe363e11ea92d53",

@@ -170,4 +170,6 @@
 - 新增 `cases/test_sch_layout_clean.py`：TT/TB/TW/BB/越框全 0、WB≤6、10 框/10 标题/3 注记逐字保留、说明文字拼接后与原 `desc` 一致、页面尺寸不超上限。
 - 更新 `cases/test_hs_bga_s3.py`、`test_hs_bga_loop.py`、`test_numbers_consistency.py` 到 11/14、78.57%、DRC 44→37。
 - 证据：`schematic/loop_report.json`（真实闭环 PASS，hash 相等，结构 0/0，pads 328，closed）、`schematic/views/*.png`（真实客户端渲染三页）、`pcb/{commit,rollback,m5}`（重跑）、`pcb/layout_check.json`、`pcb/s3_views/*`、`s1/*`、`s2/*`、`facts.json`、`MANIFEST.sha256.json`。
+- 真实 ERC 能力探测（S8，2026-12-20）：客户端 CLI 仅暴露 `activate/open/stop/doctor/session/mode/invoke/functions/doc/format` 命令，无 ERC/DRC 子命令；`doc.api --search ERC|DRC` 未返回任何编辑器 API 类。因此不伪造 ERC 证据，如实标注：原理图侧仅有三类校验——`format.validate` 结构校验 0 error/0 warning、真实闭环保存前后网表哈希相等、自研 lint 100/100（含 L004/L009 等规则）；无客户端 ERC 报告。
+- 真实 ERC 能力探测（S8，2026-12-20）：客户端 CLI 仅暴露 `activate/open/stop/doctor/session/mode/invoke/functions/doc/format` 命令，无 ERC/DRC 子命令；`doc.api --search ERC|DRC` 未返回任何编辑器 API 类。因此不伪造 ERC 证据，如实标注：原理图侧仅有三类校验——`format.validate` 结构校验 0 error/0 warning、真实闭环保存前后网表哈希相等、自研 lint 100/100（含 L004/L009 等规则）；无客户端 ERC 报告。
 - 仍未达成（如实）：关键网 11/14（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；等长/差分容限未达；L18 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip）；未下单打板。
