@@ -12,7 +12,7 @@
 
 本文件锁定验收线（2026-12-20 第三轮评审整改后）：
   1. TT / TB / TW / WB / BB / PT / PX / LA / LO / outParts / outTexts 全部为 0；
-  2. 电源/地网络（GND/3V3/1V8/1V2/VBUS_5V/VBUS_CON）不得再以可见导线网络名文本承载，
+  2. 电源/地网络（GND/3V3/1V8/1V2/VBUS_5V/VBUS_USB）不得再以可见导线网络名文本承载，
      全部使用真正的电源/接地符号（0 个可见电源文本标签）；
   3. 10 个框选标记 RECT、10 条中文标题、3 条页面注记原样保留（逐字相同，不得删改）；
   4. 页面尺寸不得超过旧版（MCU_CLK ≤2430×2650；IO_MECH / POWER_USB 不变）。
@@ -82,7 +82,7 @@ def test_wire_through_flag_bodies_reduced_to_known_tail():
 def test_power_nets_use_power_symbols_not_text_labels():
     """电源/地网络必须用真正的电源/接地符号承载：三页不得有可见导线网络名文本属于
     GND / 3V3 / 1V8 / 1V2 / VBUS_5V / VBUS_CON（旧版曾有 115 个电源引脚靠普通文本）。"""
-    power = {"GND", "3V3", "1V8", "1V2", "VBUS_5V", "VBUS_CON"}
+    power = {"GND", "3V3", "1V8", "1V2", "VBUS_5V", "VBUS_USB"}
     bad = {}
     for p in sorted(SCH_DIR.glob("*.esch2")):
         d = M.load_page(str(p))
@@ -148,7 +148,7 @@ def test_cross_sheet_signal_nets_have_port_on_every_page():
     for b in design["blocks"]:
         for pid in b["parts"]:
             page_of[pid] = b.get("sheet")
-    power = {"GND", "3V3", "1V8", "1V2", "VBUS_5V", "VBUS_CON"}
+    power = {"GND", "3V3", "1V8", "1V2", "VBUS_5V", "VBUS_USB"}
     net_pages = collections.defaultdict(set)
     for p in design["parts"]:
         for pin, net in p["pins"].items():

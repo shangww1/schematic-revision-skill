@@ -161,12 +161,12 @@ add({
   // 电气编号/名称/连线不变。
   id: 'J1', symbol: { name: 'USB_C_6P', designator: 'J', pins: ['5:DP::L', '3:CC1::L', '1:VBUS::L', '2:GND::R', '4:CC2::R', '6:DN::R'] },
   footprint: usbc6('USB_C_6P'), value: 'USB-C 5V',
-  pins: { 1: 'VBUS_CON', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' }
+  pins: { 1: 'VBUS_USB', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' }
 });
 add({
   id: 'L1', symbol: { name: 'BEAD', designator: 'L', pins: ['1:A', '2:B'] },
   footprint: { name: 'L0603_BEAD', designator: 'L', pads: [[1, -40, 0, 30, 30], [2, 40, 0, 30, 30]], outline: [-70, -40, 70, 40] },
-  value: '600R@100MHz', pins: { 1: 'VBUS_CON', 2: 'VBUS_5V' }
+  value: '600R@100MHz', pins: { 1: 'VBUS_USB', 2: 'VBUS_5V' }
 });
 add({
   id: 'D1', symbol: { name: 'TVS_VBUS', designator: 'D', pins: ['1:K', '2:A'] },
@@ -324,9 +324,9 @@ add({
 res('R13', '1k', 'LED_STAT', 'LED_DRV');
 add({
   id: 'D3', symbol: 'LED', footprint: 'LED0603', polarity: { 1: '+', 2: '-' },
-  value: 'PWR', pins: { 1: '3V3', 2: 'LEDP' }
+  value: 'PWR', pins: { 1: '3V3', 2: 'LED_CATH' }
 });
-res('R14', '1k', 'LEDP', 'GND');
+res('R14', '1k', 'LED_CATH', 'GND');
 res('R15', '10k', 'BTN_USER', '3V3');
 res('R2', '10k', 'BOOT0', 'GND');
 
@@ -425,7 +425,7 @@ for (const n of ['QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D
 }
 // 电源网络线宽（handoff annotation）
 nets['VBUS_5V'] = { width: 25 };
-nets['VBUS_CON'] = { width: 25 };
+nets['VBUS_USB'] = { width: 25 };
 nets['3V3'] = { width: 20 };
 nets['1V8'] = { width: 14 };
 nets['1V2'] = { width: 14 };
@@ -439,7 +439,7 @@ const design = {
   layout: { bankMaxCols: 11 },
   sheetNames: ['POWER_USB', 'MCU_CLK', 'IO_MECH'],
   sheet: { schematic: 'Schematic1', name: 'P1' },
-  powers: { GND: 'down', '3V3': 'up', '1V8': 'up', '1V2': 'up', VBUS_5V: 'up', VBUS_CON: 'up' },
+  powers: { GND: 'down', '3V3': 'up', '1V8': 'up', '1V2': 'up', VBUS_5V: 'up', VBUS_USB: 'up' },
   nets,
   // 模块分组：每块画一个矩形框；title 为「中文类型 + 英文代号」，desc 为中文说明。
   blocks: [
