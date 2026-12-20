@@ -42,6 +42,22 @@
       "lengthGroup": "USB_HS",
       "lengthToleranceMil": 5
     },
+    "CONN_DP": {
+      "diffPair": "USB_CONN",
+      "diffPositive": true,
+      "impedance": 90,
+      "width": 10,
+      "lengthGroup": "USB_HS",
+      "lengthToleranceMil": 5
+    },
+    "CONN_DN": {
+      "diffPair": "USB_CONN",
+      "diffPositive": false,
+      "impedance": 90,
+      "width": 10,
+      "lengthGroup": "USB_HS",
+      "lengthToleranceMil": 5
+    },
     "SD_CLK": {
       "impedance": 50,
       "width": 8,
@@ -299,12 +315,12 @@
         "name": "USB_C_6P",
         "designator": "J",
         "pins": [
-          "1:VBUS",
-          "2:GND",
-          "3:CC1",
-          "4:CC2",
-          "5:DP",
-          "6:DN"
+          "5:DP::L",
+          "3:CC1::L",
+          "1:VBUS::L",
+          "2:GND::R",
+          "4:CC2::R",
+          "6:DN::R"
         ]
       },
       "footprint": {
@@ -680,6 +696,7 @@
         "pins": [
           {
             "num": "A1",
+            "hideName": true,
             "name": "A1",
             "x": -60,
             "y": 710,
@@ -688,6 +705,7 @@
           },
           {
             "num": "A2",
+            "hideName": true,
             "name": "A2",
             "x": -60,
             "y": 690,
@@ -696,6 +714,7 @@
           },
           {
             "num": "A3",
+            "hideName": true,
             "name": "A3",
             "x": -60,
             "y": 670,
@@ -704,6 +723,7 @@
           },
           {
             "num": "A4",
+            "hideName": true,
             "name": "A4",
             "x": -60,
             "y": 650,
@@ -712,6 +732,7 @@
           },
           {
             "num": "A5",
+            "hideName": true,
             "name": "A5",
             "x": -60,
             "y": 630,
@@ -720,6 +741,7 @@
           },
           {
             "num": "A6",
+            "hideName": true,
             "name": "A6",
             "x": -60,
             "y": 610,
@@ -728,6 +750,7 @@
           },
           {
             "num": "A7",
+            "hideName": true,
             "name": "A7",
             "x": -60,
             "y": 590,
@@ -736,6 +759,7 @@
           },
           {
             "num": "A8",
+            "hideName": true,
             "name": "A8",
             "x": -60,
             "y": 570,
@@ -744,6 +768,7 @@
           },
           {
             "num": "A9",
+            "hideName": true,
             "name": "A9",
             "x": -60,
             "y": 550,
@@ -752,6 +777,7 @@
           },
           {
             "num": "A10",
+            "hideName": true,
             "name": "A10",
             "x": -60,
             "y": 530,
@@ -760,6 +786,7 @@
           },
           {
             "num": "A11",
+            "hideName": true,
             "name": "A11",
             "x": -60,
             "y": 510,
@@ -768,6 +795,7 @@
           },
           {
             "num": "A12",
+            "hideName": true,
             "name": "A12",
             "x": -60,
             "y": 490,
@@ -776,6 +804,7 @@
           },
           {
             "num": "B1",
+            "hideName": true,
             "name": "B1",
             "x": -60,
             "y": 470,
@@ -784,6 +813,7 @@
           },
           {
             "num": "B2",
+            "hideName": true,
             "name": "B2",
             "x": -60,
             "y": 450,
@@ -792,6 +822,7 @@
           },
           {
             "num": "B3",
+            "hideName": true,
             "name": "B3",
             "x": -60,
             "y": 430,
@@ -800,6 +831,7 @@
           },
           {
             "num": "B4",
+            "hideName": true,
             "name": "B4",
             "x": -60,
             "y": 410,
@@ -808,6 +840,7 @@
           },
           {
             "num": "B5",
+            "hideName": true,
             "name": "B5",
             "x": -60,
             "y": 390,
@@ -816,6 +849,7 @@
           },
           {
             "num": "B6",
+            "hideName": true,
             "name": "B6",
             "x": -60,
             "y": 370,
@@ -824,6 +858,7 @@
           },
           {
             "num": "B7",
+            "hideName": true,
             "name": "B7",
             "x": -60,
             "y": 350,
@@ -832,6 +867,7 @@
           },
           {
             "num": "B8",
+            "hideName": true,
             "name": "B8",
             "x": -60,
             "y": 330,
@@ -840,6 +876,7 @@
           },
           {
             "num": "B9",
+            "hideName": true,
             "name": "B9",
             "x": -60,
             "y": 310,
@@ -848,6 +885,7 @@
           },
           {
             "num": "B10",
+            "hideName": true,
             "name": "B10",
             "x": -60,
             "y": 290,
@@ -856,6 +894,7 @@
           },
           {
             "num": "B11",
+            "hideName": true,
             "name": "B11",
             "x": -60,
             "y": 270,
@@ -864,6 +903,7 @@
           },
           {
             "num": "B12",
+            "hideName": true,
             "name": "B12",
             "x": -60,
             "y": 250,
@@ -872,6 +912,7 @@
           },
           {
             "num": "C1",
+            "hideName": true,
             "name": "C1",
             "x": -60,
             "y": 230,
@@ -880,6 +921,7 @@
           },
           {
             "num": "C2",
+            "hideName": true,
             "name": "C2",
             "x": -60,
             "y": 210,
@@ -888,6 +930,7 @@
           },
           {
             "num": "C3",
+            "hideName": true,
             "name": "C3",
             "x": -60,
             "y": 190,
@@ -896,6 +939,7 @@
           },
           {
             "num": "C4",
+            "hideName": true,
             "name": "C4",
             "x": -60,
             "y": 170,
@@ -904,6 +948,7 @@
           },
           {
             "num": "C5",
+            "hideName": true,
             "name": "C5",
             "x": -60,
             "y": 150,
@@ -912,6 +957,7 @@
           },
           {
             "num": "C6",
+            "hideName": true,
             "name": "C6",
             "x": -60,
             "y": 130,
@@ -920,6 +966,7 @@
           },
           {
             "num": "C7",
+            "hideName": true,
             "name": "C7",
             "x": -60,
             "y": 110,
@@ -928,6 +975,7 @@
           },
           {
             "num": "C8",
+            "hideName": true,
             "name": "C8",
             "x": -60,
             "y": 90,
@@ -936,6 +984,7 @@
           },
           {
             "num": "C9",
+            "hideName": true,
             "name": "C9",
             "x": -60,
             "y": 70,
@@ -944,6 +993,7 @@
           },
           {
             "num": "C10",
+            "hideName": true,
             "name": "C10",
             "x": -60,
             "y": 50,
@@ -952,6 +1002,7 @@
           },
           {
             "num": "C11",
+            "hideName": true,
             "name": "C11",
             "x": -60,
             "y": 30,
@@ -960,6 +1011,7 @@
           },
           {
             "num": "C12",
+            "hideName": true,
             "name": "C12",
             "x": -60,
             "y": 10,
@@ -968,6 +1020,7 @@
           },
           {
             "num": "D1",
+            "hideName": true,
             "name": "D1",
             "x": -60,
             "y": -10,
@@ -976,6 +1029,7 @@
           },
           {
             "num": "D2",
+            "hideName": true,
             "name": "D2",
             "x": -60,
             "y": -30,
@@ -984,6 +1038,7 @@
           },
           {
             "num": "D3",
+            "hideName": true,
             "name": "D3",
             "x": -60,
             "y": -50,
@@ -992,6 +1047,7 @@
           },
           {
             "num": "D4",
+            "hideName": true,
             "name": "D4",
             "x": -60,
             "y": -70,
@@ -1000,6 +1056,7 @@
           },
           {
             "num": "D5",
+            "hideName": true,
             "name": "D5",
             "x": -60,
             "y": -90,
@@ -1008,6 +1065,7 @@
           },
           {
             "num": "D6",
+            "hideName": true,
             "name": "D6",
             "x": -60,
             "y": -110,
@@ -1016,6 +1074,7 @@
           },
           {
             "num": "D7",
+            "hideName": true,
             "name": "D7",
             "x": -60,
             "y": -130,
@@ -1024,6 +1083,7 @@
           },
           {
             "num": "D8",
+            "hideName": true,
             "name": "D8",
             "x": -60,
             "y": -150,
@@ -1032,6 +1092,7 @@
           },
           {
             "num": "D9",
+            "hideName": true,
             "name": "D9",
             "x": -60,
             "y": -170,
@@ -1040,6 +1101,7 @@
           },
           {
             "num": "D10",
+            "hideName": true,
             "name": "D10",
             "x": -60,
             "y": -190,
@@ -1048,6 +1110,7 @@
           },
           {
             "num": "D11",
+            "hideName": true,
             "name": "D11",
             "x": -60,
             "y": -210,
@@ -1056,6 +1119,7 @@
           },
           {
             "num": "D12",
+            "hideName": true,
             "name": "D12",
             "x": -60,
             "y": -230,
@@ -1064,6 +1128,7 @@
           },
           {
             "num": "E1",
+            "hideName": true,
             "name": "E1",
             "x": -60,
             "y": -250,
@@ -1072,6 +1137,7 @@
           },
           {
             "num": "E2",
+            "hideName": true,
             "name": "E2",
             "x": -60,
             "y": -270,
@@ -1080,6 +1146,7 @@
           },
           {
             "num": "E3",
+            "hideName": true,
             "name": "E3",
             "x": -60,
             "y": -290,
@@ -1088,6 +1155,7 @@
           },
           {
             "num": "E4",
+            "hideName": true,
             "name": "E4",
             "x": -60,
             "y": -310,
@@ -1096,6 +1164,7 @@
           },
           {
             "num": "E5",
+            "hideName": true,
             "name": "E5",
             "x": -60,
             "y": -330,
@@ -1104,6 +1173,7 @@
           },
           {
             "num": "E6",
+            "hideName": true,
             "name": "E6",
             "x": -60,
             "y": -350,
@@ -1112,6 +1182,7 @@
           },
           {
             "num": "E7",
+            "hideName": true,
             "name": "E7",
             "x": -60,
             "y": -370,
@@ -1120,6 +1191,7 @@
           },
           {
             "num": "E8",
+            "hideName": true,
             "name": "E8",
             "x": -60,
             "y": -390,
@@ -1128,6 +1200,7 @@
           },
           {
             "num": "E9",
+            "hideName": true,
             "name": "E9",
             "x": -60,
             "y": -410,
@@ -1136,6 +1209,7 @@
           },
           {
             "num": "E10",
+            "hideName": true,
             "name": "E10",
             "x": -60,
             "y": -430,
@@ -1144,6 +1218,7 @@
           },
           {
             "num": "E11",
+            "hideName": true,
             "name": "E11",
             "x": -60,
             "y": -450,
@@ -1152,6 +1227,7 @@
           },
           {
             "num": "E12",
+            "hideName": true,
             "name": "E12",
             "x": -60,
             "y": -470,
@@ -1160,6 +1236,7 @@
           },
           {
             "num": "F1",
+            "hideName": true,
             "name": "F1",
             "x": -60,
             "y": -490,
@@ -1168,6 +1245,7 @@
           },
           {
             "num": "F2",
+            "hideName": true,
             "name": "F2",
             "x": -60,
             "y": -510,
@@ -1176,6 +1254,7 @@
           },
           {
             "num": "F3",
+            "hideName": true,
             "name": "F3",
             "x": -60,
             "y": -530,
@@ -1184,6 +1263,7 @@
           },
           {
             "num": "F4",
+            "hideName": true,
             "name": "F4",
             "x": -60,
             "y": -550,
@@ -1192,6 +1272,7 @@
           },
           {
             "num": "F5",
+            "hideName": true,
             "name": "F5",
             "x": -60,
             "y": -570,
@@ -1200,6 +1281,7 @@
           },
           {
             "num": "F6",
+            "hideName": true,
             "name": "F6",
             "x": -60,
             "y": -590,
@@ -1208,6 +1290,7 @@
           },
           {
             "num": "F7",
+            "hideName": true,
             "name": "F7",
             "x": -60,
             "y": -610,
@@ -1216,6 +1299,7 @@
           },
           {
             "num": "F8",
+            "hideName": true,
             "name": "F8",
             "x": -60,
             "y": -630,
@@ -1224,6 +1308,7 @@
           },
           {
             "num": "F9",
+            "hideName": true,
             "name": "F9",
             "x": -60,
             "y": -650,
@@ -1232,6 +1317,7 @@
           },
           {
             "num": "F10",
+            "hideName": true,
             "name": "F10",
             "x": -60,
             "y": -670,
@@ -1240,6 +1326,7 @@
           },
           {
             "num": "F11",
+            "hideName": true,
             "name": "F11",
             "x": -60,
             "y": -690,
@@ -1248,6 +1335,7 @@
           },
           {
             "num": "F12",
+            "hideName": true,
             "name": "F12",
             "x": -60,
             "y": -710,
@@ -1256,6 +1344,7 @@
           },
           {
             "num": "G1",
+            "hideName": true,
             "name": "G1",
             "x": 60,
             "y": 710,
@@ -1264,6 +1353,7 @@
           },
           {
             "num": "G2",
+            "hideName": true,
             "name": "G2",
             "x": 60,
             "y": 690,
@@ -1272,6 +1362,7 @@
           },
           {
             "num": "G3",
+            "hideName": true,
             "name": "G3",
             "x": 60,
             "y": 670,
@@ -1280,6 +1371,7 @@
           },
           {
             "num": "G4",
+            "hideName": true,
             "name": "G4",
             "x": 60,
             "y": 650,
@@ -1288,6 +1380,7 @@
           },
           {
             "num": "G5",
+            "hideName": true,
             "name": "G5",
             "x": 60,
             "y": 630,
@@ -1296,6 +1389,7 @@
           },
           {
             "num": "G6",
+            "hideName": true,
             "name": "G6",
             "x": 60,
             "y": 610,
@@ -1304,6 +1398,7 @@
           },
           {
             "num": "G7",
+            "hideName": true,
             "name": "G7",
             "x": 60,
             "y": 590,
@@ -1312,6 +1407,7 @@
           },
           {
             "num": "G8",
+            "hideName": true,
             "name": "G8",
             "x": 60,
             "y": 570,
@@ -1320,6 +1416,7 @@
           },
           {
             "num": "G9",
+            "hideName": true,
             "name": "G9",
             "x": 60,
             "y": 550,
@@ -1328,6 +1425,7 @@
           },
           {
             "num": "G10",
+            "hideName": true,
             "name": "G10",
             "x": 60,
             "y": 530,
@@ -1336,6 +1434,7 @@
           },
           {
             "num": "G11",
+            "hideName": true,
             "name": "G11",
             "x": 60,
             "y": 510,
@@ -1344,6 +1443,7 @@
           },
           {
             "num": "G12",
+            "hideName": true,
             "name": "G12",
             "x": 60,
             "y": 490,
@@ -1352,6 +1452,7 @@
           },
           {
             "num": "H1",
+            "hideName": true,
             "name": "H1",
             "x": 60,
             "y": 470,
@@ -1360,6 +1461,7 @@
           },
           {
             "num": "H2",
+            "hideName": true,
             "name": "H2",
             "x": 60,
             "y": 450,
@@ -1368,6 +1470,7 @@
           },
           {
             "num": "H3",
+            "hideName": true,
             "name": "H3",
             "x": 60,
             "y": 430,
@@ -1376,6 +1479,7 @@
           },
           {
             "num": "H4",
+            "hideName": true,
             "name": "H4",
             "x": 60,
             "y": 410,
@@ -1384,6 +1488,7 @@
           },
           {
             "num": "H5",
+            "hideName": true,
             "name": "H5",
             "x": 60,
             "y": 390,
@@ -1392,6 +1497,7 @@
           },
           {
             "num": "H6",
+            "hideName": true,
             "name": "H6",
             "x": 60,
             "y": 370,
@@ -1400,6 +1506,7 @@
           },
           {
             "num": "H7",
+            "hideName": true,
             "name": "H7",
             "x": 60,
             "y": 350,
@@ -1408,6 +1515,7 @@
           },
           {
             "num": "H8",
+            "hideName": true,
             "name": "H8",
             "x": 60,
             "y": 330,
@@ -1416,6 +1524,7 @@
           },
           {
             "num": "H9",
+            "hideName": true,
             "name": "H9",
             "x": 60,
             "y": 310,
@@ -1424,6 +1533,7 @@
           },
           {
             "num": "H10",
+            "hideName": true,
             "name": "H10",
             "x": 60,
             "y": 290,
@@ -1432,6 +1542,7 @@
           },
           {
             "num": "H11",
+            "hideName": true,
             "name": "H11",
             "x": 60,
             "y": 270,
@@ -1440,6 +1551,7 @@
           },
           {
             "num": "H12",
+            "hideName": true,
             "name": "H12",
             "x": 60,
             "y": 250,
@@ -1448,6 +1560,7 @@
           },
           {
             "num": "J1",
+            "hideName": true,
             "name": "J1",
             "x": 60,
             "y": 230,
@@ -1456,6 +1569,7 @@
           },
           {
             "num": "J2",
+            "hideName": true,
             "name": "J2",
             "x": 60,
             "y": 210,
@@ -1464,6 +1578,7 @@
           },
           {
             "num": "J3",
+            "hideName": true,
             "name": "J3",
             "x": 60,
             "y": 190,
@@ -1472,6 +1587,7 @@
           },
           {
             "num": "J4",
+            "hideName": true,
             "name": "J4",
             "x": 60,
             "y": 170,
@@ -1480,6 +1596,7 @@
           },
           {
             "num": "J5",
+            "hideName": true,
             "name": "J5",
             "x": 60,
             "y": 150,
@@ -1488,6 +1605,7 @@
           },
           {
             "num": "J6",
+            "hideName": true,
             "name": "J6",
             "x": 60,
             "y": 130,
@@ -1496,6 +1614,7 @@
           },
           {
             "num": "J7",
+            "hideName": true,
             "name": "J7",
             "x": 60,
             "y": 110,
@@ -1504,6 +1623,7 @@
           },
           {
             "num": "J8",
+            "hideName": true,
             "name": "J8",
             "x": 60,
             "y": 90,
@@ -1512,6 +1632,7 @@
           },
           {
             "num": "J9",
+            "hideName": true,
             "name": "J9",
             "x": 60,
             "y": 70,
@@ -1520,6 +1641,7 @@
           },
           {
             "num": "J10",
+            "hideName": true,
             "name": "J10",
             "x": 60,
             "y": 50,
@@ -1528,6 +1650,7 @@
           },
           {
             "num": "J11",
+            "hideName": true,
             "name": "J11",
             "x": 60,
             "y": 30,
@@ -1536,6 +1659,7 @@
           },
           {
             "num": "J12",
+            "hideName": true,
             "name": "J12",
             "x": 60,
             "y": 10,
@@ -1544,6 +1668,7 @@
           },
           {
             "num": "K1",
+            "hideName": true,
             "name": "K1",
             "x": 60,
             "y": -10,
@@ -1552,6 +1677,7 @@
           },
           {
             "num": "K2",
+            "hideName": true,
             "name": "K2",
             "x": 60,
             "y": -30,
@@ -1560,6 +1686,7 @@
           },
           {
             "num": "K3",
+            "hideName": true,
             "name": "K3",
             "x": 60,
             "y": -50,
@@ -1568,6 +1695,7 @@
           },
           {
             "num": "K4",
+            "hideName": true,
             "name": "K4",
             "x": 60,
             "y": -70,
@@ -1576,6 +1704,7 @@
           },
           {
             "num": "K5",
+            "hideName": true,
             "name": "K5",
             "x": 60,
             "y": -90,
@@ -1584,6 +1713,7 @@
           },
           {
             "num": "K6",
+            "hideName": true,
             "name": "K6",
             "x": 60,
             "y": -110,
@@ -1592,6 +1722,7 @@
           },
           {
             "num": "K7",
+            "hideName": true,
             "name": "K7",
             "x": 60,
             "y": -130,
@@ -1600,6 +1731,7 @@
           },
           {
             "num": "K8",
+            "hideName": true,
             "name": "K8",
             "x": 60,
             "y": -150,
@@ -1608,6 +1740,7 @@
           },
           {
             "num": "K9",
+            "hideName": true,
             "name": "K9",
             "x": 60,
             "y": -170,
@@ -1616,6 +1749,7 @@
           },
           {
             "num": "K10",
+            "hideName": true,
             "name": "K10",
             "x": 60,
             "y": -190,
@@ -1624,6 +1758,7 @@
           },
           {
             "num": "K11",
+            "hideName": true,
             "name": "K11",
             "x": 60,
             "y": -210,
@@ -1632,6 +1767,7 @@
           },
           {
             "num": "K12",
+            "hideName": true,
             "name": "K12",
             "x": 60,
             "y": -230,
@@ -1640,6 +1776,7 @@
           },
           {
             "num": "L1",
+            "hideName": true,
             "name": "L1",
             "x": 60,
             "y": -250,
@@ -1648,6 +1785,7 @@
           },
           {
             "num": "L2",
+            "hideName": true,
             "name": "L2",
             "x": 60,
             "y": -270,
@@ -1656,6 +1794,7 @@
           },
           {
             "num": "L3",
+            "hideName": true,
             "name": "L3",
             "x": 60,
             "y": -290,
@@ -1664,6 +1803,7 @@
           },
           {
             "num": "L4",
+            "hideName": true,
             "name": "L4",
             "x": 60,
             "y": -310,
@@ -1672,6 +1812,7 @@
           },
           {
             "num": "L5",
+            "hideName": true,
             "name": "L5",
             "x": 60,
             "y": -330,
@@ -1680,6 +1821,7 @@
           },
           {
             "num": "L6",
+            "hideName": true,
             "name": "L6",
             "x": 60,
             "y": -350,
@@ -1688,6 +1830,7 @@
           },
           {
             "num": "L7",
+            "hideName": true,
             "name": "L7",
             "x": 60,
             "y": -370,
@@ -1696,6 +1839,7 @@
           },
           {
             "num": "L8",
+            "hideName": true,
             "name": "L8",
             "x": 60,
             "y": -390,
@@ -1704,6 +1848,7 @@
           },
           {
             "num": "L9",
+            "hideName": true,
             "name": "L9",
             "x": 60,
             "y": -410,
@@ -1712,6 +1857,7 @@
           },
           {
             "num": "L10",
+            "hideName": true,
             "name": "L10",
             "x": 60,
             "y": -430,
@@ -1720,6 +1866,7 @@
           },
           {
             "num": "L11",
+            "hideName": true,
             "name": "L11",
             "x": 60,
             "y": -450,
@@ -1728,6 +1875,7 @@
           },
           {
             "num": "L12",
+            "hideName": true,
             "name": "L12",
             "x": 60,
             "y": -470,
@@ -1736,6 +1884,7 @@
           },
           {
             "num": "M1",
+            "hideName": true,
             "name": "M1",
             "x": 60,
             "y": -490,
@@ -1744,6 +1893,7 @@
           },
           {
             "num": "M2",
+            "hideName": true,
             "name": "M2",
             "x": 60,
             "y": -510,
@@ -1752,6 +1902,7 @@
           },
           {
             "num": "M3",
+            "hideName": true,
             "name": "M3",
             "x": 60,
             "y": -530,
@@ -1760,6 +1911,7 @@
           },
           {
             "num": "M4",
+            "hideName": true,
             "name": "M4",
             "x": 60,
             "y": -550,
@@ -1768,6 +1920,7 @@
           },
           {
             "num": "M5",
+            "hideName": true,
             "name": "M5",
             "x": 60,
             "y": -570,
@@ -1776,6 +1929,7 @@
           },
           {
             "num": "M6",
+            "hideName": true,
             "name": "M6",
             "x": 60,
             "y": -590,
@@ -1784,6 +1938,7 @@
           },
           {
             "num": "M7",
+            "hideName": true,
             "name": "M7",
             "x": 60,
             "y": -610,
@@ -1792,6 +1947,7 @@
           },
           {
             "num": "M8",
+            "hideName": true,
             "name": "M8",
             "x": 60,
             "y": -630,
@@ -1800,6 +1956,7 @@
           },
           {
             "num": "M9",
+            "hideName": true,
             "name": "M9",
             "x": 60,
             "y": -650,
@@ -1808,6 +1965,7 @@
           },
           {
             "num": "M10",
+            "hideName": true,
             "name": "M10",
             "x": 60,
             "y": -670,
@@ -1816,6 +1974,7 @@
           },
           {
             "num": "M11",
+            "hideName": true,
             "name": "M11",
             "x": 60,
             "y": -690,
@@ -1824,6 +1983,7 @@
           },
           {
             "num": "M12",
+            "hideName": true,
             "name": "M12",
             "x": 60,
             "y": -710,
@@ -3743,14 +3903,14 @@
         "name": "MICROSD_8P",
         "designator": "J",
         "pins": [
-          "1:DAT2",
-          "2:DAT3",
-          "3:CMD",
-          "4:VDD",
-          "5:CLK",
-          "6:VSS",
-          "7:DAT0",
-          "8:DAT1"
+          "1:DAT2::L",
+          "3:CMD::L",
+          "5:CLK::L",
+          "7:DAT0::L",
+          "6:VSS::R",
+          "2:DAT3::R",
+          "8:DAT1::R",
+          "4:VDD::R"
         ]
       },
       "footprint": {
@@ -3968,12 +4128,12 @@
         "name": "SWD_6P",
         "designator": "J",
         "pins": [
-          "1:3V3",
-          "2:SWDIO",
-          "3:SWCLK",
-          "4:NRST",
-          "5:GND",
-          "6:SWO"
+          "2:SWDIO::L",
+          "3:SWCLK::L",
+          "5:GND::L",
+          "1:3V3::R",
+          "4:NRST::R",
+          "6:SWO::R"
         ]
       },
       "footprint": {
@@ -4258,11 +4418,11 @@
         "name": "OPAMP_5P",
         "designator": "U",
         "pins": [
-          "1:OUT",
-          "2:V-",
-          "3:IN+",
-          "4:IN-",
-          "5:V+"
+          "5:V+::L",
+          "1:OUT::L",
+          "3:IN+::L",
+          "2:V-::R",
+          "4:IN-::R"
         ]
       },
       "footprint": {
@@ -4664,6 +4824,14 @@
           "targetImpedance": 90,
           "gapMil": 6,
           "lengthToleranceMil": 5
+        },
+        {
+          "name": "USB_CONN",
+          "positive": "CONN_DP",
+          "negative": "CONN_DN",
+          "targetImpedance": 90,
+          "gapMil": 6,
+          "lengthToleranceMil": 5
         }
       ],
       "lengthGroups": [
@@ -4671,7 +4839,9 @@
           "name": "USB_HS",
           "nets": [
             "USB_DP",
-            "USB_DN"
+            "USB_DN",
+            "CONN_DP",
+            "CONN_DN"
           ],
           "toleranceMil": 5
         },

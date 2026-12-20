@@ -10,23 +10,23 @@
   ],
   "netlist": {
     "version": "2.0.0",
-    "projectId": "0386f5026e16b295fd956e18db2e7dd4045e0b7ce150d22ac4e1624c3cadddbb",
+    "projectId": "cd8010ee322e116dab919f396dfa4b68224b3fb9113f08093e6f90e788208cc5",
     "components": {
-      "gge1": {
+      "gge34": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "827e78b7ffb2965c",
-          "Footprint": "f99ed1e0ad384ce3",
+          "Device": "10f6f92d5c6c573a",
+          "Footprint": "89309148b4b78604",
           "PCB Layer": "Default",
           "Name": "MICROSD_8P",
           "Designator": "J3",
-          "Symbol": "849e4cf8ba99f1fb",
-          "Unique ID": "gge1",
+          "Symbol": "35e5e9f33e7c9b29",
+          "Unique ID": "gge34",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I2",
+          "Channel ID": "$3I2",
           "Description": "",
           "DeviceName": "MICROSD_8P",
           "FootprintName": "MICROSD_8P"
@@ -118,21 +118,21 @@
           }
         }
       },
-      "gge2": {
+      "gge35": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "4f3e5d1413aa507f",
-          "Footprint": "f04a29ce555c55b3",
+          "Device": "94a94ba29b5b01d3",
+          "Footprint": "bf8037a13dae1bc9",
           "PCB Layer": "Default",
           "Name": "ESD4_SD",
           "Designator": "U6",
-          "Symbol": "88a5545320906836",
-          "Unique ID": "gge2",
+          "Symbol": "d4e92d1a716955f4",
+          "Unique ID": "gge35",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I3",
+          "Channel ID": "$3I3",
           "Description": "",
           "DeviceName": "ESD4_SD",
           "FootprintName": "SOT-23-5_ESD4"
@@ -194,21 +194,21 @@
           }
         }
       },
-      "gge3": {
+      "gge36": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C32",
-          "Device": "1818e7beb40b1151",
+          "Device": "e5440c7a2064f16f",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge3",
+          "Unique ID": "gge36",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I4",
+          "Channel ID": "$3I4",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -240,21 +240,21 @@
           }
         }
       },
-      "gge4": {
+      "gge37": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R10",
-          "Device": "4b90eeb8a3d356d4",
+          "Device": "e9f9f383321ef84f",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge4",
+          "Unique ID": "gge37",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I5",
+          "Channel ID": "$3I5",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -286,21 +286,21 @@
           }
         }
       },
-      "gge5": {
+      "gge38": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R11",
-          "Device": "0a5eae7fd37467a7",
+          "Device": "27455dbfc66cbcec",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge5",
+          "Unique ID": "gge38",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I6",
+          "Channel ID": "$3I6",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -332,21 +332,21 @@
           }
         }
       },
-      "gge6": {
+      "gge39": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R7",
-          "Device": "cb6238b53789e416",
+          "Device": "5bf87a28d645f5d1",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge6",
+          "Unique ID": "gge39",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I7",
+          "Channel ID": "$3I7",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -378,21 +378,21 @@
           }
         }
       },
-      "gge7": {
+      "gge40": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R8",
-          "Device": "96445552a401ef91",
+          "Device": "7e57aa5f632aa9a6",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge7",
+          "Unique ID": "gge40",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I8",
+          "Channel ID": "$3I8",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -424,21 +424,21 @@
           }
         }
       },
-      "gge8": {
+      "gge41": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R9",
-          "Device": "ca354738ee550bea",
+          "Device": "ab7075c5a8559c22",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge8",
+          "Unique ID": "gge41",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I9",
+          "Channel ID": "$3I9",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -470,21 +470,21 @@
           }
         }
       },
-      "gge9": {
+      "gge42": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "36011991e278066b",
-          "Footprint": "e3f9b42b63afbbbc",
+          "Device": "cd5dd46cc8fc4990",
+          "Footprint": "e3c01e800d624b6e",
           "PCB Layer": "Default",
           "Name": "SWD_6P",
           "Designator": "J4",
-          "Symbol": "0ce339f528dd9bdb",
-          "Unique ID": "gge9",
+          "Symbol": "f9cbdb730762cbf1",
+          "Unique ID": "gge42",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I10",
+          "Channel ID": "$3I10",
           "Description": "",
           "DeviceName": "SWD_6P",
           "FootprintName": "HDR_6P_SWD"
@@ -556,21 +556,21 @@
           }
         }
       },
-      "gge10": {
+      "gge43": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "9a939a78172bcf72",
-          "Footprint": "5b053f9e728c21a5",
+          "Device": "4993914aab0f058b",
+          "Footprint": "eb13eeff176e474c",
           "PCB Layer": "Default",
           "Name": "UART_3P",
           "Designator": "J5",
-          "Symbol": "9f806458ede88e5d",
-          "Unique ID": "gge10",
+          "Symbol": "190cf532dc760f9c",
+          "Unique ID": "gge43",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I11",
+          "Channel ID": "$3I11",
           "Description": "",
           "DeviceName": "UART_3P",
           "FootprintName": "HDR_3P_UART"
@@ -612,21 +612,21 @@
           }
         }
       },
-      "gge11": {
+      "gge44": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "5d3533c5f87436b2",
+          "Device": "4e34ec8ea811909f",
           "Footprint": "b157e921d148c061",
           "PCB Layer": "Default",
           "Name": "LED",
           "Designator": "D2",
           "Symbol": "bf65bd99e2012fff",
-          "Unique ID": "gge11",
+          "Unique ID": "gge44",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I12",
+          "Channel ID": "$3I12",
           "Description": "",
           "DeviceName": "LED",
           "FootprintName": "LED0603"
@@ -658,21 +658,21 @@
           }
         }
       },
-      "gge12": {
+      "gge45": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "41a78e510e91d35e",
+          "Device": "a5f10ea9624916ad",
           "Footprint": "b157e921d148c061",
           "PCB Layer": "Default",
           "Name": "LED",
           "Designator": "D3",
           "Symbol": "bf65bd99e2012fff",
-          "Unique ID": "gge12",
+          "Unique ID": "gge45",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I13",
+          "Channel ID": "$3I13",
           "Description": "",
           "DeviceName": "LED",
           "FootprintName": "LED0603"
@@ -704,21 +704,21 @@
           }
         }
       },
-      "gge13": {
+      "gge46": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R13",
-          "Device": "ceb7c23bcb4ab76d",
+          "Device": "0a6133f73aed25e5",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge13",
+          "Unique ID": "gge46",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I14",
+          "Channel ID": "$3I14",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -750,21 +750,21 @@
           }
         }
       },
-      "gge14": {
+      "gge47": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R14",
-          "Device": "262f2333ae0fbb5d",
+          "Device": "34e3f38cf5528005",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge14",
+          "Unique ID": "gge47",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I15",
+          "Channel ID": "$3I15",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -796,21 +796,21 @@
           }
         }
       },
-      "gge15": {
+      "gge48": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R15",
-          "Device": "71b3d8bbc4e61b44",
+          "Device": "0c846dc332ecf68b",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge15",
+          "Unique ID": "gge48",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I16",
+          "Channel ID": "$3I16",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -842,21 +842,21 @@
           }
         }
       },
-      "gge16": {
+      "gge49": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R2",
-          "Device": "f1575be939f94f77",
+          "Device": "5f3cf43fad28f22f",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge16",
+          "Unique ID": "gge49",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I17",
+          "Channel ID": "$3I17",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -888,21 +888,21 @@
           }
         }
       },
-      "gge17": {
+      "gge50": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "3c8c542d5590d6ab",
-          "Footprint": "16678a393b3abe32",
+          "Device": "6ea07209d38ca0a7",
+          "Footprint": "a36ee9d07b1c0078",
           "PCB Layer": "Default",
           "Name": "TACT_SW",
           "Designator": "SW1",
-          "Symbol": "536e84a14c9033d0",
-          "Unique ID": "gge17",
+          "Symbol": "0fc3df428eaf6df9",
+          "Unique ID": "gge50",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I18",
+          "Channel ID": "$3I18",
           "Description": "",
           "DeviceName": "TACT_SW",
           "FootprintName": "SW_6X6_SMD"
@@ -934,21 +934,21 @@
           }
         }
       },
-      "gge18": {
+      "gge51": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "0ff53b31a78b74c3",
-          "Footprint": "16678a393b3abe32",
+          "Device": "5cabe9912ae4f44d",
+          "Footprint": "a36ee9d07b1c0078",
           "PCB Layer": "Default",
           "Name": "TACT_SW",
           "Designator": "SW2",
-          "Symbol": "536e84a14c9033d0",
-          "Unique ID": "gge18",
+          "Symbol": "0fc3df428eaf6df9",
+          "Unique ID": "gge51",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I19",
+          "Channel ID": "$3I19",
           "Description": "",
           "DeviceName": "TACT_SW",
           "FootprintName": "SW_6X6_SMD"
@@ -980,21 +980,21 @@
           }
         }
       },
-      "gge19": {
+      "gge52": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "68f26d293a1b54b8",
-          "Footprint": "0ec8967d964bb673",
+          "Device": "d7f8f186fe566a7d",
+          "Footprint": "a3482cd98210a8fc",
           "PCB Layer": "Default",
           "Name": "OPAMP_5P",
           "Designator": "U8",
-          "Symbol": "08263a961e9c1a04",
-          "Unique ID": "gge19",
+          "Symbol": "b04402c864ea00d8",
+          "Unique ID": "gge52",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I20",
+          "Channel ID": "$3I20",
           "Description": "",
           "DeviceName": "OPAMP_5P",
           "FootprintName": "SOT-23-5_OPAMP"
@@ -1056,21 +1056,21 @@
           }
         }
       },
-      "gge20": {
+      "gge53": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C34",
-          "Device": "f4aac7e3f71e13e0",
+          "Device": "5e04f470e5f68e8d",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge20",
+          "Unique ID": "gge53",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I21",
+          "Channel ID": "$3I21",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -1102,21 +1102,21 @@
           }
         }
       },
-      "gge21": {
+      "gge54": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C35",
-          "Device": "cad5dea9cf5b2c72",
+          "Device": "1edbab5beb9d8c05",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge21",
+          "Unique ID": "gge54",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I22",
+          "Channel ID": "$3I22",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -1148,21 +1148,21 @@
           }
         }
       },
-      "gge22": {
+      "gge55": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R16",
-          "Device": "1242d2e2135a1431",
+          "Device": "52b273d9ba2e0ae7",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge22",
+          "Unique ID": "gge55",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I23",
+          "Channel ID": "$3I23",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -1194,21 +1194,21 @@
           }
         }
       },
-      "gge23": {
+      "gge56": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R17",
-          "Device": "e3155a8a84babc4c",
+          "Device": "e7b0a34e7020292d",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge23",
+          "Unique ID": "gge56",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I24",
+          "Channel ID": "$3I24",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -1240,21 +1240,21 @@
           }
         }
       },
-      "gge24": {
+      "gge57": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R18",
-          "Device": "1e2254be12da6f8a",
+          "Device": "e77abb00d5a4eb41",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge24",
+          "Unique ID": "gge57",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I25",
+          "Channel ID": "$3I25",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -1286,21 +1286,21 @@
           }
         }
       },
-      "gge25": {
+      "gge58": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R19",
-          "Device": "82c38ae06801b60e",
+          "Device": "080776cc5d507299",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge25",
+          "Unique ID": "gge58",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I26",
+          "Channel ID": "$3I26",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -1332,21 +1332,21 @@
           }
         }
       },
-      "gge26": {
+      "gge59": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "f62f45a43fdf133c",
-          "Footprint": "f5b0a38a39dd2f22",
+          "Device": "efbaab4dabc186e3",
+          "Footprint": "7e27ef72dc14c411",
           "PCB Layer": "Default",
           "Name": "MH_HOLE",
           "Designator": "MH1",
-          "Symbol": "17b0ceef3ccbd72c",
-          "Unique ID": "gge26",
+          "Symbol": "2aaee7cec916166f",
+          "Unique ID": "gge59",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I27",
+          "Channel ID": "$3I27",
           "Description": "",
           "DeviceName": "MH_HOLE",
           "FootprintName": "MH_3MM"
@@ -1357,21 +1357,21 @@
         },
         "pinInfoMap": {}
       },
-      "gge27": {
+      "gge60": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "a3b02a641062054b",
-          "Footprint": "f5b0a38a39dd2f22",
+          "Device": "5e584150636ea77b",
+          "Footprint": "7e27ef72dc14c411",
           "PCB Layer": "Default",
           "Name": "MH_HOLE",
           "Designator": "MH2",
-          "Symbol": "17b0ceef3ccbd72c",
-          "Unique ID": "gge27",
+          "Symbol": "2aaee7cec916166f",
+          "Unique ID": "gge60",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I28",
+          "Channel ID": "$3I28",
           "Description": "",
           "DeviceName": "MH_HOLE",
           "FootprintName": "MH_3MM"
@@ -1382,21 +1382,21 @@
         },
         "pinInfoMap": {}
       },
-      "gge28": {
+      "gge61": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "59c1d796f5be95bb",
-          "Footprint": "f5b0a38a39dd2f22",
+          "Device": "1ec7c7f4019a01a6",
+          "Footprint": "7e27ef72dc14c411",
           "PCB Layer": "Default",
           "Name": "MH_HOLE",
           "Designator": "MH3",
-          "Symbol": "17b0ceef3ccbd72c",
-          "Unique ID": "gge28",
+          "Symbol": "2aaee7cec916166f",
+          "Unique ID": "gge61",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I29",
+          "Channel ID": "$3I29",
           "Description": "",
           "DeviceName": "MH_HOLE",
           "FootprintName": "MH_3MM"
@@ -1407,21 +1407,21 @@
         },
         "pinInfoMap": {}
       },
-      "gge29": {
+      "gge62": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "7cc1d547e14e7e48",
-          "Footprint": "f5b0a38a39dd2f22",
+          "Device": "1e7e5cac74bc6aae",
+          "Footprint": "7e27ef72dc14c411",
           "PCB Layer": "Default",
           "Name": "MH_HOLE",
           "Designator": "MH4",
-          "Symbol": "17b0ceef3ccbd72c",
-          "Unique ID": "gge29",
+          "Symbol": "2aaee7cec916166f",
+          "Unique ID": "gge62",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I30",
+          "Channel ID": "$3I30",
           "Description": "",
           "DeviceName": "MH_HOLE",
           "FootprintName": "MH_3MM"
@@ -1432,21 +1432,21 @@
         },
         "pinInfoMap": {}
       },
-      "gge30": {
+      "gge63": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "4ceef821e374ea27",
-          "Footprint": "1abd43bc4573bc12",
+          "Device": "617b81de4ac38f9a",
+          "Footprint": "874e6001dab48ff8",
           "PCB Layer": "Default",
           "Name": "TP",
           "Designator": "TP1",
-          "Symbol": "a258552d8f98cde3",
-          "Unique ID": "gge30",
+          "Symbol": "a00041e440020ef9",
+          "Unique ID": "gge63",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I31",
+          "Channel ID": "$3I31",
           "Description": "",
           "DeviceName": "TP",
           "FootprintName": "TP_0P5"
@@ -1468,21 +1468,21 @@
           }
         }
       },
-      "gge31": {
+      "gge64": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "52462b19c4e12f2f",
-          "Footprint": "1abd43bc4573bc12",
+          "Device": "aae4375e0b3ee224",
+          "Footprint": "874e6001dab48ff8",
           "PCB Layer": "Default",
           "Name": "TP",
           "Designator": "TP2",
-          "Symbol": "a258552d8f98cde3",
-          "Unique ID": "gge31",
+          "Symbol": "a00041e440020ef9",
+          "Unique ID": "gge64",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I32",
+          "Channel ID": "$3I32",
           "Description": "",
           "DeviceName": "TP",
           "FootprintName": "TP_0P5"
@@ -1504,21 +1504,21 @@
           }
         }
       },
-      "gge32": {
+      "gge65": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "48122135d532dfe9",
-          "Footprint": "1abd43bc4573bc12",
+          "Device": "abd44509eed86b98",
+          "Footprint": "874e6001dab48ff8",
           "PCB Layer": "Default",
           "Name": "TP",
           "Designator": "TP3",
-          "Symbol": "a258552d8f98cde3",
-          "Unique ID": "gge32",
+          "Symbol": "a00041e440020ef9",
+          "Unique ID": "gge65",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I33",
+          "Channel ID": "$3I33",
           "Description": "",
           "DeviceName": "TP",
           "FootprintName": "TP_0P5"
@@ -1540,21 +1540,21 @@
           }
         }
       },
-      "gge33": {
+      "gge66": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "3a1e75f2421bb2ba",
-          "Footprint": "1abd43bc4573bc12",
+          "Device": "de649c5cd070dee4",
+          "Footprint": "874e6001dab48ff8",
           "PCB Layer": "Default",
           "Name": "TP",
           "Designator": "TP4",
-          "Symbol": "a258552d8f98cde3",
-          "Unique ID": "gge33",
+          "Symbol": "a00041e440020ef9",
+          "Unique ID": "gge66",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$1I34",
+          "Channel ID": "$3I34",
           "Description": "",
           "DeviceName": "TP",
           "FootprintName": "TP_0P5"
@@ -1576,21 +1576,21 @@
           }
         }
       },
-      "gge34": {
+      "gge1": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "1a735ef9c0cdcc2c",
-          "Footprint": "79dfb331195498fa",
+          "Device": "cea8a418318b3947",
+          "Footprint": "0a16d1c227d98007",
           "PCB Layer": "Default",
           "Name": "BGA144_STM32F446",
           "Designator": "U4",
-          "Symbol": "a7906f50e72199d7",
-          "Unique ID": "gge34",
+          "Symbol": "8542b22abcae2106",
+          "Unique ID": "gge1",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I2",
+          "Channel ID": "$1I2",
           "Description": "",
           "DeviceName": "BGA144_STM32F446",
           "FootprintName": "UFBGA144_P0P8"
@@ -3042,21 +3042,21 @@
           }
         }
       },
-      "gge35": {
+      "gge2": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C10",
-          "Device": "40503e25d9be6c2a",
+          "Device": "78955d75760e072a",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge35",
+          "Unique ID": "gge2",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I3",
+          "Channel ID": "$1I3",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3088,21 +3088,21 @@
           }
         }
       },
-      "gge36": {
+      "gge3": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C11",
-          "Device": "a1935cb8203e739d",
+          "Device": "6c8a5095053a50f2",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge36",
+          "Unique ID": "gge3",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I4",
+          "Channel ID": "$1I4",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3134,21 +3134,21 @@
           }
         }
       },
-      "gge37": {
+      "gge4": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C12",
-          "Device": "dfdb113128f96e49",
+          "Device": "183739e7c61c2ebc",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge37",
+          "Unique ID": "gge4",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I5",
+          "Channel ID": "$1I5",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3180,21 +3180,21 @@
           }
         }
       },
-      "gge38": {
+      "gge5": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C13",
-          "Device": "941b37771434d89d",
+          "Device": "08f1e03210c43135",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge38",
+          "Unique ID": "gge5",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I6",
+          "Channel ID": "$1I6",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3226,21 +3226,21 @@
           }
         }
       },
-      "gge39": {
+      "gge6": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C14",
-          "Device": "0c98dbc8fc9ecc85",
+          "Device": "bbbe4821b8d23188",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge39",
+          "Unique ID": "gge6",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I7",
+          "Channel ID": "$1I7",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3272,21 +3272,21 @@
           }
         }
       },
-      "gge40": {
+      "gge7": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C15",
-          "Device": "2f89376f1b6ac5f4",
+          "Device": "e19bf9eab4018505",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge40",
+          "Unique ID": "gge7",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I8",
+          "Channel ID": "$1I8",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3318,21 +3318,21 @@
           }
         }
       },
-      "gge41": {
+      "gge8": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C16",
-          "Device": "1cfea6110f46b703",
+          "Device": "17e16005c541e061",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge41",
+          "Unique ID": "gge8",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I9",
+          "Channel ID": "$1I9",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3364,21 +3364,21 @@
           }
         }
       },
-      "gge42": {
+      "gge9": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C17",
-          "Device": "5d4fc718bf7102d4",
+          "Device": "9625beacc16c1595",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge42",
+          "Unique ID": "gge9",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I10",
+          "Channel ID": "$1I10",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3410,21 +3410,21 @@
           }
         }
       },
-      "gge43": {
+      "gge10": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C18",
-          "Device": "4bfaad5a443ce2ff",
+          "Device": "8aa99365402ecb10",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge43",
+          "Unique ID": "gge10",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I11",
+          "Channel ID": "$1I11",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3456,21 +3456,21 @@
           }
         }
       },
-      "gge44": {
+      "gge11": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C19",
-          "Device": "ce99fca3c09469f4",
+          "Device": "e309fc378fea4503",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge44",
+          "Unique ID": "gge11",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I12",
+          "Channel ID": "$1I12",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3502,21 +3502,21 @@
           }
         }
       },
-      "gge45": {
+      "gge12": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C20",
-          "Device": "54183941d4c82290",
+          "Device": "bfb53c9a97f38da3",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge45",
+          "Unique ID": "gge12",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I13",
+          "Channel ID": "$1I13",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3548,21 +3548,21 @@
           }
         }
       },
-      "gge46": {
+      "gge13": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C21",
-          "Device": "3dcd1bc075925df0",
+          "Device": "1e22d14c6c7c45fe",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge46",
+          "Unique ID": "gge13",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I14",
+          "Channel ID": "$1I14",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3594,21 +3594,21 @@
           }
         }
       },
-      "gge47": {
+      "gge14": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C22",
-          "Device": "2b028b3ad50f5f0d",
+          "Device": "dbef1a0946da1a84",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge47",
+          "Unique ID": "gge14",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I15",
+          "Channel ID": "$1I15",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3640,21 +3640,21 @@
           }
         }
       },
-      "gge48": {
+      "gge15": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C23",
-          "Device": "7b8b46291cbb713f",
+          "Device": "f9067a9f5d8a134e",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge48",
+          "Unique ID": "gge15",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I16",
+          "Channel ID": "$1I16",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3686,21 +3686,21 @@
           }
         }
       },
-      "gge49": {
+      "gge16": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C24",
-          "Device": "c39481882256aa5d",
+          "Device": "cd71dc5453d4443e",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge49",
+          "Unique ID": "gge16",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I17",
+          "Channel ID": "$1I17",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3732,21 +3732,21 @@
           }
         }
       },
-      "gge50": {
+      "gge17": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C25",
-          "Device": "116db7c86452dacc",
+          "Device": "6cbb5e3497c86fe6",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge50",
+          "Unique ID": "gge17",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I18",
+          "Channel ID": "$1I18",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3778,21 +3778,21 @@
           }
         }
       },
-      "gge51": {
+      "gge18": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C26",
-          "Device": "ac09c0f1fc1dfca6",
+          "Device": "f99ab25839979651",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge51",
+          "Unique ID": "gge18",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I19",
+          "Channel ID": "$1I19",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3824,21 +3824,21 @@
           }
         }
       },
-      "gge52": {
+      "gge19": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C27",
-          "Device": "84fc553a1ab50746",
+          "Device": "e9e829113f3bbf74",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge52",
+          "Unique ID": "gge19",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I20",
+          "Channel ID": "$1I20",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3870,21 +3870,21 @@
           }
         }
       },
-      "gge53": {
+      "gge20": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C6",
-          "Device": "dbc0e1eab2447d2e",
+          "Device": "376f04cc832e4bbd",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge53",
+          "Unique ID": "gge20",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I21",
+          "Channel ID": "$1I21",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3916,21 +3916,21 @@
           }
         }
       },
-      "gge54": {
+      "gge21": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C7",
-          "Device": "0789f19e4c1bf809",
+          "Device": "df16c481affb97c8",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge54",
+          "Unique ID": "gge21",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I22",
+          "Channel ID": "$1I22",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -3962,21 +3962,21 @@
           }
         }
       },
-      "gge55": {
+      "gge22": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C8",
-          "Device": "4266cd7fe15c04a8",
+          "Device": "2b6560e25ecf7be0",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge55",
+          "Unique ID": "gge22",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I23",
+          "Channel ID": "$1I23",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4008,21 +4008,21 @@
           }
         }
       },
-      "gge56": {
+      "gge23": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C9",
-          "Device": "48198da384ed3b58",
+          "Device": "675fb5fb4fe7cc88",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge56",
+          "Unique ID": "gge23",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I24",
+          "Channel ID": "$1I24",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4054,21 +4054,21 @@
           }
         }
       },
-      "gge57": {
+      "gge24": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "a760bed7ab95c6ce",
-          "Footprint": "e58810ff969b250d",
+          "Device": "195f3cabb9353d3b",
+          "Footprint": "36b2c69b53557fc0",
           "PCB Layer": "Default",
           "Name": "XTAL_25M_4P",
           "Designator": "Y1",
-          "Symbol": "7d7b2f68e4130b96",
-          "Unique ID": "gge57",
+          "Symbol": "e8026480fa2ffaa6",
+          "Unique ID": "gge24",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I25",
+          "Channel ID": "$1I25",
           "Description": "",
           "DeviceName": "XTAL_25M_4P",
           "FootprintName": "XTAL_3225_4P"
@@ -4120,21 +4120,21 @@
           }
         }
       },
-      "gge58": {
+      "gge25": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C28",
-          "Device": "c7319014b68ab68b",
+          "Device": "df60a128bb43527d",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge58",
+          "Unique ID": "gge25",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I26",
+          "Channel ID": "$1I26",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4166,21 +4166,21 @@
           }
         }
       },
-      "gge59": {
+      "gge26": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C29",
-          "Device": "e6189ae45087a4c2",
+          "Device": "907603f7fc0bfd1e",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge59",
+          "Unique ID": "gge26",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I27",
+          "Channel ID": "$1I27",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4212,21 +4212,21 @@
           }
         }
       },
-      "gge60": {
+      "gge27": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C30",
-          "Device": "75bfe04aceef994f",
+          "Device": "00fe37cd4f3ecdd8",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge60",
+          "Unique ID": "gge27",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I28",
+          "Channel ID": "$1I28",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4258,21 +4258,21 @@
           }
         }
       },
-      "gge61": {
+      "gge28": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C31",
-          "Device": "d2a109a9c47e1bb4",
+          "Device": "ebf7b6089a0f788f",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge61",
+          "Unique ID": "gge28",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I29",
+          "Channel ID": "$1I29",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4304,21 +4304,21 @@
           }
         }
       },
-      "gge62": {
+      "gge29": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R1",
-          "Device": "b04fd2472df9d963",
+          "Device": "e3a04292db8e069b",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge62",
+          "Unique ID": "gge29",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I30",
+          "Channel ID": "$1I30",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -4350,21 +4350,21 @@
           }
         }
       },
-      "gge63": {
+      "gge30": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "8ce70c016888ac3d",
-          "Footprint": "9e7188274a415438",
+          "Device": "c31e287e0c41639c",
+          "Footprint": "157ade12779e7677",
           "PCB Layer": "Default",
           "Name": "XTAL_32K_2P",
           "Designator": "Y2",
-          "Symbol": "8035bbe722644497",
-          "Unique ID": "gge63",
+          "Symbol": "3fb14b4d41dc6c25",
+          "Unique ID": "gge30",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I31",
+          "Channel ID": "$1I31",
           "Description": "",
           "DeviceName": "XTAL_32K_2P",
           "FootprintName": "XTAL_3215_2P"
@@ -4396,21 +4396,21 @@
           }
         }
       },
-      "gge64": {
+      "gge31": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "5c0c36c3220dfd7d",
-          "Footprint": "61d6319fbea744cd",
+          "Device": "0aa03645325df1e9",
+          "Footprint": "fd6f4a2c6518f877",
           "PCB Layer": "Default",
           "Name": "W25Q128_WSON8",
           "Designator": "U7",
-          "Symbol": "faa002443fffb0fb",
-          "Unique ID": "gge64",
+          "Symbol": "46171820b253b7ea",
+          "Unique ID": "gge31",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I32",
+          "Channel ID": "$1I32",
           "Description": "",
           "DeviceName": "W25Q128_WSON8",
           "FootprintName": "WSON-8_6X5"
@@ -4502,21 +4502,21 @@
           }
         }
       },
-      "gge65": {
+      "gge32": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C33",
-          "Device": "2d71ef48e2b0b4fc",
+          "Device": "5e501fa9b27e2d5f",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
-          "Unique ID": "gge65",
+          "Unique ID": "gge32",
           "Relevance": "[]",
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I33",
+          "Channel ID": "$1I33",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4548,21 +4548,21 @@
           }
         }
       },
-      "gge66": {
+      "gge33": {
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R12",
-          "Device": "92c8f00e0e77d0e9",
+          "Device": "9d7b0a5d47048e13",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
-          "Unique ID": "gge66",
+          "Unique ID": "gge33",
           "Relevance": "[]",
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$2I34",
+          "Channel ID": "$1I34",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -4598,17 +4598,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "d49d4d09cb3f168a",
-          "Footprint": "8f86d6ace9d69cee",
+          "Device": "b81dc77bc3a54bf2",
+          "Footprint": "c7f7cb25a4093b02",
           "PCB Layer": "Default",
           "Name": "USB_C_6P",
           "Designator": "J1",
-          "Symbol": "8f6b29145a7e8559",
+          "Symbol": "99de31dd593273c4",
           "Unique ID": "gge67",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I2",
+          "Channel ID": "$2I2",
           "Description": "",
           "DeviceName": "USB_C_6P",
           "FootprintName": "USB_C_6P"
@@ -4684,17 +4684,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "4b8fb0c134b203ea",
-          "Footprint": "75be8e63509886d3",
+          "Device": "cb319805775949be",
+          "Footprint": "08434622cead3244",
           "PCB Layer": "Default",
           "Name": "LDO_AMS1117_3V3",
           "Designator": "U1",
-          "Symbol": "ca2cdf14df598cba",
+          "Symbol": "15a3d755f6364106",
           "Unique ID": "gge68",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I3",
+          "Channel ID": "$2I3",
           "Description": "",
           "DeviceName": "LDO_AMS1117_3V3",
           "FootprintName": "SOT-223_AMS1117"
@@ -4750,17 +4750,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "aa2258da90c0114b",
-          "Footprint": "81ac4b93e8ee35aa",
+          "Device": "b7550b1ed06d30f3",
+          "Footprint": "6c30052f7a9cdd00",
           "PCB Layer": "Default",
           "Name": "LDO_1V8",
           "Designator": "U2",
-          "Symbol": "438c95d1456571a9",
+          "Symbol": "37f25cb45792c33d",
           "Unique ID": "gge69",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I4",
+          "Channel ID": "$2I4",
           "Description": "",
           "DeviceName": "LDO_1V8",
           "FootprintName": "SOT-23-3_LDO18"
@@ -4806,17 +4806,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "20fea700748a23e0",
-          "Footprint": "6ad941dcc8d531ce",
+          "Device": "1e6fa44aaafa1266",
+          "Footprint": "dca666b5f1fa88f2",
           "PCB Layer": "Default",
           "Name": "LDO_1V2",
           "Designator": "U3",
-          "Symbol": "a4fdcc7dc8a692d1",
+          "Symbol": "988cef9e2cf2f94b",
           "Unique ID": "gge70",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I5",
+          "Channel ID": "$2I5",
           "Description": "",
           "DeviceName": "LDO_1V2",
           "FootprintName": "SOT-23-3_LDO12"
@@ -4863,7 +4863,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C1",
-          "Device": "bbcb4d55ae33fe82",
+          "Device": "085fd7f164f106d7",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
@@ -4872,7 +4872,7 @@
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I6",
+          "Channel ID": "$2I6",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4909,7 +4909,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C2",
-          "Device": "c8c42289abf06307",
+          "Device": "efb0f780ab308332",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
@@ -4918,7 +4918,7 @@
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I7",
+          "Channel ID": "$2I7",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -4955,7 +4955,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C3",
-          "Device": "7f9ebf5e73e50d8e",
+          "Device": "161ea04943f20969",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
@@ -4964,7 +4964,7 @@
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I8",
+          "Channel ID": "$2I8",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -5001,7 +5001,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C4",
-          "Device": "aa7efbfb474fa5f2",
+          "Device": "9be776b21bd15c69",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
@@ -5010,7 +5010,7 @@
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I9",
+          "Channel ID": "$2I9",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -5047,7 +5047,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "C5",
-          "Device": "5d86ce070b3cae08",
+          "Device": "4296533d28a52eeb",
           "Footprint": "f11fd053052c204d",
           "PCB Layer": "Default",
           "Symbol": "84d5bcea93c1d8f2",
@@ -5056,7 +5056,7 @@
           "Name": "CAP",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I10",
+          "Channel ID": "$2I10",
           "Description": "",
           "DeviceName": "CAP",
           "FootprintName": "C0603"
@@ -5092,17 +5092,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "1f352d4581fa2b8d",
-          "Footprint": "77abd966eecb3c96",
+          "Device": "07fba0c703faf858",
+          "Footprint": "1925932eeaf5ade2",
           "PCB Layer": "Default",
           "Name": "TVS_VBUS",
           "Designator": "D1",
-          "Symbol": "4f167a8b6af45c6e",
+          "Symbol": "80b731436ab5e8c4",
           "Unique ID": "gge76",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I11",
+          "Channel ID": "$2I11",
           "Description": "",
           "DeviceName": "TVS_VBUS",
           "FootprintName": "SOD123_TVS"
@@ -5138,17 +5138,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "0c49690c29cb7203",
-          "Footprint": "c32b337931e82265",
+          "Device": "e647403a25023fa2",
+          "Footprint": "2328d964d719184f",
           "PCB Layer": "Default",
           "Name": "BEAD",
           "Designator": "L1",
-          "Symbol": "104824301d5a470a",
+          "Symbol": "75511b1f2ffe64df",
           "Unique ID": "gge77",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I12",
+          "Channel ID": "$2I12",
           "Description": "",
           "DeviceName": "BEAD",
           "FootprintName": "L0603_BEAD"
@@ -5184,17 +5184,17 @@
         "props": {
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
-          "Device": "63b2ead6422e6000",
-          "Footprint": "132441c0c8330044",
+          "Device": "076484a367607ed0",
+          "Footprint": "56e740e946a3a931",
           "PCB Layer": "Default",
           "Name": "USB_ESD_3P",
           "Designator": "U5",
-          "Symbol": "d40eaf5210b90be3",
+          "Symbol": "da7faa09c6997180",
           "Unique ID": "gge78",
           "Relevance": "[]",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I13",
+          "Channel ID": "$2I13",
           "Description": "",
           "DeviceName": "USB_ESD_3P",
           "FootprintName": "SOT-23-3_USB_ESD"
@@ -5241,7 +5241,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R3",
-          "Device": "8675c7b7058e9f87",
+          "Device": "5011759ea5abffb8",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
@@ -5250,7 +5250,7 @@
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I14",
+          "Channel ID": "$2I14",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -5287,7 +5287,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R4",
-          "Device": "52c565576ac9218a",
+          "Device": "d12c39a9f3101548",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
@@ -5296,7 +5296,7 @@
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I15",
+          "Channel ID": "$2I15",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -5333,7 +5333,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R5",
-          "Device": "9938552991ae81f1",
+          "Device": "f32b6f2b47ecfbf2",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
@@ -5342,7 +5342,7 @@
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I16",
+          "Channel ID": "$2I16",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -5379,7 +5379,7 @@
           "Add into BOM": "yes",
           "Convert to PCB": "yes",
           "Designator": "R6",
-          "Device": "6f8274735c60f7f0",
+          "Device": "ed43169e6e4a59f7",
           "Footprint": "6fc3a9e2015d7e9d",
           "PCB Layer": "Default",
           "Symbol": "dd106a1f05582744",
@@ -5388,7 +5388,7 @@
           "Name": "RES",
           "Reuse Block": "",
           "Group ID": "",
-          "Channel ID": "$3I17",
+          "Channel ID": "$2I17",
           "Description": "",
           "DeviceName": "RES",
           "FootprintName": "R0603"
@@ -5485,14 +5485,14 @@
             "TrackPhysics": ""
           }
         },
-        "SWCLK": {
-          "net": "SWCLK",
+        "SWDIO": {
+          "net": "SWDIO",
           "ruleMap": {
             "TrackPhysics": ""
           }
         },
-        "SWDIO": {
-          "net": "SWDIO",
+        "SWCLK": {
+          "net": "SWCLK",
           "ruleMap": {
             "TrackPhysics": ""
           }
@@ -5671,14 +5671,14 @@
             "TrackPhysics": ""
           }
         },
-        "CC1": {
-          "net": "CC1",
+        "CONN_DP": {
+          "net": "CONN_DP",
           "ruleMap": {
             "TrackPhysics": ""
           }
         },
-        "CONN_DP": {
-          "net": "CONN_DP",
+        "CC1": {
+          "net": "CC1",
           "ruleMap": {
             "TrackPhysics": ""
           }

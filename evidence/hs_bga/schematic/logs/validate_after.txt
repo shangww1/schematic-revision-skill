@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\hs-s4-loop-20261220-004918\hs_bga --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\hs-s4-loop-20261220-131035\hs_bga --json
 EXIT: 0
 ---STDOUT---
 {

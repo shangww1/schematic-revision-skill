@@ -160,7 +160,7 @@
 | IO_MECH | 1710×1810 → 1710×1810 | 2→**0** | 4→**0** | 8→**0** | 8→2 | 4→**0** | 0 |
 | 合计 | — | 4→**0** | 12→**0** | 19→**0** | 21→**6** | 7→**0** | 0 |
 
-- 残余 WB=6 为 GND 旗标短桩贴着旗标符号体边缘 1–4 mil 的「贴边」（POWER_USB 4、IO_MECH 2），不是文字/元件重叠；如实保留并写入 `cases/test_sch_layout_clean.py` 上限（≤6）。
+- 第三轮评审整改后 WB=6→**0**；S5 收尾又把 18 个跨页信号网络在它出现的每一页都补上了 Netport（缺失 0），三页 0 个可见电源/地文本标签；为容纳 J4.5 就地接地旗标与端口名，IO_MECH 页高 1810→1820（+10 mil，宽不变）。
 - 框/标题/说明/注记：**10 框 / 10 中文标题 / 19 行中文说明（原文不变，仅折行）/ 3 条页面注记**；真实客户端保存读回后 `moduleFrames` 仍为 10/10/19/3。
 
 ### 9.3 测试与证据
@@ -168,4 +168,4 @@
 - 新增 `cases/test_sch_layout_clean.py`：TT/TB/TW/BB/越框全 0、WB≤6、10 框/10 标题/3 注记逐字保留、说明文字拼接后与原 `desc` 一致、页面尺寸不超上限。
 - 更新 `cases/test_hs_bga_s3.py`、`test_hs_bga_loop.py`、`test_numbers_consistency.py` 到 11/14、78.57%、DRC 44→37。
 - 证据：`schematic/loop_report.json`（真实闭环 PASS，hash 相等，结构 0/0，pads 328，closed）、`schematic/views/*.png`（真实客户端渲染三页）、`pcb/{commit,rollback,m5}`（重跑）、`pcb/layout_check.json`、`pcb/s3_views/*`、`s1/*`、`s2/*`、`facts.json`、`MANIFEST.sha256.json`。
-- 仍未达成（如实）：关键网 11/14（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；WB 贴边 6 处；等长/差分容限未达；L18 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip）；未下单打板。
+- 仍未达成（如实）：关键网 11/14（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；等长/差分容限未达；L18 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip）；未下单打板。

@@ -22,6 +22,18 @@
           "lengthMil": 0,
           "segments": 0,
           "vias": 0
+        },
+        {
+          "net": "CONN_DP",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
+        },
+        {
+          "net": "CONN_DN",
+          "lengthMil": 0,
+          "segments": 0,
+          "vias": 0
         }
       ]
     },

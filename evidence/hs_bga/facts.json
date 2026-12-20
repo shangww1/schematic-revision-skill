@@ -62,8 +62,12 @@
       "TT": 0,
       "TB": 0,
       "TW": 0,
-      "WB": 6,
+      "WB": 0,
       "BB": 0,
+      "PT": 0,
+      "PX": 0,
+      "LA": 0,
+      "LO": 0,
       "outParts": 0,
       "outTexts": 0
     },
@@ -71,7 +75,10 @@
       "schematic/views/POWER_USB.png",
       "schematic/views/MCU_CLK.png",
       "schematic/views/IO_MECH.png"
-    ]
+    ],
+    "powerNetTextLabels": 0,
+    "crossSheetSignalNets": 18,
+    "missingCrossSheetPorts": 0
   },
   "netlist": {
     "components": 82,
