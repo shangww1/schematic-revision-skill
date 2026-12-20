@@ -22,7 +22,7 @@
     "CONN_DN": 3,
     "CONN_DP": 3,
     "GND": 118,
-    "LEDP": 2,
+    "LED_CATH": 2,
     "LED_DRV": 2,
     "LED_STAT": 2,
     "NRST": 4,
@@ -50,7 +50,7 @@
     "USB_DN": 2,
     "USB_DP": 2,
     "VBUS_5V": 4,
-    "VBUS_CON": 2
+    "VBUS_USB": 2
   },
   "items": [
     {
@@ -506,13 +506,13 @@
     {
       "ref": "D3",
       "num": "2",
-      "net": "LEDP",
+      "net": "LED_CATH",
       "layer": 1
     },
     {
       "ref": "J1",
       "num": "1",
-      "net": "VBUS_CON",
+      "net": "VBUS_USB",
       "layer": 1
     },
     {
@@ -650,7 +650,7 @@
     {
       "ref": "L1",
       "num": "1",
-      "net": "VBUS_CON",
+      "net": "VBUS_USB",
       "layer": 1
     },
     {
@@ -722,7 +722,7 @@
     {
       "ref": "R14",
       "num": "1",
-      "net": "LEDP",
+      "net": "LED_CATH",
       "layer": 1
     },
     {

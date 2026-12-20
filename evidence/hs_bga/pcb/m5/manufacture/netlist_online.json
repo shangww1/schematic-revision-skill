@@ -27,7 +27,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "VBUS_CON",
+          "net": "VBUS_USB",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -473,7 +473,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "VBUS_CON",
+          "net": "VBUS_USB",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -3585,7 +3585,7 @@
         "2": {
           "name": "",
           "number": "2",
-          "net": "LEDP",
+          "net": "LED_CATH",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -3656,7 +3656,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "LEDP",
+          "net": "LED_CATH",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -4373,8 +4373,8 @@
       }
     },
     "netRule": {
-      "VBUS_CON": {
-        "net": "VBUS_CON",
+      "VBUS_USB": {
+        "net": "VBUS_USB",
         "ruleMap": {
           "TrackPhysics": ""
         }
@@ -4607,8 +4607,8 @@
           "TrackPhysics": ""
         }
       },
-      "LEDP": {
-        "net": "LEDP",
+      "LED_CATH": {
+        "net": "LED_CATH",
         "ruleMap": {
           "TrackPhysics": ""
         }

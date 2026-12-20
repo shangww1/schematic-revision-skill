@@ -23,7 +23,7 @@
     "1V8": "up",
     "1V2": "up",
     "VBUS_5V": "up",
-    "VBUS_CON": "up"
+    "VBUS_USB": "up"
   },
   "nets": {
     "USB_DP": {
@@ -133,7 +133,7 @@
     "VBUS_5V": {
       "width": 25
     },
-    "VBUS_CON": {
+    "VBUS_USB": {
       "width": 25
     },
     "3V3": {
@@ -379,7 +379,7 @@
       },
       "value": "USB-C 5V",
       "pins": {
-        "1": "VBUS_CON",
+        "1": "VBUS_USB",
         "2": "GND",
         "3": "CC1",
         "4": "CC2",
@@ -425,7 +425,7 @@
       },
       "value": "600R@100MHz",
       "pins": {
-        "1": "VBUS_CON",
+        "1": "VBUS_USB",
         "2": "VBUS_5V"
       }
     },
@@ -4379,7 +4379,7 @@
       "value": "PWR",
       "pins": {
         "1": "3V3",
-        "2": "LEDP"
+        "2": "LED_CATH"
       }
     },
     {
@@ -4388,7 +4388,7 @@
       "footprint": "R0603",
       "value": "1k",
       "pins": {
-        "1": "LEDP",
+        "1": "LED_CATH",
         "2": "GND"
       }
     },

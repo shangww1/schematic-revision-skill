@@ -23,8 +23,8 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"VBUS_CON\" is not fully routed (0/2 pads have copper)",
-        "net": "VBUS_CON",
+        "msg": "net \"VBUS_USB\" is not fully routed (0/2 pads have copper)",
+        "net": "VBUS_USB",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
@@ -247,8 +247,8 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"LEDP\" is not fully routed (0/2 pads have copper)",
-        "net": "LEDP",
+        "msg": "net \"LED_CATH\" is not fully routed (0/2 pads have copper)",
+        "net": "LED_CATH",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {

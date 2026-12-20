@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-cli-loop/1",
-  "generatedAt": "2026-12-20T13:11:10+0800",
+  "generatedAt": "2026-12-20T13:36:16+0800",
   "verdict": "PASS",
   "tier": "real-cli",
   "board": "hs_bga",
@@ -17,8 +17,8 @@
     "pins": 328,
     "nets": 43
   },
-  "netlistHashBefore": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
-  "netlistHashReadback": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
+  "netlistHashBefore": "73976f1fc9d8ffe809edba695699cbaf11bc24d8897206517b04e707d46c5e98",
+  "netlistHashReadback": "73976f1fc9d8ffe809edba695699cbaf11bc24d8897206517b04e707d46c5e98",
   "structureBefore": {
     "errors": 0,
     "warnings": 0

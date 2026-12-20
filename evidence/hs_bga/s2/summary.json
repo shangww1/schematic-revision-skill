@@ -1,7 +1,7 @@
 {
   "schema": "hs-summary/1",
   "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
-  "generatedAt": "2026-12-20T03:37:49.584Z",
+  "generatedAt": "2026-12-20T05:35:19.274Z",
   "counts": {
     "impedance": 12,
     "diffPairs": 2,

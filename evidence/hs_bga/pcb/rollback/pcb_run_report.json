@@ -417,7 +417,7 @@
         "CONN_DN",
         "CONN_DP",
         "GND",
-        "LEDP",
+        "LED_CATH",
         "LED_DRV",
         "LED_STAT",
         "NRST",
@@ -437,7 +437,7 @@
         "UART_RX",
         "UART_TX",
         "VBUS_5V",
-        "VBUS_CON"
+        "VBUS_USB"
       ]
     }
   },
