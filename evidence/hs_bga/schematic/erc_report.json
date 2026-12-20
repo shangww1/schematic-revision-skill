@@ -1,0 +1,63 @@
+{
+  "schema": "hs-bga-client-sch-drc/1",
+  "generatedAt": "2026-12-20T14:07:44+0800",
+  "tool": "lceda-pro CLI + eda.sch_Drc.check (strict verbose + boolean gate), per page",
+  "note": "CLI 无 drc/erc 子命令；DRC 引擎是编辑器 API。check(true,false,true) 返回明细数组，check(true,false,false) 返回布尔门禁（strict 下 warning 也计不通过）。逐页执行。",
+  "result": {
+    "probeAction": "sch_drc_all_pages",
+    "generatedAt": "2026-12-20T06:07:26.881Z",
+    "pages": [
+      {
+        "page": "IO_MECH",
+        "uuid": "28a3eeed6ba82345",
+        "checked": true,
+        "error": null,
+        "gate": true,
+        "counts": {
+          "fatalError": 0,
+          "error": 0,
+          "warn": 0
+        },
+        "total": 0,
+        "violations": []
+      },
+      {
+        "page": "MCU_CLK",
+        "uuid": "012d46d518573d20",
+        "checked": true,
+        "error": null,
+        "gate": true,
+        "counts": {
+          "fatalError": 0,
+          "error": 0,
+          "warn": 0
+        },
+        "total": 0,
+        "violations": []
+      },
+      {
+        "page": "POWER_USB",
+        "uuid": "ada9f97d6542877a",
+        "checked": true,
+        "error": null,
+        "gate": true,
+        "counts": {
+          "fatalError": 0,
+          "error": 0,
+          "warn": 0
+        },
+        "total": 0,
+        "violations": []
+      }
+    ],
+    "totals": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0,
+      "total": 0
+    },
+    "byRule": {},
+    "passed": true,
+    "error": null
+  }
+}

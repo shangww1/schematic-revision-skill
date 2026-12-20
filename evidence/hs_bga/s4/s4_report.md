@@ -162,14 +162,14 @@
 
 - 第三轮评审整改后 WB=6→**0**；S5 收尾又把 18 个跨页信号网络在它出现的每一页都补上了 Netport（缺失 0），三页 0 个可见电源/地文本标签；为容纳 J4.5 就地接地旗标与端口名，IO_MECH 页高 1810→1820（+10 mil，宽不变）。
 - S6 命名清理（纯标识符重命名，不改拓扑/几何）：`LEDP`→`LED_CATH`（实为 LED 阴极网）、`VBUS_CON`→`VBUS_USB`（USB-C 连接器侧 5V，磁珠前）；同步替换 PCB 文件与历史 PCB 证据 JSON 中的同名 token，重生成设计 JSON、重跑 S2 高速报告、真实原理图闭环与三页视图。43 网 / 328 引脚 / 82 件不变。
-- S6 命名清理（纯标识符重命名，不改拓扑/几何）：`LEDP`→`LED_CATH`（实为 LED 阴极网）、`VBUS_CON`→`VBUS_USB`（USB-C 连接器侧 5V，磁珠前）；同步替换 PCB 文件与历史 PCB 证据 JSON 中的同名 token，重生成设计 JSON、重跑 S2 高速报告、真实原理图闭环与三页视图。43 网 / 328 引脚 / 82 件不变。
 - 框/标题/说明/注记：**10 框 / 10 中文标题 / 19 行中文说明（原文不变，仅折行）/ 3 条页面注记**；真实客户端保存读回后 `moduleFrames` 仍为 10/10/19/3。
 
 ### 9.3 测试与证据
 
-- 新增 `cases/test_sch_layout_clean.py`：TT/TB/TW/BB/越框全 0、WB≤6、10 框/10 标题/3 注记逐字保留、说明文字拼接后与原 `desc` 一致、页面尺寸不超上限。
+- `cases/test_sch_layout_clean.py`：TT/TB/TW/WB/BB/PT/PX/LA/LO/越框全 0、可见电源/地文本 0、18 个跨页信号网络全页端口覆盖、10 框/10 标题/3 注记逐字保留、说明文字拼接后与原 `desc` 一致、页面尺寸不超上限。
 - 更新 `cases/test_hs_bga_s3.py`、`test_hs_bga_loop.py`、`test_numbers_consistency.py` 到 11/14、78.57%、DRC 44→37。
 - 证据：`schematic/loop_report.json`（真实闭环 PASS，hash 相等，结构 0/0，pads 328，closed）、`schematic/views/*.png`（真实客户端渲染三页）、`pcb/{commit,rollback,m5}`（重跑）、`pcb/layout_check.json`、`pcb/s3_views/*`、`s1/*`、`s2/*`、`facts.json`、`MANIFEST.sha256.json`。
-- 真实 ERC 能力探测（S8，2026-12-20）：客户端 CLI 仅暴露 `activate/open/stop/doctor/session/mode/invoke/functions/doc/format` 命令，无 ERC/DRC 子命令；`doc.api --search ERC|DRC` 未返回任何编辑器 API 类。因此不伪造 ERC 证据，如实标注：原理图侧仅有三类校验——`format.validate` 结构校验 0 error/0 warning、真实闭环保存前后网表哈希相等、自研 lint 100/100（含 L004/L009 等规则）；无客户端 ERC 报告。
-- 真实 ERC 能力探测（S8，2026-12-20）：客户端 CLI 仅暴露 `activate/open/stop/doctor/session/mode/invoke/functions/doc/format` 命令，无 ERC/DRC 子命令；`doc.api --search ERC|DRC` 未返回任何编辑器 API 类。因此不伪造 ERC 证据，如实标注：原理图侧仅有三类校验——`format.validate` 结构校验 0 error/0 warning、真实闭环保存前后网表哈希相等、自研 lint 100/100（含 L004/L009 等规则）；无客户端 ERC 报告。
+- **客户端 DRC 实跑（2026-12-20，替换此前“无 ERC/DRC 能力”的错误结论）**：CLI 虽无 `drc/erc` 子命令，但编辑器 API 有 `SCH_Drc.check(strict,userInterface,includeVerboseError)` 与 `PCB_Drc.checkDetailed()`（`doc api --search sch_Drc` 可查；此前 `evidence/logs/cli_drc.json` 也是同一 API）。用 `scripts/run_client_drc.py` 经 `lceda-pro.exe invoke --session <id> --code-file scripts/{sch_drc_all_pages,pcb_drc_client}.js` 实跑：
+  - **原理图逐页 DRC**（`check(true,false,true)` 明细 + `check(true,false,false)` 门禁）：`IO_MECH` / `MCU_CLK` / `POWER_USB` 三页均 **0 fatalError / 0 error / 0 warn、gate=true、passed=true** → `schematic/erc_report.json`。
+  - **PCB 客户端 DRC**：`state=failed`、`totalCount=328`、`failedItems=0`（结果完整）；分组 Connection Error 43（43 个网未铺铜、328 焊盘 No Connection），Clearance(含同封装)/Physical/Differential Pair/Netlist/Panel Interference/Creepage 全 0 —— 本板为 placement-only，客户端视角只有“未布线”，无间距/物理/网表类违规 → `pcb/client_drc.json`。
 - 仍未达成（如实）：关键网 11/14（`SD_D0` 2/3、`SD_D1` 1/3 未全通）；等长/差分容限未达；L18 2 段信号（L15 0 段）；无自动铺铜（R1/R2 skip）；未下单打板。

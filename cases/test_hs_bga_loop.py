@@ -363,3 +363,49 @@ def test_real_cli_schematic_loop():
         p = SCHEM_EVID / name
         doc = json.loads(p.read_text(encoding="utf-8"))
         p.write_text(json.dumps(redact_mod.redact(doc), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def test_client_drc_evidence_real_api():
+    """真实客户端 DRC 证据（2026-12-20 补）：
+    编辑器 API `eda.sch_Drc.check`（逐页）与 `eda.pcb_Drc.checkDetailed` 的实跑结果。
+    原理图三页必须 0 fatalError / 0 error / 0 warn 且布尔门禁通过；
+    PCB 为 placement-only，客户端只报 Connection Error（未铺铜），其它分组必须为 0。"""
+    erc = json.loads((SCHEM_EVID / "erc_report.json").read_text(encoding="utf-8"))
+    r = erc["result"]
+    assert r["passed"] is True, r.get("totals")
+    assert r["totals"] == {"fatalError": 0, "error": 0, "warn": 0, "total": 0}, r.get("totals")
+    assert sorted(p["page"] for p in r["pages"]) == ["IO_MECH", "MCU_CLK", "POWER_USB"]
+    assert all(p["gate"] is True and p["checked"] for p in r["pages"]), r["pages"]
+
+    pcb = json.loads((EVID / "pcb" / "client_drc.json").read_text(encoding="utf-8"))
+    q = pcb["result"]
+    assert q["ok"] is True and q["failedItems"] == 0, q.get("error")
+    groups = {g["name"]: g["count"] for g in (q.get("groups") or [])}
+    assert groups.get("Connection Error", 0) > 0, groups  # 未铺铜的连接
+    for k in ("Clearance Error", "Clearance Error in the same footprint", "Physical Error",
+              "Differential Pair Error", "Netlist Error", "Panel Interference", "Creepage Error"):
+        assert groups.get(k, 0) == 0, (k, groups)
+    assert set(q["byType"]) == {"No Connection"}, q["byType"]
+
+
+def test_client_drc_evidence_real_api():
+    """真实客户端 DRC 证据（2026-12-20 补）：
+    编辑器 API `eda.sch_Drc.check`（逐页）与 `eda.pcb_Drc.checkDetailed` 的实跑结果。
+    原理图三页必须 0 fatalError / 0 error / 0 warn 且布尔门禁通过；
+    PCB 为 placement-only，客户端只报 Connection Error（未铺铜），其它分组必须为 0。"""
+    erc = json.loads((SCHEM_EVID / "erc_report.json").read_text(encoding="utf-8"))
+    r = erc["result"]
+    assert r["passed"] is True, r.get("totals")
+    assert r["totals"] == {"fatalError": 0, "error": 0, "warn": 0, "total": 0}, r.get("totals")
+    assert sorted(p["page"] for p in r["pages"]) == ["IO_MECH", "MCU_CLK", "POWER_USB"]
+    assert all(p["gate"] is True and p["checked"] for p in r["pages"]), r["pages"]
+
+    pcb = json.loads((EVID / "pcb" / "client_drc.json").read_text(encoding="utf-8"))
+    q = pcb["result"]
+    assert q["ok"] is True and q["failedItems"] == 0, q.get("error")
+    groups = {g["name"]: g["count"] for g in (q.get("groups") or [])}
+    assert groups.get("Connection Error", 0) > 0, groups  # 未铺铜的连接
+    for k in ("Clearance Error", "Clearance Error in the same footprint", "Physical Error",
+              "Differential Pair Error", "Netlist Error", "Panel Interference", "Creepage Error"):
+        assert groups.get(k, 0) == 0, (k, groups)
+    assert set(q["byType"]) == {"No Connection"}, q["byType"]

@@ -1,8 +1,8 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-20T13:50:48+0800",
+  "generatedAt": "2026-12-20T14:17:15+0800",
   "root": "evidence/hs_bga",
-  "fileCount": 146,
+  "fileCount": 150,
   "excludedRuntimeOutputs": [
     "s4/frozen_check.json",
     "s4/regression_report.json"
@@ -14,9 +14,9 @@
       "mtime": "2026-12-19T11:44:49Z"
     },
     "facts.json": {
-      "sha256": "438a302d6045a1109d042463638b539a9658caea32ed0e7bd423a8d7687863ff",
-      "size": 4121,
-      "mtime": "2026-12-20T05:15:46Z"
+      "sha256": "5785497df06e28da44be09909830a917bb24af065dd41537d7c7dbd6d4623c67",
+      "size": 4757,
+      "mtime": "2026-12-20T06:14:51Z"
     },
     "p0/probe_report.md": {
       "sha256": "535a643441d8e978424162712e926b37994c6eac4d0f63b163320502dc187878",
@@ -62,6 +62,11 @@
       "sha256": "caf0b75676cfb6d6e62bfa8b73721e3f25dec3c1a35ff1e0ae1f5f5a9399e468",
       "size": 1864,
       "mtime": "2026-12-19T06:57:48Z"
+    },
+    "pcb/client_drc.json": {
+      "sha256": "2d75c5134bab0995ced50d308bb20de1503f00c34065a938bcf03765b2d4aa5f",
+      "size": 32048,
+      "mtime": "2026-12-20T06:07:54Z"
     },
     "pcb/commit/after.epcb2.gz": {
       "sha256": "f773fc91c523509d69ddab56a8b84b40b364b0aa3e929cdf48c840628b245b41",
@@ -654,14 +659,19 @@
       "mtime": "2026-12-19T16:55:38Z"
     },
     "s4/s4_report.md": {
-      "sha256": "70a1a264a63c545a892ac6fae41d2326368886c3b4ff216490aeeb4dbe758036",
-      "size": 20989,
-      "mtime": "2026-12-20T05:50:48Z"
+      "sha256": "bac75b86bcbc8976561b536f7d30b0854d3f310f28d427228938c966047b5f5e",
+      "size": 20833,
+      "mtime": "2026-12-20T06:08:33Z"
+    },
+    "schematic/erc_report.json": {
+      "sha256": "778cfecfa23ca17bde542b7df33d69b4fd3a67e696e94b474b817a1e99d4e963",
+      "size": 1622,
+      "mtime": "2026-12-20T06:07:44Z"
     },
     "schematic/logs/cli_doctor.json": {
       "sha256": "6d21c05c5ea09199aab501cc716083b85b6ef663f3688e2e6fe363e11ea92d53",
       "size": 401,
-      "mtime": "2026-12-20T05:35:42Z"
+      "mtime": "2026-12-20T06:17:12Z"
     },
     "schematic/logs/cli_export_before.json": {
       "sha256": "330f1a09d3fd51aba25c3287b2d8bc5ac8ef36d430ea78ddfeff99ba2ede51ff",
@@ -676,7 +686,7 @@
     "schematic/logs/cli_open.json": {
       "sha256": "f6af6d4c9f7da42c1f8bd588693472ba558483ad0ba1c7fed776869b41bc9f4d",
       "size": 518,
-      "mtime": "2026-12-20T05:35:44Z"
+      "mtime": "2026-12-20T06:17:12Z"
     },
     "schematic/logs/cli_save.json": {
       "sha256": "2440769895484ed6809f9f80b3702540e2648c802b0b514032e3844418d6c24b",
@@ -686,12 +696,22 @@
     "schematic/logs/cli_session_close.json": {
       "sha256": "23aa17a7d215692f1d67f5f17139b0bb6ef0d956264d9d3b3cd5ed6204bc613f",
       "size": 430,
-      "mtime": "2026-12-20T05:36:14Z"
+      "mtime": "2026-12-20T06:17:12Z"
     },
     "schematic/logs/cli_session_list_after.json": {
       "sha256": "343c880eaa82f3fee3022fa069e48848cbae846d7883c48621360a47ad9cb5ef",
       "size": 1827,
-      "mtime": "2026-12-20T05:36:16Z"
+      "mtime": "2026-12-20T06:17:12Z"
+    },
+    "schematic/logs/drc/cli_pcb_drc.json": {
+      "sha256": "3b08175c9bec515117122de4407f941c78c97e8b8569cffe806c28f353017a8b",
+      "size": 16099,
+      "mtime": "2026-12-20T06:07:54Z"
+    },
+    "schematic/logs/drc/cli_sch_drc.json": {
+      "sha256": "b882aeff704addcdd13e1fe4e14f5eba6b626bea7d2d72509745eee8efa94d32",
+      "size": 1041,
+      "mtime": "2026-12-20T06:07:44Z"
     },
     "schematic/logs/validate_after.txt": {
       "sha256": "e166467e94d5e5be30a802f5c04bb8633b68fc522e9ba4bede9b43f1cd84092b",

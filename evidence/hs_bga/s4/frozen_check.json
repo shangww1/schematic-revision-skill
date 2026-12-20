@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-frozen-check/1",
-  "generatedAt": "2026-12-20T13:44:01+0800",
+  "generatedAt": "2026-12-20T14:16:12+0800",
   "verdict": "PASS",
   "baselineCommit": "22b3da4ce402ea4e090a0e0c29744f5a010dbef8",
   "baselineRef": "22b3da4",

@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> invoke --session 68ab307b-ba34-4465-b74b-4eafb5817058 --code-file <REPO>/scripts/sch_drc_all_pages.js --timeout 300000
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"probeAction":"sch_drc_all_pages","generatedAt":"2026-12-20T06:07:26.881Z","pages":[{"page":"IO_MECH","uuid":"28a3eeed6ba82345","checked":true,"error":null,"gate":true,"counts":{"fatalError":0,"error":0,"warn":0},"total":0,"violations":[]},{"page":"MCU_CLK","uuid":"012d46d518573d20","checked":true,"error":null,"gate":true,"counts":{"fatalError":0,"error":0,"warn":0},"total":0,"violations":[]},{"page":"POWER_USB","uuid":"ada9f97d6542877a","checked":true,"error":null,"gate":true,"counts":{"fatalError":0,"error":0,"warn":0},"total":0,"violations":[]}],"totals":{"fatalError":0,"error":0,"warn":0,"total":0},"byRule":{},"passed":true,"error":null},"logs":[],"durationMs":17496}
+
+---STDERR---
+[1220/140724.650:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

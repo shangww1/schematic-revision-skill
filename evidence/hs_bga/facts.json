@@ -178,5 +178,28 @@
   "layoutRevision": {
     "date": "2026-12-19",
     "note": "二次整改：SDIO 组回到板右，布通 11/14；原理图 10 框/10 中文标题/19 行中文说明/3 条注记，文字/元件/走线重合 TT TB TW BB=0，WB=6（贴边）"
+  },
+  "clientDrc": {
+    "schematic": {
+      "source": "schematic/erc_report.json",
+      "api": "eda.sch_Drc.check(true,false,true)+(true,false,false)",
+      "perPage": true,
+      "pages": 3,
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0,
+      "gateAllTrue": true,
+      "passed": true
+    },
+    "pcb": {
+      "source": "pcb/client_drc.json",
+      "api": "eda.pcb_Drc.checkDetailed({includeGroups:true})",
+      "state": "failed",
+      "totalCount": 328,
+      "failedItems": 0,
+      "connectionErrorNets": 43,
+      "otherGroupsZero": true,
+      "note": "placement-only：只有未铺铜的 No Connection"
+    }
   }
 }
