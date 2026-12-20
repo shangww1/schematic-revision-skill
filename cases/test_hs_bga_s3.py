@@ -91,7 +91,7 @@ def test_props_from_key_nets_profile_and_layers_shape():
 def test_board_facts_and_dry_run_profile(tmp_path):
     facts = po.board_facts(HS_PCB, expect=po.load_profile(PROFILE)["expect"])
     assert facts["copperLayers"] == 6 and facts["copperLayerIds"] == [1, 2, 15, 16, 17, 18]
-    assert facts["pads"] == 328 and facts["nets"] == 43 and facts["bga"] == {"U4": 144}
+    assert facts["pads"] == 328 and facts["nets"] == 45 and facts["bga"] == {"U4": 144}
 
     board_dir = tmp_path / "hs_bga"
     shutil.copytree(ROOT / "examples" / "hs_bga", board_dir)
@@ -271,14 +271,14 @@ def test_commit_and_rollback_evidence_consistent():
     assert c["P5"]["passed"] is True and c["P6"]["passed"] is True and c["P10"]["passed"] is True
     assert c["P7"]["passed"] is None and c["P7"]["detail"]["status"] == "not_exercised"
     assert c["factsBefore"] == c["factsAfter"] == {"copperLayers": 6, "copperLayerIds": [1, 2, 15, 16, 17, 18],
-                                                   "pads": 328, "nets": 43, "bga": {"U4": 144}}
+                                                   "pads": 328, "nets": 45, "bga": {"U4": 144}}
     st = [s["state"] for s in c["states"]]
     for need in ("FANOUT", "LOAD", "PROPS", "BEFORE", "OPEN", "GROUP", "START", "POLL",
                  "COMMIT", "SAVE", "VERIFY_DISK", "REVIEW", "POSTCHECK", "EVAL", "EVIDENCE", "CLEANUP"):
         assert need in st, need
     assert c["keyNets"] == KEY_NETS
     assert c["P10"]["detail"]["bgaCheck"]["after"] == "success"
-    # 2026-12-19 重排后的 R3：24 对去耦全部 ≤200 mil（原 24 条告警清零）
+    # 2026-12-20 B 批次：去耦 20 对（C6–C23/C32/C33）全部 ≤200 mil，R3 告警 0
     rv = json.loads((EVID / "commit" / "review_after.json").read_text(encoding="utf-8"))
     assert rv["rules"]["R3"]["status"] == "pass" and rv["rules"]["R3"]["violations_count"] == 0
     rr = json.loads((EVID / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))

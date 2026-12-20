@@ -6,12 +6,14 @@
  * 用法：
  *   node scripts/build_hs_bga_demo.js --out <dir> [--force] [--print-design]
  *
- * 板内容（高速数据采集 / 无线主控核心板，STM32F446ZET6 UFBGA144 为中心）：
+ * 板内容（高速数据采集 / 无线主控核心板，STM32F446ZEJ6 UFBGA144 为中心）：
  *   电源 ：J1 USB-C（6 脚简化）→ L1 磁珠 → VBUS_5V → U1 AMS1117-3.3 → 3V3
- *          → U2 LDO 1V8 / U3 LDO 1V2；D1 VBUS TVS；C1–C5 输入/输出去耦
- *   主控 ：U4 STM32F446ZET6 UFBGA144（12×12 球阵，0.8mm pitch，球径 0.4mm）
- *          球位分配：GND×60 / 3V3×40 / 1V8×8 / 1V2×8 / 信号×28
- *   去耦 ：C6–C27 100nF（22 颗：18×3V3 + 2×1V8 + 2×1V2）
+ *          → U2 LDO 1V8；D1 VBUS TVS；C1–C4 输入/输出去耦
+ *   主控 ：U4 STM32F446ZEJ6 UFBGA144（10×10 mm / 0.8mm pitch / 12×12 球阵，球径 0.4mm）
+ *          真实球位（ST DS10689 + STM32_open_pin_data Jx）：VDD×11/VDDUSB/VDDA/VBAT/VREF+/
+ *          PDR_ON→3V3；VSS×7/VSSA/VREF-/BYPASS_REG→GND；VCAP_1/VCAP_2 各 2.2µF；
+ *          信号球按真实复用功能（USB=PA11/PA12、SDIO=PC8–PC12+PD2、QSPI=PB2/PB6/PF6–PF9 等）；未用球 NC
+ *   去耦 ：C6–C25 100nF（20 颗：18×3V3 + 2×1V8）；C36/C37 2.2µF（VCAP_1/2）、C38 100nF（NRST）
  *   时钟 ：Y1 25MHz（4 脚）+ C28/C29 20pF + R1 1M；Y2 32.768kHz + C30/C31 12pF
  *   USB  ：R3/R4 22R 串阻、R5/R6 5.1k CC 下拉、U5 ESD → USB2.0 HS（90Ω 差分）
  *   存储 ：U7 WSON-8 QSPI Flash + R12 上拉 + C33 → QSPI（50Ω）
@@ -26,8 +28,9 @@
  *   18(Inner4), 2(Bottom)；介质 Dielectric2..5 = layerId 362..365。
  *
  * 注：本工程由本仓库自己的生成器产出，inline 符号/封装自绘，不含第三方示例。
- * 球位表为演示用分配（A1..M12 为阵列坐标、信号球按功能命名），不是 ST DS1069
- * 原表；正式流片需按数据手册核对球位——见 parts[].pinoutSource。
+ * U4 球位取自 ST 官方 STM32_open_pin_data（mcu/STM32F446Z(C-E)Jx.xml，UFBGA144），
+ * 证据落盘于 evidence/hs_bga/s1/stm32f446_ufbga144_pinout.json；
+ * 其余器件脚位见 parts[].pinoutSource（凡为简化模型者均已注明）。
  */
 const fs = require('fs');
 const os = require('os');
@@ -85,6 +88,17 @@ function sot23_5(name) {
       [4, 18.3, 45, 20, 30], [5, -18.3, 45, 20, 30]
     ],
     outline: [-85, -75, 85, 75]
+  };
+}
+function sot23_6(name) {
+  // SOT-23-6：1..3 下排、4..6 上排（USBLC6-2SC6 等 6 脚小 IC）
+  return {
+    name, designator: 'U',
+    pads: [
+      [1, -45, -50, 20, 30], [2, 0, -50, 20, 30], [3, 45, -50, 20, 30],
+      [4, 45, 50, 20, 30], [5, 0, 50, 20, 30], [6, -45, 50, 20, 30]
+    ],
+    outline: [-80, -80, 80, 80]
   };
 }
 function xtal4(name) {
@@ -161,7 +175,8 @@ add({
   // 电气编号/名称/连线不变。
   id: 'J1', symbol: { name: 'USB_C_6P', designator: 'J', pins: ['5:DP::L', '3:CC1::L', '1:VBUS::L', '2:GND::R', '4:CC2::R', '6:DN::R'] },
   footprint: usbc6('USB_C_6P'), value: 'USB-C 5V',
-  pins: { 1: 'VBUS_USB', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' }
+  pins: { 1: 'VBUS_USB', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' },
+  pinoutSource: '6 脚 USB-C 受电/数据座简化模型：1=VBUS, 2=GND, 3=CC1, 4=CC2, 5=D+, 6=D-（具体座子按选型手册核对外壳/固定脚）'
 });
 add({
   id: 'L1', symbol: { name: 'BEAD', designator: 'L', pins: ['1:A', '2:B'] },
@@ -183,40 +198,49 @@ add({
   id: 'U2', symbol: { name: 'LDO_1V8', designator: 'U', pins: ['1:GND', '2:OUT', '3:IN'] },
   footprint: sot23_3('SOT-23-3_LDO18'), value: 'LDO 1.8V',
   pins: { 1: 'GND', 2: '1V8', 3: '3V3' },
-  pinoutSource: 'SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）'
-});
-add({
-  id: 'U3', symbol: { name: 'LDO_1V2', designator: 'U', pins: ['1:GND', '2:OUT', '3:IN'] },
-  footprint: sot23_3('SOT-23-3_LDO12'), value: 'LDO 1.2V',
-  pins: { 1: 'GND', 2: '1V2', 3: '3V3' },
-  pinoutSource: 'SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）'
+  pinoutSource: 'XC6206P182MR SOT-23-3: 1=VSS(GND), 2=VOUT, 3=VIN（与当前脚位一致）'
 });
 cap('C1', '10uF', 'VBUS_5V', 'GND');
 cap('C2', '10uF', '3V3', 'GND');
 cap('C3', '1uF', '3V3', 'GND');
 cap('C4', '1uF', '1V8', 'GND');
-cap('C5', '1uF', '1V2', 'GND');
 
-/* ---- MCU：U4 STM32F446ZET6 UFBGA144（12×12，0.8mm pitch，球径 0.4mm） ---- */
+/* ---- MCU：U4 STM32F446ZEJ6 UFBGA144（10×10 mm / 0.8mm pitch / 12×12 球阵） ----
+ * 真实球位来自 ST 官方引脚数据 STM32_open_pin_data（mcu/STM32F446Z(C-E)Jx.xml，UFBGA144）：
+ *   VDD  = D3,F4,F5,F6,F7,F8,F9,F10,G5,G6,G7        VDDUSB=C11  VDDA=M1  VBAT=C2
+ *   VREF+=L1  PDR_ON=E5（接 VDD 启用内部 PDR）      → 3V3
+ *   VSS  = D2,E6,E7,G4,G8,G10,H6   VSSA=J1  VREF-=K1
+ *   BYPASS_REG=H5（接 GND 启用内部稳压器）          → GND
+ *   VCAP_1=H7, VCAP_2=G9（各 2.2µF 到 GND）         NRST=F1  BOOT0=D5
+ * 信号（按芯片复用功能）：
+ *   USB_DP=PA12(B12)  USB_DN=PA11(C12)              SDIO: PC8(F11) PC9(E11) PC10(B11) PC11(B10) PC12(C10) PD2(E9)
+ *   QSPI: PB2(J5) PB6(C6) PF8(G3) PF9(G2) PF7(F2) PF6(F3)
+ *   OSC_IN=PH0(D1) OSC_OUT=PH1(E1) RTC=PC14(B1)/PC15(C1)
+ *   SWDIO=PA13(A12) SWCLK=PA14(A11) SWO=PB3(A7) UART=PA9(D12)/PA10(D11)
+ *   BTN_USER=PA0-WKUP(J2) LED_STAT=PB0(L4) ADC_IN1=PA1(K2)
+ * 其余 88 个球未使用 → NC（设计层 autoNC 约定）。
+ */
 const BALLS = P.bgaPinNames(12, 12); // A1..M12，JEDEC 跳过 I/O/Q/S/X/Z
-const SIG_BALLS = [
-  'USB_DP', 'USB_DN',                                     // 2
-  'SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3', // 6 → 8
-  'QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D3', // 6 → 14
-  'OSC_IN', 'OSC_OUT',                                     // 2 → 16
-  'RTC_XI', 'RTC_XO',                                      // 2 → 18
-  'SWDIO', 'SWCLK', 'NRST',                                // 3 → 21
-  'UART_TX', 'UART_RX',                                    // 2 → 23
-  'BTN_USER', 'LED_STAT', 'ADC_IN1', 'BOOT0', 'SWO'        // 5 → 28
-];
+const BGA_ASSIGN = {
+  // 3V3：VDD×11 + VDDUSB + VDDA + VBAT + VREF+ + PDR_ON
+  D3: '3V3', F4: '3V3', F5: '3V3', F6: '3V3', F7: '3V3', F8: '3V3', F9: '3V3', F10: '3V3',
+  G5: '3V3', G6: '3V3', G7: '3V3', C11: '3V3', M1: '3V3', C2: '3V3', L1: '3V3', E5: '3V3',
+  // GND：VSS×7 + VSSA + VREF- + BYPASS_REG
+  D2: 'GND', E6: 'GND', E7: 'GND', G4: 'GND', G8: 'GND', G10: 'GND', H6: 'GND',
+  J1: 'GND', K1: 'GND', H5: 'GND',
+  // 内核稳压器外接电容（新网络，各 2.2µF 到 GND）
+  H7: 'VCAP_1', G9: 'VCAP_2',
+  // 信号
+  B12: 'USB_DP', C12: 'USB_DN',
+  C10: 'SD_CLK', E9: 'SD_CMD', F11: 'SD_D0', E11: 'SD_D1', B11: 'SD_D2', B10: 'SD_D3',
+  J5: 'QSPI_CLK', C6: 'QSPI_CS', G3: 'QSPI_D0', G2: 'QSPI_D1', F2: 'QSPI_D2', F3: 'QSPI_D3',
+  D1: 'OSC_IN', E1: 'OSC_OUT', B1: 'RTC_XI', C1: 'RTC_XO',
+  A12: 'SWDIO', A11: 'SWCLK', F1: 'NRST', D5: 'BOOT0',
+  D12: 'UART_TX', D11: 'UART_RX', A7: 'SWO',
+  J2: 'BTN_USER', L4: 'LED_STAT', K2: 'ADC_IN1'
+};
 const bgaPins = {};
-BALLS.forEach((ball, i) => {
-  if (i < 60) bgaPins[ball] = 'GND';
-  else if (i < 100) bgaPins[ball] = '3V3';
-  else if (i < 108) bgaPins[ball] = '1V8';
-  else if (i < 116) bgaPins[ball] = '1V2';
-  else bgaPins[ball] = SIG_BALLS[i - 116];
-});
+BALLS.forEach((ball) => { bgaPins[ball] = BGA_ASSIGN[ball] || 'NC'; });
 add({
   id: 'U4',
   symbol: P.bgaSymbol({
@@ -226,17 +250,19 @@ add({
   footprint: P.bgaFootprint({
     name: 'UFBGA144_P0P8', rows: 12, cols: 12, pitchMil: 31.5, ballDiaMil: 15.7
   }),
-  value: 'STM32F446ZET6',
+  value: 'STM32F446ZEJ6',
   pins: bgaPins,
-  pinoutSource: '演示用球位分配：A1..M12 为 12×12 阵列坐标，VDD/VSS 为电源球组，信号球按功能命名（非 ST DS1069 原表；流片前须按手册核对）'
+  pinoutSource: 'ST STM32F446Z(C-E)Jx UFBGA144（10×10 mm，0.8 mm）：球位取自 ST 官方引脚数据 STM32_open_pin_data（mcu/STM32F446Z(C-E)Jx.xml）与数据手册 DS10689（DocID027107）；'
+    + '型号 STM32F446ZEJ6（订货码 J = UFBGA 10×10 mm / 0.8 mm；T = LQFP144，H = UFBGA 7×7 mm / 0.5 mm）'
 });
 
-/* ---- 去耦电容阵列（22）：C6–C27 100nF ---- */
+/* ---- 去耦电容阵列（20）：C6–C23 3V3 + C24/C25 1V8；MCU 专用 C36/C37（VCAP 2.2µF）、C38（NRST 100nF） ---- */
 for (let i = 6; i <= 23; i++) cap('C' + i, '100nF', '3V3', 'GND');
 cap('C24', '100nF', '1V8', 'GND');
 cap('C25', '100nF', '1V8', 'GND');
-cap('C26', '100nF', '1V2', 'GND');
-cap('C27', '100nF', '1V2', 'GND');
+cap('C36', '2.2uF', 'VCAP_1', 'GND');
+cap('C37', '2.2uF', 'VCAP_2', 'GND');
+cap('C38', '100nF', 'NRST', 'GND');
 
 /* ---- CLOCK（7） ---- */
 add({
@@ -256,22 +282,25 @@ cap('C30', '12pF', 'RTC_XI', 'GND');
 cap('C31', '12pF', 'RTC_XO', 'GND');
 
 /* ---- USB2.0 HS（5）：22R 串阻 ×2、CC 下拉 ×2、ESD ---- */
-res('R3', '22R', 'USB_DP', 'CONN_DP');
-res('R4', '22R', 'USB_DN', 'CONN_DN');
+// R3/R4 保持水平排布（不要叠成竖列：竖排时 R4 的端口体会压到 R3 的 CONN_DP 短桩）
+res('R3', '22R', 'USB_DP', 'CONN_DP').rotation = 0;
+res('R4', '22R', 'USB_DN', 'CONN_DN').rotation = 0;
 res('R5', '5.1k', 'CC1', 'GND');
 res('R6', '5.1k', 'CC2', 'GND');
 add({
-  id: 'U5', symbol: { name: 'USB_ESD_3P', designator: 'U', pins: ['1:DP', '2:GND', '3:DN'] },
-  footprint: sot23_3('SOT-23-3_USB_ESD'), value: 'USBLC6-2',
-  pins: { 1: 'CONN_DP', 2: 'GND', 3: 'CONN_DN' }
+  // 真实 USBLC6-2SC6（SOT-23-6）：1/6=I/O1、3/4=I/O2、2=GND、5=VBUS
+  id: 'U5', symbol: { name: 'USBLC6_2SC6', designator: 'U', pins: ['1:I/O1', '2:GND', '3:I/O2', '4:I/O2', '5:VBUS', '6:I/O1'] },
+  footprint: sot23_6('SOT-23-6_USBLC6'), value: 'USBLC6-2SC6',
+  pins: { 1: 'CONN_DP', 2: 'GND', 3: 'CONN_DN', 4: 'CONN_DN', 5: 'VBUS_USB', 6: 'CONN_DP' },
+  pinoutSource: 'ST USBLC6-2SC6 (SOT-23-6): 1/6=I/O1, 2=GND, 3/4=I/O2, 5=VBUS'
 });
 
 /* ---- QSPI Flash（3） ---- */
 add({
-  id: 'U7', symbol: { name: 'W25Q128_WSON8', designator: 'U', pins: ['1:CS', '2:DO', '3:WP', '4:GND', '5:DI', '6:CLK', '7:HOLD', '8:VCC'] },
+  id: 'U7', symbol: { name: 'W25Q128_WSON8', designator: 'U', pins: ['1:CS#', '2:DO(IO1)', '3:WP#(IO2)', '4:GND', '5:DI(IO0)', '6:CLK', '7:HOLD#(IO3)', '8:VCC'] },
   footprint: wson8('WSON-8_6X5'), value: 'W25Q128JV',
   pins: { 1: 'QSPI_CS', 2: 'QSPI_D1', 3: 'QSPI_D2', 4: 'GND', 5: 'QSPI_D0', 6: 'QSPI_CLK', 7: 'QSPI_D3', 8: '3V3' },
-  pinoutSource: 'WSON-8 通用 SPI/QSPI NOR Flash 脚位（1 CS, 2 DO, 3 WP, 4 GND, 5 DI, 6 CLK, 7 HOLD, 8 VCC）；演示用，非原厂封装图'
+  pinoutSource: 'Winbond W25Q128JV WSON-8 (6×5 mm): 1=CS#, 2=DO(IO1), 3=WP#(IO2), 4=GND, 5=DI(IO0), 6=CLK, 7=HOLD#/RESET#(IO3), 8=VCC（与数据手册脚位一致）'
 });
 res('R12', '10k', 'QSPI_CS', '3V3');
 cap('C33', '100nF', '3V3', 'GND');
@@ -282,7 +311,8 @@ add({
   // 电源脚有独立上下出口可挂真正的电源符号；电气编号/名称/连线不变。
   id: 'J3', symbol: { name: 'MICROSD_8P', designator: 'J', pins: ['1:DAT2::L', '3:CMD::L', '5:CLK::L', '7:DAT0::L', '6:VSS::R', '2:DAT3::R', '8:DAT1::R', '4:VDD::R'] },
   footprint: microsd8('MICROSD_8P'), value: 'microSD',
-  pins: { 1: 'SD_D2', 2: 'SD_D3', 3: 'SD_CMD', 4: '3V3', 5: 'SD_CLK', 6: 'GND', 7: 'SD_D0', 8: 'SD_D1' }
+  pins: { 1: 'SD_D2', 2: 'SD_D3', 3: 'SD_CMD', 4: '3V3', 5: 'SD_CLK', 6: 'GND', 7: 'SD_D0', 8: 'SD_D1' },
+  pinoutSource: 'microSD 8P 标准：1=DAT2, 2=CD/DAT3, 3=CMD, 4=VDD, 5=CLK, 6=VSS, 7=DAT0, 8=DAT1'
 });
 res('R7', '10k', 'SD_CMD', '3V3');
 res('R8', '10k', 'SD_D0', '3V3');
@@ -292,7 +322,8 @@ res('R11', '10k', 'SD_D3', '3V3');
 add({
   id: 'U6', symbol: { name: 'ESD4_SD', designator: 'U', pins: ['1:D0', '2:D1', '3:D2', '4:D3', '5:GND'] },
   footprint: sot23_5('SOT-23-5_ESD4'), value: 'ESD4',
-  pins: { 1: 'SD_D0', 2: 'SD_D1', 3: 'SD_D2', 4: 'SD_D3', 5: 'GND' }
+  pins: { 1: 'SD_D0', 2: 'SD_D1', 3: 'SD_D2', 4: 'SD_D3', 5: 'GND' },
+  pinoutSource: '通用 4 路 ESD 阵列（4×I/O + GND，SOT-23-5 演示封装）；实件（如 SRV05-4 / USBLC6-4SC6，SOT-23-6 含 VCC 脚）替换时需改封装与脚数'
 });
 cap('C32', '1uF', '3V3', 'GND');
 
@@ -302,12 +333,14 @@ add({
   // 电气编号/名称/连线不变。
   id: 'J4', symbol: { name: 'SWD_6P', designator: 'J', pins: ['2:SWDIO::L', '3:SWCLK::L', '5:GND::L', '1:3V3::R', '4:NRST::R', '6:SWO::R'] },
   footprint: hdr('HDR_6P_SWD', 6), value: 'SWD',
-  pins: { 1: '3V3', 2: 'SWDIO', 3: 'SWCLK', 4: 'NRST', 5: 'GND', 6: 'SWO' }
+  pins: { 1: '3V3', 2: 'SWDIO', 3: 'SWCLK', 4: 'NRST', 5: 'GND', 6: 'SWO' },
+  pinoutSource: '自定义 6P SWD 排针（板侧定义：1=3V3, 2=SWDIO, 3=SWCLK, 4=NRST, 5=GND, 6=SWO；非 ST-Link 20P 标准）'
 });
 add({
   id: 'J5', symbol: { name: 'UART_3P', designator: 'J', pins: ['1:TXD', '2:RXD', '3:GND'] },
   footprint: hdr('HDR_3P_UART', 3), value: 'UART',
-  pins: { 1: 'UART_TX', 2: 'UART_RX', 3: 'GND' }
+  pins: { 1: 'UART_TX', 2: 'UART_RX', 3: 'GND' },
+  pinoutSource: '自定义 3P UART 排针（板侧命名：1=MCU TXD, 2=MCU RXD, 3=GND）'
 });
 add({
   id: 'SW1', symbol: { name: 'TACT_SW', designator: 'SW', pins: ['1:A', '2:B'] },
@@ -336,7 +369,8 @@ add({
   // 电气编号/名称/连线不变。
   id: 'U8', symbol: { name: 'OPAMP_5P', designator: 'U', pins: ['5:V+::L', '1:OUT::L', '3:IN+::L', '2:V-::R', '4:IN-::R'] },
   footprint: sot23_5('SOT-23-5_OPAMP'), value: 'OPA340',
-  pins: { 1: 'ADC_OUT', 2: 'GND', 3: 'ADC_MID', 4: 'ADC_FB', 5: '1V8' }
+  pins: { 1: 'ADC_OUT', 2: 'GND', 3: 'ADC_MID', 4: 'ADC_FB', 5: '1V8' },
+  pinoutSource: 'TI OPA340 SOT-23-5 (DBV): 1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+（与当前脚位一致）'
 });
 res('R16', '1k', 'ADC_IN1', 'ADC_MID');
 res('R17', '1k', 'ADC_MID', 'GND');
@@ -367,20 +401,21 @@ for (const [id, net] of Object.entries(TP_NETS)) {
 /* ---------- PCB 摆放（mil，Y 向上） ---------- */
 const place = {
   // ===== 布局原则（2026-12-19 重排）：以 U4 (1400,1100) 为锚 =====
-  // 1) 电源带（上排 y=1950）：J1 → L1 → U1 → U2/U3 单向
+  // 1) 电源带（上排 y=1950）：J1 → L1 → U1 → U2 单向
   J1: [420, 1950, 0], L1: [660, 1950, 0], D1: [840, 1950, 0], U1: [1060, 1950, 0],
   C1: [1300, 1950, 0], C2: [1500, 1950, 0], C3: [1700, 1950, 0], C4: [1900, 1950, 0],
-  C5: [2100, 1950, 0], U2: [2300, 1950, 0], U3: [2470, 1950, 0],
+  U2: [2100, 1950, 0],
   // USB CC 下拉（J1 下方）
   R5: [420, 1850, 0], R6: [580, 1850, 0],
   // 2) 去耦环：贴 U4 四周（下/上/左/右 + 第二圈），全部 ≤200 mil
-  C6: [1250, 888, 0], C7: [1350, 888, 0], C8: [1450, 888, 0], C9: [1550, 888, 0],
+  C6: [1250, 888, 0], C7: [1350, 888, 0], C8: [1450, 888, 0], C9: [1690, 1360, 0],
   C10: [1250, 1310, 0], C11: [1350, 1310, 0], C12: [1450, 1310, 0], C13: [1550, 1310, 0],
   C14: [1160, 1000, 0], C15: [1160, 1060, 0], C16: [1160, 1160, 0], C17: [1160, 1220, 0],
   C18: [1640, 1000, 0], C19: [1640, 1060, 0], C20: [1640, 1160, 0], C21: [1640, 1220, 0],
   C22: [1160, 940, 0],
-  C26: [1260, 835, 0], C27: [1365, 835, 0],
-  C23: [1645, 945, 0],
+  C23: [1640, 960, 0],
+  // MCU 专用：VCAP_1/2 2.2µF 与 NRST 100nF（贴 U4 下沿）
+  C36: [1260, 835, 0], C37: [1365, 835, 0], C38: [1690, 880, 0],
   C32: [1150, 1285, 0], C33: [1650, 1300, 0],
   C24: [1760, 1070, 0], C25: [1760, 1125, 0],
   // 3) 主控 BGA
@@ -428,29 +463,30 @@ nets['VBUS_5V'] = { width: 25 };
 nets['VBUS_USB'] = { width: 25 };
 nets['3V3'] = { width: 20 };
 nets['1V8'] = { width: 14 };
-nets['1V2'] = { width: 14 };
+nets['VCAP_1'] = { width: 14 };
+nets['VCAP_2'] = { width: 14 };
 nets['GND'] = { width: 20 };
 
 const design = {
   name: 'hs_bga',
   board: { width: 2800, height: 2200 },
   sheets: 3,
-  // 去耦 22 颗的并排电容 bank 每行 11 个（两行），避免 3550 mil 的超宽单行把图幅撑到 A0
+  // 去耦电容并排 bank 每行 11 个（两行），避免超宽单行把图幅撑到 A0
   layout: { bankMaxCols: 11 },
   sheetNames: ['POWER_USB', 'MCU_CLK', 'IO_MECH'],
   sheet: { schematic: 'Schematic1', name: 'P1' },
-  powers: { GND: 'down', '3V3': 'up', '1V8': 'up', '1V2': 'up', VBUS_5V: 'up', VBUS_USB: 'up' },
+  powers: { GND: 'down', '3V3': 'up', '1V8': 'up', VBUS_5V: 'up', VBUS_USB: 'up' },
   nets,
   // 模块分组：每块画一个矩形框；title 为「中文类型 + 英文代号」，desc 为中文说明。
   blocks: [
-    { title: '电源 POWER', sheet: 1, desc: 'USB-C 5V 输入（J1）→ 磁珠 L1 → VBUS_5V；AMS1117-3.3（U1）→ 3V3；U2/U3 产生 1V8/1V2；C1–C5 输入/输出去耦',
-      parts: ['J1', 'L1', 'D1', 'U1', 'U2', 'U3', 'C1', 'C2', 'C3', 'C4', 'C5'] },
-    { title: 'USB 接口 USB', sheet: 1, desc: 'R3/R4 22Ω 串联匹配，R5/R6 5.1kΩ CC 下拉，U5（USBLC6-2）ESD 保护；USB_DP/USB_DN 90Ω 差分 ±5 mil',
+    { title: '电源 POWER', sheet: 1, desc: 'USB-C 5V 输入（J1）→ 磁珠 L1 → VBUS_5V；AMS1117-3.3（U1）→ 3V3；U2 产生 1V8；C1–C4 输入/输出去耦',
+      parts: ['J1', 'L1', 'D1', 'U1', 'U2', 'C1', 'C2', 'C3', 'C4'] },
+    { title: 'USB 接口 USB', sheet: 1, desc: 'R3/R4 22Ω 串联匹配，R5/R6 5.1kΩ CC 下拉，U5（USBLC6-2SC6）ESD 保护；USB_DP/USB_DN 90Ω 差分 ±5 mil',
       parts: ['R3', 'R4', 'R5', 'R6', 'U5'] },
-    { title: '主控 MCU', sheet: 2, desc: 'STM32F446ZET6（U4，UFBGA144，12×12 球阵）；GND/3V3/1V8/1V2 电源球与 USB/SD/QSPI 信号球见引脚表',
-      parts: ['U4'] },
-    { title: '去耦电容 DECOUP', sheet: 2, desc: 'C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）、C26/C27 100nF（1V2）；要求贴近 U4 四周 ≤200 mil',
-      parts: Array.from({ length: 22 }, (_, i) => 'C' + (6 + i)) },
+    { title: '主控 MCU', sheet: 2, desc: 'STM32F446ZEJ6（U4，UFBGA144，12×12 球阵）；按 ST DS10689 真实球位：VDD/VSS/VCAP_1/VCAP_2 与 USB/SD/QSPI 信号球见引脚表；C36/C37 VCAP 2.2µF、C38 NRST 100nF 随本块',
+      parts: ['U4', 'C36', 'C37', 'C38'] },
+    { title: '去耦电容 DECOUP', sheet: 2, desc: 'C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）；要求贴近 U4 四周 ≤200 mil',
+      parts: Array.from({ length: 20 }, (_, i) => 'C' + (6 + i)) },
     { title: '时钟 CLOCK', sheet: 2, desc: 'Y1 25MHz 主晶振（C28/C29 20pF、R1 1MΩ）；Y2 32.768kHz RTC 晶振（C30/C31 12pF）',
       parts: ['Y1', 'Y2', 'C28', 'C29', 'C30', 'C31', 'R1'] },
     { title: 'QSPI 闪存 QSPI', sheet: 2, desc: 'W25Q128JV（U7）四线 QSPI；R12 10kΩ 上拉 CS，C33 100nF 去耦；50Ω ±20 mil 等长',
@@ -466,7 +502,7 @@ const design = {
   ],
   // 页面级中文注记（画在每页内容框下方的文字）
   sheetNotes: {
-    1: '注：本页为电源与 USB 接口。电源树：USB-C 5V → L1 磁珠 → VBUS_5V → U1 AMS1117-3.3（3V3）→ U2/U3（1V8/1V2）；USB 数据对 USB_DP/USB_DN 为 90Ω 差分。',
+    1: '注：本页为电源与 USB 接口。电源树：USB-C 5V → L1 磁珠 → VBUS_5V → U1 AMS1117-3.3（3V3）→ U2（1V8）；USB 数据对 USB_DP/USB_DN 为 90Ω 差分。',
     2: '注：本页为主控、时钟、QSPI 闪存与去耦电容。高速信号（SDIO / QSPI 50Ω，USB 90Ω 差分）需按叠层做阻抗控制与等长。',
     3: '注：本页为 SD 卡接口、调试/交互、模拟采集前端与机械件/测试点。'
   },

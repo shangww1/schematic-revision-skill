@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-cli-loop/1",
-  "generatedAt": "2026-12-20T13:36:16+0800",
+  "generatedAt": "2026-12-20T17:51:26+0800",
   "verdict": "PASS",
   "tier": "real-cli",
   "board": "hs_bga",
@@ -13,12 +13,12 @@
     "POWER_USB"
   ],
   "stats": {
-    "components": 82,
+    "components": 81,
     "pins": 328,
-    "nets": 43
+    "nets": 45
   },
-  "netlistHashBefore": "73976f1fc9d8ffe809edba695699cbaf11bc24d8897206517b04e707d46c5e98",
-  "netlistHashReadback": "73976f1fc9d8ffe809edba695699cbaf11bc24d8897206517b04e707d46c5e98",
+  "netlistHashBefore": "9a137ab9ff662c7d41ee9e7475f06d35713bec8ba280e01d77a6a3f13072a1fc",
+  "netlistHashReadback": "9a137ab9ff662c7d41ee9e7475f06d35713bec8ba280e01d77a6a3f13072a1fc",
   "structureBefore": {
     "errors": 0,
     "warnings": 0
@@ -33,15 +33,15 @@
   },
   "padCountsBeforeSave": {
     "pads": 328,
-    "nets": 43
+    "nets": 45
   },
   "padCountsAfterSave": {
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "tracks": 0,
     "vias": 0
   },
-  "footprintAttrsAfterSave": 104,
+  "footprintAttrsAfterSave": 102,
   "padTypeTestCount": 0,
   "moduleFrames": {
     "frames": 10,
@@ -49,7 +49,7 @@
     "descLines": 19,
     "notes": 3,
     "cjkTexts": 32,
-    "rectsTotal": 32,
+    "rectsTotal": 31,
     "perPage": {
       "IO_MECH.esch2": {
         "frames": 4,
@@ -61,16 +61,16 @@
       "MCU_CLK.esch2": {
         "frames": 4,
         "titles": 4,
-        "descLines": 7,
+        "descLines": 8,
         "notes": 1,
         "rects": 9
       },
       "POWER_USB.esch2": {
         "frames": 2,
         "titles": 2,
-        "descLines": 5,
+        "descLines": 4,
         "notes": 1,
-        "rects": 10
+        "rects": 9
       }
     }
   },

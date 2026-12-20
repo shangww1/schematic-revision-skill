@@ -133,7 +133,28 @@ function flagCandidates(flag) {
   const l2 = { x: flag.x - 24, y: flag.y, align: 'RIGHT_MIDDLE' };
   const rUp = { x: flag.x + 14, y: flag.y + (down ? 12 : -12), align: 'LEFT_MIDDLE' };
   const lUp = { x: flag.x - 14, y: flag.y + (down ? 12 : -12), align: 'RIGHT_MIDDLE' };
-  return [base, r, l, altSide, far, far2, r2, l2, rUp, lUp];
+  // 拥挤处（BGA 引脚间夹着多个电源符号）再给更远/斜向的位置
+  const r3 = { x: flag.x + 36, y: flag.y, align: 'LEFT_MIDDLE' };
+  const l3 = { x: flag.x - 36, y: flag.y, align: 'RIGHT_MIDDLE' };
+  const r4 = { x: flag.x + 50, y: flag.y, align: 'LEFT_MIDDLE' };
+  const l4 = { x: flag.x - 50, y: flag.y, align: 'RIGHT_MIDDLE' };
+  const diag = [];
+  for (const dy of [12, 22, 34, 48, 64, 80]) {
+    const yy = flag.y + (down ? -dy : dy);
+    diag.push({ x: flag.x + 16, y: yy, align: down ? 'LEFT_TOP' : 'LEFT_BOTTOM' });
+    diag.push({ x: flag.x - 16, y: yy, align: down ? 'RIGHT_TOP' : 'RIGHT_BOTTOM' });
+  }
+  // 2D 小网格兜底：拥挤的 BGA 电源符号区任何方向都能找到一个空位
+  const grid = [];
+  for (const dx of [-44, -32, -20, -10, 10, 20, 32, 44]) {
+    for (const dy of [10, 20, 30, 40, 52, 64, 78]) {
+      for (const sy of [1, -1]) {
+        const yy = flag.y + sy * dy;
+        grid.push({ x: flag.x + dx, y: yy, align: `${dx < 0 ? 'RIGHT' : 'LEFT'}_${(down ? sy < 0 : sy > 0) ? 'TOP' : 'BOTTOM'}` });
+      }
+    }
+  }
+  return [base, r, l, altSide, far, far2, r2, l2, rUp, lUp, r3, l3, r4, l4, ...diag, ...grid];
 }
 
 function portCandidates(port) {
@@ -149,6 +170,12 @@ function portCandidates(port) {
     list.push({ x: port.x + 40, y: port.y - 20, align: 'LEFT_MIDDLE' });
     list.push({ x: port.x + 40, y: port.y + 36, align: 'LEFT_MIDDLE' });
     list.push({ x: port.x + 40, y: port.y - 36, align: 'LEFT_MIDDLE' });
+    for (const dy of [56, 72, 90]) {
+      for (const dx of [20, 40, 62]) {
+        list.push({ x: port.x + dx, y: port.y + dy, align: 'LEFT_MIDDLE' });
+        list.push({ x: port.x + dx, y: port.y - dy, align: 'LEFT_MIDDLE' });
+      }
+    }
   } else if (d.x < 0) {
     list.push({ x: port.x - OUT, y: port.y, align: 'RIGHT_MIDDLE' });
     list.push({ x: port.x - 20, y: port.y + 14, align: 'CENTER_BOTTOM' });
@@ -158,6 +185,12 @@ function portCandidates(port) {
     list.push({ x: port.x - 40, y: port.y - 20, align: 'RIGHT_MIDDLE' });
     list.push({ x: port.x - 40, y: port.y + 36, align: 'RIGHT_MIDDLE' });
     list.push({ x: port.x - 40, y: port.y - 36, align: 'RIGHT_MIDDLE' });
+    for (const dy of [56, 72, 90]) {
+      for (const dx of [20, 40, 62]) {
+        list.push({ x: port.x - dx, y: port.y + dy, align: 'RIGHT_MIDDLE' });
+        list.push({ x: port.x - dx, y: port.y - dy, align: 'RIGHT_MIDDLE' });
+      }
+    }
   } else {
     const cap = d.y > 0 ? 'CENTER_BOTTOM' : 'CENTER_TOP';
     list.push({ x: port.x + 12, y: port.y + d.y * 20, align: 'LEFT_MIDDLE' });
@@ -235,7 +268,7 @@ function wireCandidates(wire) {
       const ex = snap5(s.endX + (leftward ? -3 : 3));
       const ey = snap5(s.endY);
       const mx = snap5((s.startX + s.endX) / 2);
-      for (const dy of [10, 15, 20, 25, 30, 35]) {
+      for (const dy of [10, 15, 20, 25, 30, 35, 42, 50, 58]) {
         out.push({ x: mx, y: snap5(ey + dy), align: 'CENTER_BOTTOM' });
         out.push({ x: mx, y: snap5(ey - dy), align: 'CENTER_TOP' });
         out.push({ x: ex, y: snap5(ey + dy), align: leftward ? 'RIGHT_BOTTOM' : 'LEFT_BOTTOM' });
@@ -251,6 +284,19 @@ function wireCandidates(wire) {
   };
   addSegs(last);
   if (segs.length > 1) addSegs(first);
+  // 导线名字的小网格兜底（围绕最后一段的中线，沿 X/Y 多档偏移）
+  {
+    const s = last;
+    const mx = snap5((s.startX + s.endX) / 2);
+    const my = snap5((s.startY + s.endY) / 2);
+    for (const dx of [-40, -28, -16, 0, 16, 28, 40]) {
+      for (const dy of [8, 14, 22, 30, 40, 52, 66]) {
+        for (const sy of [1, -1]) {
+          out.push({ x: snap5(mx + dx), y: snap5(my + sy * dy), align: sy > 0 ? 'CENTER_BOTTOM' : 'CENTER_TOP' });
+        }
+      }
+    }
+  }
   return out;
 }
 

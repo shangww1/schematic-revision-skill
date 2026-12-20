@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session b96669c9-9aa9-4e80-9e0c-be6f99eff31a --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "begin", "name": "M4_ROUTE"}
+COMMAND: <EDA_EXE> invoke --session a4c61154-14c8-400b-ac0d-d7e11c828523 --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "begin", "name": "M4_ROUTE"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"action":"begin","generatedAt":"2026-12-19T16:51:36.329Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"12cf3ced34b3c96b","tabId":"12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515","ready":true,"activated":true},"group":{"groupId":"apigroup-12cf3ced34b3c96b-1797699111675-1"}},"logs":[],"durationMs":16255}
+{"ok":true,"value":{"action":"begin","generatedAt":"2026-12-20T09:40:48.990Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"da68d212ed24c400","tabId":"da68d212ed24c400@edf625324e1142415be8eceadbe40eaf25a59bca40d2d64d252dc1f16d81dc2c","ready":true,"activated":true},"group":{"groupId":"apigroup-da68d212ed24c400-1797759660932-1"}},"logs":[],"durationMs":12324}
 
 ---STDERR---
-[1220/005134.610:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1220/174047.877:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

@@ -309,8 +309,12 @@ function layoutHub(hub) {
       const sPin = pinByNet(s, net);
       if (!sPin) return null;
       let done = null;
+      // an author-declared rotation is a constraint, not a hint: rotating a
+      // satellite away from it is what pushed R3/R4 onto the vertical axis
+      // and let the CONN_DP stub cross the USB_DN flag body.
+      const rots = s.part.rotationExplicit ? [s.part.rotation || 0] : [0, 90, 180, 270];
       for (let k = 0; k <= 6 && !done; k += 1) {
-        for (const rot of [0, 90, 180, 270]) {
+        for (const rot of rots) {
           const rel = partExtent(s.sym, 0, 0, rot);
           const rTip = G.rotate(sPin.x, sPin.y, rot);
           // the shared pin must point TOWARD the anchor: a satellite on the

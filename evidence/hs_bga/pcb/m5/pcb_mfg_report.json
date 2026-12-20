@@ -1,12 +1,12 @@
 {
   "schema": "pcb-mfg-report/1",
-  "generatedAt": "2026-12-20T00:54:15+0800",
+  "generatedAt": "2026-12-20T17:46:57+0800",
   "runId": "m5",
   "board": {
     "boardId": "hs_bga",
     "pcb": "PCB1.epcb2",
-    "sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-    "size": 978611
+    "sha256": "1a83e2486241d345ef03cbed0a5c270229d7ae2589f239bccf85e7a8a8e12983",
+    "size": 938497
   },
   "tier": "offline-parse+eda-export",
   "verdict": "PASS",
@@ -31,36 +31,36 @@
   "sources": {
     "gerber": {
       "path": "manufacture/gerber.zip",
-      "sha256": "afb8b648c30d3584051a718072669960af55d4e761e062b2b93e97c52008884a",
-      "bytes": 47798,
-      "zipEntries": 16,
+      "sha256": "21d81e083743141a82b17093bb75c4f505d8256484ab683465a55975ab9fcfec",
+      "bytes": 41629,
+      "zipEntries": 15,
       "meta": {
         "name": "M5_GERBER",
-        "size": 47798,
+        "size": 41629,
         "type": "application/zip"
       }
     },
     "bom": {
       "path": "manufacture/bom.csv",
-      "sha256": "a0aece2993e8e1b58a725a22a3a64997e5afef610bda1ece167d37337aff0aec"
+      "sha256": "24a320c85dd734f31e52027852bc78f40bcc99f3427b5b512be43e72191b7a34"
     },
     "pnp": {
       "path": "manufacture/pnp.csv",
-      "sha256": "ba1d21a45d383f7c6abad343ac3c967de104ac6f5091ec23ab04f87a96cee072"
+      "sha256": "87ec2eef432b1eca5d99bc7438714ff5235cab0917ba9cedaf980f28b630c165"
     },
     "netlistOnline": {
       "path": "manufacture/netlist_online.json",
-      "sha256": "e80d747f7d9986ed6bfbd4afa79d1d9451c5e2047fde3ac1082c21a03159232d",
+      "sha256": "4735b7895eede28f649cc2e29e28919e90eac672764f5cf6e60e11c4dda925ad",
       "version": "2.0.0"
     },
     "offlinePadNetlist": {
       "path": "manufacture/offline_pad_netlist.json",
-      "sha256": "6eea013782216e1ccd6e67f2d0e05ccf9a74ec87e8735c7ba12aea567e20b0b8"
+      "sha256": "64263e0f6090481afa1ab441f1344c5770891e758ada3ebb8af4678aff74a61b"
     },
     "offlineFacts": {
       "path": "manufacture/offline_facts.json",
-      "sha256": "3c1547b3b0d1a31d2b32dd85390326a2f0e4f5fcd77502ac369a584e5d3a1343"
+      "sha256": "b2b7a6d91a49c3e285958798708dfc3ecdf6b9ed9d5ae03fcf3f9d73bc03ded4"
     }
   },
-  "timingMs": 31062
+  "timingMs": 30930
 }

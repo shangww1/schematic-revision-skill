@@ -1,16 +1,15 @@
 {
   "schema": "pcb-pad-netlist/1",
-  "digest": "184fdd210581563ccf1e878da687e88140a9a0acd2686c327088c936da87bc84",
+  "digest": "8581734493af74fb5193ad478529ea2604fe2c734c6504e076f7dccce2cd3b01",
   "counts": {
     "pads": 328,
-    "nets": 43,
-    "tracks": 109,
-    "vias": 15
+    "nets": 45,
+    "tracks": 98,
+    "vias": 16
   },
   "nets": {
-    "1V2": 12,
-    "1V8": 15,
-    "3V3": 78,
+    "1V8": 7,
+    "3V3": 53,
     "ADC_FB": 3,
     "ADC_IN1": 2,
     "ADC_MID": 3,
@@ -19,13 +18,14 @@
     "BTN_USER": 3,
     "CC1": 2,
     "CC2": 2,
-    "CONN_DN": 3,
-    "CONN_DP": 3,
-    "GND": 118,
+    "CONN_DN": 4,
+    "CONN_DP": 4,
+    "GND": 67,
     "LED_CATH": 2,
     "LED_DRV": 2,
     "LED_STAT": 2,
-    "NRST": 4,
+    "NC": 88,
+    "NRST": 5,
     "OSC_IN": 4,
     "OSC_OUT": 4,
     "QSPI_CLK": 2,
@@ -50,7 +50,9 @@
     "USB_DN": 2,
     "USB_DP": 2,
     "VBUS_5V": 4,
-    "VBUS_USB": 2
+    "VBUS_USB": 3,
+    "VCAP_1": 2,
+    "VCAP_2": 2
   },
   "items": [
     {
@@ -270,30 +272,6 @@
       "layer": 1
     },
     {
-      "ref": "C26",
-      "num": "1",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "C26",
-      "num": "2",
-      "net": "GND",
-      "layer": 1
-    },
-    {
-      "ref": "C27",
-      "num": "1",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "C27",
-      "num": "2",
-      "net": "GND",
-      "layer": 1
-    },
-    {
       "ref": "C28",
       "num": "1",
       "net": "OSC_IN",
@@ -402,6 +380,42 @@
       "layer": 1
     },
     {
+      "ref": "C36",
+      "num": "1",
+      "net": "VCAP_1",
+      "layer": 1
+    },
+    {
+      "ref": "C36",
+      "num": "2",
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "ref": "C37",
+      "num": "1",
+      "net": "VCAP_2",
+      "layer": 1
+    },
+    {
+      "ref": "C37",
+      "num": "2",
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "ref": "C38",
+      "num": "1",
+      "net": "NRST",
+      "layer": 1
+    },
+    {
+      "ref": "C38",
+      "num": "2",
+      "net": "GND",
+      "layer": 1
+    },
+    {
       "ref": "C4",
       "num": "1",
       "net": "1V8",
@@ -409,18 +423,6 @@
     },
     {
       "ref": "C4",
-      "num": "2",
-      "net": "GND",
-      "layer": 1
-    },
-    {
-      "ref": "C5",
-      "num": "1",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "C5",
       "num": "2",
       "net": "GND",
       "layer": 1
@@ -978,261 +980,243 @@
       "layer": 1
     },
     {
-      "ref": "U3",
-      "num": "1",
-      "net": "GND",
-      "layer": 1
-    },
-    {
-      "ref": "U3",
-      "num": "2",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U3",
-      "num": "3",
-      "net": "3V3",
-      "layer": 1
-    },
-    {
       "ref": "U4",
       "num": "A1",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A10",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A11",
-      "net": "GND",
+      "net": "SWCLK",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A12",
-      "net": "GND",
+      "net": "SWDIO",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A2",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A3",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A4",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A5",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A6",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A7",
-      "net": "GND",
+      "net": "SWO",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A8",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "A9",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B1",
-      "net": "GND",
+      "net": "RTC_XI",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B10",
-      "net": "GND",
+      "net": "SD_D3",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B11",
-      "net": "GND",
+      "net": "SD_D2",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B12",
-      "net": "GND",
+      "net": "USB_DP",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B2",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B3",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B4",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B5",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B6",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B7",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B8",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "B9",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C1",
-      "net": "GND",
+      "net": "RTC_XO",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C10",
-      "net": "GND",
+      "net": "SD_CLK",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C11",
-      "net": "GND",
+      "net": "3V3",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C12",
-      "net": "GND",
+      "net": "USB_DN",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C2",
-      "net": "GND",
+      "net": "3V3",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C3",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C4",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C5",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C6",
-      "net": "GND",
+      "net": "QSPI_CS",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C7",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C8",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "C9",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D1",
-      "net": "GND",
+      "net": "OSC_IN",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D10",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D11",
-      "net": "GND",
+      "net": "UART_RX",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D12",
-      "net": "GND",
+      "net": "UART_TX",
       "layer": 1
     },
     {
@@ -1244,91 +1228,91 @@
     {
       "ref": "U4",
       "num": "D3",
-      "net": "GND",
+      "net": "3V3",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D4",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D5",
-      "net": "GND",
+      "net": "BOOT0",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D6",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D7",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D8",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "D9",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E1",
-      "net": "GND",
+      "net": "OSC_OUT",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E10",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E11",
-      "net": "GND",
+      "net": "SD_D1",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E12",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E2",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E3",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E4",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E5",
-      "net": "GND",
+      "net": "3V3",
       "layer": 1
     },
     {
@@ -1346,19 +1330,19 @@
     {
       "ref": "U4",
       "num": "E8",
-      "net": "GND",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "E9",
-      "net": "GND",
+      "net": "SD_CMD",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "F1",
-      "net": "3V3",
+      "net": "NRST",
       "layer": 1
     },
     {
@@ -1370,25 +1354,25 @@
     {
       "ref": "U4",
       "num": "F11",
-      "net": "3V3",
+      "net": "SD_D0",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "F12",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "F2",
-      "net": "3V3",
+      "net": "QSPI_D2",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "F3",
-      "net": "3V3",
+      "net": "QSPI_D3",
       "layer": 1
     },
     {
@@ -1430,43 +1414,43 @@
     {
       "ref": "U4",
       "num": "G1",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G10",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G11",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G12",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G2",
-      "net": "3V3",
+      "net": "QSPI_D1",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G3",
-      "net": "3V3",
+      "net": "QSPI_D0",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G4",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
@@ -1490,373 +1474,373 @@
     {
       "ref": "U4",
       "num": "G8",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "G9",
-      "net": "3V3",
+      "net": "VCAP_2",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H1",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H10",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H11",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H12",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H2",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H3",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H4",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H5",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H6",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H7",
-      "net": "3V3",
+      "net": "VCAP_1",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H8",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "H9",
-      "net": "3V3",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "J1",
-      "net": "3V3",
+      "net": "GND",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "J10",
-      "net": "1V8",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "J11",
-      "net": "1V8",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "J12",
-      "net": "1V8",
+      "net": "NC",
       "layer": 1
     },
     {
       "ref": "U4",
       "num": "J2",
-      "net": "3V3",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J3",
-      "net": "3V3",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J4",
-      "net": "3V3",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J5",
-      "net": "1V8",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J6",
-      "net": "1V8",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J7",
-      "net": "1V8",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J8",
-      "net": "1V8",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "J9",
-      "net": "1V8",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K1",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K10",
-      "net": "USB_DN",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K11",
-      "net": "SD_CLK",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K12",
-      "net": "SD_CMD",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K2",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K3",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K4",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K5",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K6",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K7",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K8",
-      "net": "1V2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "K9",
-      "net": "USB_DP",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L1",
-      "net": "SD_D0",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L10",
-      "net": "QSPI_D3",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L11",
-      "net": "OSC_IN",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L12",
-      "net": "OSC_OUT",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L2",
-      "net": "SD_D1",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L3",
-      "net": "SD_D2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L4",
-      "net": "SD_D3",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L5",
-      "net": "QSPI_CLK",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L6",
-      "net": "QSPI_CS",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L7",
-      "net": "QSPI_D0",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L8",
-      "net": "QSPI_D1",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "L9",
-      "net": "QSPI_D2",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M1",
-      "net": "RTC_XI",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M10",
-      "net": "ADC_IN1",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M11",
-      "net": "BOOT0",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M12",
-      "net": "SWO",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M2",
-      "net": "RTC_XO",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M3",
-      "net": "SWDIO",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M4",
-      "net": "SWCLK",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M5",
-      "net": "NRST",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M6",
-      "net": "UART_TX",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M7",
-      "net": "UART_RX",
-      "layer": 1
-    },
-    {
-      "ref": "U4",
-      "num": "M8",
       "net": "BTN_USER",
       "layer": 1
     },
     {
       "ref": "U4",
-      "num": "M9",
+      "num": "J3",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J4",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J5",
+      "net": "QSPI_CLK",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J6",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J7",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J8",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "J9",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K1",
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K10",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K11",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K12",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K2",
+      "net": "ADC_IN1",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K3",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K4",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K5",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K6",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K7",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K8",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "K9",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L1",
+      "net": "3V3",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L10",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L11",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L12",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L2",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L3",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L4",
       "net": "LED_STAT",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L5",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L6",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L7",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L8",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "L9",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M1",
+      "net": "3V3",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M10",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M11",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M12",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M2",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M3",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M4",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M5",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M6",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M7",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M8",
+      "net": "NC",
+      "layer": 1
+    },
+    {
+      "ref": "U4",
+      "num": "M9",
+      "net": "NC",
       "layer": 1
     },
     {
@@ -1875,6 +1859,24 @@
       "ref": "U5",
       "num": "3",
       "net": "CONN_DN",
+      "layer": 1
+    },
+    {
+      "ref": "U5",
+      "num": "4",
+      "net": "CONN_DN",
+      "layer": 1
+    },
+    {
+      "ref": "U5",
+      "num": "5",
+      "net": "VBUS_USB",
+      "layer": 1
+    },
+    {
+      "ref": "U5",
+      "num": "6",
+      "net": "CONN_DP",
       "layer": 1
     },
     {
@@ -2022,19 +2024,11 @@
       "layer": 1
     }
   ],
-  "semantic_sha256": "a8b90cc35022dc8adafcd524929f53c423d30bba2fbf56ec14f3d2bba23e7af2",
-  "file_sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-  "stackup_sha256": "bfc210b60524a4f0ba387ab2b5f156cb63c49bf7db0f3fa4ac1e83647a66ce60",
+  "semantic_sha256": "192e43c7f39be9b4e3ffd29d22f3c6f01bf101f1d865a88675d353157b3c529b",
+  "file_sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+  "stackup_sha256": "202d11136a7b6591d05edbbdd594737d857a3dd5397efe2305ac4d042998f28d",
   "stackup": {
     "copper": [
-      {
-        "name": "Top Layer",
-        "type": "TOP"
-      },
-      {
-        "name": "Bottom Layer",
-        "type": "BOTTOM"
-      },
       {
         "name": "Top Layer",
         "type": "TOP"

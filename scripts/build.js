@@ -1491,7 +1491,10 @@ function main() {
       }
       return;
     }
-    const nameShown = !hiddenWire.has(i) && !short && !chainNet && !anchorOnly;
+    // NC 引脚的短桩只表示「未连接」，不再把 "NC" 文本印 88 遍（同一页面会糊成一片）；
+    // 导线仍带 NET=NC 属性（valueVisible=false），连接语义与网表不变。
+    const ncNet = /^(NC|DNC\d*)$/i.test(w.net || '');
+    const nameShown = !hiddenWire.has(i) && !short && !chainNet && !anchorOnly && !ncNet;
     const block = E.wireBlock({
       segs: w.segs.map((s) => ({ startX: s.x1, startY: s.y1, endX: s.x2, endY: s.y2 })),
       net: w.net,

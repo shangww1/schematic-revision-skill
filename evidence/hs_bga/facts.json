@@ -1,7 +1,7 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-20T00:55:04+0800",
+  "generatedAt": "2026-12-20T17:47:29+0800",
   "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",
@@ -13,7 +13,7 @@
     "highspeed": "evidence/hs_bga/s2/summary.json"
   },
   "design": {
-    "components": 82,
+    "components": 81,
     "padCount": 328,
     "pages": 3,
     "pageNames": [
@@ -28,7 +28,7 @@
     "copperLayers": 6,
     "bgaRef": "U4",
     "bgaBalls": 144,
-    "decouplingCaps": 22
+    "decouplingCaps": 20
   },
   "schematicLabels": {
     "frames": 10,
@@ -46,16 +46,16 @@
       "MCU_CLK.esch2": {
         "frames": 4,
         "titles": 4,
-        "descLines": 7,
+        "descLines": 8,
         "notes": 1,
         "rects": 9
       },
       "POWER_USB.esch2": {
         "frames": 2,
         "titles": 2,
-        "descLines": 5,
+        "descLines": 4,
         "notes": 1,
-        "rects": 10
+        "rects": 9
       }
     },
     "overlaps": {
@@ -81,10 +81,10 @@
     "missingCrossSheetPorts": 0
   },
   "netlist": {
-    "components": 82,
-    "nets": 43,
+    "components": 81,
+    "nets": 45,
     "pins": 328,
-    "hash": "0005c96513d9fdeee75f99b9ca668c8f9ab5d6f72127401342dc0774309632de",
+    "hash": "9a137ab9ff662c7d41ee9e7475f06d35713bec8ba280e01d77a6a3f13072a1fc",
     "tier": "real-cli"
   },
   "pcb": {
@@ -98,7 +98,7 @@
       18
     ],
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "bga": {
       "ref": "U4",
       "pins": 144
@@ -111,15 +111,15 @@
     "r5MinTrackMil": 3.75,
     "layoutOverlaps": 0,
     "layoutMinPadMarginMil": 110.2,
-    "decapPairsChecked": 24,
-    "decapDistMinMil": 39.9,
-    "decapDistMaxMil": 198.8,
-    "decapDistMedianMil": 154.9,
+    "decapPairsChecked": 20,
+    "decapDistMinMil": 39,
+    "decapDistMaxMil": 196.4,
+    "decapDistMedianMil": 120.7,
     "r3Violations": 0
   },
   "highspeed": {
     "impedanceTargets": 12,
-    "diffPairs": 1,
+    "diffPairs": 2,
     "lengthGroups": 3,
     "referencePlanes": 2,
     "crosstalkPairs": 0,
@@ -145,14 +145,14 @@
       "SD_D0",
       "SD_D1"
     ],
-    "drcBefore": 44,
-    "drcAfter": 37,
+    "drcBefore": 46,
+    "drcAfter": 38,
     "drcCodesBefore": {
-      "D004": 43,
+      "D004": 45,
       "D006": 1
     },
     "drcCodesAfter": {
-      "D004": 36,
+      "D004": 37,
       "D006": 1
     },
     "dfmErrorBefore": 2,
@@ -176,8 +176,8 @@
     "endpoints": 77
   },
   "layoutRevision": {
-    "date": "2026-12-19",
-    "note": "二次整改：SDIO 组回到板右，布通 11/14；原理图 10 框/10 中文标题/19 行中文说明/3 条注记，文字/元件/走线重合 TT TB TW BB=0，WB=6（贴边）"
+    "date": "2026-12-20",
+    "note": "B 批次（真实器件/球位）：U4 改 STM32F446ZEJ6（ST 官方 UFBGA144 球位）、U5 改 USBLC6-2SC6（SOT-23-6）、删 1V2 轨、增 C36/C37(VCAP)/C38(NRST)；去耦 C9/C23 挪近使 R3 20 对全部 ≤200 mil（39–196.4）；原理图全页 TT/TB/TW/WB/BB/PT/PX/LA/LO/越框=0，可见电源文本=0"
   },
   "clientDrc": {
     "schematic": {
@@ -195,11 +195,19 @@
       "source": "pcb/client_drc.json",
       "api": "eda.pcb_Drc.checkDetailed({includeGroups:true})",
       "state": "failed",
-      "totalCount": 328,
+      "totalCount": 329,
       "failedItems": 0,
-      "connectionErrorNets": 43,
+      "connectionErrorNets": 45,
+      "byType": {
+        "No Connection": 328,
+        "Netlist Error": 1
+      },
+      "byRule": {
+        "Common": 328,
+        "Import Changes": 1
+      },
       "otherGroupsZero": true,
-      "note": "placement-only：只有未铺铜的 No Connection"
+      "note": "placement-only：未铺铜的 No Connection 328；另有 1 条 Netlist Error（rule=Import Changes）——客户端对『未经导入同步的生成工程』的聚合提示（原理图↔PCB 逐引脚网表 0 差异已验证）；间距/物理/差分/面板/爬电分组全 0"
     }
   }
 }

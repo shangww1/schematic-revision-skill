@@ -1,33 +1,14 @@
 {
   "action": "vias",
-  "generatedAt": "2026-12-19T16:54:10.271Z",
+  "generatedAt": "2026-12-20T09:46:53.224Z",
   "open": {
     "pcbCount": 1,
-    "tabId": "12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515",
+    "tabId": "da68d212ed24c400@0ebd8d6f57f3a6ce87a28d4013052370c340026695053904fa1da57292652eaf",
     "ready": true,
     "activated": true,
     "pcbName": "PCB1"
   },
-  "count": 15,
-  "sample": [
-    {
-      "net": "USB_DP",
-      "x": 1494.5,
-      "y": 974,
-      "diameter": 20
-    },
-    {
-      "net": "USB_DN",
-      "x": 1526,
-      "y": 974,
-      "diameter": 20
-    },
-    {
-      "net": "SD_CLK",
-      "x": 1557.5,
-      "y": 974,
-      "diameter": 20
-    }
-  ],
+  "count": 0,
+  "sample": [],
   "ok": true
 }

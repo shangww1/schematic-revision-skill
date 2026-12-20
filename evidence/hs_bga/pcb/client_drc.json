@@ -1,24 +1,24 @@
 {
   "schema": "hs-bga-client-pcb-drc/1",
-  "generatedAt": "2026-12-20T14:07:54+0800",
+  "generatedAt": "2026-12-20T18:00:52+0800",
   "tool": "lceda-pro CLI + eda.pcb_Drc.checkDetailed({includeGroups:true})",
   "note": "state=incomplete 或 failedItems>0 表示结果不完整，不得视为通过；违规明细见 violations / byRule。",
   "result": {
     "probeAction": "pcb_drc_client",
-    "generatedAt": "2026-12-20T06:07:46.270Z",
+    "generatedAt": "2026-12-20T10:00:44.486Z",
     "open": {
       "pcbCount": 1,
       "pcbName": "PCB1",
-      "pcbUuid": "12cf3ced34b3c96b",
-      "tabId": "12cf3ced34b3c96b@82e3668107f68f5f2ac7bb800069103448831113e9965722bf2e7ad0fa097281",
+      "pcbUuid": "da68d212ed24c400",
+      "tabId": "da68d212ed24c400@9f726f3427c4e29300444cb1fab862f1f8a6c786f155560857d12c7a17cc07ad",
       "ready": true,
       "activated": true
     },
     "ok": true,
     "state": "failed",
-    "totalCount": 328,
+    "totalCount": 329,
     "failedItems": 0,
-    "checkedAt": 1797746874641,
+    "checkedAt": 1797760852777,
     "groups": [
       {
         "name": "Clearance Error",
@@ -38,11 +38,11 @@
       },
       {
         "name": "Connection Error",
-        "count": 43
+        "count": 45
       },
       {
         "name": "Netlist Error",
-        "count": 0
+        "count": 1
       },
       {
         "name": "Panel Interference",
@@ -53,16 +53,19 @@
         "count": 0
       }
     ],
-    "violationCount": 328,
+    "violationCount": 329,
     "byRule": {
-      "Common": 328
+      "Common": 328,
+      "Import Changes": 1
     },
     "byType": {
-      "No Connection": 328
+      "No Connection": 328,
+      "Netlist Error": 1
     },
     "byLayer": {
       "1": 319,
-      "12": 9
+      "12": 9,
+      "none": 1
     },
     "violations": [
       {
@@ -96,92 +99,8 @@
           1
         ],
         "position": {
-          "x": 1384.25,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1415.75,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1541.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1573.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1384.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1415.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1541.75,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1573.25,
-          "y": 1147.25
+          "x": 1750,
+          "y": 810
         },
         "explanation": "Common"
       },
@@ -216,20 +135,8 @@
           1
         ],
         "position": {
-          "x": 1541.75,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1573.25,
-          "y": 1210.25
+          "x": 1352.75,
+          "y": 1052.75
         },
         "explanation": "Common"
       },
@@ -241,163 +148,7 @@
         ],
         "position": {
           "x": 1384.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1415.75,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1541.75,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1573.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1384.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1415.75,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1541.75,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1573.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1258.25,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1289.75,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1258.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1289.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1258.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1289.75,
-          "y": 1178.75
+          "y": 1052.75
         },
         "explanation": "Common"
       },
@@ -409,7 +160,7 @@
         ],
         "position": {
           "x": 1226.75,
-          "y": 1210.25
+          "y": 989.75
         },
         "explanation": "Common"
       },
@@ -421,7 +172,7 @@
         ],
         "position": {
           "x": 1226.75,
-          "y": 1241.75
+          "y": 1021.25
         },
         "explanation": "Common"
       },
@@ -432,8 +183,8 @@
           1
         ],
         "position": {
-          "x": 1352.75,
-          "y": 1210.25
+          "x": 1667.56,
+          "y": 960
         },
         "explanation": "Common"
       },
@@ -444,416 +195,8 @@
           1
         ],
         "position": {
-          "x": 1352.75,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1258.25,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1289.75,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1289.75,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1510.25,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1510.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1478.75,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1478.75,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1321.25,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1321.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1447.25,
-          "y": 1210.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1447.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1258.25,
-          "y": 1241.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1510.25,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1226.75,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1226.75,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1510.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1478.75,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1321.25,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1352.75,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1352.75,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1478.75,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1321.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1478.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1352.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1226.75,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1447.25,
-          "y": 1147.25
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1447.25,
-          "y": 1178.75
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1510.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1447.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1321.25,
-          "y": 1273.2500000000002
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1477.56,
-          "y": 1310
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1577.56,
-          "y": 1310
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1377.56,
-          "y": 1310
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1277.56,
-          "y": 1310
+          "x": 1667.56,
+          "y": 1000
         },
         "explanation": "Common"
       },
@@ -865,7 +208,7 @@
         ],
         "position": {
           "x": 1187.56,
-          "y": 1220
+          "y": 1000
         },
         "explanation": "Common"
       },
@@ -876,20 +219,8 @@
           1
         ],
         "position": {
-          "x": 1187.56,
-          "y": 1160
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1177.56,
-          "y": 1285
+          "x": 1321.25,
+          "y": 1084.25
         },
         "explanation": "Common"
       },
@@ -972,44 +303,56 @@
           1
         ],
         "position": {
-          "x": 1667.56,
-          "y": 1000
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1672.56,
-          "y": 945
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1187.56,
-          "y": 1000
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
           "x": 1187.56,
           "y": 1060
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1187.56,
+          "y": 940
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1667.56,
+          "y": 1060
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1187.56,
+          "y": 1160
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1187.56,
+          "y": 1220
         },
         "explanation": "Common"
       },
@@ -1044,8 +387,8 @@
           1
         ],
         "position": {
-          "x": 1667.56,
-          "y": 1060
+          "x": 1447.25,
+          "y": 1084.25
         },
         "explanation": "Common"
       },
@@ -1056,8 +399,56 @@
           1
         ],
         "position": {
-          "x": 1187.56,
-          "y": 940
+          "x": 1510.25,
+          "y": 1084.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1177.56,
+          "y": 1285
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1677.56,
+          "y": 1300
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1717.56,
+          "y": 1360
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1258.25,
+          "y": 1178.75
         },
         "explanation": "Common"
       },
@@ -1116,18 +507,6 @@
           1
         ],
         "position": {
-          "x": 1677.56,
-          "y": 1300
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
           "x": 2039.66,
           "y": 800
         },
@@ -1176,8 +555,44 @@
           1
         ],
         "position": {
+          "x": 1717.56,
+          "y": 880
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
           "x": 2031.6999999999998,
           "y": 655
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1277.56,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1377.56,
+          "y": 1310
         },
         "explanation": "Common"
       },
@@ -1200,8 +615,20 @@
           1
         ],
         "position": {
+          "x": 1477.56,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
           "x": 1577.56,
-          "y": 888
+          "y": 1310
         },
         "explanation": "Common"
       },
@@ -1296,19 +723,7 @@
           1
         ],
         "position": {
-          "x": 1785,
-          "y": 715
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 2127.56,
+          "x": 1927.56,
           "y": 1950
         },
         "explanation": "Common"
@@ -1320,7 +735,7 @@
           1
         ],
         "position": {
-          "x": 2265,
+          "x": 2065,
           "y": 1905
         },
         "explanation": "Common"
@@ -1392,8 +807,8 @@
           1
         ],
         "position": {
-          "x": 2435,
-          "y": 1905
+          "x": 1750,
+          "y": 710
         },
         "explanation": "Common"
       },
@@ -1406,18 +821,6 @@
         "position": {
           "x": 1399.66,
           "y": 150
-        },
-        "explanation": "Common"
-      },
-      {
-        "ruleName": "Common",
-        "errorType": "No Connection",
-        "layerIds": [
-          1
-        ],
-        "position": {
-          "x": 1927.56,
-          "y": 1950
         },
         "explanation": "Common"
       },
@@ -1504,6 +907,616 @@
           "y": 420
         },
         "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 390.34,
+          "y": 1850
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 395,
+          "y": 1950
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 445,
+          "y": 1950
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 550.34,
+          "y": 1850
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1705,
+          "y": 710
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1705,
+          "y": 810
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1499.66,
+          "y": 830
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 495,
+          "y": 1950
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1795,
+          "y": 710
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1795,
+          "y": 810
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1619.66,
+          "y": 830
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 545,
+          "y": 1950
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1384.25,
+          "y": 1084.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1415.75,
+          "y": 1084.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1384.25,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1415.75,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1352.75,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1352.75,
+          "y": 1147.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1478.75,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1510.25,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1352.75,
+          "y": 1084.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1447.25,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1321.25,
+          "y": 1115.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1226.75,
+          "y": 926.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1226.75,
+          "y": 958.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1222.44,
+          "y": 888
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1612.44,
+          "y": 960
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1612.44,
+          "y": 1000
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1258.25,
+          "y": 1210.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1289.75,
+          "y": 1178.75
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1612.44,
+          "y": 1060
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1132.44,
+          "y": 940
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1132.44,
+          "y": 1000
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1612.44,
+          "y": 1160
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1612.44,
+          "y": 1220
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1132.44,
+          "y": 1160
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1132.44,
+          "y": 1220
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1132.44,
+          "y": 1060
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1122.44,
+          "y": 1285
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1541.75,
+          "y": 1210.25
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1622.44,
+          "y": 1300
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1662.44,
+          "y": 1360
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1422.44,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1522.44,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1322.44,
+          "y": 888
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1422.44,
+          "y": 888
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1222.44,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1322.44,
+          "y": 1310
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 2359.66,
+          "y": 230
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 2489.66,
+          "y": 230
+        },
+        "explanation": "Common"
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
       }
     ],
     "complete": true

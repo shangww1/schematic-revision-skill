@@ -1,0 +1,729 @@
+{
+  "schema": "stm32f446-ufbga144-pinout/1",
+  "device": "STM32F446Z(C-E)Jx (UFBGA144, 10x10 mm, 0.8 mm pitch; order code STM32F446ZEJ6 for 512 KB, STM32F446ZCJ6 for 256 KB)",
+  "source": "STMicroelectronics STM32_open_pin_data (official pin data), mcu/STM32F446Z(C-E)Jx.xml, retrieved 2026-12-20",
+  "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F446Z%28C-E%29Jx.xml",
+  "datasheet": "STM32F446xC/E datasheet DS10689 / DocID027107, Package: UFBGA144 10x10 mm 0.8 mm",
+  "pins": [
+    {
+      "ball": "A1",
+      "name": "PC13",
+      "type": "I/O"
+    },
+    {
+      "ball": "A2",
+      "name": "PE3",
+      "type": "I/O"
+    },
+    {
+      "ball": "A3",
+      "name": "PE2",
+      "type": "I/O"
+    },
+    {
+      "ball": "A4",
+      "name": "PE1",
+      "type": "I/O"
+    },
+    {
+      "ball": "A5",
+      "name": "PE0",
+      "type": "I/O"
+    },
+    {
+      "ball": "A6",
+      "name": "PB4",
+      "type": "I/O"
+    },
+    {
+      "ball": "A7",
+      "name": "PB3",
+      "type": "I/O"
+    },
+    {
+      "ball": "A8",
+      "name": "PD6",
+      "type": "I/O"
+    },
+    {
+      "ball": "A9",
+      "name": "PD7",
+      "type": "I/O"
+    },
+    {
+      "ball": "A10",
+      "name": "PA15",
+      "type": "I/O"
+    },
+    {
+      "ball": "A11",
+      "name": "PA14",
+      "type": "I/O"
+    },
+    {
+      "ball": "A12",
+      "name": "PA13",
+      "type": "I/O"
+    },
+    {
+      "ball": "B1",
+      "name": "PC14-OSC32_IN",
+      "type": "I/O"
+    },
+    {
+      "ball": "B2",
+      "name": "PE4",
+      "type": "I/O"
+    },
+    {
+      "ball": "B3",
+      "name": "PE5",
+      "type": "I/O"
+    },
+    {
+      "ball": "B4",
+      "name": "PE6",
+      "type": "I/O"
+    },
+    {
+      "ball": "B5",
+      "name": "PB9",
+      "type": "I/O"
+    },
+    {
+      "ball": "B6",
+      "name": "PB5",
+      "type": "I/O"
+    },
+    {
+      "ball": "B7",
+      "name": "PG15",
+      "type": "I/O"
+    },
+    {
+      "ball": "B8",
+      "name": "PG12",
+      "type": "I/O"
+    },
+    {
+      "ball": "B9",
+      "name": "PD5",
+      "type": "I/O"
+    },
+    {
+      "ball": "B10",
+      "name": "PC11",
+      "type": "I/O"
+    },
+    {
+      "ball": "B11",
+      "name": "PC10",
+      "type": "I/O"
+    },
+    {
+      "ball": "B12",
+      "name": "PA12",
+      "type": "I/O"
+    },
+    {
+      "ball": "C1",
+      "name": "PC15-OSC32_OUT",
+      "type": "I/O"
+    },
+    {
+      "ball": "C2",
+      "name": "VBAT",
+      "type": "Power"
+    },
+    {
+      "ball": "C3",
+      "name": "PF0",
+      "type": "I/O"
+    },
+    {
+      "ball": "C4",
+      "name": "PF1",
+      "type": "I/O"
+    },
+    {
+      "ball": "C5",
+      "name": "PB8",
+      "type": "I/O"
+    },
+    {
+      "ball": "C6",
+      "name": "PB6",
+      "type": "I/O"
+    },
+    {
+      "ball": "C7",
+      "name": "PG14",
+      "type": "I/O"
+    },
+    {
+      "ball": "C8",
+      "name": "PG11",
+      "type": "I/O"
+    },
+    {
+      "ball": "C9",
+      "name": "PD4",
+      "type": "I/O"
+    },
+    {
+      "ball": "C10",
+      "name": "PC12",
+      "type": "I/O"
+    },
+    {
+      "ball": "C11",
+      "name": "VDDUSB",
+      "type": "Power"
+    },
+    {
+      "ball": "C12",
+      "name": "PA11",
+      "type": "I/O"
+    },
+    {
+      "ball": "D1",
+      "name": "PH0-OSC_IN",
+      "type": "I/O"
+    },
+    {
+      "ball": "D2",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "D3",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "D4",
+      "name": "PF2",
+      "type": "I/O"
+    },
+    {
+      "ball": "D5",
+      "name": "BOOT0",
+      "type": "Boot"
+    },
+    {
+      "ball": "D6",
+      "name": "PB7",
+      "type": "I/O"
+    },
+    {
+      "ball": "D7",
+      "name": "PG13",
+      "type": "I/O"
+    },
+    {
+      "ball": "D8",
+      "name": "PG10",
+      "type": "I/O"
+    },
+    {
+      "ball": "D9",
+      "name": "PD3",
+      "type": "I/O"
+    },
+    {
+      "ball": "D10",
+      "name": "PD1",
+      "type": "I/O"
+    },
+    {
+      "ball": "D11",
+      "name": "PA10",
+      "type": "I/O"
+    },
+    {
+      "ball": "D12",
+      "name": "PA9",
+      "type": "I/O"
+    },
+    {
+      "ball": "E1",
+      "name": "PH1-OSC_OUT",
+      "type": "I/O"
+    },
+    {
+      "ball": "E2",
+      "name": "PF3",
+      "type": "I/O"
+    },
+    {
+      "ball": "E3",
+      "name": "PF4",
+      "type": "I/O"
+    },
+    {
+      "ball": "E4",
+      "name": "PF5",
+      "type": "I/O"
+    },
+    {
+      "ball": "E5",
+      "name": "PDR_ON",
+      "type": "Reset"
+    },
+    {
+      "ball": "E6",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "E7",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "E8",
+      "name": "PG9",
+      "type": "I/O"
+    },
+    {
+      "ball": "E9",
+      "name": "PD2",
+      "type": "I/O"
+    },
+    {
+      "ball": "E10",
+      "name": "PD0",
+      "type": "I/O"
+    },
+    {
+      "ball": "E11",
+      "name": "PC9",
+      "type": "I/O"
+    },
+    {
+      "ball": "E12",
+      "name": "PA8",
+      "type": "I/O"
+    },
+    {
+      "ball": "F1",
+      "name": "NRST",
+      "type": "Reset"
+    },
+    {
+      "ball": "F2",
+      "name": "PF7",
+      "type": "I/O"
+    },
+    {
+      "ball": "F3",
+      "name": "PF6",
+      "type": "I/O"
+    },
+    {
+      "ball": "F4",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F5",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F6",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F7",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F8",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F9",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F10",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "F11",
+      "name": "PC8",
+      "type": "I/O"
+    },
+    {
+      "ball": "F12",
+      "name": "PC7",
+      "type": "I/O"
+    },
+    {
+      "ball": "G1",
+      "name": "PF10",
+      "type": "I/O"
+    },
+    {
+      "ball": "G2",
+      "name": "PF9",
+      "type": "I/O"
+    },
+    {
+      "ball": "G3",
+      "name": "PF8",
+      "type": "I/O"
+    },
+    {
+      "ball": "G4",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "G5",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "G6",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "G7",
+      "name": "VDD",
+      "type": "Power"
+    },
+    {
+      "ball": "G8",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "G9",
+      "name": "VCAP_2",
+      "type": "Power"
+    },
+    {
+      "ball": "G10",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "G11",
+      "name": "PG8",
+      "type": "I/O"
+    },
+    {
+      "ball": "G12",
+      "name": "PC6",
+      "type": "I/O"
+    },
+    {
+      "ball": "H1",
+      "name": "PC0",
+      "type": "I/O"
+    },
+    {
+      "ball": "H2",
+      "name": "PC1",
+      "type": "I/O"
+    },
+    {
+      "ball": "H3",
+      "name": "PC2",
+      "type": "I/O"
+    },
+    {
+      "ball": "H4",
+      "name": "PC3",
+      "type": "I/O"
+    },
+    {
+      "ball": "H5",
+      "name": "BYPASS_REG",
+      "type": "Reset"
+    },
+    {
+      "ball": "H6",
+      "name": "VSS",
+      "type": "Power"
+    },
+    {
+      "ball": "H7",
+      "name": "VCAP_1",
+      "type": "Power"
+    },
+    {
+      "ball": "H8",
+      "name": "PE11",
+      "type": "I/O"
+    },
+    {
+      "ball": "H9",
+      "name": "PD11",
+      "type": "I/O"
+    },
+    {
+      "ball": "H10",
+      "name": "PG7",
+      "type": "I/O"
+    },
+    {
+      "ball": "H11",
+      "name": "PG6",
+      "type": "I/O"
+    },
+    {
+      "ball": "H12",
+      "name": "PG5",
+      "type": "I/O"
+    },
+    {
+      "ball": "J1",
+      "name": "VSSA",
+      "type": "Power"
+    },
+    {
+      "ball": "J2",
+      "name": "PA0-WKUP",
+      "type": "I/O"
+    },
+    {
+      "ball": "J3",
+      "name": "PA4",
+      "type": "I/O"
+    },
+    {
+      "ball": "J4",
+      "name": "PC4",
+      "type": "I/O"
+    },
+    {
+      "ball": "J5",
+      "name": "PB2",
+      "type": "I/O"
+    },
+    {
+      "ball": "J6",
+      "name": "PG1",
+      "type": "I/O"
+    },
+    {
+      "ball": "J7",
+      "name": "PE10",
+      "type": "I/O"
+    },
+    {
+      "ball": "J8",
+      "name": "PE12",
+      "type": "I/O"
+    },
+    {
+      "ball": "J9",
+      "name": "PD10",
+      "type": "I/O"
+    },
+    {
+      "ball": "J10",
+      "name": "PG4",
+      "type": "I/O"
+    },
+    {
+      "ball": "J11",
+      "name": "PG3",
+      "type": "I/O"
+    },
+    {
+      "ball": "J12",
+      "name": "PG2",
+      "type": "I/O"
+    },
+    {
+      "ball": "K1",
+      "name": "VREF-",
+      "type": "Power"
+    },
+    {
+      "ball": "K2",
+      "name": "PA1",
+      "type": "I/O"
+    },
+    {
+      "ball": "K3",
+      "name": "PA5",
+      "type": "I/O"
+    },
+    {
+      "ball": "K4",
+      "name": "PC5",
+      "type": "I/O"
+    },
+    {
+      "ball": "K5",
+      "name": "PF13",
+      "type": "I/O"
+    },
+    {
+      "ball": "K6",
+      "name": "PG0",
+      "type": "I/O"
+    },
+    {
+      "ball": "K7",
+      "name": "PE9",
+      "type": "I/O"
+    },
+    {
+      "ball": "K8",
+      "name": "PE13",
+      "type": "I/O"
+    },
+    {
+      "ball": "K9",
+      "name": "PD9",
+      "type": "I/O"
+    },
+    {
+      "ball": "K10",
+      "name": "PD13",
+      "type": "I/O"
+    },
+    {
+      "ball": "K11",
+      "name": "PD14",
+      "type": "I/O"
+    },
+    {
+      "ball": "K12",
+      "name": "PD15",
+      "type": "I/O"
+    },
+    {
+      "ball": "L1",
+      "name": "VREF+",
+      "type": "Power"
+    },
+    {
+      "ball": "L2",
+      "name": "PA2",
+      "type": "I/O"
+    },
+    {
+      "ball": "L3",
+      "name": "PA6",
+      "type": "I/O"
+    },
+    {
+      "ball": "L4",
+      "name": "PB0",
+      "type": "I/O"
+    },
+    {
+      "ball": "L5",
+      "name": "PF12",
+      "type": "I/O"
+    },
+    {
+      "ball": "L6",
+      "name": "PF15",
+      "type": "I/O"
+    },
+    {
+      "ball": "L7",
+      "name": "PE8",
+      "type": "I/O"
+    },
+    {
+      "ball": "L8",
+      "name": "PE14",
+      "type": "I/O"
+    },
+    {
+      "ball": "L9",
+      "name": "PD8",
+      "type": "I/O"
+    },
+    {
+      "ball": "L10",
+      "name": "PD12",
+      "type": "I/O"
+    },
+    {
+      "ball": "L11",
+      "name": "PB14",
+      "type": "I/O"
+    },
+    {
+      "ball": "L12",
+      "name": "PB15",
+      "type": "I/O"
+    },
+    {
+      "ball": "M1",
+      "name": "VDDA",
+      "type": "Power"
+    },
+    {
+      "ball": "M2",
+      "name": "PA3",
+      "type": "I/O"
+    },
+    {
+      "ball": "M3",
+      "name": "PA7",
+      "type": "I/O"
+    },
+    {
+      "ball": "M4",
+      "name": "PB1",
+      "type": "I/O"
+    },
+    {
+      "ball": "M5",
+      "name": "PF11",
+      "type": "I/O"
+    },
+    {
+      "ball": "M6",
+      "name": "PF14",
+      "type": "I/O"
+    },
+    {
+      "ball": "M7",
+      "name": "PE7",
+      "type": "I/O"
+    },
+    {
+      "ball": "M8",
+      "name": "PE15",
+      "type": "I/O"
+    },
+    {
+      "ball": "M9",
+      "name": "PB10",
+      "type": "I/O"
+    },
+    {
+      "ball": "M10",
+      "name": "PB11",
+      "type": "I/O"
+    },
+    {
+      "ball": "M11",
+      "name": "PB12",
+      "type": "I/O"
+    },
+    {
+      "ball": "M12",
+      "name": "PB13",
+      "type": "I/O"
+    }
+  ]
+}

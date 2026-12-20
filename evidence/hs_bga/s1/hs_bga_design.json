@@ -21,7 +21,6 @@
     "GND": "down",
     "3V3": "up",
     "1V8": "up",
-    "1V2": "up",
     "VBUS_5V": "up",
     "VBUS_USB": "up"
   },
@@ -142,7 +141,10 @@
     "1V8": {
       "width": 14
     },
-    "1V2": {
+    "VCAP_1": {
+      "width": 14
+    },
+    "VCAP_2": {
       "width": 14
     },
     "GND": {
@@ -153,25 +155,23 @@
     {
       "title": "电源 POWER",
       "sheet": 1,
-      "desc": "USB-C 5V 输入（J1）→ 磁珠 L1 → VBUS_5V；AMS1117-3.3（U1）→ 3V3；U2/U3 产生 1V8/1V2；C1–C5 输入/输出去耦",
+      "desc": "USB-C 5V 输入（J1）→ 磁珠 L1 → VBUS_5V；AMS1117-3.3（U1）→ 3V3；U2 产生 1V8；C1–C4 输入/输出去耦",
       "parts": [
         "J1",
         "L1",
         "D1",
         "U1",
         "U2",
-        "U3",
         "C1",
         "C2",
         "C3",
-        "C4",
-        "C5"
+        "C4"
       ]
     },
     {
       "title": "USB 接口 USB",
       "sheet": 1,
-      "desc": "R3/R4 22Ω 串联匹配，R5/R6 5.1kΩ CC 下拉，U5（USBLC6-2）ESD 保护；USB_DP/USB_DN 90Ω 差分 ±5 mil",
+      "desc": "R3/R4 22Ω 串联匹配，R5/R6 5.1kΩ CC 下拉，U5（USBLC6-2SC6）ESD 保护；USB_DP/USB_DN 90Ω 差分 ±5 mil",
       "parts": [
         "R3",
         "R4",
@@ -183,15 +183,18 @@
     {
       "title": "主控 MCU",
       "sheet": 2,
-      "desc": "STM32F446ZET6（U4，UFBGA144，12×12 球阵）；GND/3V3/1V8/1V2 电源球与 USB/SD/QSPI 信号球见引脚表",
+      "desc": "STM32F446ZEJ6（U4，UFBGA144，12×12 球阵）；按 ST DS10689 真实球位：VDD/VSS/VCAP_1/VCAP_2 与 USB/SD/QSPI 信号球见引脚表；C36/C37 VCAP 2.2µF、C38 NRST 100nF 随本块",
       "parts": [
-        "U4"
+        "U4",
+        "C36",
+        "C37",
+        "C38"
       ]
     },
     {
       "title": "去耦电容 DECOUP",
       "sheet": 2,
-      "desc": "C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）、C26/C27 100nF（1V2）；要求贴近 U4 四周 ≤200 mil",
+      "desc": "C6–C23 100nF（3V3×18）、C24/C25 100nF（1V8）；要求贴近 U4 四周 ≤200 mil",
       "parts": [
         "C6",
         "C7",
@@ -212,9 +215,7 @@
         "C22",
         "C23",
         "C24",
-        "C25",
-        "C26",
-        "C27"
+        "C25"
       ]
     },
     {
@@ -304,7 +305,7 @@
     }
   ],
   "sheetNotes": {
-    "1": "注：本页为电源与 USB 接口。电源树：USB-C 5V → L1 磁珠 → VBUS_5V → U1 AMS1117-3.3（3V3）→ U2/U3（1V8/1V2）；USB 数据对 USB_DP/USB_DN 为 90Ω 差分。",
+    "1": "注：本页为电源与 USB 接口。电源树：USB-C 5V → L1 磁珠 → VBUS_5V → U1 AMS1117-3.3（3V3）→ U2（1V8）；USB 数据对 USB_DP/USB_DN 为 90Ω 差分。",
     "2": "注：本页为主控、时钟、QSPI 闪存与去耦电容。高速信号（SDIO / QSPI 50Ω，USB 90Ω 差分）需按叠层做阻抗控制与等长。",
     "3": "注：本页为 SD 卡接口、调试/交互、模拟采集前端与机械件/测试点。"
   },
@@ -385,7 +386,8 @@
         "4": "CC2",
         "5": "CONN_DP",
         "6": "CONN_DN"
-      }
+      },
+      "pinoutSource": "6 脚 USB-C 受电/数据座简化模型：1=VBUS, 2=GND, 3=CC1, 4=CC2, 5=D+, 6=D-（具体座子按选型手册核对外壳/固定脚）"
     },
     {
       "id": "L1",
@@ -582,59 +584,7 @@
         "2": "1V8",
         "3": "3V3"
       },
-      "pinoutSource": "SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）"
-    },
-    {
-      "id": "U3",
-      "symbol": {
-        "name": "LDO_1V2",
-        "designator": "U",
-        "pins": [
-          "1:GND",
-          "2:OUT",
-          "3:IN"
-        ]
-      },
-      "footprint": {
-        "name": "SOT-23-3_LDO12",
-        "designator": "U",
-        "pads": [
-          [
-            1,
-            -35,
-            -45,
-            20,
-            30
-          ],
-          [
-            2,
-            35,
-            -45,
-            20,
-            30
-          ],
-          [
-            3,
-            0,
-            45,
-            20,
-            30
-          ]
-        ],
-        "outline": [
-          -60,
-          -75,
-          60,
-          75
-        ]
-      },
-      "value": "LDO 1.2V",
-      "pins": {
-        "1": "GND",
-        "2": "1V2",
-        "3": "3V3"
-      },
-      "pinoutSource": "SOT-23-3 LDO: 1=GND, 2=OUT, 3=IN（演示用简化脚位）"
+      "pinoutSource": "XC6206P182MR SOT-23-3: 1=VSS(GND), 2=VOUT, 3=VIN（与当前脚位一致）"
     },
     {
       "id": "C1",
@@ -673,16 +623,6 @@
       "value": "1uF",
       "pins": {
         "1": "1V8",
-        "2": "GND"
-      }
-    },
-    {
-      "id": "C5",
-      "symbol": "CAP",
-      "footprint": "C0603",
-      "value": "1uF",
-      "pins": {
-        "1": "1V2",
         "2": "GND"
       }
     },
@@ -3168,71 +3108,71 @@
           197
         ]
       },
-      "value": "STM32F446ZET6",
+      "value": "STM32F446ZEJ6",
       "pins": {
-        "A1": "GND",
-        "A2": "GND",
-        "A3": "GND",
-        "A4": "GND",
-        "A5": "GND",
-        "A6": "GND",
-        "A7": "GND",
-        "A8": "GND",
-        "A9": "GND",
-        "A10": "GND",
-        "A11": "GND",
-        "A12": "GND",
-        "B1": "GND",
-        "B2": "GND",
-        "B3": "GND",
-        "B4": "GND",
-        "B5": "GND",
-        "B6": "GND",
-        "B7": "GND",
-        "B8": "GND",
-        "B9": "GND",
-        "B10": "GND",
-        "B11": "GND",
-        "B12": "GND",
-        "C1": "GND",
-        "C2": "GND",
-        "C3": "GND",
-        "C4": "GND",
-        "C5": "GND",
-        "C6": "GND",
-        "C7": "GND",
-        "C8": "GND",
-        "C9": "GND",
-        "C10": "GND",
-        "C11": "GND",
-        "C12": "GND",
-        "D1": "GND",
+        "A1": "NC",
+        "A2": "NC",
+        "A3": "NC",
+        "A4": "NC",
+        "A5": "NC",
+        "A6": "NC",
+        "A7": "SWO",
+        "A8": "NC",
+        "A9": "NC",
+        "A10": "NC",
+        "A11": "SWCLK",
+        "A12": "SWDIO",
+        "B1": "RTC_XI",
+        "B2": "NC",
+        "B3": "NC",
+        "B4": "NC",
+        "B5": "NC",
+        "B6": "NC",
+        "B7": "NC",
+        "B8": "NC",
+        "B9": "NC",
+        "B10": "SD_D3",
+        "B11": "SD_D2",
+        "B12": "USB_DP",
+        "C1": "RTC_XO",
+        "C2": "3V3",
+        "C3": "NC",
+        "C4": "NC",
+        "C5": "NC",
+        "C6": "QSPI_CS",
+        "C7": "NC",
+        "C8": "NC",
+        "C9": "NC",
+        "C10": "SD_CLK",
+        "C11": "3V3",
+        "C12": "USB_DN",
+        "D1": "OSC_IN",
         "D2": "GND",
-        "D3": "GND",
-        "D4": "GND",
-        "D5": "GND",
-        "D6": "GND",
-        "D7": "GND",
-        "D8": "GND",
-        "D9": "GND",
-        "D10": "GND",
-        "D11": "GND",
-        "D12": "GND",
-        "E1": "GND",
-        "E2": "GND",
-        "E3": "GND",
-        "E4": "GND",
-        "E5": "GND",
+        "D3": "3V3",
+        "D4": "NC",
+        "D5": "BOOT0",
+        "D6": "NC",
+        "D7": "NC",
+        "D8": "NC",
+        "D9": "NC",
+        "D10": "NC",
+        "D11": "UART_RX",
+        "D12": "UART_TX",
+        "E1": "OSC_OUT",
+        "E2": "NC",
+        "E3": "NC",
+        "E4": "NC",
+        "E5": "3V3",
         "E6": "GND",
         "E7": "GND",
-        "E8": "GND",
-        "E9": "GND",
-        "E10": "GND",
-        "E11": "GND",
-        "E12": "GND",
-        "F1": "3V3",
-        "F2": "3V3",
-        "F3": "3V3",
+        "E8": "NC",
+        "E9": "SD_CMD",
+        "E10": "NC",
+        "E11": "SD_D1",
+        "E12": "NC",
+        "F1": "NRST",
+        "F2": "QSPI_D2",
+        "F3": "QSPI_D3",
         "F4": "3V3",
         "F5": "3V3",
         "F6": "3V3",
@@ -3240,82 +3180,82 @@
         "F8": "3V3",
         "F9": "3V3",
         "F10": "3V3",
-        "F11": "3V3",
-        "F12": "3V3",
-        "G1": "3V3",
-        "G2": "3V3",
-        "G3": "3V3",
-        "G4": "3V3",
+        "F11": "SD_D0",
+        "F12": "NC",
+        "G1": "NC",
+        "G2": "QSPI_D1",
+        "G3": "QSPI_D0",
+        "G4": "GND",
         "G5": "3V3",
         "G6": "3V3",
         "G7": "3V3",
-        "G8": "3V3",
-        "G9": "3V3",
-        "G10": "3V3",
-        "G11": "3V3",
-        "G12": "3V3",
-        "H1": "3V3",
-        "H2": "3V3",
-        "H3": "3V3",
-        "H4": "3V3",
-        "H5": "3V3",
-        "H6": "3V3",
-        "H7": "3V3",
-        "H8": "3V3",
-        "H9": "3V3",
-        "H10": "3V3",
-        "H11": "3V3",
-        "H12": "3V3",
-        "J1": "3V3",
-        "J2": "3V3",
-        "J3": "3V3",
-        "J4": "3V3",
-        "J5": "1V8",
-        "J6": "1V8",
-        "J7": "1V8",
-        "J8": "1V8",
-        "J9": "1V8",
-        "J10": "1V8",
-        "J11": "1V8",
-        "J12": "1V8",
-        "K1": "1V2",
-        "K2": "1V2",
-        "K3": "1V2",
-        "K4": "1V2",
-        "K5": "1V2",
-        "K6": "1V2",
-        "K7": "1V2",
-        "K8": "1V2",
-        "K9": "USB_DP",
-        "K10": "USB_DN",
-        "K11": "SD_CLK",
-        "K12": "SD_CMD",
-        "L1": "SD_D0",
-        "L2": "SD_D1",
-        "L3": "SD_D2",
-        "L4": "SD_D3",
-        "L5": "QSPI_CLK",
-        "L6": "QSPI_CS",
-        "L7": "QSPI_D0",
-        "L8": "QSPI_D1",
-        "L9": "QSPI_D2",
-        "L10": "QSPI_D3",
-        "L11": "OSC_IN",
-        "L12": "OSC_OUT",
-        "M1": "RTC_XI",
-        "M2": "RTC_XO",
-        "M3": "SWDIO",
-        "M4": "SWCLK",
-        "M5": "NRST",
-        "M6": "UART_TX",
-        "M7": "UART_RX",
-        "M8": "BTN_USER",
-        "M9": "LED_STAT",
-        "M10": "ADC_IN1",
-        "M11": "BOOT0",
-        "M12": "SWO"
+        "G8": "GND",
+        "G9": "VCAP_2",
+        "G10": "GND",
+        "G11": "NC",
+        "G12": "NC",
+        "H1": "NC",
+        "H2": "NC",
+        "H3": "NC",
+        "H4": "NC",
+        "H5": "GND",
+        "H6": "GND",
+        "H7": "VCAP_1",
+        "H8": "NC",
+        "H9": "NC",
+        "H10": "NC",
+        "H11": "NC",
+        "H12": "NC",
+        "J1": "GND",
+        "J2": "BTN_USER",
+        "J3": "NC",
+        "J4": "NC",
+        "J5": "QSPI_CLK",
+        "J6": "NC",
+        "J7": "NC",
+        "J8": "NC",
+        "J9": "NC",
+        "J10": "NC",
+        "J11": "NC",
+        "J12": "NC",
+        "K1": "GND",
+        "K2": "ADC_IN1",
+        "K3": "NC",
+        "K4": "NC",
+        "K5": "NC",
+        "K6": "NC",
+        "K7": "NC",
+        "K8": "NC",
+        "K9": "NC",
+        "K10": "NC",
+        "K11": "NC",
+        "K12": "NC",
+        "L1": "3V3",
+        "L2": "NC",
+        "L3": "NC",
+        "L4": "LED_STAT",
+        "L5": "NC",
+        "L6": "NC",
+        "L7": "NC",
+        "L8": "NC",
+        "L9": "NC",
+        "L10": "NC",
+        "L11": "NC",
+        "L12": "NC",
+        "M1": "3V3",
+        "M2": "NC",
+        "M3": "NC",
+        "M4": "NC",
+        "M5": "NC",
+        "M6": "NC",
+        "M7": "NC",
+        "M8": "NC",
+        "M9": "NC",
+        "M10": "NC",
+        "M11": "NC",
+        "M12": "NC"
       },
-      "pinoutSource": "演示用球位分配：A1..M12 为 12×12 阵列坐标，VDD/VSS 为电源球组，信号球按功能命名（非 ST DS1069 原表；流片前须按手册核对）"
+      "pinoutSource": "ST STM32F446Z(C-E)Jx UFBGA144（10×10 mm，0.8 mm）：球位取自 ST 官方引脚数据 STM32_open_pin_data（mcu/STM32F446Z(C-E)Jx.xml）与数据手册 DS10689（DocID027107）；型号 STM32F446ZEJ6（订货码 J = UFBGA 10×10 mm / 0.8 mm；T = LQFP144，H = UFBGA 7×7 mm / 0.5 mm）"
     },
     {
       "id": "C6",
@@ -3518,22 +3458,32 @@
       }
     },
     {
-      "id": "C26",
+      "id": "C36",
       "symbol": "CAP",
       "footprint": "C0603",
-      "value": "100nF",
+      "value": "2.2uF",
       "pins": {
-        "1": "1V2",
+        "1": "VCAP_1",
         "2": "GND"
       }
     },
     {
-      "id": "C27",
+      "id": "C37",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "2.2uF",
+      "pins": {
+        "1": "VCAP_2",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C38",
       "symbol": "CAP",
       "footprint": "C0603",
       "value": "100nF",
       "pins": {
-        "1": "1V2",
+        "1": "NRST",
         "2": "GND"
       }
     },
@@ -3697,7 +3647,8 @@
       "pins": {
         "1": "USB_DP",
         "2": "CONN_DP"
-      }
+      },
+      "rotation": 0
     },
     {
       "id": "R4",
@@ -3707,7 +3658,8 @@
       "pins": {
         "1": "USB_DN",
         "2": "CONN_DN"
-      }
+      },
+      "rotation": 0
     },
     {
       "id": "R5",
@@ -3732,53 +3684,81 @@
     {
       "id": "U5",
       "symbol": {
-        "name": "USB_ESD_3P",
+        "name": "USBLC6_2SC6",
         "designator": "U",
         "pins": [
-          "1:DP",
+          "1:I/O1",
           "2:GND",
-          "3:DN"
+          "3:I/O2",
+          "4:I/O2",
+          "5:VBUS",
+          "6:I/O1"
         ]
       },
       "footprint": {
-        "name": "SOT-23-3_USB_ESD",
+        "name": "SOT-23-6_USBLC6",
         "designator": "U",
         "pads": [
           [
             1,
-            -35,
             -45,
+            -50,
             20,
             30
           ],
           [
             2,
-            35,
-            -45,
+            0,
+            -50,
             20,
             30
           ],
           [
             3,
-            0,
             45,
+            -50,
+            20,
+            30
+          ],
+          [
+            4,
+            45,
+            50,
+            20,
+            30
+          ],
+          [
+            5,
+            0,
+            50,
+            20,
+            30
+          ],
+          [
+            6,
+            -45,
+            50,
             20,
             30
           ]
         ],
         "outline": [
-          -60,
-          -75,
-          60,
-          75
+          -80,
+          -80,
+          80,
+          80
         ]
       },
-      "value": "USBLC6-2",
+      "value": "USBLC6-2SC6",
       "pins": {
         "1": "CONN_DP",
         "2": "GND",
-        "3": "CONN_DN"
-      }
+        "3": "CONN_DN",
+        "4": "CONN_DN",
+        "5": "VBUS_USB",
+        "6": "CONN_DP"
+      },
+      "pinoutSource": "ST USBLC6-2SC6 (SOT-23-6): 1/6=I/O1, 2=GND, 3/4=I/O2, 5=VBUS"
     },
     {
       "id": "U7",
@@ -3786,13 +3766,13 @@
         "name": "W25Q128_WSON8",
         "designator": "U",
         "pins": [
-          "1:CS",
-          "2:DO",
-          "3:WP",
+          "1:CS#",
+          "2:DO(IO1)",
+          "3:WP#(IO2)",
           "4:GND",
-          "5:DI",
+          "5:DI(IO0)",
           "6:CLK",
-          "7:HOLD",
+          "7:HOLD#(IO3)",
           "8:VCC"
         ]
       },
@@ -3875,7 +3855,7 @@
         "7": "QSPI_D3",
         "8": "3V3"
       },
-      "pinoutSource": "WSON-8 通用 SPI/QSPI NOR Flash 脚位（1 CS, 2 DO, 3 WP, 4 GND, 5 DI, 6 CLK, 7 HOLD, 8 VCC）；演示用，非原厂封装图"
+      "pinoutSource": "Winbond W25Q128JV WSON-8 (6×5 mm): 1=CS#, 2=DO(IO1), 3=WP#(IO2), 4=GND, 5=DI(IO0), 6=CLK, 7=HOLD#/RESET#(IO3), 8=VCC（与数据手册脚位一致）"
     },
     {
       "id": "R12",
@@ -3991,7 +3971,8 @@
         "6": "GND",
         "7": "SD_D0",
         "8": "SD_D1"
-      }
+      },
+      "pinoutSource": "microSD 8P 标准：1=DAT2, 2=CD/DAT3, 3=CMD, 4=VDD, 5=CLK, 6=VSS, 7=DAT0, 8=DAT1"
     },
     {
       "id": "R7",
@@ -4110,7 +4091,8 @@
         "3": "SD_D2",
         "4": "SD_D3",
         "5": "GND"
-      }
+      },
+      "pinoutSource": "通用 4 路 ESD 阵列（4×I/O + GND，SOT-23-5 演示封装）；实件（如 SRV05-4 / USBLC6-4SC6，SOT-23-6 含 VCC 脚）替换时需改封装与脚数"
     },
     {
       "id": "C32",
@@ -4204,7 +4186,8 @@
         "4": "NRST",
         "5": "GND",
         "6": "SWO"
-      }
+      },
+      "pinoutSource": "自定义 6P SWD 排针（板侧定义：1=3V3, 2=SWDIO, 3=SWCLK, 4=NRST, 5=GND, 6=SWO；非 ST-Link 20P 标准）"
     },
     {
       "id": "J5",
@@ -4258,7 +4241,8 @@
         "1": "UART_TX",
         "2": "UART_RX",
         "3": "GND"
-      }
+      },
+      "pinoutSource": "自定义 3P UART 排针（板侧命名：1=MCU TXD, 2=MCU RXD, 3=GND）"
     },
     {
       "id": "SW1",
@@ -4479,7 +4463,8 @@
         "3": "ADC_MID",
         "4": "ADC_FB",
         "5": "1V8"
-      }
+      },
+      "pinoutSource": "TI OPA340 SOT-23-5 (DBV): 1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+（与当前脚位一致）"
     },
     {
       "id": "R16",
@@ -4925,18 +4910,8 @@
         1950,
         0
       ],
-      "C5": [
-        2100,
-        1950,
-        0
-      ],
       "U2": [
-        2300,
-        1950,
-        0
-      ],
-      "U3": [
-        2470,
+        2100,
         1950,
         0
       ],
@@ -5035,19 +5010,24 @@
         940,
         0
       ],
-      "C26": [
+      "C23": [
+        1645,
+        945,
+        0
+      ],
+      "C36": [
         1260,
         835,
         0
       ],
-      "C27": [
+      "C37": [
         1365,
         835,
         0
       ],
-      "C23": [
-        1645,
-        945,
+      "C38": [
+        1690,
+        880,
         0
       ],
       "C32": [

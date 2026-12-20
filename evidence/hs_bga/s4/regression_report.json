@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-regression/1",
-  "generatedAt": "2026-12-19T22:43:08+0800",
+  "generatedAt": "2026-12-20T18:02:08+0800",
   "python": "3.13.5",
   "suites": [
     {
@@ -9,14 +9,14 @@
       "command": "python -m pytest cases -q",
       "exitCode": 0,
       "counts": {
-        "passed": 140,
+        "passed": 147,
         "skipped": 26,
         "failed": 0,
         "errors": 0
       },
-      "summaryLine": "140 passed, 26 skipped in 72.45s (0:01:12)",
-      "elapsedSec": 73.4,
-      "tail": ".ss.......................................................s............. [ 43%]\n.....ss...ssssssss....................................ssssss..sssssss... [ 86%]\n......................                                                   [100%]\n140 passed, 26 skipped in 72.45s (0:01:12)"
+      "summaryLine": "147 passed, 26 skipped in 30.89s",
+      "elapsedSec": 30.9,
+      "tail": "147 passed, 26 skipped in 30.89s"
     },
     {
       "suite": "pcb_cases",
@@ -29,9 +29,9 @@
         "failed": 0,
         "errors": 0
       },
-      "summaryLine": "137 passed, 17 skipped in 53.60s",
-      "elapsedSec": 54.5,
-      "tail": ".................................................................ss..... [ 46%]\n..................s.s.................................sssss..........s.s [ 93%]\n....ssssss                                                               [100%]\n137 passed, 17 skipped in 53.60s"
+      "summaryLine": "137 passed, 17 skipped in 44.56s",
+      "elapsedSec": 44.6,
+      "tail": "137 passed, 17 skipped in 44.56s"
     }
   ],
   "overall": {
@@ -44,5 +44,5 @@
     "totalFailed": 0,
     "totalErrors": 0
   },
-  "note": "离线默认门；真实 EDA/LLM 门按环境变量 skip（未用离线结果冒充）。真实 hs_bga 原理图闭环证据见 ../schematic/loop_report.json。本文件为运行记录，不纳入 MANIFEST。"
+  "note": "离线默认门；真实 EDA/LLM 门按环境变量 skip（未用离线结果冒充）。真实 hs_bga 原理图闭环证据见 ../schematic/loop_report.json。本文件为运行记录，不纳入 MANIFEST。（B 批次 2026-12-20 重跑更新：cases 147/26，pcb_cases 137/17）"
 }

@@ -151,26 +151,6 @@
           "net": "3V3"
         },
         {
-          "cap": "C24",
-          "target": "U4",
-          "net": "1V8"
-        },
-        {
-          "cap": "C25",
-          "target": "U4",
-          "net": "1V8"
-        },
-        {
-          "cap": "C26",
-          "target": "U4",
-          "net": "1V2"
-        },
-        {
-          "cap": "C27",
-          "target": "U4",
-          "net": "1V2"
-        },
-        {
           "cap": "C32",
           "target": "U4",
           "net": "3V3"
@@ -181,7 +161,7 @@
           "net": "3V3"
         }
       ],
-      "source": "阈值沿用经验值 200 mil；配对为 hs_bga 的 U4 去耦电容（C6–C23 3V3 / C24–C25 1V8 / C26–C27 1V2 / C32–C33 3V3）；实测 157–506 mil，>200 mil 的属已知布局缺陷（S3 报告 §去耦）",
+      "source": "阈值沿用经验值 200 mil；配对为 hs_bga 的 U4 去耦电容（C6–C23 3V3 / C32–C33 3V3）；实测 157–506 mil，>200 mil 的属已知布局缺陷（S3 报告 §去耦）",
       "tier": "needs-improvement"
     },
     "R4": {

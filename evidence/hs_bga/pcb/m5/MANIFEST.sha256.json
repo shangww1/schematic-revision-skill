@@ -1,89 +1,49 @@
 {
   "schema": "pcb-manifest/1",
-  "generatedAt": "2026-12-20T00:54:15+0800",
+  "generatedAt": "2026-12-20T17:46:57+0800",
   "files": {
-    "logs/cli_doctor.json": {
-      "sha256": "55c6c94d41ee2a4caae6e15ff414c3bf333d1867515e8b18d1421355b715a639",
-      "size": 401
-    },
-    "logs/cli_open.json": {
-      "sha256": "e7255dd1f357a6f294629d45ee6414aa01e65665cf466f1c4f15c1faee14c3d1",
-      "size": 513
-    },
-    "logs/cli_session_close.json": {
-      "sha256": "fbb13fc0fc13fb3e3eb03518a6c9bc1674d35637558e4dc13e4321450b568213",
-      "size": 430
-    },
-    "logs/cli_session_list_after.json": {
-      "sha256": "5f67863eb7fa12745d42a80572ed81e1318f54e322a98fabcdc62fe405793ff9",
-      "size": 7910
-    },
-    "logs/m5_bom.json": {
-      "sha256": "dc7c3c06460fed7c162b43201466e7e5207b00977e199c30520b2eece972b109",
-      "size": 2051
-    },
-    "logs/m5_gerber.json": {
-      "sha256": "3637f55efffbfb50f47a84908ed2493866ecd75fb7336173bec1a6a62a254663",
-      "size": 64457
-    },
-    "logs/m5_layers.json": {
-      "sha256": "1971b0128c6d5026986380dd00e3131b7616bf3edbf7494db7ab17d0e50f75bf",
-      "size": 17005
-    },
-    "logs/m5_netlist.json": {
-      "sha256": "06a18668f02ff2139da7df6a2f4fbf64c294f59f1b5c9a8a41285ca4e4bb4f09",
-      "size": 129748
-    },
-    "logs/m5_pnp.json": {
-      "sha256": "d771589fd718351bcd88d0e074a3740c76ce9637a7714ab97f9e747148200f89",
-      "size": 15868
-    },
-    "logs/m5_vias.json": {
-      "sha256": "a6888b242b67375408da16cac5f68ef3f083ecd7be02b7dafdacd898fe5f043f",
-      "size": 810
-    },
     "manufacture/bom.csv": {
-      "sha256": "a0aece2993e8e1b58a725a22a3a64997e5afef610bda1ece167d37337aff0aec",
-      "size": 1136
+      "sha256": "24a320c85dd734f31e52027852bc78f40bcc99f3427b5b512be43e72191b7a34",
+      "size": 1091
     },
     "manufacture/gerber.zip": {
-      "sha256": "afb8b648c30d3584051a718072669960af55d4e761e062b2b93e97c52008884a",
-      "size": 47798
+      "sha256": "21d81e083743141a82b17093bb75c4f505d8256484ab683465a55975ab9fcfec",
+      "size": 41629
     },
     "manufacture/layers.json": {
-      "sha256": "5c680e7819bf3ef1d1db61426d56dd0b1a7563e8e318947ebd99fee631e8bcc6",
+      "sha256": "ac111a4a19876c6efa5a61af0a729a16dabbea4f1279ad433ea0d1152146ae8d",
       "size": 29336
     },
     "manufacture/netlist_online.json": {
-      "sha256": "e80d747f7d9986ed6bfbd4afa79d1d9451c5e2047fde3ac1082c21a03159232d",
-      "size": 115456
+      "sha256": "4735b7895eede28f649cc2e29e28919e90eac672764f5cf6e60e11c4dda925ad",
+      "size": 115144
     },
     "manufacture/offline_facts.json": {
-      "sha256": "3c1547b3b0d1a31d2b32dd85390326a2f0e4f5fcd77502ac369a584e5d3a1343",
-      "size": 3121
+      "sha256": "b2b7a6d91a49c3e285958798708dfc3ecdf6b9ed9d5ae03fcf3f9d73bc03ded4",
+      "size": 1285
     },
     "manufacture/offline_pad_netlist.json": {
-      "sha256": "6eea013782216e1ccd6e67f2d0e05ccf9a74ec87e8735c7ba12aea567e20b0b8",
-      "size": 38906
+      "sha256": "64263e0f6090481afa1ab441f1344c5770891e758ada3ebb8af4678aff74a61b",
+      "size": 38738
     },
     "manufacture/pnp.csv": {
-      "sha256": "ba1d21a45d383f7c6abad343ac3c967de104ac6f5091ec23ab04f87a96cee072",
-      "size": 10717
+      "sha256": "87ec2eef432b1eca5d99bc7438714ff5235cab0917ba9cedaf980f28b630c165",
+      "size": 10572
     },
     "manufacture/vias_online.json": {
-      "sha256": "d708dd4aedd613cb2e7646c2f8ed1c67515ea3e2d412356bd82154920f1d349b",
-      "size": 620
+      "sha256": "e873b513c31fc6c137fecf77eadad0312a6adc042de723ec9cf1484d11161293",
+      "size": 324
     },
     "manufacture_consistency.json": {
-      "sha256": "ad54323c8f2ee52d4e34b9d53022cd509bab874b8366622acd4c6dc9f57861f8",
-      "size": 9155
+      "sha256": "fb7a288249162d517127b89563e9cfc3715346df2029625eeaf71bd2403f30f7",
+      "size": 8887
     },
     "negative_control.json": {
-      "sha256": "7956bfcdf76bed5d903f72e636700612e586ce68c2102ffc683617e9782e0eca",
+      "sha256": "26187442f4ce6a2db670f50eefa49aae6d4f32266e4b8531ccd9bc15c14eea2c",
       "size": 4565
     },
     "pcb_mfg_report.json": {
-      "sha256": "695e20c79e303b91a4472d39d34e7f7b7466e4715ebfef9bfd5c24227c543bbd",
+      "sha256": "c2318a5f956410084d2bd33dda102a53e1ef3e6e860f387896bc7c0021e0b8ef",
       "size": 1830
     }
   }

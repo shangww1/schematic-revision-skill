@@ -1,8 +1,8 @@
 {
   "schema": "pcb-drc-full/1",
   "pcb": "PCB1.epcb2",
-  "pcbSha256": "e0aa0b0c87a9960e800798e96067f538534bc0a4c9c7f97b67a59d5f76771f6b",
-  "generatedAt": "2026-12-19T16:52:51.226Z",
+  "pcbSha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
+  "generatedAt": "2026-12-20T09:42:28.967Z",
   "rules": {
     "clearance": 3.94,
     "minTrack": 3.75
@@ -12,25 +12,25 @@
     "skipped": [],
     "counts": {
       "pads": 328,
-      "tracks": 109,
-      "vias": 15,
+      "tracks": 98,
+      "vias": 16,
       "pours": 0
     },
-    "errors": 36,
+    "errors": 37,
     "warnings": 1,
     "score": 0,
     "findings": [
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"VBUS_USB\" is not fully routed (0/2 pads have copper)",
+        "msg": "net \"VBUS_USB\" is not fully routed (0/3 pads have copper)",
         "net": "VBUS_USB",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"GND\" is not fully routed (0/118 pads have copper)",
+        "msg": "net \"GND\" is not fully routed (0/67 pads have copper)",
         "net": "GND",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
@@ -51,21 +51,21 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"CONN_DP\" is not fully routed (0/3 pads have copper)",
+        "msg": "net \"CONN_DP\" is not fully routed (0/4 pads have copper)",
         "net": "CONN_DP",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"CONN_DN\" is not fully routed (0/3 pads have copper)",
+        "msg": "net \"CONN_DN\" is not fully routed (0/4 pads have copper)",
         "net": "CONN_DN",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"3V3\" is not fully routed (0/78 pads have copper)",
+        "msg": "net \"3V3\" is not fully routed (0/53 pads have copper)",
         "net": "3V3",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
@@ -79,29 +79,43 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"1V8\" is not fully routed (0/15 pads have copper)",
+        "msg": "net \"1V8\" is not fully routed (0/7 pads have copper)",
         "net": "1V8",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"1V2\" is not fully routed (0/12 pads have copper)",
-        "net": "1V2",
+        "msg": "net \"NC\" is not fully routed (0/88 pads have copper)",
+        "net": "NC",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"SD_D0\" is not fully routed (3/4 pads have copper)",
-        "net": "SD_D0",
+        "msg": "net \"SWO\" is not fully routed (0/2 pads have copper)",
+        "net": "SWO",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"SD_D2\" is not fully routed (0/4 pads have copper)",
-        "net": "SD_D2",
+        "msg": "net \"SWCLK\" is not fully routed (0/2 pads have copper)",
+        "net": "SWCLK",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"SWDIO\" is not fully routed (0/2 pads have copper)",
+        "net": "SWDIO",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"RTC_XI\" is not fully routed (0/3 pads have copper)",
+        "net": "RTC_XI",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
@@ -114,15 +128,57 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"QSPI_D0\" is not fully routed (0/2 pads have copper)",
-        "net": "QSPI_D0",
+        "msg": "net \"SD_D2\" is not fully routed (0/4 pads have copper)",
+        "net": "SD_D2",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"QSPI_D1\" is not fully routed (0/2 pads have copper)",
-        "net": "QSPI_D1",
+        "msg": "net \"RTC_XO\" is not fully routed (0/3 pads have copper)",
+        "net": "RTC_XO",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"OSC_IN\" is not fully routed (0/4 pads have copper)",
+        "net": "OSC_IN",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"BOOT0\" is not fully routed (0/2 pads have copper)",
+        "net": "BOOT0",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"UART_RX\" is not fully routed (0/2 pads have copper)",
+        "net": "UART_RX",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"UART_TX\" is not fully routed (0/2 pads have copper)",
+        "net": "UART_TX",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"OSC_OUT\" is not fully routed (0/4 pads have copper)",
+        "net": "OSC_OUT",
+        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"NRST\" is not fully routed (0/5 pads have copper)",
+        "net": "NRST",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
@@ -142,64 +198,29 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"OSC_IN\" is not fully routed (0/4 pads have copper)",
-        "net": "OSC_IN",
+        "msg": "net \"QSPI_D1\" is not fully routed (0/2 pads have copper)",
+        "net": "QSPI_D1",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"OSC_OUT\" is not fully routed (0/4 pads have copper)",
-        "net": "OSC_OUT",
+        "msg": "net \"QSPI_D0\" is not fully routed (0/2 pads have copper)",
+        "net": "QSPI_D0",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"RTC_XI\" is not fully routed (0/3 pads have copper)",
-        "net": "RTC_XI",
+        "msg": "net \"VCAP_2\" is not fully routed (0/2 pads have copper)",
+        "net": "VCAP_2",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"RTC_XO\" is not fully routed (0/3 pads have copper)",
-        "net": "RTC_XO",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"SWDIO\" is not fully routed (0/2 pads have copper)",
-        "net": "SWDIO",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"SWCLK\" is not fully routed (0/2 pads have copper)",
-        "net": "SWCLK",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"NRST\" is not fully routed (0/4 pads have copper)",
-        "net": "NRST",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"UART_TX\" is not fully routed (0/2 pads have copper)",
-        "net": "UART_TX",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"UART_RX\" is not fully routed (0/2 pads have copper)",
-        "net": "UART_RX",
+        "msg": "net \"VCAP_1\" is not fully routed (0/2 pads have copper)",
+        "net": "VCAP_1",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {
@@ -212,13 +233,6 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"LED_STAT\" is not fully routed (0/2 pads have copper)",
-        "net": "LED_STAT",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
         "msg": "net \"ADC_IN1\" is not fully routed (0/2 pads have copper)",
         "net": "ADC_IN1",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
@@ -226,15 +240,8 @@
       {
         "code": "D004",
         "level": "error",
-        "msg": "net \"BOOT0\" is not fully routed (0/2 pads have copper)",
-        "net": "BOOT0",
-        "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
-      },
-      {
-        "code": "D004",
-        "level": "error",
-        "msg": "net \"SWO\" is not fully routed (0/2 pads have copper)",
-        "net": "SWO",
+        "msg": "net \"LED_STAT\" is not fully routed (0/2 pads have copper)",
+        "net": "LED_STAT",
         "fix": "finish this net's routing in the EasyEDA client (this skill does not route); if the copper was already there, a track endpoint may have moved — check pads that lost their trace"
       },
       {

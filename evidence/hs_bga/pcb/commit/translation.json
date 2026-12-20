@@ -24,7 +24,6 @@
         }
       ],
       "skipNets": [
-        "1V2",
         "1V8",
         "3V3",
         "ADC_FB",
@@ -41,6 +40,7 @@
         "LED_CATH",
         "LED_DRV",
         "LED_STAT",
+        "NC",
         "NRST",
         "OSC_IN",
         "OSC_OUT",
@@ -58,7 +58,9 @@
         "UART_RX",
         "UART_TX",
         "VBUS_5V",
-        "VBUS_USB"
+        "VBUS_USB",
+        "VCAP_1",
+        "VCAP_2"
       ]
     }
   },

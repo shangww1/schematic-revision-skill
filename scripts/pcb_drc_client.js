@@ -70,7 +70,9 @@ try {
     const l = (v && Array.isArray(v.layerIds) && v.layerIds.length) ? v.layerIds.join('+') : 'none';
     byLayer[l] = (byLayer[l] || 0) + 1;
   }
-  const slim = viol.slice(0, 120).map((v) => ({
+  // 非 No Connection 的违规不受 120 条截断影响（数量少、每条都是电气/网表问题，
+  // 例如 Netlist Error / Import Changes 必须能看到明细）
+  const slim = viol.filter((v, i) => i < 120 || (v && v.errorType !== 'No Connection')).map((v) => ({
     ruleName: v && v.ruleName,
     errorType: v && v.errorType,
     layerIds: v && v.layerIds,

@@ -1,6 +1,6 @@
 {
   "schema": "pcb-postcheck/1",
-  "generatedAt": "2026-12-20T00:52:09+0800",
+  "generatedAt": "2026-12-20T17:41:18+0800",
   "expect": {
     "copper_layers": 6,
     "pads": 328,
@@ -21,7 +21,7 @@
       18
     ],
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "bga": {
       "U4": 144
     }
@@ -37,7 +37,7 @@
       18
     ],
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "bga": {
       "U4": 144
     }

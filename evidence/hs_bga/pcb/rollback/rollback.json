@@ -1,21 +1,21 @@
 {
   "schema": "pcb-rollback/1",
-  "generatedAt": "2026-12-20T00:52:52+0800",
+  "generatedAt": "2026-12-20T17:42:29+0800",
   "performed": true,
   "trigger": "forced",
   "forced": true,
   "method": "byte-level restore",
   "commandGroup": null,
   "restore": {
-    "before_copy_sha256": "c52b8f668d248e826a44bbf2e26defb8840d703bd1e7d4d9e9ea432e7ee21fc7",
-    "restored_sha256": "c52b8f668d248e826a44bbf2e26defb8840d703bd1e7d4d9e9ea432e7ee21fc7",
+    "before_copy_sha256": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
+    "restored_sha256": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
     "sha_equal": true,
-    "size": 951833
+    "size": 941679
   },
-  "before_sha256": "c52b8f668d248e826a44bbf2e26defb8840d703bd1e7d4d9e9ea432e7ee21fc7",
-  "restored_sha256": "c52b8f668d248e826a44bbf2e26defb8840d703bd1e7d4d9e9ea432e7ee21fc7",
-  "semantic_before": "4ab69f7038df14458fbe887890f1a2c8373de504555e1d28d9755ccdcb331201",
-  "semantic_after": "4ab69f7038df14458fbe887890f1a2c8373de504555e1d28d9755ccdcb331201",
+  "before_sha256": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
+  "restored_sha256": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
+  "semantic_before": "5641b7c5ea7a6f268dbe2e366a903763e542b0c361d78d9bf6bd39c33bf82f24",
+  "semantic_after": "5641b7c5ea7a6f268dbe2e366a903763e542b0c361d78d9bf6bd39c33bf82f24",
   "sha_equal": true,
   "semantic_equal": true,
   "rollback_ok": true,
@@ -27,15 +27,9 @@
       "lines": 6,
       "vias": 6,
       "pads": 328,
-      "nets": 43,
+      "nets": 45,
       "byNet": {
-        "USB_DP": {
-          "count": 1,
-          "widths": {
-            "5": 1
-          }
-        },
-        "USB_DN": {
+        "QSPI_CS": {
           "count": 1,
           "widths": {
             "5": 1
@@ -47,19 +41,25 @@
             "5": 1
           }
         },
+        "SD_CMD": {
+          "count": 1,
+          "widths": {
+            "5": 1
+          }
+        },
         "SD_D1": {
           "count": 1,
           "widths": {
             "5": 1
           }
         },
-        "QSPI_CLK": {
+        "SD_D0": {
           "count": 1,
           "widths": {
             "5": 1
           }
         },
-        "QSPI_CS": {
+        "QSPI_CLK": {
           "count": 1,
           "widths": {
             "5": 1

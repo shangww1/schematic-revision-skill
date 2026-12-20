@@ -1,6 +1,6 @@
 {
   "schema": "pcb-eda-readback/1",
-  "generatedAt": "2026-12-20T00:52:52+0800",
+  "generatedAt": "2026-12-20T17:42:29+0800",
   "attempted": true,
   "ok": true,
   "skipped": false,
@@ -9,15 +9,9 @@
     "lines": 6,
     "vias": 6,
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "byNet": {
-      "USB_DP": {
-        "count": 1,
-        "widths": {
-          "5": 1
-        }
-      },
-      "USB_DN": {
+      "QSPI_CS": {
         "count": 1,
         "widths": {
           "5": 1
@@ -29,19 +23,25 @@
           "5": 1
         }
       },
+      "SD_CMD": {
+        "count": 1,
+        "widths": {
+          "5": 1
+        }
+      },
       "SD_D1": {
         "count": 1,
         "widths": {
           "5": 1
         }
       },
-      "QSPI_CLK": {
+      "SD_D0": {
         "count": 1,
         "widths": {
           "5": 1
         }
       },
-      "QSPI_CS": {
+      "QSPI_CLK": {
         "count": 1,
         "widths": {
           "5": 1

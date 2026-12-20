@@ -221,6 +221,36 @@ function foreignContacts(segs, ctx, net) {
   return n;
 }
 
+/** 其它网络引脚「出线通道」：引脚尖沿出线方向的一小段（长度 < 汇流排最小桩长 30）。
+ *  导线/旗标/端口落在这里会堵死该引脚的出线（评审：GND 旗标停在 3V3 引脚前方 25，
+ *  使 3V3 只能退化成普通文本标签）。 */
+const ESCAPE_LEN = 28;
+function foreignEscapes(ctx, net) {
+  const out = [];
+  for (const p of (ctx && ctx.pinPoints) || []) {
+    if (p.net === net || !p.dir || (!p.dir.x && !p.dir.y)) continue;
+    out.push({ x1: p.x, y1: p.y, x2: p.x + p.dir.x * ESCAPE_LEN, y2: p.y + p.dir.y * ESCAPE_LEN });
+  }
+  return out;
+}
+/** 线段是否穿过别的引脚的出线通道。 */
+function escapeHits(segs, ctx, net) {
+  const corr = foreignEscapes(ctx, net);
+  if (!corr.length) return 0;
+  let n = 0;
+  for (const s of segs) {
+    for (const c of corr) if (G.segsIntersect(s, c, true)) n += 1;
+  }
+  return n;
+}
+/** 落点是否压在别的引脚的出线通道上。 */
+function pointInEscape(pt, ctx, net) {
+  for (const c of foreignEscapes(ctx, net)) {
+    if (G.pointSegDist(pt, c) < 0.01) return true;
+  }
+  return false;
+}
+
 function scoreOf(route, obstacles, usedPoints, committedSegs, net, ctx) {
   // Only the MIDDLE of a route may be checked against part extents: the stubs
   // necessarily start right at their own symbol's pins. Everything else is a
@@ -473,6 +503,9 @@ function labelEncoding(nodes, net, issues, why, ctx) {
         && G.pointSegDist({ x: f.x, y: f.y }, seg) < 0.01)
       || (ctx.portPoints || []).some((f) => f.net !== net
         && G.pointSegDist({ x: f.x, y: f.y }, seg) < 0.01);
+    // a stub drawn THROUGH another net's power-flag / net-port BODY also reads
+    // as connected there (WB) — reject-tier like a body-crossing trunk
+    const bodyHit = (seg) => ((ctx && ctx.bodyBoxes) || []).some((b) => segRectExact(seg, G.expand(b, -1)));
     if (process.env.SCH_ROUTE_DEBUG) console.error('ADAPTIVE', net, node.part+'.'+node.pin, 'tip', node.tip.x+','+node.tip.y, 'committed', committed.length);
     let chosen = null;
     let soft = null;   // cross-net- and pin-clean, but the name would sit on a body
@@ -487,7 +520,7 @@ function labelEncoding(nodes, net, issues, why, ctx) {
         xclash ? `hit ${(committed.find((c) => c.net !== net && G.segsIntersect(seg, c.seg, true)) || {}).net} `
           + JSON.stringify((committed.find((c) => c.net !== net && G.segsIntersect(seg, c.seg, true)) || {}).seg) : '');
       if (!crossClash(seg) && !overPin(seg)) {
-        if (!sameClash(seg) && !onPart(seg)) { chosen = seg; break; }
+        if (!sameClash(seg) && !onPart(seg) && !bodyHit(seg)) { chosen = seg; break; }
         // cross-net-clean fallback: a same-net duplicate or a crowded label is
         // cosmetic, a foreign pin ON the stub is electrical (it shorts the two
         // nets the moment that pin is wired/flagged) — never fall back to it
@@ -504,7 +537,7 @@ function labelEncoding(nodes, net, issues, why, ctx) {
             x1: node.tip.x, y1: node.tip.y,
             x2: G.round(node.tip.x + pd.x * len), y2: G.round(node.tip.y + pd.y * len)
           };
-          if (!crossClash(s) && !sameClash(s) && !overPin(s) && !onPart(s)) { chosen = s; break; }
+          if (!crossClash(s) && !sameClash(s) && !overPin(s) && !onPart(s) && !bodyHit(s)) { chosen = s; break; }
         }
         if (chosen) break;
       }
@@ -529,7 +562,7 @@ function labelEncoding(nodes, net, issues, why, ctx) {
           for (const pd of perps) {
             for (const len of [20, 30]) {
               const s = { x1: node.tip.x, y1: node.tip.y, x2: G.round(node.tip.x + pd.x * len), y2: G.round(node.tip.y + pd.y * len) };
-              if (!crossClash(s) && !sameClash(s) && !overPin(s) && (!strict || !onPart(s))) { alt = s; break; }
+              if (!crossClash(s) && !sameClash(s) && !overPin(s) && (!strict || (!onPart(s) && !bodyHit(s)))) { alt = s; break; }
             }
             if (alt) break;
           }
@@ -541,7 +574,7 @@ function labelEncoding(nodes, net, issues, why, ctx) {
           chosen = { x1: node.tip.x, y1: node.tip.y, x2: node.tip.x, y2: node.tip.y };
           issues.push(`net "${net}": pin ${node.part}.${node.pin} has no clean exit — check for neighbouring wires/flags`);
         }
-      } else if (!overPin(second) && !onPart(second)) {
+      } else if (!overPin(second) && !onPart(second) && !bodyHit(second)) {
         chosen = second;
         if (crossClash(second)) issues.push(`net "${net}": stub for ${node.part}.${node.pin} could not avoid neighbouring wires — check the label placement`);
         wires.push([first]);
@@ -973,6 +1006,8 @@ function routeNet(net, nodes, ctx) {
           const end = { x: G.round(n.tip.x + n.dir.x * len), y: G.round(n.tip.y + n.dir.y * len) };
           const seg = { x1: n.tip.x, y1: n.tip.y, x2: end.x, y2: end.y };
           if (wireClash(seg) || foreignContacts([seg], ctx, net) !== 0) { ok = false; dbg('stub clash at len', len, n.part + '.' + n.pin); break; }
+          // 汇流排短桩不得穿过已有电源旗标/端口符号体（WB）
+          if ((ctx.bodyBoxes || []).some((b) => segRectExact(seg, G.expand(b, -1)))) { ok = false; dbg('stub body clash at len', len); break; }
           stubs.push(seg);
           ends.push(end);
         }
@@ -985,7 +1020,8 @@ function routeNet(net, nodes, ctx) {
           const box = G.rect(Math.min(a.x, b.x) - 6, Math.min(a.y, b.y) - 6,
             Math.max(a.x, b.x) + 6, Math.max(a.y, b.y) + 6);
           if (wireClash(seg) || foreignContacts([seg], ctx, net) !== 0
-            || overlapsAny(box, obstacles, ignore)) { ok = false; dbg('rail clash at len', len, Math.min(a.x, b.x), Math.min(a.y, b.y)); }
+            || overlapsAny(box, obstacles, ignore)
+            || (ctx.bodyBoxes || []).some((bb) => segRectExact(seg, G.expand(bb, -1)))) { ok = false; dbg('rail body clash at len', len, Math.min(a.x, b.x), Math.min(a.y, b.y)); }
           else rails.push(seg);
         }
         if (!ok) continue;
@@ -1084,7 +1120,7 @@ function routeNet(net, nodes, ctx) {
       // parts, other symbol bodies, foreign wires and placed labels.
       const orient = style === 'down' ? { x: 0, y: -1 } : { x: 0, y: 1 };
       const bendTries = [];
-      for (const len of [24, 36, 48, 70, 90, 120]) {
+      for (const len of [24, 36, 48, 70, 90, 120, 160, 200]) {
         for (const dd of [20, 32, 46, 62, 84]) {
           const midY = node.dir.y !== 0 ? G.round(node.tip.y + node.dir.y * len) : node.tip.y;
           const midX = node.dir.x !== 0 ? G.round(node.tip.x + node.dir.x * len) : node.tip.x;
@@ -1152,11 +1188,13 @@ function routeNet(net, nodes, ctx) {
             if (foreignContacts([s], ctx, net) !== 0) reasons.push('fc' + i);
             if (segHitsBox(s, ctx.bodyBoxes || [])) reasons.push('bb' + i);
             if (segTouchesPinBody(s)) reasons.push('pb' + i);
+            if (escapeHits([s], ctx, net)) reasons.push('fe' + i);
           });
           if (reasons.length) { continue; }
           const fbody = flagBodyBox(end, style);
           const onForeignPoint = committed.some((c) => c.net !== net && G.pointSegDist(end, c.seg) < 0.01);
           if (onForeignPoint) { continue; }
+          if (pointInEscape(end, ctx, net)) { continue; }
           if ((ctx.flagPoints || []).some((f) => f.net !== net && Math.hypot(f.x - end.x, f.y - end.y) < 30)) { continue; }
           if ((ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b))) { continue; }
           if (committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(fbody, -1)))) { continue; }
@@ -1212,11 +1250,8 @@ function routeNet(net, nodes, ctx) {
               continue;
             }
           }
-          const enc = labelEncoding([node], net, issues, null, ctx);
-          enc.wires.forEach((w) => commitSegs(w, net, used, committed));
-          wires.push(...enc.wires);
-          labels.push(...enc.labels);
-          continue;
+          // 密集排针上弯折/就地都放不下时，不再直接退化成普通导线文本标签，
+          // 而是落到下面的「直桩/短桩 + 旗标」通用选位再试一次（电气规范优先）。
         }
       }
 
@@ -1254,6 +1289,7 @@ function routeNet(net, nodes, ctx) {
             const box = G.rect(Math.min(node.tip.x, end.x) - 12, Math.min(node.tip.y, end.y) - 12,
               Math.max(node.tip.x, end.x) + 12, Math.max(node.tip.y, end.y) + 12);
             if (wireClash(s1) || wireClash(s2) || foreignContacts([s1, s2], ctx, net) !== 0) continue;
+            if (escapeHits([s1, s2], ctx, net) !== 0 || pointInEscape(end, ctx, net)) continue;
             if (segHitsBox(s1, ctx.bodyBoxes || []) || segHitsBox(s2, ctx.bodyBoxes || [])) continue;
             if (committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(flagBodyBox(end, style), -1)))) continue;
             if (flagClash(end) || labelClash(end) || labelHitsPart(end)
@@ -1295,7 +1331,8 @@ function routeNet(net, nodes, ctx) {
         const fbody = flagBodyBox(pos, style);
         const fbodyClash = (ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b)) || segHitsBox(seg, ctx.bodyBoxes)
           || committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(fbody, -1)));
-        if (!onForeignWire && !fbodyClash && !wireClash(seg) && !flagClash(pos) && foreign === 0 && !overlapsAny(box, obstacles, ignore)) {
+        if (!onForeignWire && !fbodyClash && !wireClash(seg) && !flagClash(pos) && foreign === 0 && !overlapsAny(box, obstacles, ignore)
+          && !pointInEscape(pos, ctx, net) && escapeHits([seg], ctx, net) === 0) {
           if (!labelClash(pos) && !labelHitsPart(pos)) {
             placed = pos;
             wire = seg;
@@ -1324,7 +1361,9 @@ function routeNet(net, nodes, ctx) {
             const seg2 = { x1: first.x2, y1: first.y2, x2: G.round(first.x2 + pd.x * len), y2: G.round(first.y2 + pd.y * len) };
             const p2 = { x: seg2.x2, y: seg2.y2 };
             const box = G.rect(p2.x - 12, p2.y - 22, p2.x + 12, p2.y + 22);
-            if (!wireClash(first) && !wireClash(seg2) && !flagClash(p2) && foreignContacts([first, seg2], ctx, net) === 0 && !overlapsAny(box, obstacles, ignore)) {
+            if (!wireClash(first) && !wireClash(seg2) && !flagClash(p2) && foreignContacts([first, seg2], ctx, net) === 0 && !overlapsAny(box, obstacles, ignore)
+              && !(ctx.bodyBoxes || []).some((b) => segRectExact(first, b) || segRectExact(seg2, b))
+              && !(ctx.bodyBoxes || []).some((b) => G.rectsOverlap(flagBodyBox(p2, style), b))) {
               second = seg2; pos = p2; clean = true;
               break;
             }
@@ -1514,7 +1553,7 @@ function routeSchematic(d, placements, opts) {
     // trunk THROUGH another net's not-yet-wired pin (a later stub would cross it)
     const pinPoints = [];
     for (const [net, nodes] of nets) {
-      for (const n of nodes) pinPoints.push({ net, x: n.tip.x, y: n.tip.y });
+      for (const n of nodes) pinPoints.push({ net, x: n.tip.x, y: n.tip.y, dir: n.dir });
     }
     const ctx = {
       obstacles: pls.map((pl) => ({ part: pl.part.id, rect: pl.extent })),
@@ -1573,6 +1612,7 @@ function routeSchematic(d, placements, opts) {
             const body = portBodyBox(p, dir);
             const label = portLabelBox(net, p, dir);
             if (bodyCollides(ctx, body, net)) return null;
+            if (pointInEscape(p, ctx, net) || escapeHits(segs, ctx, net) !== 0) return null;
             if (boxClash(ctx, label)) return null;
             if ((ctx.portPoints || []).some((q) => q.net !== net && Math.hypot(q.x - p.x, q.y - p.y) < 24)) return null;
             if ((ctx.bodies || []).some((o) => G.rectsOverlap(label, o.rect))) return null;
@@ -1668,11 +1708,18 @@ function routeSchematic(d, placements, opts) {
             const wireHit = ctx.committedSegs.some((c) => c.net !== net && G.segsIntersect(seg, c.seg, true));
             const foreign = foreignContacts([seg], ctx, net);
             if (wireHit || foreign) continue;
+            if (pointInEscape(p, ctx, net) || escapeHits([seg], ctx, net) !== 0) continue;
             const cand = { p, seg, box: portLabelBox(net, p, portDir), body: portBodyBox(p, portDir) };
             if (!boxClash(ctx, cand.box) && !bodyCollides(ctx, cand.body, net)) { chosen = cand; break; }
             if (!fallback) fallback = cand;
           }
           if (!chosen) chosen = fallback;
+          // 直出方向被已有导线/端口体完全挡死（例如 R3 左侧的 CONN_DP 垂线）：
+          // 先沿引脚方向出一小段，再垂直让位，仍落真端口；找不到才退回引脚上的锚点。
+          if (!chosen) {
+            const site = tryPortSite(node, net, true);
+            if (site) { emitPortSite(site, node, net, sheet); continue; }
+          }
           // 端口体放在两个方向都会压到元件（串联/上拉链间隙里塞不下 37mil 的端口体）时，
           // 改用「短桩 + 同名网络标签」——人类画法，连接关系按网络名跨页合并，电气不变。
           if (chosen) {

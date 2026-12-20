@@ -1,7 +1,7 @@
 {
   "schema": "pcb-run-report/1",
   "runId": "commit",
-  "generatedAt": "2026-12-20T00:52:09+0800",
+  "generatedAt": "2026-12-20T17:41:18+0800",
   "verdict": "COMMIT",
   "keyNets": [
     "USB_DP",
@@ -105,7 +105,7 @@
           18
         ],
         "pads": 328,
-        "nets": 43,
+        "nets": 45,
         "bga": {
           "U4": 144
         }
@@ -118,13 +118,13 @@
     "passed": true,
     "detail": {
       "criterion": "焊盘级网表 digest 相等（成员级 diff=0）且 离线 DRC 各 error 码不得新增（warn 默认只记录；before/after 同一 routed 规则集口径）",
-      "netlistDigestBefore": "184fdd210581563ccf1e878da687e88140a9a0acd2686c327088c936da87bc84",
-      "netlistDigestAfter": "184fdd210581563ccf1e878da687e88140a9a0acd2686c327088c936da87bc84",
+      "netlistDigestBefore": "8581734493af74fb5193ad478529ea2604fe2c734c6504e076f7dccce2cd3b01",
+      "netlistDigestAfter": "8581734493af74fb5193ad478529ea2604fe2c734c6504e076f7dccce2cd3b01",
       "netlistEqual": true,
-      "drcTotalBefore": 44,
-      "drcTotalAfter": 37,
+      "drcTotalBefore": 46,
+      "drcTotalAfter": 38,
       "drcDelta": {
-        "D004": -7
+        "D004": -8
       },
       "blockingDelta": {},
       "warnDelta": {},
@@ -133,11 +133,11 @@
         "D006": "warn"
       },
       "drcBeforeCodes": {
-        "D004": 43,
+        "D004": 45,
         "D006": 1
       },
       "drcAfterCodes": {
-        "D004": 36,
+        "D004": 37,
         "D006": 1
       },
       "expect": {
@@ -160,7 +160,7 @@
           18
         ],
         "pads": 328,
-        "nets": 43,
+        "nets": 45,
         "bga": {
           "U4": 144
         }
@@ -176,7 +176,7 @@
           18
         ],
         "pads": 328,
-        "nets": 43,
+        "nets": 45,
         "bga": {
           "U4": 144
         }
@@ -238,7 +238,7 @@
     {
       "state": "FANOUT",
       "ok": true,
-      "t_ms": 852,
+      "t_ms": 886,
       "ref": "U4",
       "balls": 144,
       "innerBalls": 100,
@@ -251,48 +251,48 @@
     {
       "state": "LOAD",
       "ok": true,
-      "t_ms": 1056,
+      "t_ms": 1121,
       "pcb": "PCB1.epcb2",
       "tracks": 6,
-      "stackup": "bfc210b60524a4f0"
+      "stackup": "202d11136a7b6591"
     },
     {
       "state": "PROPS",
       "ok": true,
-      "t_ms": 1059,
+      "t_ms": 1124,
       "classes": 1,
-      "skipNets": 35
+      "skipNets": 37
     },
     {
       "state": "BEFORE",
       "ok": true,
-      "t_ms": 2038,
-      "drcTotal": 44,
+      "t_ms": 2127,
+      "drcTotal": 46,
       "dfmViolations": 148
     },
     {
       "state": "OPEN",
       "ok": true,
-      "t_ms": 21974,
-      "tabId": "12cf3ced34b3c96b@70a6d1028425f47e75b4b2990c5d681c9a81fd53006746360d672a8f1d037515"
+      "t_ms": 18035,
+      "tabId": "da68d212ed24c400@edf625324e1142415be8eceadbe40eaf25a59bca40d2d64d252dc1f16d81dc2c"
     },
     {
       "state": "GROUP",
       "ok": true,
-      "t_ms": 21974,
-      "groupId": "apigroup-12cf3ced34b3c96b-1797699111675-1",
+      "t_ms": 18035,
+      "groupId": "apigroup-da68d212ed24c400-1797759660932-1",
       "error": null
     },
     {
       "state": "START",
       "ok": true,
-      "t_ms": 23010,
-      "jobId": "fe-auto-mxunmwxu-s8mnan"
+      "t_ms": 19077,
+      "jobId": "fe-auto-mxvnop0y-bw1dne"
     },
     {
       "state": "POLL",
       "ok": true,
-      "t_ms": 31038,
+      "t_ms": 27036,
       "jobState": "completed",
       "partial": false,
       "polls": 2,
@@ -301,35 +301,35 @@
     {
       "state": "COMMIT",
       "ok": true,
-      "t_ms": 32047,
-      "groupId": "apigroup-12cf3ced34b3c96b-1797699111675-1",
+      "t_ms": 27947,
+      "groupId": "apigroup-da68d212ed24c400-1797759660932-1",
       "error": null
     },
     {
       "state": "SAVE",
       "ok": true,
-      "t_ms": 33576,
+      "t_ms": 29473,
       "error": null
     },
     {
       "state": "VERIFY_DISK",
       "ok": true,
-      "t_ms": 38131,
+      "t_ms": 33920,
       "stable": true,
       "persisted": true
     },
     {
       "state": "REVIEW",
       "ok": true,
-      "t_ms": 39326,
+      "t_ms": 35069,
       "rate": 0.7857,
-      "drcTotal": 37,
+      "drcTotal": 38,
       "tracks": true
     },
     {
       "state": "POSTCHECK",
       "ok": true,
-      "t_ms": 39697,
+      "t_ms": 35440,
       "copperLayers": 6,
       "pads": 328,
       "bga": {
@@ -348,7 +348,7 @@
     {
       "state": "EVAL",
       "ok": true,
-      "t_ms": 39699,
+      "t_ms": 35442,
       "P5": true,
       "P6": true,
       "P10": true
@@ -356,15 +356,15 @@
     {
       "state": "EVIDENCE",
       "ok": true,
-      "t_ms": 39699
+      "t_ms": 35443
     },
     {
       "state": "CLEANUP",
       "ok": true,
-      "t_ms": 39702
+      "t_ms": 35444
     }
   ],
-  "timingMs": 39702,
+  "timingMs": 35444,
   "props": {
     "optimization": 2,
     "existingPrimitiveMode": "keep",
@@ -387,7 +387,6 @@
         }
       ],
       "skipNets": [
-        "1V2",
         "1V8",
         "3V3",
         "ADC_FB",
@@ -404,6 +403,7 @@
         "LED_CATH",
         "LED_DRV",
         "LED_STAT",
+        "NC",
         "NRST",
         "OSC_IN",
         "OSC_OUT",
@@ -421,48 +421,50 @@
         "UART_RX",
         "UART_TX",
         "VBUS_5V",
-        "VBUS_USB"
+        "VBUS_USB",
+        "VCAP_1",
+        "VCAP_2"
       ]
     }
   },
   "diskPersistence": {
     "schema": "pcb-disk-persistence/1",
     "before": {
-      "file_sha256": "dfa03e3f83b71a9602caabc7d020ce55163f5fcce499d10c79e787b50e3a9505",
-      "size": 951833,
+      "file_sha256": "f069a9397354deb46e501dccf2004b777f767b35d00aa2793a2604e1109fbb54",
+      "size": 941679,
       "tracks": 6
     },
     "after": {
-      "file_sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-      "size": 978611,
-      "tracks": 109
+      "file_sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+      "size": 966340,
+      "tracks": 98
     },
     "stableReads": [
       {
         "t_ms": 1,
-        "sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-        "size": 978611,
-        "mtime_ns": 1797699123157749000
+        "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+        "size": 966340,
+        "mtime_ns": 1797759672265171800
       },
       {
         "t_ms": 504,
-        "sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-        "size": 978611,
-        "mtime_ns": 1797699123157749000
+        "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+        "size": 966340,
+        "mtime_ns": 1797759672265171800
       },
       {
-        "t_ms": 1007,
-        "sha256": "435b33b3a22afb44361f571221bc12d302ba1bdc7ee2c3eecb3c89a7361240a2",
-        "size": 978611,
-        "mtime_ns": 1797699123157749000
+        "t_ms": 1006,
+        "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+        "size": 966340,
+        "mtime_ns": 1797759672265171800
       }
     ],
     "stable": true,
     "changed": true,
     "persisted": true,
     "crossCheck": {
-      "onlineLines": 115,
-      "offlineTracks": 109,
+      "onlineLines": 103,
+      "offlineTracks": 98,
       "equal": false
     }
   },
@@ -486,7 +488,7 @@
       18
     ],
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "bga": {
       "U4": 144
     }
@@ -502,7 +504,7 @@
       18
     ],
     "pads": 328,
-    "nets": 43,
+    "nets": 45,
     "bga": {
       "U4": 144
     }

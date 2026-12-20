@@ -1,6 +1,6 @@
 {
   "schema": "pcb-mfg-negative-control/1",
-  "generatedAt": "2026-12-20T00:54:15+0800",
+  "generatedAt": "2026-12-20T17:46:57+0800",
   "cases": [
     {
       "id": "NC_BASE_valid_fixture",

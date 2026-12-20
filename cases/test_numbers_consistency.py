@@ -126,8 +126,8 @@ def test_m5_p8_stage_marked_done_and_evidence_consistent():
 
 DUAL_DOCS = ["README.md", "ACCEPTANCE.md", "skills/SKILL.md", "evidence/README.md"]
 CALIBER_A_REQUIRED = ["pen_mb", "24 元件", "16 网络", "77 绑定端", "16 网 / 77 端", "B01–B08"]
-CALIBER_A_FORBIDDEN = ["hs_bga", "82 元件", "328", "144", "B15"]
-CALIBER_B_REQUIRED = ["hs_bga", "82 元件", "43 网", "328 引脚", "6 铜层", "144 球", "78.57%", "B15–B21"]
+CALIBER_A_FORBIDDEN = ["hs_bga", "81 元件", "328", "144", "B15"]
+CALIBER_B_REQUIRED = ["hs_bga", "81 元件", "45 网", "328 引脚", "6 铜层", "144 球", "78.57%", "B15–B21"]
 CALIBER_B_FORBIDDEN = ["pen_mb", "24 元件", "16 网", "77 端", "B01"]
 
 
@@ -143,17 +143,17 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
     facts = json.loads(_text("evidence/hs_bga/facts.json"))
     assert facts["schema"] == "hs-bga-facts/1" and facts["board"] == "hs_bga"
     d = facts["design"]
-    assert (d["components"], d["padCount"], d["pages"], d["copperLayers"], d["bgaBalls"]) == (82, 328, 3, 6, 144)
+    assert (d["components"], d["padCount"], d["pages"], d["copperLayers"], d["bgaBalls"]) == (81, 328, 3, 6, 144)
     assert d["bgaRef"] == "U4" and d["boardMil"] == [2800, 2200]
-    assert facts["netlist"]["components"] == 82 and facts["netlist"]["nets"] == 43
+    assert facts["netlist"]["components"] == 81 and facts["netlist"]["nets"] == 45
     assert facts["netlist"]["pins"] == 328 and facts["netlist"]["tier"] == "real-cli"
     assert facts["pcb"]["copperLayerIds"] == [1, 2, 15, 16, 17, 18]
     assert facts["pcb"]["stackupTotalMil"] == 62.99
     assert facts["highspeed"]["tier"] == "declared only"
     r = facts["pcbRoute"]
     assert (r["required"], r["routed"], r["routeRate"]) == (14, 11, 0.7857)
-    assert r["decapWarningCount"] == 0  # 2026-12-19 重排：去耦环 24 对全部 ≤200 mil
-    assert (r["drcBefore"], r["drcAfter"]) == (44, 37)
+    assert r["decapWarningCount"] == 0  # 2026-12-20 B 批次：去耦 20 对全部 ≤200 mil（39–196.4）
+    assert (r["drcBefore"], r["drcAfter"]) == (46, 38)
     assert (r["dfmErrorBefore"], r["dfmErrorAfter"]) == (2, 1)
     assert r["verdict"] == "COMMIT" and r["p5"] is True and r["p6"] is True and r["p10"] is True
     assert r["rollbackVerdict"] == "ROLLBACK" and r["rollbackP7"] is True
@@ -162,17 +162,17 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
 
     loop = json.loads(_text("evidence/hs_bga/schematic/loop_report.json"))
     assert loop["verdict"] == "PASS" and loop["tier"] == "real-cli"
-    assert loop["stats"] == {"components": 82, "pins": 328, "nets": 43}
+    assert loop["stats"] == {"components": 81, "pins": 328, "nets": 45}
     assert loop["pages"] == 3
     assert loop["netlistHashBefore"] == loop["netlistHashReadback"]
     assert loop["structureAfter"] == {"errors": 0, "warnings": 0}
     assert loop["padCountsAfterSave"]["pads"] == 328
-    assert loop["footprintAttrsAfterSave"] == 104 and loop["sessionClosed"] is True
+    assert loop["footprintAttrsAfterSave"] == 102 and loop["sessionClosed"] is True
 
     commit = json.loads(_text("evidence/hs_bga/pcb/commit/pcb_run_report.json"))
     assert commit["verdict"] == "COMMIT"
     assert commit["factsAfter"] == {"copperLayers": 6, "copperLayerIds": [1, 2, 15, 16, 17, 18],
-                                    "pads": 328, "nets": 43, "bga": {"U4": 144}}
+                                    "pads": 328, "nets": 45, "bga": {"U4": 144}}
     rr = json.loads(_text("evidence/hs_bga/pcb/commit/route_rate_after.json"))
     assert (rr["totals"]["required"], rr["totals"]["routed"]) == (14, 11)
     assert abs(rr["totals"]["rate"] - 0.7857) < 1e-4
@@ -183,7 +183,7 @@ def test_hs_bga_facts_frozen_and_evidence_consistent():
     nc = json.loads(_text("evidence/hs_bga/pcb/m5/negative_control.json"))
     assert len(nc["cases"]) == 17 and nc["allBlocked"] is True
     for doc in DUAL_DOCS:
-        assert "78 件" not in _text(doc), "%s 仍含草案旧数 78 件（实际 82 件）" % doc
+        assert "78 件" not in _text(doc), "%s 仍含草案旧数 78 件（实际 81 件）" % doc
 
 
 def test_dual_caliber_sections_present_and_numeric_isolation():

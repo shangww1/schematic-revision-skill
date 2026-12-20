@@ -1,7 +1,7 @@
 {
   "schema": "pcb-review/1",
   "pcb": "PCB1.epcb2",
-  "generatedAt": "2026-12-19T16:52:50.957Z",
+  "generatedAt": "2026-12-20T09:42:28.711Z",
   "rules": {
     "R1": {
       "id": "R1",
@@ -24,8 +24,8 @@
       "violations_count": 0,
       "violations": [],
       "max_distance_mil": 200,
-      "pairs_declared": 24,
-      "pairs_checked": 24
+      "pairs_declared": 20,
+      "pairs_checked": 20
     },
     "R4": {
       "id": "R4",
@@ -49,7 +49,7 @@
         "min_track_mil": 3.75
       },
       "drc_all_codes": {
-        "D004": 36,
+        "D004": 37,
         "D006": 1
       }
     }
@@ -59,11 +59,11 @@
     "fail": 0,
     "skip": 3
   },
-  "pcbSha256": "e0aa0b0c87a9960e800798e96067f538534bc0a4c9c7f97b67a59d5f76771f6b",
+  "pcbSha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
   "geometry": {
     "pads": 328,
-    "tracks": 109,
-    "vias": 15,
+    "tracks": 98,
+    "vias": 16,
     "strings": 0,
     "outline": {
       "x1": 0,

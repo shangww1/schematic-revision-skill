@@ -1,6 +1,6 @@
 {
   "schema": "pcb-dfm/1",
-  "generatedAt": "2026-12-19T16:54:34.404Z",
+  "generatedAt": "2026-12-20T09:44:30.443Z",
   "pcb": "PCB1.epcb2",
   "config": {
     "material": "FR4",
@@ -189,7 +189,7 @@
       "number": 18,
       "group": "pcb",
       "item": "丝印字符",
-      "actualValue": "检查82个字符,最小高度1.143/粗细0.152mm",
+      "actualValue": "检查81个字符,最小高度1.143/粗细0.152mm",
       "standardValue": "高度≥0.8mm, 粗细≥0.15mm",
       "result": "success",
       "violations_count": 0,
@@ -266,7 +266,7 @@
       "violations": []
     }
   ],
-  "pcbSha256": "f6ba4a9c3ee8ed180eb19284abaa3b5a4c0622f37fdef0b977a49e6425308fbb",
+  "pcbSha256": "1a83e2486241d345ef03cbed0a5c270229d7ae2589f239bccf85e7a8a8e12983",
   "standardsSource": "https://github.com/easyeda/eext-jlc-order-dfm-checker @a384a0f42dcd9a2305ca348106b9cf03fba3ae67",
   "tier": "offline-parse"
 }

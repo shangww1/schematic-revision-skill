@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 04ad6315-20ae-4bfd-9e08-412fd718dfa0 --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "readback"}
+COMMAND: <EDA_EXE> invoke --session ff25dbef-0c6e-4aef-975e-e9516a4258e3 --code-file <REPO>/scripts/pcb_autoroute_invoke.js --timeout 120000 --args {"action": "readback"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"action":"readback","generatedAt":"2026-12-19T16:52:46.710Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"12cf3ced34b3c96b","tabId":"12cf3ced34b3c96b@36233b2dd60465291978e845e289829aaa6e332294d99f4a3879f93d39e0343c","ready":true,"activated":true},"counts":{"lines":115,"vias":15,"pads":328,"nets":43,"byNet":{"USB_DP":{"count":10,"widths":{"5":1,"8":7,"3.75":2}},"USB_DN":{"count":13,"widths":{"5":1,"8":7,"3.75":5}},"SD_CLK":{"count":6,"widths":{"5":1,"8":5}},"SD_D1":{"count":16,"widths":{"5":1,"8":15}},"QSPI_CS":{"count":10,"widths":{"5":1,"8":9}},"QSPI_CLK":{"count":16,"widths":{"5":2,"8":11,"3.75":3}},"SD_CMD":{"count":17,"widths":{"8":17}},"SD_D0":{"count":27,"widths":{"8":21,"3.75":6}}}}},"logs":[],"durationMs":246}
+{"ok":true,"value":{"action":"readback","generatedAt":"2026-12-20T09:42:24.859Z","open":{"pcbCount":1,"pcbName":"PCB1","pcbUuid":"da68d212ed24c400","tabId":"da68d212ed24c400@666fa5148e548112548fd084451c5596c1219e3a572051e346845294e412cd52","ready":true,"activated":true},"counts":{"lines":103,"vias":16,"pads":328,"nets":45,"byNet":{"QSPI_CS":{"count":10,"widths":{"5":1,"8":9}},"SD_CLK":{"count":6,"widths":{"5":1,"8":5}},"SD_CMD":{"count":13,"widths":{"5":1,"8":12}},"SD_D1":{"count":16,"widths":{"5":1,"8":15}},"SD_D0":{"count":21,"widths":{"5":1,"8":19,"3.75":1}},"QSPI_CLK":{"count":15,"widths":{"5":2,"8":10,"3.75":3}},"USB_DN":{"count":7,"widths":{"8":7}},"USB_DP":{"count":15,"widths":{"8":10,"3.75":5}}}}},"logs":[],"durationMs":184}
 
 ---STDERR---
-[1220/005245.828:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1220/174224.024:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

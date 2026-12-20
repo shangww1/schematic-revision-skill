@@ -1,8 +1,8 @@
 {
   "schema": "pcb-bga-fanout/1",
-  "pcb": ".work/runs/pcb-hs-v3-commit-005128/hs_bga/pcb/PCB1.epcb2",
+  "pcb": ".work/runs/s3-commit-174034/hs_bga/pcb/PCB1.epcb2",
   "ref": "U4",
-  "generatedAt": "2026-12-19T16:51:30.495Z",
+  "generatedAt": "2026-12-20T09:40:43.694Z",
   "method": "deterministic dog-bone plan (grid reconstructed from pad centres; no LLM)",
   "grid": {
     "cols": 12,
@@ -40,62 +40,11 @@
   "ok": true,
   "balls": [
     {
-      "num": "K9",
+      "num": "B12",
       "net": "USB_DP",
-      "x": 1478.75,
-      "y": 989.75,
-      "row": 2,
-      "col": 8,
-      "depth": 2,
-      "ballR": 7.85,
-      "keyNet": true,
-      "escape": "via",
-      "site": [
-        1494.5,
-        974
-      ],
-      "clearanceMil": 4.42
-    },
-    {
-      "num": "K10",
-      "net": "USB_DN",
-      "x": 1510.25,
-      "y": 989.75,
-      "row": 2,
-      "col": 9,
-      "depth": 2,
-      "ballR": 7.85,
-      "keyNet": true,
-      "escape": "via",
-      "site": [
-        1526,
-        974
-      ],
-      "clearanceMil": 4.42
-    },
-    {
-      "num": "K11",
-      "net": "SD_CLK",
-      "x": 1541.75,
-      "y": 989.75,
-      "row": 2,
-      "col": 10,
-      "depth": 1,
-      "ballR": 7.85,
-      "keyNet": true,
-      "escape": "via",
-      "site": [
-        1557.5,
-        974
-      ],
-      "clearanceMil": 4.42
-    },
-    {
-      "num": "K12",
-      "net": "SD_CMD",
       "x": 1573.25,
-      "y": 989.75,
-      "row": 2,
+      "y": 1241.75,
+      "row": 10,
       "col": 11,
       "depth": 0,
       "ballR": 7.85,
@@ -105,12 +54,46 @@
       "clearanceMil": null
     },
     {
-      "num": "L1",
-      "net": "SD_D0",
-      "x": 1226.75,
-      "y": 958.25,
-      "row": 1,
-      "col": 0,
+      "num": "C6",
+      "net": "QSPI_CS",
+      "x": 1384.25,
+      "y": 1210.25,
+      "row": 9,
+      "col": 5,
+      "depth": 2,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1368.5,
+        1226
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "C10",
+      "net": "SD_CLK",
+      "x": 1510.25,
+      "y": 1210.25,
+      "row": 9,
+      "col": 9,
+      "depth": 2,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1526,
+        1226
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "C12",
+      "net": "USB_DN",
+      "x": 1573.25,
+      "y": 1210.25,
+      "row": 9,
+      "col": 11,
       "depth": 0,
       "ballR": 7.85,
       "keyNet": true,
@@ -119,53 +102,70 @@
       "clearanceMil": null
     },
     {
-      "num": "L2",
+      "num": "E9",
+      "net": "SD_CMD",
+      "x": 1478.75,
+      "y": 1147.25,
+      "row": 7,
+      "col": 8,
+      "depth": 3,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1494.5,
+        1163
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "E11",
       "net": "SD_D1",
-      "x": 1258.25,
-      "y": 958.25,
-      "row": 1,
-      "col": 1,
+      "x": 1541.75,
+      "y": 1147.25,
+      "row": 7,
+      "col": 10,
       "depth": 1,
       "ballR": 7.85,
       "keyNet": true,
       "escape": "via",
       "site": [
-        1242.5,
-        942.5
+        1557.5,
+        1163
       ],
       "clearanceMil": 4.42
     },
     {
-      "num": "L5",
+      "num": "F11",
+      "net": "SD_D0",
+      "x": 1541.75,
+      "y": 1115.75,
+      "row": 6,
+      "col": 10,
+      "depth": 1,
+      "ballR": 7.85,
+      "keyNet": true,
+      "escape": "via",
+      "site": [
+        1557.5,
+        1131.5
+      ],
+      "clearanceMil": 4.42
+    },
+    {
+      "num": "J5",
       "net": "QSPI_CLK",
       "x": 1352.75,
-      "y": 958.25,
-      "row": 1,
+      "y": 1021.25,
+      "row": 3,
       "col": 4,
-      "depth": 1,
+      "depth": 3,
       "ballR": 7.85,
       "keyNet": true,
       "escape": "via",
       "site": [
         1337,
-        942.5
-      ],
-      "clearanceMil": 4.42
-    },
-    {
-      "num": "L6",
-      "net": "QSPI_CS",
-      "x": 1384.25,
-      "y": 958.25,
-      "row": 1,
-      "col": 5,
-      "depth": 1,
-      "ballR": 7.85,
-      "keyNet": true,
-      "escape": "via",
-      "site": [
-        1368.5,
-        942.5
+        1005.5
       ],
       "clearanceMil": 4.42
     }
@@ -183,6 +183,6 @@
   "inject": {
     "stubs": 6,
     "vias": 6,
-    "ticketBase": 862
+    "ticketBase": 860
   }
 }

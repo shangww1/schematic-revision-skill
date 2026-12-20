@@ -90,14 +90,14 @@ pytest cases/test_no_secrets.py -q
 - 验证入口：`pytest cases/ -q`、`RUN_REAL_CLI=1 pytest cases/test_cli_loop.py -q`；证据在 `evidence/` 根目录与 `multimodel/`、`eco/` 子目录。
 - 视频分段：**B01–B08**（已录制，冻结不动）；B09–B14 为既有 PCB 段素材。
 
-## 口径 B：高阶板 · hs_bga（82 元件 / 43 网 / 328 引脚，6 铜层 / 144 球 BGA）
+## 口径 B：高阶板 · hs_bga（81 元件 / 45 网 / 328 引脚，6 铜层 / 144 球 BGA）
 
 - 适用对象：`examples/hs_bga/` 高阶板（生成器 `scripts/build_hs_bga_demo.js`；`rules/board-profile.hs_bga.json` 为 PCB 编排入口）。
-- 规模口径：**82 元件 / 43 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页原理图）；**6 铜层**（层 id `[1,2,15,16,17,18]`，62.99 mil = 1.6 mm）；`U4` UFBGA144 共 **144 球**；板框 2800×2200 mil。
+- 规模口径：**81 元件 / 45 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页原理图）；**6 铜层**（层 id `[1,2,15,16,17,18]`，62.99 mil = 1.6 mm）；`U4` STM32F446ZEJ6 UFBGA144（ST 官方球位）共 **144 球**；`U5` 为 USBLC6-2SC6（SOT-23-6）；板框 2800×2200 mil。
 - PCB 工作流：`run_pcb_route(profile=rules/board-profile.hs_bga.json)` → 确定性 BGA 扇出（`scripts/pcb_bga_fanout_plan.js`）→ 官方自动布线 → P5/P6/P10 门禁 → 提交或字节级回滚（P7 含叠层摘要）。
-- 实测结果：**`verdict=COMMIT`**，布通率 **11/14 = 78.57%**，DRC 44→37，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）；布局 R3 去耦 24 对全部 ≤200 mil（告警 0）；原理图 10 个模块框 + 中文标题/19 行中文说明/3 条页面注记，文字与元件/走线零重合。
+- 实测结果：**`verdict=COMMIT`**，布通率 **11/14 = 78.57%**（余 `SD_D0`、`SD_D1` 部分段），DRC 46→38，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）；布局 R3 去耦 20 对全部 ≤200 mil（39–196.4，告警 0）；原理图 10 个模块框 + 中文标题/19 行中文说明/3 条页面注记，TT/TB/TW/WB/BB/PT/PX/LA/LO/越框全部为 0、可见电源文本 0。
 - 验证入口：`pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py cases/test_multilayer_preamble.py pcb_cases/test_mfg_6layer.py -q`；真实闭环 `RUN_REAL_CLI=1 pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q`。
-- 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；视频分段 **B15–B21** 属 S5 录制计划（尚未生成）。
+- 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；PCB 客户端 DRC 另有 1 条 Netlist Error（rule=Import Changes，生成工程未做客户端导入同步的聚合提示，逐引脚网表 0 差异）；视频分段 **B15–B21** 属 S5 录制计划（尚未生成）。
 
 ---
 

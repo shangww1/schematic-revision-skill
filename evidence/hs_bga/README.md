@@ -15,19 +15,19 @@
 | S1 生成器与新板 | `s1/` | 设计 JSON、客户端叠层读回、DFM 25 项、S1 报告 |
 | S2 高速能力 | `s2/` | 阻抗/差分/等长/参考平面/串扰五份报告 + 约束样本 + S2 报告（计划 `pcb/M2` 的约束与度量） |
 | S3 PCB 闭环 | `pcb/commit/`、`pcb/rollback/`、`pcb/m5/` | 真实自动布线 COMMIT 证据、强制回滚 P7 证据、M5 六层制造一致性（计划 `pcb/M4`、`M5`） |
-| S4 原理图闭环 | `schematic/` | 真实 `lceda-pro` 打开/导出/校验/保存/读回闭环（82 件 / 328 引脚 / 43 网 / 3 页） |
+| S4 原理图闭环 | `schematic/` | 真实 `lceda-pro` 打开/导出/校验/保存/读回闭环（81 件 / 328 引脚 / 45 网 / 3 页） |
 | S4 收尾 | `s4/` | 全量回归报告、冻结校验、S4 报告 |
 | S6 成本模型 | `cost/` | 尚未开始（S6 产出后落此目录，当前仅说明） |
 
 ## 2. 权威数字（`facts.json` 摘要）
 
-- 设计：**82 元件 / 328 引脚 / 3 页**（`POWER_USB`、`MCU_CLK`、`IO_MECH`）/ 板框 2800×2200 mil / **6 铜层**
-- BGA：`U4` STM32F446ZET6 UFBGA144，**144 球**（12×12，pitch 31.5 mil，球径 15.7 mil，ELLIPSE）
+- 设计：**81 元件 / 328 引脚 / 3 页**（`POWER_USB`、`MCU_CLK`、`IO_MECH`）/ 板框 2800×2200 mil / **6 铜层**
+- BGA：`U4` STM32F446ZEJ6 UFBGA144（10×10 mm / 0.8 mm，ST 官方球位，88 个未用球 NC），**144 球**（12×12，pitch 31.5 mil，球径 15.7 mil，ELLIPSE）；`U5` 为真实 USBLC6-2SC6（SOT-23-6）
 - 叠层：6 层 1.6 mm（总厚 **62.99 mil**），`LAYER_PHYS` 17 条，`AUTO_ROUTER.layers=[1,15,16,17,18,2,12]`
-- 真实网表（`schematic/loop_report.json`）：**82 元件 / 43 网 / 328 引脚**，before 与 readback 哈希相等
-- 高速声明（`s2/summary.json`）：12 单端阻抗目标 / 1 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对；档位 **`declared only`**（无铺铜）
-- PCB 真实闭环（`pcb/commit/pcb_run_report.json`）：**`verdict=COMMIT`**，P5 布通率 **11/14 = 78.57%**，P6 网表 digest 相等且 DRC 44→37，P10 DFM error 2→1（BGA 项 success），落盘 `persisted=true`；审查器 R3 去耦 **pass（0 违例）**
-- 布局与原理图标注（2026-12-19 二次整改）：去耦电容贴 U4 四周环带（R3 24 对 **39.9–198.8 mil**，全部 ≤200，告警 24→0）；0 个器件重叠；最小焊盘边距 110.2 mil；SDIO 组 (J3/U6/R7–R11) 回到板右；原理图 3 页 **10 个模块框 / 10 个中文标题 / 19 行中文说明 / 3 条页面注记**（真实客户端截图 `schematic/views/{POWER_USB,MCU_CLK,IO_MECH}.png`）；重合度量 `scripts/sch_layout_metrics.py`：TT=0 / TB=0 / TW=0；剩余 WB（走线穿过旗标/端口符号体）=6
+- 真实网表（`schematic/loop_report.json`）：**81 元件 / 45 网 / 328 引脚**，before 与 readback 哈希相等
+- 高速声明（`s2/summary.json`）：12 单端阻抗目标 / 2 差分对（USB、USB_CONN）/ 3 等长组 / 2 参考平面 / 0 串扰对；档位 **`declared only`**（无铺铜）
+- PCB 真实闭环（`pcb/commit/pcb_run_report.json`）：**`verdict=COMMIT`**，P5 布通率 **11/14 = 78.57%**（余 `SD_D0`、`SD_D1` 部分段），P6 网表 digest 相等且 DRC 46→38（D004 45→37、D006 1→1），P10 DFM error 2→1（BGA 项 success），落盘 `persisted=true`；审查器 R3 去耦 **pass（0 违例）**
+- 布局与原理图标注（2026-12-20 真实器件/球位批次）：去耦 20 对（C6–C23 3V3 / C32 / C33）到 U4 最近焊盘 **39–196.4 mil**，全部 ≤200，告警 0；0 个器件重叠；最小焊盘边距 110.2 mil；原理图 3 页 **10 个模块框 / 10 个中文标题 / 19 行中文说明 / 3 条页面注记**（真实客户端截图 `schematic/views/{POWER_USB,MCU_CLK,IO_MECH}.png`）；重合度量 `scripts/sch_layout_metrics.py`：TT/TB/TW/WB/BB/PT/PX/LA/LO/越框 全 0，可见电源文本标签 0
 - 回滚（`pcb/rollback/pcb_run_report.json`）：**`verdict=ROLLBACK`**、`P7 passed=true`，字节 sha256 / 语义指纹 / 叠层摘要均回到 before
 - 制造一致性（`pcb/m5/`）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 有 Gerber 且非空；负对照 **17/17**
 
@@ -38,14 +38,14 @@
 | `facts.json` | 权威事实表（数字单一来源） |
 | `p0/probe_report.md` | S0 探针 + GO/NO-GO 门（6 层可行、144 球可行、JUNCTION 降级为导线+标签） |
 | `p0/s01_*.json`、`s02_*.json`、`s03_junction_probe.md` | 三项探针原始数据 |
-| `s1/hs_bga_design.json` | 生成器干跑设计 JSON（82 件 / 3 页 / 6 层） |
+| `s1/hs_bga_design.json` | 生成器干跑设计 JSON（81 件 / 3 页 / 6 层） |
 | `s1/s1_client_stackup.json` | 真实客户端 `getTheNumberOfCopperLayers()=6`、`getStackup()` 17 行总厚 62.99 mil |
 | `s1/s1_dfm_on_hs_bga.json` | 25 项 DFM 全量结果（BGA 两项 success） |
 | `s1/s1_report.md` | S1 报告（含 §7 TP 封装修订记录） |
 | `s2/{impedance_report,diff_pair_report,length_match,reference_plane,crosstalk}.json` | 五份高速度量报告（`declared only`） |
 | `s2/constraints_sample.json`、`translation_sample.json`、`summary.json`、`s2_report.md` | 约束样本 / 翻译样本 / 汇总 / S2 报告 |
 | `s3/s3_report.md` | S3 报告（流程、偏差、遗留） |
-| `schematic/loop_report.json` | **真实 CLI** 原理图闭环总报告（3 页、82 件、328 引脚、43 网、哈希相等、结构 0/0、会话已关闭） |
+| `schematic/loop_report.json` | **真实 CLI** 原理图闭环总报告（3 页、81 件、328 引脚、45 网、哈希相等、结构 0/0、会话已关闭） |
 | `schematic/netlist_before.json`、`netlist_readback.json` | 真实导出的 before / 保存后读回网表（节点/网络为 EDA 原文） |
 | `schematic/save_probe.json`、`schematic/logs/` | 保存探针与逐次 CLI 调用日志（已脱敏，`<REPO>` 占位符） |
 | `pcb/commit/` | 真实自动布线 COMMIT 全量证据（`pcb_run_report.json`、`fanout_plan.json`、`before/after.epcb2.gz`、`netlist_*`、`drc_*`、`dfm_*`、`review_*`、`disk_persistence.json`、`MANIFEST.sha256.json`、`logs/`） |

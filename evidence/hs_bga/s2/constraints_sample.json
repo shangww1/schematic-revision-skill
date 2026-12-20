@@ -8,7 +8,7 @@
       "nets": [
         "3V3",
         "1V8",
-        "1V2"
+        "VCAP_1"
       ],
       "width_mil": 20,
       "priority": 90
