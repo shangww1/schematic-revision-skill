@@ -434,11 +434,15 @@ function buildInlineSymbolEntry(spec, ctx) {
   // carried through VERBATIM — no auto layout, no re-drawing
   if (spec.raw) {
     const uuid = E.uuid16();
-    const rawPins = (spec.pins || []).map((p) => ({
+    const rawPins = (spec.pins || []).map((p) => Object.assign({
       num: String(p.num), name: p.name || p.num,
       x: p.x, y: p.y, rotation: p.rotation || 0,
       length: p.length !== undefined ? p.length : 100
-    }));
+    },
+    p.hideName ? { hideName: true } : {},
+    p.nameX !== undefined && p.nameX !== null ? { nameX: p.nameX, nameY: p.nameY, nameAlign: p.nameAlign } : {},
+    p.numX !== undefined && p.numX !== null ? { numX: p.numX, numY: p.numY, numAlign: p.numAlign } : {},
+    p.pinFontSize ? { pinFontSize: p.pinFontSize } : {}));
     const xs = rawPins.map((p) => p.x), ys = rawPins.map((p) => p.y);
     // Official LCSC graphics arrive in the fetch format, NOT the client record
     // shape. Re-emit each with the client's exact field set — a RECT carrying
@@ -860,6 +864,9 @@ function bgaSymbol(opts) {
   const pins = [];
   const mk = (num, y, side) => ({
     num,
+    // 球号只作为 Pin Number 显示一次；Pin Name 隐藏，避免同一球号在符号内外
+    // 各打一遍并互相压字（独立评审 P3-02 / S7）
+    hideName: true,
     name: pinNames[num] !== undefined ? String(pinNames[num]) : num,
     x: side === 'L' ? -(halfW + len) : (halfW + len),
     y,

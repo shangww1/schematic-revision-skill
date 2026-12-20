@@ -52,6 +52,43 @@ function bodyBox(pl) {
   return { x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) };
 }
 
+/** Pin Name / Pin Number text boxes of one placed symbol (what the client draws
+ *  inside/at the pins). Used only as label-avoidance obstacles, never moved. */
+function pinTextBoxes(pl) {
+  const doc = pl && pl.sym && pl.sym.entry && pl.sym.entry.symbolDoc;
+  if (!Array.isArray(doc)) return [];
+  const recs = [];
+  for (const line of doc) {
+    if (typeof line !== 'string') continue;
+    const cut = line.indexOf('||');
+    if (cut < 0) continue;
+    try {
+      const head = JSON.parse(line.slice(0, cut));
+      let src = line.slice(cut + 2).replace(/\|+\s*$/, '');
+      const body = src.trim() ? JSON.parse(src) : {};
+      recs.push({ head, body });
+    } catch (e) { /* tolerate stray records */ }
+  }
+  const pinIds = new Set(recs.filter((r) => r.head && r.head.type === 'PIN').map((r) => r.head.id));
+  const out = [];
+  const rot = pl.rotation || 0;
+  for (const r of recs) {
+    const b = r.body;
+    if (!b || r.head.type !== 'ATTR' || !pinIds.has(b.parentId)) continue;
+    if (b.key !== 'Pin Name' && b.key !== 'Pin Number') continue;
+    if (!b.valueVisible || b.x === undefined || b.x === null) continue;
+    const val = String(b.value === undefined || b.value === null ? '' : b.value);
+    if (!val) continue;
+    const fs = b.fontSize || 7;
+    // local box, then rotate its four corners with the component (text rotates too)
+    const lb = textBox(b.x, b.y, textW(val, fs), fs * 0.95, b.align);
+    const cs = [[lb.x1, lb.y1], [lb.x2, lb.y1], [lb.x2, lb.y2], [lb.x1, lb.y2]].map(([x, y]) => G.rotate(x, y, rot));
+    const xs = cs.map((p) => pl.x + p.x); const ys = cs.map((p) => pl.y + p.y);
+    out.push({ x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) });
+  }
+  return out;
+}
+
 function portBody(port) {
   const d = port.dir && (port.dir.x || port.dir.y) ? port.dir : { x: 1, y: 0 };
   if (d.x > 0) return { x1: port.x, y1: port.y - 8, x2: port.x + 40, y2: port.y + 8 };
@@ -91,7 +128,12 @@ function flagCandidates(flag) {
   const r = { x: flag.x + 14, y: flag.y, align: 'LEFT_MIDDLE' };
   const l = { x: flag.x - 14, y: flag.y, align: 'RIGHT_MIDDLE' };
   const far = down ? { x: flag.x, y: flag.y - 34, align: 'CENTER_TOP' } : { x: flag.x, y: flag.y + 26, align: 'CENTER_BOTTOM' };
-  return [base, r, l, altSide, far];
+  const far2 = down ? { x: flag.x, y: flag.y - 50, align: 'CENTER_TOP' } : { x: flag.x, y: flag.y + 40, align: 'CENTER_BOTTOM' };
+  const r2 = { x: flag.x + 24, y: flag.y, align: 'LEFT_MIDDLE' };
+  const l2 = { x: flag.x - 24, y: flag.y, align: 'RIGHT_MIDDLE' };
+  const rUp = { x: flag.x + 14, y: flag.y + (down ? 12 : -12), align: 'LEFT_MIDDLE' };
+  const lUp = { x: flag.x - 14, y: flag.y + (down ? 12 : -12), align: 'RIGHT_MIDDLE' };
+  return [base, r, l, altSide, far, far2, r2, l2, rUp, lUp];
 }
 
 function portCandidates(port) {
@@ -117,16 +159,43 @@ function portCandidates(port) {
     list.push({ x: port.x - 40, y: port.y + 36, align: 'RIGHT_MIDDLE' });
     list.push({ x: port.x - 40, y: port.y - 36, align: 'RIGHT_MIDDLE' });
   } else {
+    const cap = d.y > 0 ? 'CENTER_BOTTOM' : 'CENTER_TOP';
     list.push({ x: port.x + 12, y: port.y + d.y * 20, align: 'LEFT_MIDDLE' });
-    list.push({ x: port.x, y: port.y + d.y * 46, align: d.y > 0 ? 'CENTER_BOTTOM' : 'CENTER_TOP' });
-    list.push({ x: port.x, y: port.y + d.y * 8, align: d.y > 0 ? 'CENTER_BOTTOM' : 'CENTER_TOP' });
+    list.push({ x: port.x, y: port.y + d.y * 46, align: cap });
+    list.push({ x: port.x, y: port.y + d.y * 8, align: cap });
+    // 竖向端口也可以把名字贴到端口左侧/更远的上空位，避开相邻竖导线
+    list.push({ x: port.x - 12, y: port.y + d.y * 20, align: 'RIGHT_MIDDLE' });
+    list.push({ x: port.x - 12, y: port.y + d.y * 8, align: 'RIGHT_MIDDLE' });
+    list.push({ x: port.x - 12, y: port.y - d.y * 10, align: 'RIGHT_MIDDLE' });
+    list.push({ x: port.x, y: port.y + d.y * 62, align: cap });
+    list.push({ x: port.x + 12, y: port.y - d.y * 8, align: 'LEFT_MIDDLE' });
+    list.push({ x: port.x - 12, y: port.y - d.y * 8, align: 'RIGHT_MIDDLE' });
+    // 拥挤区域再向外找空位（不遮挡邻端口/器件）
+    for (const dy of [80, 100, 120, 145]) {
+      const yy = port.y + d.y * dy;
+      list.push({ x: port.x, y: yy, align: cap });
+      list.push({ x: port.x + 12, y: yy, align: 'LEFT_MIDDLE' });
+      list.push({ x: port.x - 12, y: yy, align: 'RIGHT_MIDDLE' });
+    }
   }
   return list;
 }
 
+/** Routed wire segs are {x1,y1,x2,y2}; older fixtures use startX/startY/endX/endY.
+ *  Normalize to the start/end shape so a field-name drift can never turn a
+ *  candidate into NaN (JSON null) again. */
+function normalizeSegs(wire) {
+  return (wire.segs || []).map((s) => ({
+    startX: Number.isFinite(s.startX) ? s.startX : s.x1,
+    startY: Number.isFinite(s.startY) ? s.startY : s.y1,
+    endX: Number.isFinite(s.endX) ? s.endX : s.x2,
+    endY: Number.isFinite(s.endY) ? s.endY : s.y2
+  }));
+}
+
 /** 导线网络名候选：默认锚点来自 wireBlock 规则，再给几个翻转/换段。 */
 function wireCandidates(wire) {
-  const segs = wire.segs;
+  const segs = normalizeSegs(wire);
   const last = segs[segs.length - 1];
   const first = segs[0];
   const snap5 = (n) => Math.round(n / 5) * 5;
@@ -153,8 +222,31 @@ function wireCandidates(wire) {
     if (vert(s)) {
       out.push(mkVert(s, 'right'), mkVert(s, 'left'));
       out.push({ x: snap5(s.endX), y: snap5((s.startY + s.endY) / 2), align: 'LEFT_MIDDLE' });
+      const my = snap5((s.startY + s.endY) / 2);
+      for (const off of [10, 15]) {
+        out.push({ x: snap5(s.endX + off), y: my, align: 'LEFT_MIDDLE' });
+        out.push({ x: snap5(s.endX - off), y: my, align: 'RIGHT_MIDDLE' });
+      }
     } else {
       out.push(mkHoriz(s, 'end'), mkHoriz(s, 'start'), mkHoriz(s, 'above'), mkHoriz(s, 'below'));
+      // extra clearance candidates (clear of wires / ports / pin texts when the
+      // greedy first four all collide): above/below the wire and the free end
+      const leftward = s.endX < s.startX;
+      const ex = snap5(s.endX + (leftward ? -3 : 3));
+      const ey = snap5(s.endY);
+      const mx = snap5((s.startX + s.endX) / 2);
+      for (const dy of [10, 15, 20, 25, 30, 35]) {
+        out.push({ x: mx, y: snap5(ey + dy), align: 'CENTER_BOTTOM' });
+        out.push({ x: mx, y: snap5(ey - dy), align: 'CENTER_TOP' });
+        out.push({ x: ex, y: snap5(ey + dy), align: leftward ? 'RIGHT_BOTTOM' : 'LEFT_BOTTOM' });
+        out.push({ x: ex, y: snap5(ey - dy), align: leftward ? 'RIGHT_BOTTOM' : 'LEFT_BOTTOM' });
+        // quarter points: short stubs often have a free pocket near one end only
+        for (const t of [0.25, 0.75]) {
+          const qx = snap5(s.startX + (s.endX - s.startX) * t);
+          out.push({ x: qx, y: snap5(ey + dy), align: 'CENTER_BOTTOM' });
+          out.push({ x: qx, y: snap5(ey - dy), align: 'CENTER_TOP' });
+        }
+      }
     }
   };
   addSegs(last);
@@ -178,6 +270,7 @@ function fitLabels(design, placements, routed, blocks) {
     for (const pl of sheetPls) {
       const b = bodyBox(pl);
       if (b) obstacles.push({ r: b, kind: 'part' });
+      for (const pb of pinTextBoxes(pl)) obstacles.push({ r: pb, kind: 'pintext' });
     }
     for (const f of sheetFlags) obstacles.push({ r: flagBody(f), kind: 'flag' });
     for (const p of sheetPorts) obstacles.push({ r: portBody(p), kind: 'port' });
@@ -227,6 +320,11 @@ function fitLabels(design, placements, routed, blocks) {
       if (!label) continue;
       const cands = wireCandidates(w);
       const fs = 7.5;
+      const bad = cands.find((c) => !Number.isFinite(c.x) || !Number.isFinite(c.y)
+        || typeof c.x !== 'number' || typeof c.y !== 'number');
+      if (!cands.length || bad) {
+        throw new Error(`wire label candidates invalid for net "${label}" (segs=${JSON.stringify(w.segs)})`);
+      }
       let best = null;
       for (const cnd of cands) {
         const b = textBox(cnd.x, cnd.y, textW(label, fs), fs * 1.15, cnd.align);

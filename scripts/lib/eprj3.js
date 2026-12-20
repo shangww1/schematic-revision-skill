@@ -412,7 +412,7 @@ function buildSymbolDoc(spec) {
         keyVisible: false, valueVisible: visible,
         x: visible ? px : null, y: visible ? py : null, rotation: 0, color: null, fillColor: null,
         fontFamily: null,
-        fontSize: key === 'Pin Type' ? 6.75 : 9.72222,
+        fontSize: key === 'Pin Type' ? 6.75 : (p.pinFontSize || 9.72222),
         strikeout: false, underline: false, italic: false, fontWeight: false,
         align, version: '2.0'
       });

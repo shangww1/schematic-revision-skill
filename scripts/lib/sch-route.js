@@ -144,6 +144,25 @@ function segHitsRect(seg, r) {
   return probes.some((p) => G.rectContains(r, p));
 }
 
+/** Exact Liang–Barsky segment × rect test (boundary counts as inside).
+ *  Sampling misses a short overlap near a segment end (e.g. a long wire
+ *  crossing a 20-unit flag body at its tail). */
+function segRectExact(seg, r) {
+  const x1 = Math.min(r.x1, r.x2); const x2 = Math.max(r.x1, r.x2);
+  const y1 = Math.min(r.y1, r.y2); const y2 = Math.max(r.y1, r.y2);
+  const dx = seg.x2 - seg.x1; const dy = seg.y2 - seg.y1;
+  let t0 = 0; let t1 = 1;
+  for (const [p, q] of [[-dx, seg.x1 - x1], [dx, x2 - seg.x1], [-dy, seg.y1 - y1], [dy, y2 - seg.y1]]) {
+    if (Math.abs(p) < 1e-9) {
+      if (q < 0) return false;
+    } else {
+      const t = q / p;
+      if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+    }
+  }
+  return t0 <= t1;
+}
+
 function countBlocked(segs, obstacles, ignore) {
   let n = 0;
   for (const seg of segs) {
@@ -228,13 +247,19 @@ function scoreOf(route, obstacles, usedPoints, committedSegs, net, ctx) {
   // Foreign flags/ports/pins: a trunk drawn THROUGH another net's power flag,
   // net port or (not-yet-wired) pin shorts two nets, so reject-tier too.
   const foreign = ctx ? foreignContacts(all, ctx, net) : 0;
+  // A wire drawn THROUGH another net's flag / port body reads as if it were
+  // connected there (review P1-02 / WB). Reject-tier too.
+  let bodyHits = 0;
+  if (ctx && (ctx.bodyBoxes || []).length) {
+    for (const s of all) for (const b of ctx.bodyBoxes) if (segRectExact(s, b)) bodyHits += 1;
+  }
   return {
     blocked,
     shared,
     len,
     bends: G.bends(all),
-    crossNet: crossNet + foreign,
-    score: blocked * 1000000 + shared * 2000000 + (crossNet + foreign) * 2000000 + len + G.bends(all) * 40
+    crossNet: crossNet + foreign + bodyHits,
+    score: blocked * 1000000 + shared * 2000000 + (crossNet + foreign + bodyHits) * 2000000 + len + G.bends(all) * 40
   };
 }
 
@@ -970,9 +995,11 @@ function routeNet(net, nodes, ctx) {
           // the flag POINT must not lie on a foreign wire (the stub test alone
           // misses a point-on-segment contact: the client merges both nets)
           const onForeign = committed.some((c) => c.net !== net && G.pointSegDist(ends[i], c.seg) < 0.01);
-          if (!onForeign && !flagNear(ends[i]) && !labelClash(ends[i]) && !labelHitsPart(ends[i])) { flagAt = ends[i]; break; }
+          const fbodyHit = committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(flagBodyBox(ends[i], style), -1)));
+          const fbBlocks = (ctx.bodyBoxes || []).some((b) => G.rectsOverlap(flagBodyBox(ends[i], style), b));
+          if (!onForeign && !fbodyHit && !fbBlocks && !flagNear(ends[i]) && !labelClash(ends[i]) && !labelHitsPart(ends[i])) { flagAt = ends[i]; break; }
         }
-        if (!flagAt) { dbg('no flag site at len', len); continue; }
+        if (!flagAt) { continue; }
         const all = stubs.concat(rails);
         wires.push(all);
         commitSegs(all, net, used, committed);
@@ -985,17 +1012,32 @@ function routeNet(net, nodes, ctx) {
       }
       return false;
     };
+    // Long same-net runs (U4's 60 GND / 40 3V3 balls) are split into chunks of
+    // <=8 pins, each getting its own rail + ONE real power symbol (review
+    // P2-01 / S3). Without this the whole run exceeded tryBank's limit and the
+    // 100 balls fell back to plain wire-name labels.
+    const tryRun = (run) => {
+      if (!run.length) return;
+      if (run.length <= 8) { tryBank(run); return; }
+      const chunks = [];
+      for (let i = 0; i < run.length; i += 8) chunks.push(run.slice(i, i + 8));
+      if (chunks.length > 1 && chunks[chunks.length - 1].length === 1) {
+        const tail = chunks.pop();
+        chunks[chunks.length - 1].push(tail[0]);   // 7 + 2 instead of 8 + 1
+      }
+      for (const c of chunks) tryBank(c);
+    };
     for (const list of groups.values()) {
       list.sort((a, b) => a.pos - b.pos);
       let run = [];
       for (const it of list) {
         if (run.length && Math.abs(it.pos - run[run.length - 1].pos) > COMB_GAP) {
-          tryBank(run);
+          tryRun(run);
           run = [];
         }
         run.push(it);
       }
-      tryBank(run);
+      tryRun(run);
     }
 
     for (const node of nodes) {
@@ -1035,17 +1077,141 @@ function routeNet(net, nodes, ctx) {
         : G.rect(pos.x - halfW, pos.y + 8, pos.x + halfW, pos.y + 20));
       const labelClash = (pos) => (ctx.flagBoxes || []).some((b) => G.rectsOverlap(labelBox(pos), b));
 
+      // S3 (review P2-01): dense connectors / upward pins still must carry a
+      // REAL power/ground symbol, never only a wire-name label. A bent stub
+      // leaves the pin, steps along the flag's natural side (GND down, supply
+      // up) and parks the symbol where its body + printed name are clear of
+      // parts, other symbol bodies, foreign wires and placed labels.
+      const orient = style === 'down' ? { x: 0, y: -1 } : { x: 0, y: 1 };
+      const bendTries = [];
+      for (const len of [24, 36, 48, 70, 90, 120]) {
+        for (const dd of [20, 32, 46, 62, 84]) {
+          const midY = node.dir.y !== 0 ? G.round(node.tip.y + node.dir.y * len) : node.tip.y;
+          const midX = node.dir.x !== 0 ? G.round(node.tip.x + node.dir.x * len) : node.tip.x;
+          if (node.dir.x !== 0) {
+            // horizontal pin: out L, then drop/rise to the flag side
+            const end = { x: midX, y: G.round(node.tip.y + orient.y * dd) };
+            bendTries.push([{ x1: node.tip.x, y1: node.tip.y, x2: midX, y2: node.tip.y },
+              { x1: midX, y1: node.tip.y, x2: end.x, y2: end.y }]);
+          } else if (node.dir.y !== 0 && node.dir.y !== orient.y) {
+            // vertical pin facing away from the flag's natural side
+            for (const sx of [24, 48, 72]) for (const sgn of [1, -1]) {
+              const px = G.round(node.tip.x + sgn * sx);
+              const end = { x: px, y: G.round(midY + orient.y * dd) };
+              bendTries.push([{ x1: node.tip.x, y1: node.tip.y, x2: node.tip.x, y2: midY },
+                { x1: node.tip.x, y1: midY, x2: px, y2: midY },
+                { x1: px, y1: midY, x2: end.x, y2: end.y }]);
+            }
+          }
+        }
+      }
+      // 竖向朝上/朝下的引脚若正上方/正下方已有别的端口符号体，直走会撞体：
+      // 先从引脚横向让开，再挂到旗标自然侧（侧向起笔的 L 形）
+      if (node.dir.y !== 0) {
+        for (const sx of [16, 28, 44, 64]) for (const sgn of [1, -1]) {
+          const px = G.round(node.tip.x + sgn * sx);
+          for (const dd of [20, 34, 50, 70]) {
+            const end = { x: px, y: G.round(node.tip.y + orient.y * dd) };
+            bendTries.unshift([{ x1: node.tip.x, y1: node.tip.y, x2: px, y2: node.tip.y },
+              { x1: px, y1: node.tip.y, x2: end.x, y2: end.y }]);
+          }
+        }
+      }
+
+      // 竖向朝上/朝下的引脚若正上方/正下方已有别的端口符号体，直走会撞体：
+      // 先从引脚横向让开，再挂到旗标自然侧（侧向起笔的 L 形）
+      if (node.dir.y !== 0) {
+        for (const sx of [16, 28, 44, 64]) for (const sgn of [1, -1]) {
+          const px = G.round(node.tip.x + sgn * sx);
+          for (const dd of [20, 34, 50, 70]) {
+            const end = { x: px, y: G.round(node.tip.y + orient.y * dd) };
+            bendTries.unshift([{ x1: node.tip.x, y1: node.tip.y, x2: px, y2: node.tip.y },
+              { x1: px, y1: node.tip.y, x2: end.x, y2: end.y }]);
+          }
+        }
+      }
+
+      const tryBentFlag = () => {
+        const segTouchesPinBody = (s) => {
+          const L = G.segLen(s);
+          const n = Math.max(2, Math.ceil(L / 2));
+          for (let i = 0; i <= n; i += 1) {
+            const t = i / n;
+            const p = { x: s.x1 + (s.x2 - s.x1) * t, y: s.y1 + (s.y2 - s.y1) * t };
+            if ((ctx.pinBodies || []).some((o) => o.part !== node.part && G.rectContains(G.expand(o.rect, -2), p))) return true;
+            if ((ctx.bodies || []).some((o) => o.part !== node.part && G.rectContains(G.expand(o.rect, -1), p))) return true;
+          }
+          return false;
+        };
+        for (const segs of bendTries) {
+          if (segs.some((s) => G.segLen(s) < G.EPS)) continue;
+          const end = { x: segs[segs.length - 1].x2, y: segs[segs.length - 1].y2 };
+          const reasons = [];
+          segs.forEach((s, i) => {
+            if (wireClash(s)) reasons.push('wc' + i);
+            if (foreignContacts([s], ctx, net) !== 0) reasons.push('fc' + i);
+            if (segHitsBox(s, ctx.bodyBoxes || [])) reasons.push('bb' + i);
+            if (segTouchesPinBody(s)) reasons.push('pb' + i);
+          });
+          if (reasons.length) { continue; }
+          const fbody = flagBodyBox(end, style);
+          const onForeignPoint = committed.some((c) => c.net !== net && G.pointSegDist(end, c.seg) < 0.01);
+          if (onForeignPoint) { continue; }
+          if ((ctx.flagPoints || []).some((f) => f.net !== net && Math.hypot(f.x - end.x, f.y - end.y) < 30)) { continue; }
+          if ((ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b))) { continue; }
+          if (committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(fbody, -1)))) { continue; }
+          if ((ctx.pinBodies || []).some((o) => o.part !== node.part && G.rectsOverlap(fbody, G.expand(o.rect, -2)))) { continue; }
+          if ((ctx.bodies || []).some((o) => o.part !== node.part && G.rectsOverlap(fbody, o.rect))) { continue; }
+          if (flagClash(end)) { continue; }
+          if (labelClash(end)) { continue; }
+          if (labelHitsPart(end)) { continue; }
+          if ((obstacles || []).some((o) => o.part !== node.part && G.rectsOverlap(fbody, o.rect))) { continue; }
+          if ((obstacles || []).some((o) => o.part !== node.part && G.rectsOverlap(labelBox(end), o.rect))) { continue; }
+          return { segs, end };
+        }
+        return null;
+      };
+
       // Dense IC side: a power pin on a multi-pin symbol with a neighbour pin
-      // within two pitches cannot carry a flag — the flag names (printed above
-      // or below the symbol) overprint each other at a 100-mil pitch. The
-      // human convention is a short stub + net label on the IC pin, with the
-      // real supply/ground symbols living in the decoupling bank.
+      // within two pitches cannot park the flag at a straight stub — try the
+      // bent stub first, and keep a stub+label only if no clean bend exists.
       const pl = node.placement;
       const horizontalPin = node.dir.x !== 0;
       if (horizontalPin && pl && pl.sym && pl.sym.pins.length > 4) {
         const crowded = (ctx.pinPoints || []).some((p) => !(p.x === node.tip.x && p.y === node.tip.y)
           && Math.abs(p.x - node.tip.x) < 0.01 && Math.abs(p.y - node.tip.y) <= 20);
         if (crowded) {
+          const bent = tryBentFlag();
+          if (bent) {
+            wires.push(bent.segs);
+            commitSegs(bent.segs, net, used, committed);
+            flags.push({ net, x: bent.end.x, y: bent.end.y, style });
+            ctx.flagPoints.push({ net, x: bent.end.x, y: bent.end.y });
+            ctx.flagBoxes.push(labelBox(bent.end));
+            ctx.bodyBoxes.push(flagBodyBox(bent.end, style));
+            continue;
+          }
+          // 最后才考虑「旗标直接落在引脚上」（零长锚线）：密集排针的 GND
+          // （如 J4.5）被相邻端口挤得无弯折空间时，旗标符号仍能就地放下，
+          // 名字由 label-fit 在外围选位；比退化成普通网络标签更符合规范
+          {
+            const site = { x: node.tip.x, y: node.tip.y };
+            const pinBody = flagBodyBox(site, style);
+            const okPin = !(ctx.bodyBoxes || []).some((b) => G.rectsOverlap(pinBody, b))
+              && !(ctx.bodies || []).some((o) => o.part !== node.part && G.rectsOverlap(pinBody, o.rect))
+              && !(ctx.flagPoints || []).some((f) => f.net !== net && Math.hypot(f.x - site.x, f.y - site.y) < 30)
+              && !committed.some((c) => c.net !== net && (G.pointSegDist(site, c.seg) < 0.01 || segRectExact(c.seg, G.expand(pinBody, -1))));
+            if (okPin) {
+              const anchor = { x1: site.x, y1: site.y, x2: site.x, y2: site.y, anchor: true };
+              wires.push([anchor]);
+              commitSegs([anchor], net, used, committed);
+              flags.push({ net, x: site.x, y: site.y, style });
+              ctx.flagPoints.push({ net, x: site.x, y: site.y });
+              ctx.flagBoxes.push(labelBox(site));
+              ctx.bodyBoxes.push(pinBody);
+              continue;
+            }
+          }
           const enc = labelEncoding([node], net, issues, null, ctx);
           enc.wires.forEach((w) => commitSegs(w, net, used, committed));
           wires.push(...enc.wires);
@@ -1056,11 +1222,21 @@ function routeNet(net, nodes, ctx) {
 
       // Ground-flag orientation policy (the human convention):
       //  - an upward pin sits inside/next to the part, so a flag above it
-      //    overprints the symbol → use a stub + net label instead;
+      //    overprints the symbol → step sideways and hang the flag beside it;
       //  - a horizontal pin gets a short drop so the ground symbol hangs BELOW
       //    the wire instead of lying on it sideways;
       //  - a downward pin keeps the plain flag.
       if (style === 'down' && node.dir.y > 0) {
+        const bent = tryBentFlag();
+        if (bent) {
+          wires.push(bent.segs);
+          commitSegs(bent.segs, net, used, committed);
+          flags.push({ net, x: bent.end.x, y: bent.end.y, style });
+          ctx.flagPoints.push({ net, x: bent.end.x, y: bent.end.y });
+          ctx.flagBoxes.push(labelBox(bent.end));
+          ctx.bodyBoxes.push(flagBodyBox(bent.end, style));
+          continue;
+        }
         const enc = labelEncoding([node], net, issues, null, ctx);
         enc.wires.forEach((w) => commitSegs(w, net, used, committed));
         wires.push(...enc.wires);
@@ -1078,6 +1254,8 @@ function routeNet(net, nodes, ctx) {
             const box = G.rect(Math.min(node.tip.x, end.x) - 12, Math.min(node.tip.y, end.y) - 12,
               Math.max(node.tip.x, end.x) + 12, Math.max(node.tip.y, end.y) + 12);
             if (wireClash(s1) || wireClash(s2) || foreignContacts([s1, s2], ctx, net) !== 0) continue;
+            if (segHitsBox(s1, ctx.bodyBoxes || []) || segHitsBox(s2, ctx.bodyBoxes || [])) continue;
+            if (committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(flagBodyBox(end, style), -1)))) continue;
             if (flagClash(end) || labelClash(end) || labelHitsPart(end)
               || overlapsAny(box, obstacles, ignore)) continue;
             drop = { segs: [s1, s2], end };
@@ -1115,7 +1293,8 @@ function routeNet(net, nodes, ctx) {
         // merges the two nets at any contact (ESP32 AUD_3V3 on a GND stub)
         const onForeignWire = committed.some((c) => c.net !== net && G.pointSegDist(pos, c.seg) < 0.01);
         const fbody = flagBodyBox(pos, style);
-        const fbodyClash = (ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b)) || segHitsBox(seg, ctx.bodyBoxes);
+        const fbodyClash = (ctx.bodyBoxes || []).some((b) => G.rectsOverlap(fbody, b)) || segHitsBox(seg, ctx.bodyBoxes)
+          || committed.some((c) => c.net !== net && segRectExact(c.seg, G.expand(fbody, -1)));
         if (!onForeignWire && !fbodyClash && !wireClash(seg) && !flagClash(pos) && foreign === 0 && !overlapsAny(box, obstacles, ignore)) {
           if (!labelClash(pos) && !labelHitsPart(pos)) {
             placed = pos;
@@ -1161,6 +1340,16 @@ function routeNet(net, nodes, ctx) {
           wires.push([first, second]);
           commitSegs([first, second], net, used, committed);
         } else {
+          const bent = tryBentFlag();
+          if (bent) {
+            wires.push(bent.segs);
+            commitSegs(bent.segs, net, used, committed);
+            flags.push({ net, x: bent.end.x, y: bent.end.y, style });
+            ctx.flagPoints.push({ net, x: bent.end.x, y: bent.end.y });
+            ctx.flagBoxes.push(labelBox(bent.end));
+            ctx.bodyBoxes.push(flagBodyBox(bent.end, style));
+            continue;
+          }
           // no clean exit: the flag sits directly ON the pin — co-located, so the
           // netlist unions it as a connection. Never emit a clashing lateral stub
           // (that would short the pin to a foreign net). The zero-length anchor
@@ -1265,11 +1454,29 @@ function symBodyRect(pl) {
   return G.rect(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
 }
 
+/** Pin-inclusive body rectangle — the SAME rectangle lint L004 treats as the
+ *  symbol body (PART bbox ∪ pin tips), so routers can keep wires off it. */
+function symPinRect(pl) {
+  const bb = pl.sym && pl.sym.bbox;
+  if (!bb) return pl.extent;
+  const pts = [[bb.x1, bb.y1], [bb.x2, bb.y1], [bb.x2, bb.y2], [bb.x1, bb.y2]]
+    .map(([x, y]) => G.rotate(x, y, pl.rotation || 0));
+  for (const pin of (pl.sym && pl.sym.pins) || []) {
+    const t = G.rotate(pin.x, pin.y, pl.rotation || 0);
+    pts.push(t);
+  }
+  const xs = pts.map((p) => pl.x + p.x); const ys = pts.map((p) => pl.y + p.y);
+  return G.rect(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
+}
+
 /** 端口/旗标体是否压到符号体、已占用的端口/旗标体、或别的网络的导线。 */
 function bodyCollides(ctx, box, net) {
   if ((ctx.bodies || []).some((o) => G.rectsOverlap(box, o.rect))) return true;
   if ((ctx.bodyBoxes || []).some((b) => G.rectsOverlap(box, b))) return true;
-  if ((ctx.committedSegs || []).some((c) => c.net !== net && segHitsRect(c.seg, box))) return true;
+  if ((ctx.committedSegs || []).some((c) => c.net !== net && segRectExact(c.seg, box))) return true;
+  // 端口/旗标体也不能盖到别的网络的引脚尖——评审 S5：OSC_OUT 端口体
+  // 曾正好压在 C28 的 GND 引脚尖上，使接地旗标无处可放
+  if ((ctx.pinPoints || []).some((p) => p.net !== net && G.rectContains(G.expand(box, 2), p))) return true;
   return false;
 }
 
@@ -1312,6 +1519,7 @@ function routeSchematic(d, placements, opts) {
     const ctx = {
       obstacles: pls.map((pl) => ({ part: pl.part.id, rect: pl.extent })),
       bodies: pls.map((pl) => ({ part: pl.part.id, rect: symBodyRect(pl) })),
+      pinBodies: pls.map((pl) => ({ part: pl.part.id, rect: symPinRect(pl) })),
       usedPoints: new Set(),
       committedSegs: [],
       flagPoints: [],
@@ -1351,6 +1559,79 @@ function routeSchematic(d, placements, opts) {
         // column at a 10-unit pitch prints its port names on the same row, so
         // walk the ports up the same four-step staircase as power flags (the
         // port's own body + name is a reserved box in the shared registry).
+        // S5 收尾：仅当原逻辑要退化成「短桩+网络标签」时，才启用更宽的端口落点
+        // 搜索（异网导线/符号体/引脚尖全避让），保证已成功落位的端口与旧布局
+        // 的评分完全一致，不把整页布局推到更松的网格上。
+        const tryPortSite = (node, net, allowBent) => {
+          const perf = (g) => G.segLen(g) > G.EPS;
+          const clashSeg = (g) => (ctx.committedSegs || []).some((c) => c.net !== net && G.segsIntersect(g, c.seg, true))
+            || (ctx.bodies || []).some((o) => segRectExact(g, o.rect));
+          const cleanPath = (segs) => segs.every((g) => perf(g) && !clashSeg(g)
+            && foreignContacts([g], ctx, net) === 0);
+          const pick = (segs, p, dir) => {
+            if (!cleanPath(segs)) return null;
+            const body = portBodyBox(p, dir);
+            const label = portLabelBox(net, p, dir);
+            if (bodyCollides(ctx, body, net)) return null;
+            if (boxClash(ctx, label)) return null;
+            if ((ctx.portPoints || []).some((q) => q.net !== net && Math.hypot(q.x - p.x, q.y - p.y) < 24)) return null;
+            if ((ctx.bodies || []).some((o) => G.rectsOverlap(label, o.rect))) return null;
+            if (dir.x !== 0 && (ctx.committedSegs || []).some((c) => c.net !== net && segRectExact(c.seg, label))) return null;
+            if (dir.x !== 0 && (ctx.flagBoxes || []).some((q) => G.rectsOverlap(label, q))) return null;
+            return { segs, p, dir, body, label };
+          };
+          for (const len of [10, 20, 30, 40, 50, 60, 70, 80]) {
+            const p = { x: G.round(node.tip.x + node.dir.x * len), y: G.round(node.tip.y + node.dir.y * len) };
+            const seg = { x1: node.tip.x, y1: node.tip.y, x2: p.x, y2: p.y };
+            for (const dir of [node.dir, { x: -node.dir.x, y: -node.dir.y }]) {
+              const c = pick([seg], p, dir);
+              if (c) return c;
+            }
+          }
+          // 引脚出口被对向异网引脚顶住时（如 R3.2 / R4.1 间距 20），先沿垂直方向
+          // 让开再接端口——与 labelEncoding 的既有回退同几何，但落的是真端口
+          const perps0 = node.dir.x !== 0 ? [{ x: 0, y: 1 }, { x: 0, y: -1 }] : [{ x: 1, y: 0 }, { x: -1, y: 0 }];
+          for (const perp of perps0) {
+            for (const len of [10, 20, 30, 40, 50, 60, 70, 80]) {
+              const p = { x: G.round(node.tip.x + perp.x * len), y: G.round(node.tip.y + perp.y * len) };
+              const seg = { x1: node.tip.x, y1: node.tip.y, x2: p.x, y2: p.y };
+              for (const dir of [perp, { x: -perp.x, y: -perp.y }]) {
+                const c = pick([seg], p, dir);
+                if (c) return c;
+              }
+            }
+          }
+          if (allowBent) {
+            for (const L of [10, 20, 30]) {
+              const mid = { x: G.round(node.tip.x + node.dir.x * L), y: G.round(node.tip.y + node.dir.y * L) };
+              for (const perp of [{ x: node.dir.y, y: -node.dir.x }, { x: -node.dir.y, y: node.dir.x }]) {
+                for (const D of [15, 25, 35, 50, 70, 90, 120]) {
+                  const p = { x: G.round(mid.x + perp.x * D), y: G.round(mid.y + perp.y * D) };
+                  const segs = [{ x1: node.tip.x, y1: node.tip.y, x2: mid.x, y2: mid.y },
+                    { x1: mid.x, y1: mid.y, x2: p.x, y2: p.y }];
+                  if ((ctx.pinPoints || []).some((q) => q.net !== net && G.pointSegDist({ x: q.x, y: q.y }, segs[1]) < 12)) continue;
+                  for (const dir of [perp, { x: -perp.x, y: -perp.y }]) {
+                    const c = pick(segs, p, dir);
+                    if (c) return c;
+                  }
+                }
+              }
+            }
+          }
+          return null;
+        };
+        const emitPortSite = (site, node, net, sheet) => {
+          for (const g of site.segs) {
+            out.wires.push({ net, sheet, segs: [g] });
+            commitSegs([g], net, ctx.usedPoints, ctx.committedSegs);
+          }
+          out.ports.push({ net, x: site.p.x, y: site.p.y, sheet, dir: site.dir,
+            kind: portKindAwayFromBody(portKind([node]), node, site.dir, ctx) });
+          ctx.portPoints.push({ net, x: site.p.x, y: site.p.y });
+          ctx.flagBoxes.push(site.label);
+          ctx.bodyBoxes.push(site.body);
+        };
+
         for (const node of nodes) {
           // A dense pin column cannot carry a port: the port body and its
           // printed name are ~14 units tall, so at a 100-mil pitch the stacked
@@ -1358,6 +1639,13 @@ function routeSchematic(d, placements, opts) {
           // human convention there is a stub + global net label — the Wire's
           // NET attr joins the same net by name.
           if (!(ctx.patternPortNets && ctx.patternPortNets.has(net)) && densePin(node, ctx)) {
+            // 密集排针上的跨页网络：优先在直出方向找一个不与邻脚端口/走线冲突的
+            // 落点放真正的跨页端口；确实放不下才退回「短桩 + 网络标签」
+            // 只有本页该网络全部引脚都在密排针上（没有别的引脚已经能带端口）时，
+            // 才值得为它找端口；否则保留原来的短桩+标签，避免同页重复端口挤占版面
+            const needsPort = !nodes.some((n) => n !== node && !densePin(n, ctx));
+            const site = needsPort ? tryPortSite(node, net, true) : null;
+            if (site) { emitPortSite(site, node, net, sheet); continue; }
             const enc = labelEncoding([node], net, out.issues, null, ctx);
             enc.wires.forEach((w) => commitSegs(w, net, ctx.usedPoints, ctx.committedSegs));
             for (const segs of enc.wires) out.wires.push({ net, sheet, segs });
@@ -1390,6 +1678,9 @@ function routeSchematic(d, placements, opts) {
           if (chosen) {
             const cbody = portBodyBox(chosen.p, portDir);
             if (bodyCollides(ctx, cbody, net)) {
+              // 直出候选都会压到器件/端口体：改试更长直桩或 L 形让位的落点
+              const site = tryPortSite(node, net, true);
+              if (site) { emitPortSite(site, node, net, sheet); continue; }
               const enc = labelEncoding([node], net, out.issues, null, ctx);
               for (const segs of enc.wires) { out.wires.push({ net, sheet, segs }); commitSegs(segs, net, ctx.usedPoints, ctx.committedSegs); }
               out.labels.push(...enc.labels);
@@ -1463,11 +1754,17 @@ function routeSchematic(d, placements, opts) {
       let best = d; let bestHit = Infinity;
       for (const cand of [d, { x: -d.x, y: -d.y }]) {
         const box = portBoxFor(port, cand);
-        let hit = bodies.filter((b) => G.rectsOverlap(box, b)).length;
+        // 覆盖元件的符号体最严重（BB），其次压别的端口/旗标符号体，导线穿体（WB）最轻
+        let hit = bodies.filter((b) => G.rectsOverlap(box, b)).length * 100;
         hit += out.ports.filter((q) => q !== port && (q.sheet || 1) === (port.sheet || 1))
-          .filter((q) => G.rectsOverlap(box, portBoxFor(q, q.dir || { x: 1, y: 0 }))).length;
+          .filter((q) => G.rectsOverlap(box, portBoxFor(q, q.dir || { x: 1, y: 0 }))).length * 10;
         hit += out.flags.filter((f) => (f.sheet || 1) === (port.sheet || 1))
-          .filter((f) => G.rectsOverlap(box, flagBodyBox(f, f.style))).length;
+          .filter((f) => G.rectsOverlap(box, flagBodyBox(f, f.style))).length * 10;
+        // 异网导线穿过端口符号体（WB，评审 P1-02）也计入代价：翻转方向可避开
+        for (const w of out.wires) {
+          if ((w.sheet || 1) !== (port.sheet || 1) || w.net === port.net) continue;
+          for (const s of w.segs) if (segRectExact(s, box)) hit += 1;
+        }
         // 端口符号体不能跨过自己的连线端点别的引脚：只在「当前也压着东西」时才允许翻
         if (hit < bestHit) { bestHit = hit; best = cand; }
         if (hit === 0) break;

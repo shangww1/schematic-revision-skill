@@ -103,8 +103,23 @@ def _seg_rect(x1, y1, x2, y2, r):
     return t0 <= t1
 
 
+def _pt_seg_dist(px, py, seg):
+    x1, y1, x2, y2 = seg
+    dx, dy = x2 - x1, y2 - y1
+    L2 = dx * dx + dy * dy
+    if L2 < 1e-12:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / L2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
 def load_page(path):
-    """解析一页 .esch2 → {items, texts, frames, wires, page_size}。"""
+    """解析一页 .esch2 → {items, texts, pin_texts, wire_labels, frames, wires, page_size}。
+
+    口径补强：可见导线网络名（ATTR key=NET valueVisible=true）进入 texts
+    （key=WIRELABEL），缺 x/y 记入 wire_labels[*].anchorMissing；符号内
+    Pin Name / Pin Number 文本进入 pin_texts（按元件旋转平移）。
+    """
     recs = _parse(path)
     docs = {}
     cur = None
@@ -151,7 +166,22 @@ def load_page(path):
         if xs:
             syms[u] = (min(xs), min(ys), max(xs), max(ys))
 
-    items, texts, frames, wires = [], [], [], []
+    # 符号内的引脚名/号文本模板（valueVisible=true 的 Pin Name / Pin Number）
+    sym_pin_texts = {}
+    for u, d in docs.items():
+        if d["t"] != "SYMBOL":
+            continue
+        pin_ids = {h["id"] for h, b in d["r"] if h.get("type") == "PIN"}
+        rows = []
+        for h, b in d["r"]:
+            if (h.get("type") == "ATTR" and b.get("parentId") in pin_ids
+                    and b.get("key") in ("Pin Name", "Pin Number")
+                    and b.get("valueVisible") and b.get("x") is not None):
+                rows.append(b)
+        sym_pin_texts[u] = rows
+
+    items, texts, pin_texts, frames, wires = [], [], [], [], []
+    wire_label_recs = []
     psize = None
     wmap = {}
     for h, b in root:
@@ -219,6 +249,23 @@ def load_page(path):
                     "own": h["id"], "lab": name, "key": key, "val": str(val), "fs": fs,
                     "box": _text_box(a["x"], a["y"], _text_w(str(val), fs), fs * 1.15, a.get("align")),
                 })
+            # 引脚名 / 引脚号文本（符号文档内）：先在符号局部坐标算 box，再把四角随元件旋转
+            # （只旋转锚点、不旋转文字方向，180° 旋转的器件会误报压字）
+            sym_u = ch.get("Symbol", {}).get("value")
+            for pi, pa in enumerate(sym_pin_texts.get(sym_u, [])):
+                pv = str(pa.get("value") or "")
+                if not pv:
+                    continue
+                pfs = pa.get("fontSize") or 7.0
+                # 0.95 em 估高：9.72 字号 ≈ 9.2 < 10-unit 间距（客户端 100mil 符号正常不叠字）
+                lb = _text_box(pa["x"], pa["y"], _text_w(pv, pfs), pfs * 0.95, pa.get("align"))
+                cs = [_rot(cx, cy, rr) for cx in (lb[0], lb[2]) for cy in (lb[1], lb[3])]
+                pin_texts.append({
+                    "own": "%s:pin:%d" % (h["id"], pi), "lab": name, "key": pa.get("key"),
+                    "val": pv, "fs": pfs,
+                    "box": (sx + min(c[0] for c in cs), sy + min(c[1] for c in cs),
+                            sx + max(c[0] for c in cs), sy + max(c[1] for c in cs)),
+                })
         elif t == "TEXT":
             fs = b.get("fontSize") or 10
             val = str(b.get("value") or "")
@@ -237,11 +284,34 @@ def load_page(path):
                 (b["startX"], b["startY"], b["endX"], b["endY"]))
         elif h.get("type") == "ATTR" and b.get("key") == "NET" and b.get("parentId") in wmap:
             wmap[b["parentId"]]["net"] = b.get("value")
+            if b.get("valueVisible") and (b.get("value") or ""):
+                wire_label_recs.append(b)
     segs = []
     for w in wires:
         for sg in w["segs"]:
             segs.append(sg + (w.get("net"),))
-    return {"page_size": psize, "items": items, "texts": texts, "frames": frames, "segs": segs}
+
+    # 可见导线网络名：进入 texts（WIRELABEL），缺锚点/离线的单独记账
+    wire_labels = []
+    for b in wire_label_recs:
+        val = str(b.get("value") or "")
+        wid = b.get("parentId")
+        x, y = b.get("x"), b.get("y")
+        fs = b.get("fontSize") or 7.5
+        missing = x is None or y is None or not isinstance(x, (int, float)) or not isinstance(y, (int, float))
+        rec = {"own": "W:" + str(b.get("id")), "lab": "wire:" + str(wid)[:8],
+               "key": "WIRELABEL", "val": val, "fs": fs, "wire": wid,
+               "x": x, "y": y, "align": b.get("align"), "anchorMissing": missing}
+        if missing:
+            rec["box"] = None
+        else:
+            rec["box"] = _text_box(x, y, _text_w(val, fs), fs * 1.15, b.get("align"))
+            own_segs = wmap.get(wid, {}).get("segs", [])
+            rec["ownWire"] = bool(own_segs) and min(_pt_seg_dist(x, y, s) for s in own_segs) <= 36.0
+            texts.append({k: rec[k] for k in ("own", "lab", "key", "val", "fs", "box")})
+        wire_labels.append(rec)
+    return {"page_size": psize, "items": items, "texts": texts, "pin_texts": pin_texts,
+            "wire_labels": wire_labels, "frames": frames, "segs": segs, "wires": wmap}
 
 
 def analyze(path, max_detail=6):
@@ -267,6 +337,14 @@ def analyze(path, max_detail=6):
             r = (it["body"][0] + 0.5, it["body"][1] + 0.5, it["body"][2] - 0.5, it["body"][3] - 0.5)
             if r[0] < r[2] and r[1] < r[3] and _seg_rect(s[0], s[1], s[2], s[3], r):
                 wb.append((s, it))
+    # 引脚名/号文本：同元件内两两互压（PT）与压到其它文字（PX）
+    pts = d["pin_texts"]
+    pt = [(a, b) for i, a in enumerate(pts) for b in pts[i + 1:] if a["own"] != b["own"] and _ov(a["box"], b["box"])]
+    px = [(a, b) for a in pts for b in ts if _ov(a["box"], b["box"])]
+    # 导线网络名：缺锚点（LA）与锚点离所属导线 >10 mil（LO）
+    wls = d["wire_labels"]
+    la = [w for w in wls if w["anchorMissing"]]
+    lo = [w for w in wls if not w["anchorMissing"] and not w.get("ownWire")]
     # 越框：不属于任何框的元件/文字（元件按原点判定），以及越出全部框边界的文字
     out_parts, out_texts = [], []
     frames = [f["box"] for f in d["frames"]]
@@ -283,10 +361,11 @@ def analyze(path, max_detail=6):
             out_texts.append((a["lab"], a["key"], B(a["box"])))
     return {
         "counts": {"TT": len(tt), "TB": len(tb), "TW": len(tw), "WB": len(wb), "BB": len(bb),
+                   "PT": len(pt), "PX": len(px), "LA": len(la), "LO": len(lo),
                    "outParts": len(out_parts), "outTexts": len(out_texts)},
         "page_size": d["page_size"],
         "frames": [B(f["box"]) for f in d["frames"]],
-        "items": len(its), "texts": len(ts), "segs": len(segs),
+        "items": len(its), "texts": len(ts), "pinTexts": len(pts), "wireLabels": len(wls), "segs": len(segs),
         "details": {
             "TT": [(a["lab"], a["key"], a["val"][:14], B(a["box"]), b["lab"], b["key"], b["val"][:14], B(b["box"]))
                    for a, b in tt[:max_detail]],
@@ -295,6 +374,10 @@ def analyze(path, max_detail=6):
             "TW": [(a["lab"], a["key"], a["val"][:14], B(a["box"]), B(s[:4]), s[4] if len(s) > 4 else None) for a, s in tw[:max_detail]],
             "WB": [(B(s[:4]), s[4] if len(s) > 4 else None, it["name"], it["dn"]) for s, it in wb[:max_detail]],
             "BB": [(a["name"], b["name"]) for a, b in bb[:max_detail]],
+            "PT": [(a["lab"], a["key"], a["val"][:14], B(a["box"]), b["key"], b["val"][:14], B(b["box"])) for a, b in pt[:max_detail]],
+            "PX": [(a["lab"], a["key"], a["val"][:14], B(a["box"]), b["lab"], b["key"], b["val"][:14], B(b["box"])) for a, b in px[:max_detail]],
+            "LA": [(w["val"], w["wire"]) for w in la[:max_detail]],
+            "LO": [(w["val"], round(w["x"], 1), round(w["y"], 1), w["wire"]) for w in lo[:max_detail]],
             "outParts": out_parts[:max_detail],
             "outTexts": out_texts[:max_detail],
         },

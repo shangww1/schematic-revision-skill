@@ -157,7 +157,9 @@ function cap(id, value, a, b) {
 
 /* ---- POWER（11）：USB-C → 磁珠 → LDO 3V3 / 1V8 / 1V2 ---- */
 add({
-  id: 'J1', symbol: { name: 'USB_C_6P', designator: 'J', pins: ['1:VBUS', '2:GND', '3:CC1', '4:CC2', '5:DP', '6:DN'] },
+  // 引脚排布（2026-12-20 评审整改 S3）：VBUS(1) 移到右列最下，出线柱避开 U1 的 VBUS_5V 旗标；
+  // 电气编号/名称/连线不变。
+  id: 'J1', symbol: { name: 'USB_C_6P', designator: 'J', pins: ['5:DP::L', '3:CC1::L', '1:VBUS::L', '2:GND::R', '4:CC2::R', '6:DN::R'] },
   footprint: usbc6('USB_C_6P'), value: 'USB-C 5V',
   pins: { 1: 'VBUS_CON', 2: 'GND', 3: 'CC1', 4: 'CC2', 5: 'CONN_DP', 6: 'CONN_DN' }
 });
@@ -276,7 +278,9 @@ cap('C33', '100nF', '3V3', 'GND');
 
 /* ---- SDIO 4-bit（8） ---- */
 add({
-  id: 'J3', symbol: { name: 'MICROSD_8P', designator: 'J', pins: ['1:DAT2', '2:DAT3', '3:CMD', '4:VDD', '5:CLK', '6:VSS', '7:DAT0', '8:DAT1'] },
+  // 引脚排布（2026-12-20 评审整改 S3）：符号内把 VDD(4) 放到右列最上、VSS(6) 放到右列最下，
+  // 电源脚有独立上下出口可挂真正的电源符号；电气编号/名称/连线不变。
+  id: 'J3', symbol: { name: 'MICROSD_8P', designator: 'J', pins: ['1:DAT2::L', '3:CMD::L', '5:CLK::L', '7:DAT0::L', '6:VSS::R', '2:DAT3::R', '8:DAT1::R', '4:VDD::R'] },
   footprint: microsd8('MICROSD_8P'), value: 'microSD',
   pins: { 1: 'SD_D2', 2: 'SD_D3', 3: 'SD_CMD', 4: '3V3', 5: 'SD_CLK', 6: 'GND', 7: 'SD_D0', 8: 'SD_D1' }
 });
@@ -294,7 +298,9 @@ cap('C32', '1uF', '3V3', 'GND');
 
 /* ---- DEBUG / INTERACTIVE（10） ---- */
 add({
-  id: 'J4', symbol: { name: 'SWD_6P', designator: 'J', pins: ['1:3V3', '2:SWDIO', '3:SWCLK', '4:NRST', '5:GND', '6:SWO'] },
+  // 引脚排布（2026-12-20 评审整改 S3）：3V3(1) 移到左列最上（远离 J5 一侧），GND(5) 留在右列最下；
+  // 电气编号/名称/连线不变。
+  id: 'J4', symbol: { name: 'SWD_6P', designator: 'J', pins: ['2:SWDIO::L', '3:SWCLK::L', '5:GND::L', '1:3V3::R', '4:NRST::R', '6:SWO::R'] },
   footprint: hdr('HDR_6P_SWD', 6), value: 'SWD',
   pins: { 1: '3V3', 2: 'SWDIO', 3: 'SWCLK', 4: 'NRST', 5: 'GND', 6: 'SWO' }
 });
@@ -326,7 +332,9 @@ res('R2', '10k', 'BOOT0', 'GND');
 
 /* ---- ADC 前端（7） ---- */
 add({
-  id: 'U8', symbol: { name: 'OPAMP_5P', designator: 'U', pins: ['1:OUT', '2:V-', '3:IN+', '4:IN-', '5:V+'] },
+  // 引脚排布（2026-12-20 评审整改 S3）：V+(5) 移到右列最上，1V8 电源脚有独立向上出口；
+  // 电气编号/名称/连线不变。
+  id: 'U8', symbol: { name: 'OPAMP_5P', designator: 'U', pins: ['5:V+::L', '1:OUT::L', '3:IN+::L', '2:V-::R', '4:IN-::R'] },
   footprint: sot23_5('SOT-23-5_OPAMP'), value: 'OPA340',
   pins: { 1: 'ADC_OUT', 2: 'GND', 3: 'ADC_MID', 4: 'ADC_FB', 5: '1V8' }
 });
@@ -403,7 +411,11 @@ const place = {
 /* ---------- 高速网络声明 ---------- */
 const nets = {
   USB_DP: { diffPair: 'USB', diffPositive: true, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 },
-  USB_DN: { diffPair: 'USB', diffPositive: false, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 }
+  USB_DN: { diffPair: 'USB', diffPositive: false, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 },
+  // 评审 S6 补丁：连接器侧（R3/R4 之后到 J1/U5 的 CONN_DP/CONN_DN）同样按 90Ω 差分 ±5 mil 约束，
+  // 与本页注记“USB_DP/USB_DN 为 90Ω 差分”覆盖的范围对齐（网名不变，仅补声明）。
+  CONN_DP: { diffPair: 'USB_CONN', diffPositive: true, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 },
+  CONN_DN: { diffPair: 'USB_CONN', diffPositive: false, impedance: 90, width: 10, lengthGroup: 'USB_HS', lengthToleranceMil: 5 }
 };
 for (const n of ['SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3']) {
   nets[n] = { impedance: 50, width: 8, lengthGroup: 'SDIO', lengthToleranceMil: 20 };
@@ -461,9 +473,12 @@ const design = {
   parts,
   expect: {
     highspeed: {
-      diffPairs: [{ name: 'USB', positive: 'USB_DP', negative: 'USB_DN', targetImpedance: 90, gapMil: 6, lengthToleranceMil: 5 }],
+      diffPairs: [
+        { name: 'USB', positive: 'USB_DP', negative: 'USB_DN', targetImpedance: 90, gapMil: 6, lengthToleranceMil: 5 },
+        { name: 'USB_CONN', positive: 'CONN_DP', negative: 'CONN_DN', targetImpedance: 90, gapMil: 6, lengthToleranceMil: 5 }
+      ],
       lengthGroups: [
-        { name: 'USB_HS', nets: ['USB_DP', 'USB_DN'], toleranceMil: 5 },
+        { name: 'USB_HS', nets: ['USB_DP', 'USB_DN', 'CONN_DP', 'CONN_DN'], toleranceMil: 5 },
         { name: 'SDIO', nets: ['SD_CLK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3'], toleranceMil: 20 },
         { name: 'QSPI', nets: ['QSPI_CLK', 'QSPI_CS', 'QSPI_D0', 'QSPI_D1', 'QSPI_D2', 'QSPI_D3'], toleranceMil: 20 }
       ],

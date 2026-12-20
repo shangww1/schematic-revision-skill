@@ -91,6 +91,9 @@ function collectSheet(file) {
   // NET labels live on the WIRE's ATTR, positioned at the wire midpoint.
   for (const a of attrs) {
     if (a.body.key !== 'NET' || !wireIds.has(a.body.parentId)) continue;
+    // only a PRINTED net name can sit on a part: the NET attr of a wire that
+    // ends on a power flag / net port is kept for the netlister but hidden
+    if (a.body.valueVisible === false) continue;
     if (typeof a.body.x !== 'number' || typeof a.body.y !== 'number') continue;
     labels.push({ x: a.body.x, y: a.body.y, net: a.body.value });
   }
