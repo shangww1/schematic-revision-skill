@@ -1,0 +1,11 @@
+stage1 baseline
+generated_at: 2026-12-22T23:47:46+0800
+head: 27efb038338d12888c95303c0dc3d1c50584835d
+head_subject: docs(readme): 修正案例 3 预期结果的字段说明（total 含 7 键，PT/PX/LA/LO 在页明细中为空数组）
+origin/main: 27efb038338d12888c95303c0dc3d1c50584835d
+origin_synced_head: yes
+lceda_pro_exe_env_set: no
+examples/pen_mb: present
+examples/pen_mb_entries: pcb, pen_mb.eprj3, sch
+pytest_cases_test_numbers_consistency: 11 passed in 1.49s
+note: baseline uses only relative info; no keys or personal paths recorded
