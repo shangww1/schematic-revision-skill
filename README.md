@@ -89,7 +89,7 @@ pytest pcb_cases/ -q
 python scripts/sch_layout_metrics.py examples/hs_bga/sch/Schematic1
 ```
 
-预期结果：三页的 `total` 里 `TT / TB / TW / WB / BB / PT / PX / LA / LO / outParts / outTexts` **全部为 0**；同时可见 `POWER_USB` / `MCU_CLK` / `IO_MECH` 三页的 `page_size`。
+预期结果：三页的 `total` 里 `TT / TB / TW / WB / BB / outParts / outTexts` **全部为 0**，且每页明细的 `PT / PX / LA / LO` 也均为空数组（`[]`）；同时可见 `POWER_USB` / `MCU_CLK` / `IO_MECH` 三页的 `page_size`。
 （需要真实 EDA 的等价用例：`RUN_REAL_CLI=1 LCEDA_PRO_EXE="<lceda-pro.exe>" pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q` → 预期 `1 passed`；未设置 `LCEDA_PRO_EXE` 时 skip。）
 
 **可选 · 证据一致性自检**
