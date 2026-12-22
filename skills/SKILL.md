@@ -7,6 +7,7 @@
 ## 输入
 
 - 自然语言改版意图（如"聚拢 I²C 模块，其它别动"）。
+  **当前实测口径**：真实闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔）；LLM scope 内的有引脚元件本轮**未移动**。本轮证明的是"改布局不破坏电气"的护栏（diff=0、负对照、危险探针 ROLLBACK、读回一致），不是已把 I²C 器件聚拢；有引脚元件搬移（移动 + 重连 stub/flag）列为下一阶段限时尖峰，失败会如实写负结果。
 - 真实工程：本仓库原创的 `pen_mb.eprj3`（`examples/pen_mb/`，书写诊断笔主控板，24 元件 / 16 网 / 77 端）或用户提供的 `.eprj3`（复制到 `.work/` 操作，不改原件）。
 - 基线网表与图元快照（`fixtures/baseline/` 下，仅用于单元测试）。
 
@@ -118,7 +119,7 @@ pytest cases/test_no_secrets.py -q
 10. `MFG_VERIFY` → `pcb_mfg_validate.evaluate_all`（L1 网表在线==离线 + 位号三方一致；L2 Gerber 层↔启用层，G04 Layer 头+扩展名双查；L3 跨 .drl 去重后 PTH 孔数==过孔+THT、逐孔径；L4 BOM/PnP 位号/数量/封装/坐标）；负对照 13/13
 
 ```bash
-pytest pcb_cases/ -q                                    # 离线 128 passed / 14 skipped
+pytest pcb_cases/ -q                                    # 离线 137 passed / 17 skipped
 RUN_REAL_CLI_PCB=1 pytest pcb_cases/ -q                 # 真实 EDA 门
 RUN_REAL_LLM_PCB=1 pytest pcb_cases/test_pcb_m4_constraints.py -q  # 真实 LLM 约束链
 ```

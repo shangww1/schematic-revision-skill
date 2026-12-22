@@ -1,8 +1,8 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-20T17:47:29+0800",
-  "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）",
+  "generatedAt": "2026-12-22T23:05:49+0800",
+  "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）。本文件由 scripts/rebuild_facts.py 生成。",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",
     "schematicLoop": "evidence/hs_bga/schematic/loop_report.json",
@@ -212,7 +212,7 @@
   },
   "costModel": {
     "source": "cost/cost_model.json",
-    "caliber": "AI 直接成本 C_llm + C_compute；单价为假设，非报价；不含 EDA 授权与人工工时",
+    "caliber": "AI 直接成本（C_llm + C_compute）；不含 EDA 商业授权、不含人工工时；全部单价为【假设】，不是任何厂商报价",
     "llmCalls": 0,
     "llmTokens": 0,
     "computeSeconds": 136.27,

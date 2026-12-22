@@ -102,6 +102,7 @@
 4. 危险布局探针必须被 ROLLBACK：本轮 pen_mb 的 U2（MPU-6050 模块，8 个有线引脚）移动 200 单位后 8→0 个有线引脚、端点 77→69，证明护栏能识别"元件脱离导线"的真实电气破坏。
 5. DRC/结构门禁采用相对基线口径：pen_mb 基线 DRC 0 / 结构 0；历史样例 esp32-s31 自带 `DIFFERENCEPAIRINPAIR`（1 条）与结构告警（逐条 1106 / 去重 726），只拦新增错误，不谎称绝对零错误。
 6. 多模型验证使用**同一作品版本、同一组测试样例、同一条意图**（"把 I2C 相关器件聚拢，其它别动"），每个 model id 跑一次完整真实 CLI 闭环，通过标准为：`status=PASS`、`verdict=COMMIT`、`intentSource=llm`、`layoutDiff.equivalent=true`、负对照 `equivalent=false`、`diskEvidence.persisted=true`。
+   **口径说明**：「同一条意图」指**输入意图**相同；本轮闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔），scope 内有引脚元件（`J2/R1/R2/U2/U3/U7`）**未移动**，故 `layoutDiff.equivalent=true` 证明的是"改布局不破坏电气"的护栏，**不等于已经完成器件聚拢**（见 `evidence/layout_decision.json` 与 README「已知限制」）。
    本轮在 pen_mb 上实测 **4 家厂商官方网关直连 / 4 个 model id**：DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`。
    另：**1 个聚合网关**（火山方舟 Code Plan）下的 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）为历史样例 `esp32-s31` 上的证据，未在 pen_mb 复测，单独列示、不与官方网关混算。逐条实测记录见 `evidence/cross_model.md`。
 7. 密钥只经环境变量注入（`DEEPSEEK_API_KEY` / `KIMI_API_KEY` / `ZHIPU_API_KEY` / `MINIMAX_API_KEY` / `ARK_API_KEY` 等），证据文件字段白名单脱敏。

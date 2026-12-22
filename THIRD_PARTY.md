@@ -30,6 +30,23 @@
 - **边界**：只移植了**阈值表**与**判定语义**；检查取数改为离线解析 `.epcb2`（原扩展是在线调 `eda.pcb_*`）。
   25/25 项已移植（M1 初版 18 项 + 2026-12-15 补丁 7 项），`evidence/pcb/M1/dfm_before.json` 无 skip。
 
+## 公开资料启发（仅思路参考，无代码/数据/权重复制）
+
+以下项目/页面仅通过公开 README、文档或发布页**阅读其做法与结论**，用于本轮方案设计（规格门、typed actions、附加几何检查、多模型口径、小基准设计等）。**本仓库没有克隆、下载、复制或改写其中任何代码、数据、权重或实现细节**；仓库内不存在来自这些项目的文件。
+
+| 来源 | 性质 | 借鉴到本项目的思路（仅思路） |
+|---|---|---|
+| `zhoushoujianwork/easyeda-agent`（GitHub 公开 README） | 开源项目（仅读 README） | typed actions、写前校验/写后回读、官方 DRC 之外的碎线/斜线/穿器件检查（→ 阶段 3） |
+| `claynicholson/copper-kicad-mcp`（GitHub 公开 README） | 开源项目（仅读 README） | 按网名连接引脚而非按坐标（→ 阶段 1 移动后重连） |
+| `copperheadhq/copperhead`（GitHub 公开 README） | 开源项目（仅读 README） | spec-gated + verification-gated、决策日志、失败回滚（→ 阶段 2） |
+| `gjjjjjjjjjy/easyboard`（GitHub 公开 README） | 开源项目（仅读 README） | 规格单一真相源、每步运行记录、跨轮 findings（→ 阶段 2/3） |
+| `MiniMax-AI/Chip-First-Exam`（GitHub 公开 README + 发布页） | 官方开源基准（仅读 README） | 公开题 + 隐藏检查 + 离线沙箱 + 确定性判分 + 防污染 canary + 双许可（→ 阶段 5 可选小基准） |
+| `minimax.io/blog/m4` 与 MiniMax 10x Team 官方发布页 | 官方发布页（仅读） | 结构化接口而非视觉点击、生成后强制回读、可验证奖励、评测口径（→ 阶段 1/2 回读与判分） |
+| OpenAI 官方工程文章与 BenchCAD 2.0 介绍页 | 官方页面（仅读） | "生成越廉价，验证越值钱"、程序化判分基准（→ 阶段 2/4 证据口径） |
+| `Oarf203/Reda`（GitHub 公开页面） | 仅读公开 README/docs | 仅作对比参考；其 CABA/忙碌海狸草案经评审**不进入本项目路径**（仅只读浏览公开页面，未克隆） |
+
+> 记录时间：2026-12-22。若后续新增任何参考来源，须在此登记并写明"仅思路"或"vendored（附许可原文）"。
+
 ## 不属于第三方代码的部分
 
 `src/`、`cases/`、`evidence/`、`skills/`、`README.md`、`ACCEPTANCE.md` 均为本项目原创实现。

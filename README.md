@@ -6,7 +6,7 @@
 
 面向已有原理图工程的两种改版场景，全程输出可逐项核验的证据链：
 
-- **Mode A 电气等价改版（安全网）**：用自然语言提出布局改版意图（如"把 I²C 相关器件聚拢，其它别动"），Agent 只改布局/走线/标注，改版前后网表成员级 diff=0——杜绝"改版改坏电气"。
+- **Mode A 电气等价改版（安全网）**：用自然语言提出布局改版意图（如"把 I²C 相关器件聚拢，其它别动"），Agent 只改布局/走线/标注，改版前后网表成员级 diff=0——杜绝"改版改坏电气"。**本轮实测口径（诚实版）**：安全载波验证 + 电气等价护栏——真实闭环的载波为 **0 引脚图元 `MH1`**（安装孔），验证的是"改了布局、网表不变"的护栏能力；LLM 识别的 scope（`J2/R1/R2/U2/U3/U7`）中**有引脚元件本轮未移动**（移动有引脚元件会因坐标重合连通而脱线，需配合重连，见「已知限制」与阶段 1 计划）。
 - **Mode B 受控电气变更（ECO）**：针对降本替料等需求（如"100nF 换 1µF"），LLM 只编译换型契约骨架（**禁止输出引脚编号**），引脚映射由代码按真实库引脚名自动求解并与实测网表核验，经 `sch_SourcePrimitiveComponent.replace` 同站替换（保持位号与 Unique ID），输出完整 **ECO 变更记录**并联动 BOM，逐项可核验。本轮已实现并通过真实闭环（G10–G12），案例为 `pen_mb` 板上的 `C3` 100nF→1µF 同封装 0603 替料（`CL10A105KB8NNNC` / C15849）。
 
 ## 真实工程与真实联调
@@ -63,6 +63,43 @@ python scripts/load_models_env.py --provider kimi-k3.1-pro -- pytest cases/ -q
 
 注意：**没有顶层 `format` 子命令**，`format validate` 不存在；结构校验使用仓库内自带的 `scripts/validate.js --dir <工程目录> --json`（含 `scripts/lib/` 依赖，已随仓库分发）。
 
+## 可运行案例（3 个，含预期结果）
+
+> 以下三条命令均为**离线**可跑（不需要 EDA 客户端、不需要 API Key）。2026-12-22 实测输出。
+
+**案例 1 · 原理图段全量离线回归**
+
+```bash
+pytest cases/ -q
+```
+
+预期结果：`147 passed, 26 skipped`（3 页 hs_bga 布局度量、多模型/真实门等需真实环境的用例按设计 skip，不报错）。
+
+**案例 2 · PCB 段全量离线回归**
+
+```bash
+pytest pcb_cases/ -q
+```
+
+预期结果：`137 passed, 17 skipped`（真实客户端/真实 LLM 门按设计 skip）。
+
+**案例 3 · 三页原理图零重合度量（真实生成工程 `examples/hs_bga`）**
+
+```bash
+python scripts/sch_layout_metrics.py examples/hs_bga/sch/Schematic1
+```
+
+预期结果：三页的 `total` 里 `TT / TB / TW / WB / BB / PT / PX / LA / LO / outParts / outTexts` **全部为 0**；同时可见 `POWER_USB` / `MCU_CLK` / `IO_MECH` 三页的 `page_size`。
+（需要真实 EDA 的等价用例：`RUN_REAL_CLI=1 LCEDA_PRO_EXE="<lceda-pro.exe>" pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q` → 预期 `1 passed`；未设置 `LCEDA_PRO_EXE` 时 skip。）
+
+**可选 · 证据一致性自检**
+
+```bash
+python scripts/hs_bga_evidence_manifest.py --verify
+```
+
+预期结果：全部文件哈希匹配（`match`），无 `MISMATCH`。
+
 
 ## 核心能力
 
@@ -82,7 +119,7 @@ python scripts/load_models_env.py --provider kimi-k3.1-pro -- pytest cases/ -q
 **明确在研 / 未验证**：自动铺铜（GND 平面）未落地（D006=1 保留）、全板布线未做、`keepouts` 的 Region API 未实测、`priority`/`layer_dirs`/`gap` 效果未单独度量、DFM 为 `offline-parse` 移植阈值自算（未做官方扩展在线交叉）、M5 制造数据未实际下单/打板（L3 未逐孔比坐标、4 层/NPTH 未验证）、P7 主证据为 `force_rollback=True` 注入（另有真实失败 `guard_failed` 自动回滚证据 `M4/failure_rollback/`）、Q6 在线 DFM 已探测但官方 `PCB_Dfm` 返回 `NOT_PRIVATE`（仅私有化构建可用）；PCB 约束链多模型补测的 intent 网名枚举度 1.0（强提示，不宣称弱意图泛化）。布通率是**下界**（铺铜不参与连通判定）；命令组 `rollbackCommandGroup` 实测残 2 条线，故回滚主路径为字节级恢复。
 
 ```bash
-pytest pcb_cases/ -q                       # 离线：S0 探针 + M1 审查 + M2 约束 + M3 板 + M4 编排 + M5 制造（128 passed / 14 skipped）
+pytest pcb_cases/ -q                       # 离线：S0 探针 + M1 审查 + M2 约束 + M3 板 + M4 编排 + M5 制造（137 passed / 17 skipped）
 RUN_REAL_CLI_PCB=1 pytest pcb_cases/ -q    # 真实 EDA 门（需 LCEDA_PRO_EXE）
 RUN_REAL_LLM_PCB=1 pytest pcb_cases/test_pcb_m4_constraints.py -q   # 真实 LLM 约束链（deepseek-flash）
 RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py::test_real_m5_manufacture_export -q   # M5 制造数据导出 + L1–L4
@@ -134,6 +171,8 @@ skills/SKILL.md          Agent Skill 定义
 src/                     核心实现（netlist_diff / orthogonal_check / intent_compiler / llm_client / cli_bridge / schema_check / agent）
 scripts/                 invoke 脚本（导出网表 / 位号负对照 / 布局改动 / 保存核验 / DRC）
                          工具脚本（load_models_env 注入配置 / check_no_secrets 脱敏检查 / pack|unpack_evidence 证据打包）
+                         证据重建脚本（rebuild_facts 重建 facts.json / run_real_pcb_loops 重跑 COMMIT+ROLLBACK /
+                         hs_bga_evidence_manifest 哈希清单 / sch_layout_metrics 原理图零重合度量 / run_client_drc 真实 DRC）
 cases/                   pytest 案例（原理图阶段：真实 CLI / LLM / 密钥硬门）
 pcb_cases/               PCB 阶段 pytest 案例（S0 探针 / M1 审查 / M2 约束 / M3 板 / M4 编排 / M5 制造）
 fixtures/                脱敏基线（仅单元测试）
@@ -144,6 +183,7 @@ PUSH_CHECKLIST.md        推送前检查清单与失败处理
 
 ## 已知限制
 
+- **Mode A 本轮只做到「安全载波验证」**：真实闭环里被移动的是 0 引脚图元 `MH1`（安装孔），LLM 识别的 scope（`J2/R1/R2/U2/U3/U7`）中**有引脚元件未移动**；`layoutDecision` 明确记录了"直接搬移有引脚元件会破坏坐标重合连通，属于下一步（移动 + 重连 stub/flag）"。因此本轮证明的是**改版不破坏电气的护栏**（diff=0、负对照、危险探针 ROLLBACK、读回一致），**不是"已经把 I²C 器件聚拢"**。证据见 `evidence/layout_decision.json` 与 `evidence/real_loop_report.json` 的 `layoutDecision`。有引脚元件真搬移列为下一阶段限时尖峰（48h 止损；失败会如实写负结果）。
 - **决策边界与搜库字段边界**：本项目不做拓扑/芯片选型决策；器件必须来自用户给定型号并由真实商城搜库核验，搜不到即 REJECT。搜库结构化字段只有 `uuid / title / displayTitle / description / attributes / symbol / footprint`，`attributes` 含 `Supplier Part`（料号）、`Value`、`Package`，但**不含电压/容值/精度/库存/价格**，因此选型权衡无法从结构化字段自证。
 - **Mode B（ECO）的真实边界是「同封装替料」，不是「跨封装换型」**：`replace` 的容差为「引脚号集合完全一致 + 符号体宽/高偏差各 ≤5%」。实测 7 个 14 脚 IMU 无一同时满足（如 QMI8658C 高偏差 25%），跨封装（14 脚→25 脚）一律 `REPLACE_REJECTED`。本轮案例因此落在同封装无源件（pen_mb 的 C3 100nF→1µF，0603/2 脚；自绘电容符号与官方 0603 电容符号同外框 21×17，满足 ≤5% 容差）。另：所有器件 `pins[].direction` 实测均为 `Undefined`，故 G10 按引脚名语义 + 别名表判定，**未声称电气类型匹配**。证据见 `evidence/eco/`（`S0_FINDINGS.md` 记录容差实测过程）。
 - 离线测试基于历史快照验证逻辑，不能替代真实 EDA 联调。
