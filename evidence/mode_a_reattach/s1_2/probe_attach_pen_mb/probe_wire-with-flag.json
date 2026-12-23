@@ -1,0 +1,130 @@
+{
+  "probe": "existing-net-attach",
+  "mode": "wire-with-flag",
+  "args": {
+    "page": "P1",
+    "x": 1700,
+    "y": 1250,
+    "rotate": 0,
+    "wireLength": 90,
+    "lcsc": "C25804",
+    "name": "0603 10k",
+    "designator": "RPROBE2",
+    "net": "I2C_SCL",
+    "pin": "1"
+  },
+  "steps": [
+    {
+      "step": "resolve",
+      "ok": true,
+      "name": "0603WAF1002T5E",
+      "pinCount": 2
+    },
+    {
+      "step": "anchor",
+      "ok": true,
+      "pinNumber": "1",
+      "tip": {
+        "x": 1680,
+        "y": 1250
+      },
+      "endX": 1770,
+      "endY": 1250
+    },
+    {
+      "step": "placeInstances",
+      "ok": true,
+      "symbols": 1,
+      "wires": 1
+    }
+  ],
+  "resolved": {
+    "name": "0603WAF1002T5E",
+    "uuid": "b948db94476e4027ac8953235755ec96",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "designator": "R?",
+    "supplierId": "C25804",
+    "pinCount": 2
+  },
+  "pinTips": [
+    {
+      "pinNumber": "2",
+      "tip": {
+        "x": 1720,
+        "y": 1250
+      }
+    },
+    {
+      "pinNumber": "1",
+      "tip": {
+        "x": 1680,
+        "y": 1250
+      }
+    }
+  ],
+  "attach": {
+    "mode": "wire-with-flag",
+    "flagPlan": [
+      {
+        "pageName": "P1",
+        "type": "Power",
+        "net": "I2C_SCL",
+        "x": 1770,
+        "y": 1250,
+        "rotation": 0
+      }
+    ],
+    "wirePlan": [
+      {
+        "pageName": "P1",
+        "net": "I2C_SCL",
+        "chains": [
+          [
+            1680,
+            1250,
+            1770,
+            1250
+          ]
+        ],
+        "hideLabel": true
+      }
+    ],
+    "result": {
+      "symbols": [
+        {
+          "ref": "RPROBE2",
+          "ok": true
+        }
+      ],
+      "flags": [
+        {
+          "net": "I2C_SCL",
+          "ok": true,
+          "id": "2ba1a2c111e2ddf7"
+        }
+      ],
+      "wires": [
+        {
+          "net": "I2C_SCL",
+          "ok": true,
+          "id": "9230b2c529851fd7"
+        }
+      ],
+      "batches": 3,
+      "imported": false
+    }
+  },
+  "anchor": {
+    "pinNumber": "1",
+    "tip": {
+      "x": 1680,
+      "y": 1250
+    },
+    "stub": {
+      "x": 1770,
+      "y": 1250
+    },
+    "net": "I2C_SCL"
+  },
+  "ok": true
+}

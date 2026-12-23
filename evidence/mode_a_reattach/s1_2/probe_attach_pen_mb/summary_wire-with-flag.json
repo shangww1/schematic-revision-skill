@@ -1,0 +1,63 @@
+{
+  "addedNets": [],
+  "afterEndpoints": 6,
+  "beforeEndpoints": 5,
+  "guards": {
+    "A1": {
+      "locked_nets": [
+        "3V3",
+        "BTN_A",
+        "BTN_B",
+        "EN_RESET",
+        "GND",
+        "I2C_SDA",
+        "IMU1_INT",
+        "IMU2_INT",
+        "LED_A",
+        "LED_DRV",
+        "NC",
+        "UART_RX",
+        "UART_TX",
+        "VBUS_5V",
+        "VBUS_SENSE"
+      ],
+      "mismatches": [],
+      "passed": true
+    },
+    "A2": {
+      "mismatches": [],
+      "passed": true
+    },
+    "B": {
+      "added": [],
+      "details": {
+        "absent_refs": [],
+        "collision": [],
+        "floating": [],
+        "missing": [],
+        "undersized": [],
+        "unexpected": []
+      },
+      "passed": true
+    },
+    "C": {
+      "declaredAttach": [
+        [
+          "RPROBE2",
+          "1",
+          "I2C_SCL"
+        ]
+      ],
+      "missing_refs": [],
+      "passed": true,
+      "removed_nets": [],
+      "undeclaredAttach": []
+    },
+    "canSave": true
+  },
+  "mode": "wire-with-flag",
+  "probeOk": true,
+  "removedNets": [],
+  "targetNet": "I2C_SCL",
+  "verdict": "PASS"
+}

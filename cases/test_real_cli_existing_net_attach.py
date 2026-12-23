@@ -36,9 +36,22 @@ from workspace import reset_workspace  # noqa: E402
 
 PROBE = ROOT / "scripts" / "probe_attach_existing_net.js"
 EXPORT = ROOT / "scripts" / "export_netlist.js"
-EV = ROOT / "evidence" / "generation" / "existing_net_attach"
-TARGET_NET = "IMU_SCL"
-DESIGNATOR = "RPROBE2"
+
+
+def _env(key: str, default: str) -> str:
+    return os.environ.get(key) or default
+
+
+# 缺省保持 esp32-s31 的 canonical 行为不变；pen_mb 复测时经环境变量覆盖
+# （ATTACH_PAGE / ATTACH_PAGE_COUNT / ATTACH_NET / ATTACH_DESIGNATOR /
+#  ATTACH_X / ATTACH_Y / ATTACH_EV_DIR），避免污染既有证据目录。
+EV = Path(_env("ATTACH_EV_DIR", str(ROOT / "evidence" / "generation" / "existing_net_attach")))
+TARGET_NET = _env("ATTACH_NET", "IMU_SCL")
+DESIGNATOR = _env("ATTACH_DESIGNATOR", "RPROBE2")
+PAGE = _env("ATTACH_PAGE", "DEVICE")
+PAGE_COUNT = _env("ATTACH_PAGE_COUNT", "5")
+ANCHOR_X = _env("ATTACH_X", "2800")
+ANCHOR_Y = _env("ATTACH_Y", "2000")
 REAL = os.environ.get("RUN_REAL_CLI") == "1"
 
 
@@ -67,7 +80,7 @@ def _require_env():
 def _export(bridge, session, out, tag):
     """复用 G17 已验证的导出方式：bridge.invoke + out 落盘。"""
     bridge.invoke(session, "export_netlist.js",
-                  args={"requirePageCount": 5},
+                  args={"requirePageCount": int(PAGE_COUNT)},
                   log_name="cli_export_%s.json" % tag, out=out)
     return out
 
@@ -110,10 +123,10 @@ def test_real_cli_existing_net_attach(mode):
         cmd = [
             "node", str(PROBE), "--cli", str(cli),
             "--project", str(project),
-            "--page", "DEVICE", "--mode", mode,
+            "--page", PAGE, "--mode", mode,
             "--lcsc", "C25804", "--name", "0603 10k",
             "--designator", DESIGNATOR, "--net", TARGET_NET,
-            "--pin", "1", "--x", "2800", "--y", "2000",
+            "--pin", "1", "--x", ANCHOR_X, "--y", ANCHOR_Y,
             "--out", str(report_path),
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
