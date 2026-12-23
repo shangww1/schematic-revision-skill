@@ -6,7 +6,7 @@
 
 面向已有原理图工程的两种改版场景，全程输出可逐项核验的证据链：
 
-- **Mode A 电气等价改版（安全网）**：用自然语言提出布局改版意图（如"把 I²C 相关器件聚拢，其它别动"），Agent 只改布局/走线/标注，改版前后网表成员级 diff=0——杜绝"改版改坏电气"。**本轮实测口径（诚实版）**：安全载波验证 + 电气等价护栏——真实闭环的载波为 **0 引脚图元 `MH1`**（安装孔），验证的是"改了布局、网表不变"的护栏能力；LLM 识别的 scope（`J2/R1/R2/U2/U3/U7`）中**有引脚元件本轮未移动**（移动有引脚元件会因坐标重合连通而脱线，需配合重连，见「已知限制」与阶段 1 计划）。
+- **Mode A 电气等价改版（安全网）**：用自然语言提出布局改版意图（如"把 I²C 相关器件聚拢，其它别动"），Agent 只改布局/走线/标注，改版前后网表成员级 diff=0——杜绝"改版改坏电气"。**两种布局模式（均已真实闭环）**：① `safe-carrier`（默认，canonical 证据 `evidence/real_loop_report.json`）：移动 0 引脚图元 `MH1`（安装孔），验证"改了布局、网表不变"的护栏；② `move+reattach`（S1.5 / G19，证据 `evidence/mode_a_reattach/s1_5/`）：**真正移动 scope 内的 `U2`**（`1580,350 → 1500,350`，dx=-80）并对 8 个引脚各画 40 mil 短 stub + 同网名 flag 重连，before / after / readback 均为 16 网 / 77 端、`equivalent=true`、`pinLanding.orphan=[]`。**范围如实声明：只真搬了 U2 一个器件，不等于"已完成 I²C 全部聚拢"**（见「已知限制」）。
 - **Mode B 受控电气变更（ECO）**：针对降本替料等需求（如"100nF 换 1µF"），LLM 只编译换型契约骨架（**禁止输出引脚编号**），引脚映射由代码按真实库引脚名自动求解并与实测网表核验，经 `sch_SourcePrimitiveComponent.replace` 同站替换（保持位号与 Unique ID），输出完整 **ECO 变更记录**并联动 BOM，逐项可核验。本轮已实现并通过真实闭环（G10–G12），案例为 `pen_mb` 板上的 `C3` 100nF→1µF 同封装 0603 替料（`CL10A105KB8NNNC` / C15849）。
 
 ## 真实工程与真实联调
@@ -21,7 +21,8 @@
 ## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
 
 - 唯一数字源：`evidence/real_loop_report.json` 的 `netlistStats`；母本 `examples/pen_mb/`（1 页）为 **24 元件 / 16 网络 / 77 绑定端**，before / afterLayout / readback 三组均为 **16 网 / 77 端**。
-- 覆盖能力：G1–G16 电气等价改版、负对照（端点 77 → 69）、ECO（G10–G12）、多模型（4 家官方网关 / 4 个 model id）。
+- 覆盖能力：G1–G16 电气等价改版、负对照（端点 77 → 69）、ECO（G10–G12）、多模型（4 家官方网关 / 4 个 model id）、G19 真搬移（`move+reattach`）。
+- G19 真搬移（`move+reattach`，证据 `evidence/mode_a_reattach/s1_5/`）：真正移动 scope 内 **U2**（`1580,350 → 1500,350`，dx=-80, dy=0），对 8 个引脚（6 已连 + 2 个 NC 脚）各画 40 mil stub + 同网名 flag 重连；`status=PASS / verdict=COMMIT / intentSource=llm`，before / after / readback 均 **16 网 / 77 端**，`equivalent=true`、`moved_ref=U2`、`intent_fulfilled=true`、`pinLanding.orphan=[]`、`persisted=true`。**仅 U2 一个器件，不是全部 I²C 器件聚拢**。
 - 视频分段：**B01–B08**（原理图段，已录制并冻结）；B09–B14 为既有 PCB 段素材，同样保持零改动。
 
 ## 口径 B：高阶板 · hs_bga（81 元件 / 45 网 / 328 引脚，6 铜层 / 144 球 BGA）
@@ -183,7 +184,7 @@ PUSH_CHECKLIST.md        推送前检查清单与失败处理
 
 ## 已知限制
 
-- **Mode A 本轮只做到「安全载波验证」**：真实闭环里被移动的是 0 引脚图元 `MH1`（安装孔），LLM 识别的 scope（`J2/R1/R2/U2/U3/U7`）中**有引脚元件未移动**；`layoutDecision` 明确记录了"直接搬移有引脚元件会破坏坐标重合连通，属于下一步（移动 + 重连 stub/flag）"。因此本轮证明的是**改版不破坏电气的护栏**（diff=0、负对照、危险探针 ROLLBACK、读回一致），**不是"已经把 I²C 器件聚拢"**。证据见 `evidence/layout_decision.json` 与 `evidence/real_loop_report.json` 的 `layoutDecision`。有引脚元件真搬移列为下一阶段限时尖峰（48h 止损；失败会如实写负结果）。
+- **Mode A 真搬移的边界（`move+reattach` 目前只验证了 U2 一个器件）**：`safe-carrier` 默认模式移动的是 0 引脚图元 `MH1`（安装孔，canonical 证据仍是 `evidence/real_loop_report.json` 的 MH1 版）；S1.5 新增的 `move+reattach` 模式真正移动了 scope 内的 **U2**（dx=-80, dy=0）并重连 8 个引脚（含 2 个 NC 脚），证据在 `evidence/mode_a_reattach/s1_5/`。**未声称**：任意器件/任意位移的通用能力、把 I²C 全部器件都已聚拢（仅 U2 一个）。不重连直接移动 U2 的危险探针仍正确 `ROLLBACK`（有线引脚 8→0、端点 77→69）。stub 坐标来自离线几何扫描 `scripts/analyze_u2_geometry.js`（`evidence/mode_a_reattach/s1_1/analysis.json`：34 个候选位移、15 个全 clear、chosen dx=-80）。
 - **决策边界与搜库字段边界**：本项目不做拓扑/芯片选型决策；器件必须来自用户给定型号并由真实商城搜库核验，搜不到即 REJECT。搜库结构化字段只有 `uuid / title / displayTitle / description / attributes / symbol / footprint`，`attributes` 含 `Supplier Part`（料号）、`Value`、`Package`，但**不含电压/容值/精度/库存/价格**，因此选型权衡无法从结构化字段自证。
 - **Mode B（ECO）的真实边界是「同封装替料」，不是「跨封装换型」**：`replace` 的容差为「引脚号集合完全一致 + 符号体宽/高偏差各 ≤5%」。实测 7 个 14 脚 IMU 无一同时满足（如 QMI8658C 高偏差 25%），跨封装（14 脚→25 脚）一律 `REPLACE_REJECTED`。本轮案例因此落在同封装无源件（pen_mb 的 C3 100nF→1µF，0603/2 脚；自绘电容符号与官方 0603 电容符号同外框 21×17，满足 ≤5% 容差）。另：所有器件 `pins[].direction` 实测均为 `Undefined`，故 G10 按引脚名语义 + 别名表判定，**未声称电气类型匹配**。证据见 `evidence/eco/`（`S0_FINDINGS.md` 记录容差实测过程）。
 - 离线测试基于历史快照验证逻辑，不能替代真实 EDA 联调。

@@ -7,7 +7,7 @@
 ## 输入
 
 - 自然语言改版意图（如"聚拢 I²C 模块，其它别动"）。
-  **当前实测口径**：真实闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔）；LLM scope 内的有引脚元件本轮**未移动**。本轮证明的是"改布局不破坏电气"的护栏（diff=0、负对照、危险探针 ROLLBACK、读回一致），不是已把 I²C 器件聚拢；有引脚元件搬移（移动 + 重连 stub/flag）列为下一阶段限时尖峰，失败会如实写负结果。
+  **两种布局模式**：`safe-carrier`（默认；移动 0 引脚安装孔 `MH1`，canonical 证据 `evidence/real_loop_report.json`）与 `move+reattach`（S1.5 / G19：真正移动 scope 内的 **U2**（dx=-80, dy=0）并对 8 个引脚画 40 mil stub + 同网名 flag 重连，证据 `evidence/mode_a_reattach/s1_5/`）。**真搬移目前只验证了 U2 一个器件，不等于"已完成 I²C 全部器件聚拢"**；不重连直接移动有引脚元件仍会被护栏 ROLLBACK。
 - 真实工程：本仓库原创的 `pen_mb.eprj3`（`examples/pen_mb/`，书写诊断笔主控板，24 元件 / 16 网 / 77 端）或用户提供的 `.eprj3`（复制到 `.work/` 操作，不改原件）。
 - 基线网表与图元快照（`fixtures/baseline/` 下，仅用于单元测试）。
 
@@ -38,7 +38,7 @@
 3. `EXPORT_BEFORE` → `invoke --code-file scripts/export_netlist.js`（逐页打开并等待就绪，`getNetlistFile('eco_probe','JLCEDA')`）。
 4. `COMPILE_INTENT` → `compile_intent()` LLM-first（OpenAI 兼容，provider 可切换：DeepSeek / 火山方舟 / 通义 / Kimi / 智谱，或任意兼容端点）+ 契约校验 + 确定性兜底；运行时断言 locked_nets/scope_refs 均来自真实网表。
 5. `NEGATIVE_CONTROL` → `scripts/mutate_designator.js` 真实改位号 → 导出 → 必须 diff≠0 且 can_save=False → 回退 → diff=0。
-6. `APPLY` → `scripts/mutate_layout.js` 做安全布局改动（默认 MH1；有引脚元件仅作危险探针）→ 导出 → diff=0 + stub 通过。
+6. `APPLY` → `scripts/mutate_layout.js` 做安全布局改动（`layout_mode="safe-carrier"` 默认动 MH1；`layout_mode="move+reattach"` 则按 `evidence/mode_a_reattach/s1_1/analysis.json` 的 `chosen` 移动有引脚元件并传 `args.reattach` 重连 stub/flag；不给 `reattach` 时移动有引脚元件仅作危险探针）→ 导出 → diff=0 + `pin_landing.orphan=[]` + stub 通过。
 7. `SAVE_AND_VERIFY` → `scripts/save_and_probe.js` + 磁盘指纹比对（`evidence/disk_persistence.json`）→ 再导出读回 → readback 哈希一致。
 8. `DRC_AND_STRUCTURE` → `scripts/drc_probe.js` + `scripts/validate.js --dir <工程> --json`（已随仓库分发）；按"不得新增错误"判定。
 9. `CLOSE` → `session close --session <id> --destroy true`，并确认无 alive 会话泄漏。

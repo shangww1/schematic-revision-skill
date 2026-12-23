@@ -127,6 +127,7 @@ python scripts/pack_evidence.py --all              # 重新压缩（幂等）
 
 - 本文件 §1–§3 的 `evidence/` 根目录证据、`evidence/multimodel/*`、`evidence/eco/*` 均属此口径。
 - 规模口径：**24 元件 / 16 网络 / 77 绑定端**（`evidence/real_loop_report.json` 的 `netlistStats`）；危险探针实测 **16 网 / 77 端 → 77 → 69**。
+- G19 真搬移证据：`evidence/mode_a_reattach/`（`s1_1/analysis.json` 几何勘察；`s1_2/` pen_mb 挂网探针 V1/V2；`s1_3/` 单步移动+重连；`s1_5/` 完整真实闭环 `move+reattach`：移动 U2 dx=-80、8 脚 stub/flag 重连、16 网 / 77 端 diff=0）。canonical 冻结证据 `evidence/real_loop_report.json` 仍为 `safe-carrier`（MH1）版，未改动。
 - 视频分段：**B01–B08**（已录制并冻结）；B09–B14 为既有 PCB 段素材。
 
 ## 口径 B：高阶板 · hs_bga（81 元件 / 45 网 / 328 引脚，6 铜层 / 144 球 BGA）

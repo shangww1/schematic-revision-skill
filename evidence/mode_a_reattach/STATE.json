@@ -1,11 +1,11 @@
 {
   "stage1": {
     "started_at": "2026-12-22T23:46:24+0800",
-    "active_min": 70,
-    "current": "S1.6",
+    "active_min": 80,
+    "current": "S1.7",
     "status": "pending",
-    "last_commit": "cae5c78",
-    "next_action": "S1.6：新增 cases/test_mode_a_reattach.py 真实门用例 + canonical 证据/文档更新（先备份安全载波版）",
+    "last_commit": "fb96c34",
+    "next_action": "S1.7：收尾结算（Go 分支）——更新 AGENTS.md 的 Mode A 口径一句 + STATE 记 allowed_actions 含 move+reattach",
     "open_questions": [],
     "results": {
       "S1.0": {
@@ -58,6 +58,16 @@
         "pin_landing_orphan": 0,
         "persisted": true,
         "intentSource": "llm"
+      },
+      "S1.6": {
+        "ok": true,
+        "at": "2026-12-23T22:51:15+0800",
+        "testFile": "cases/test_mode_a_reattach.py",
+        "offlineGate": "1 passed 1 skipped",
+        "realGate": "2 passed (RUN_REAL_CLI=1)",
+        "suiteCases": "157 passed, 27 skipped",
+        "checkFrozen": "PASS",
+        "canonicalDecision": "canonical real_loop_report/layout_decision NOT overwritten because scripts/check_frozen.py freezes them vs 22b3da4; G19 evidence lives at evidence/mode_a_reattach/s1_5/ and docs point there"
       }
     }
   }

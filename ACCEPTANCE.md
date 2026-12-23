@@ -23,6 +23,7 @@
 | G16 | 工作区卫生 | 每轮从只读母本重置；复用污染副本必须被 `is_clean` 识别 | `evidence/real_loop_report.json`（`workspaceReset`）、`cases/test_workspace.py` | 已验证（本轮） |
 | G17 | 生成能力探针（历史样例 esp32-s31，未在 pen_mb 复测） | 在 244 元件 / 176 网样例工程上新增 1 元件 + 1 导线 + 1 网络标签：新位号入网表、网络 176→177、既有网络 `removed=0`/`changed=0` | `evidence/generation/spike/spike_summary.json`、`probe_wire.json`、`netlist_{before,after}.json.gz` | **已验证（本轮）** |
 | G18 | 子系统级增量生成（历史样例 esp32-s31，未在 pen_mb 复测） | 中文构想 → 器件拆解 → 系统库真实搜库（SHTC3 温湿度芯片，非 ADC 冒充）→ 副本内放置 → 三层护栏（锁定网全等 / 接入网按计划增员 / 新网自洽）+ 3 个负对照 + 非循环论证 + **契约与放置三方一致性交叉校验** + DRC 无新增 + `verdict=COMMIT` + `persisted=true`。实测：176 网不变、端点 759→763（+4 对应 4 个 attach）、DRC 新增 0 / 结构新增 0、after 与 readback 哈希相等；`resolve.json` / `gen_contract.verification` / `gen_placement.sch[0]` 三处均为 SHTC3 / C9900176667 / 5 脚，`crossCheck` 为空 | `evidence/generation/run/run-gen-5709308/run_loop_report.json`、`gen_contract.json`、`resolve_compiler.json`、`gen_guards_report.json`、`gen_placement.json`、`netlist_{before,after,readback}.json.gz`、`evidence/generation/existing_net_attach/summary_wire-only.json`、`evidence/generation/candidates/temp_humidity_resolve.json` | **已验证（本轮）** |
+| G19 | Mode A 真搬移（`move+reattach`，仅 U2 一个器件） | 真正移动 scope 内 **U2**（`1580,350 → 1500,350`，dx=-80, dy=0），对 8 个引脚（6 已连 + 2 个 NC 脚）各画 40 mil stub + 同网名 flag 重连；`status=PASS / verdict=COMMIT / intentSource=llm`，before / after / readback 均 **16 网 / 77 端**，`layoutDiff.equivalent=true`，`moved_ref=U2` 且位移≠0，`intent_fulfilled=true`，`pinLanding.orphan=[]` 且 `kept=77`，`persisted=true`，beforeHash=readbackHash；负对照 `equivalent=false`；DRC / 结构新增 0；stub 几何校验 8/8 通过。**仅 U2 一个器件，不是全部 I²C 器件聚拢** | `evidence/mode_a_reattach/s1_5/real_loop_report.json`、`layout_decision.json`、`pinLanding`（同报告内）、`negative_control.json`、`evidence/mode_a_reattach/s1_1/analysis.json`、`cases/test_mode_a_reattach.py` | **已验证（本轮）** |
 
 > **结构校验口径**：`validate.js` 逐条输出总数为 `structure.totalErrorCount`；
 > `structure.dedupBaselineErrorCount` 是"规则+对象"去重后的基线集合，**只用于判定新增错误**。
@@ -78,7 +79,8 @@
 
 ## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
 
-- 适用验收：G1–G16（原理图电气等价 / 负对照 / ECO / 多模型）与 P 段中的 INA199 演示板条目（21 件 / 55 焊盘 / 14 网，独立于两块主板的规模数字）。
+- 适用验收：G1–G16（原理图电气等价 / 负对照 / ECO / 多模型）、G19（真搬移 `move+reattach`，仅 U2 一个器件）与 P 段中的 INA199 演示板条目（21 件 / 55 焊盘 / 14 网，独立于两块主板的规模数字）。
+- G19 证据：`evidence/mode_a_reattach/s1_5/`（真实闭环 MVP：移动 U2 dx=-80 + 8 脚 stub/flag 重连，16 网 / 77 端 diff=0）；canonical 冻结证据 `evidence/real_loop_report.json` 仍为 `safe-carrier`（MH1）版，未改动。
 - 关键数字：**24 元件 / 16 网络 / 77 绑定端**（before / afterLayout / readback 三组一致，即 **16 网 / 77 端**）；危险探针端点 77 → 69 被正确 ROLLBACK。
 - 证据：`evidence/real_loop_report.json`、`evidence/guard_real_path.json`、`evidence/layout_hazard_probe.json`、`evidence/eco/`、`evidence/multimodel/`。
 - 视频分段：**B01–B08**（已录制，冻结不动）；B09–B14 为既有 PCB 段素材。
@@ -102,7 +104,7 @@
 4. 危险布局探针必须被 ROLLBACK：本轮 pen_mb 的 U2（MPU-6050 模块，8 个有线引脚）移动 200 单位后 8→0 个有线引脚、端点 77→69，证明护栏能识别"元件脱离导线"的真实电气破坏。
 5. DRC/结构门禁采用相对基线口径：pen_mb 基线 DRC 0 / 结构 0；历史样例 esp32-s31 自带 `DIFFERENCEPAIRINPAIR`（1 条）与结构告警（逐条 1106 / 去重 726），只拦新增错误，不谎称绝对零错误。
 6. 多模型验证使用**同一作品版本、同一组测试样例、同一条意图**（"把 I2C 相关器件聚拢，其它别动"），每个 model id 跑一次完整真实 CLI 闭环，通过标准为：`status=PASS`、`verdict=COMMIT`、`intentSource=llm`、`layoutDiff.equivalent=true`、负对照 `equivalent=false`、`diskEvidence.persisted=true`。
-   **口径说明**：「同一条意图」指**输入意图**相同；本轮闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔），scope 内有引脚元件（`J2/R1/R2/U2/U3/U7`）**未移动**，故 `layoutDiff.equivalent=true` 证明的是"改布局不破坏电气"的护栏，**不等于已经完成器件聚拢**（见 `evidence/layout_decision.json` 与 README「已知限制」）。
+   **口径说明**：「同一条意图」指**输入意图**相同；多模型这 4 条闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔，`safe-carrier` 模式），scope 内有引脚元件未移动，故这些 `layoutDiff.equivalent=true` 证明的是"改布局不破坏电气"的护栏，**不等于已经完成器件聚拢**（见 `evidence/layout_decision.json` 与 README「已知限制」）。单器件真搬移 `move+reattach` 的证据见 G19（`evidence/mode_a_reattach/s1_5/`，仅 U2 一个器件）。
    本轮在 pen_mb 上实测 **4 家厂商官方网关直连 / 4 个 model id**：DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`。
    另：**1 个聚合网关**（火山方舟 Code Plan）下的 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）为历史样例 `esp32-s31` 上的证据，未在 pen_mb 复测，单独列示、不与官方网关混算。逐条实测记录见 `evidence/cross_model.md`。
 7. 密钥只经环境变量注入（`DEEPSEEK_API_KEY` / `KIMI_API_KEY` / `ZHIPU_API_KEY` / `MINIMAX_API_KEY` / `ARK_API_KEY` 等），证据文件字段白名单脱敏。
