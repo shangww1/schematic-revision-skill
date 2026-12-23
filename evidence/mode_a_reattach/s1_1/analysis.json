@@ -1,0 +1,472 @@
+{
+  "schema": "u2-geometry-analysis/1",
+  "sheet": "examples/pen_mb/sch/Schematic1/P1.esch2",
+  "ref": "U2",
+  "page_size": null,
+  "u2": {
+    "center": [
+      1580,
+      350
+    ],
+    "rotation": 0,
+    "body": [
+      1555,
+      330,
+      1605,
+      370
+    ],
+    "pins": [
+      {
+        "num": "1",
+        "name": "VCC",
+        "net": "3V3",
+        "tip": [
+          1535,
+          335
+        ],
+        "dir": [
+          -1,
+          0
+        ],
+        "connected": true
+      },
+      {
+        "num": "3",
+        "name": "SCL",
+        "net": "I2C_SCL",
+        "tip": [
+          1535,
+          345
+        ],
+        "dir": [
+          -1,
+          0
+        ],
+        "connected": true
+      },
+      {
+        "num": "5",
+        "name": "XDA",
+        "net": "NC",
+        "tip": [
+          1535,
+          355
+        ],
+        "dir": [
+          -1,
+          0
+        ],
+        "connected": false
+      },
+      {
+        "num": "7",
+        "name": "AD0",
+        "net": "GND",
+        "tip": [
+          1535,
+          365
+        ],
+        "dir": [
+          -1,
+          0
+        ],
+        "connected": true
+      },
+      {
+        "num": "2",
+        "name": "GND",
+        "net": "GND",
+        "tip": [
+          1625,
+          335
+        ],
+        "dir": [
+          1,
+          0
+        ],
+        "connected": true
+      },
+      {
+        "num": "4",
+        "name": "SDA",
+        "net": "I2C_SDA",
+        "tip": [
+          1625,
+          345
+        ],
+        "dir": [
+          1,
+          0
+        ],
+        "connected": true
+      },
+      {
+        "num": "6",
+        "name": "XCL",
+        "net": "NC",
+        "tip": [
+          1625,
+          355
+        ],
+        "dir": [
+          1,
+          0
+        ],
+        "connected": false
+      },
+      {
+        "num": "8",
+        "name": "INT",
+        "net": "IMU1_INT",
+        "tip": [
+          1625,
+          365
+        ],
+        "dir": [
+          1,
+          0
+        ],
+        "connected": true
+      }
+    ]
+  },
+  "connected_pins": [
+    "1",
+    "3",
+    "7",
+    "2",
+    "4",
+    "8"
+  ],
+  "nc_pins": [
+    "5",
+    "6"
+  ],
+  "candidate_count": 34,
+  "all_clear_candidate_count": 15,
+  "candidates": [
+    {
+      "displacement": {
+        "dx": -80,
+        "dy": 0
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -40,
+        "dy": 40
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": 0,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -80,
+        "dy": -40
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -40,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -40,
+        "dy": 80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": 40,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -120,
+        "dy": 40
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -80,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": 80,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -120,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -120,
+        "dy": 80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": 120,
+        "dy": -80
+      },
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -80,
+        "dy": 40
+      },
+      "clear_count": 6,
+      "total_stub": 260,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -120,
+        "dy": -40
+      },
+      "clear_count": 6,
+      "total_stub": 260,
+      "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": -40,
+        "dy": -40
+      },
+      "clear_count": 5,
+      "total_stub": 200,
+      "all_clear": false
+    },
+    {
+      "displacement": {
+        "dx": 80,
+        "dy": -40
+      },
+      "clear_count": 5,
+      "total_stub": 200,
+      "all_clear": false
+    },
+    {
+      "displacement": {
+        "dx": 80,
+        "dy": 40
+      },
+      "clear_count": 5,
+      "total_stub": 200,
+      "all_clear": false
+    },
+    {
+      "displacement": {
+        "dx": 120,
+        "dy": 40
+      },
+      "clear_count": 5,
+      "total_stub": 200,
+      "all_clear": false
+    },
+    {
+      "displacement": {
+        "dx": 120,
+        "dy": 80
+      },
+      "clear_count": 5,
+      "total_stub": 200,
+      "all_clear": false
+    }
+  ],
+  "chosen": {
+    "displacement": {
+      "dx": -80,
+      "dy": 0
+    },
+    "stubs": [
+      {
+        "pin": "1",
+        "net": "3V3",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          335
+        ],
+        "end": [
+          1415,
+          335
+        ],
+        "flagPos": [
+          1415,
+          335
+        ],
+        "clear": true
+      },
+      {
+        "pin": "3",
+        "net": "I2C_SCL",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          345
+        ],
+        "end": [
+          1415,
+          345
+        ],
+        "flagPos": [
+          1415,
+          345
+        ],
+        "clear": true
+      },
+      {
+        "pin": "7",
+        "net": "GND",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          365
+        ],
+        "end": [
+          1415,
+          365
+        ],
+        "flagPos": [
+          1415,
+          365
+        ],
+        "clear": true
+      },
+      {
+        "pin": "2",
+        "net": "GND",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          335
+        ],
+        "end": [
+          1585,
+          335
+        ],
+        "flagPos": [
+          1585,
+          335
+        ],
+        "clear": true
+      },
+      {
+        "pin": "4",
+        "net": "I2C_SDA",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          345
+        ],
+        "end": [
+          1585,
+          345
+        ],
+        "flagPos": [
+          1585,
+          345
+        ],
+        "clear": true
+      },
+      {
+        "pin": "8",
+        "net": "IMU1_INT",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          365
+        ],
+        "end": [
+          1585,
+          365
+        ],
+        "flagPos": [
+          1585,
+          365
+        ],
+        "clear": true
+      }
+    ]
+  },
+  "notes": [
+    "chosen 由 pins.js 权威热点 + geom.js 避碰扫描得出，6 个已连脚全部 clear；stub 起点 = 移动后引脚热点（坐标重合），flag 置于 stub 末端（Power/rotation=0）"
+  ]
+}
