@@ -118,16 +118,40 @@ function runReports(pcbFile, design, outDir) {
     referencePlane: ref.rows.map((r) => r.tier),
     crosstalk: xt.tier
   };
+  const counts = {
+    impedance: imp.rows.length, diffPairs: diff.rows.length,
+    lengthGroups: len.rows.length, referencePlanes: ref.rows.length,
+    crosstalkPairs: xt.pairCount
+  };
+  // 阶段 2：拆「现在（无铜）可算的」与「必须铺铜后才能实测的」——
+  // 同一批声明目标，两列口径不同：measurable 是声明值 + 公式解算表/声明容差/声明层；
+  // requires_copper 才是实测阻抗/实测走线长度/铺铜覆盖/真实串扰。
+  const scope = {
+    measurable: {
+      impedance: { count: counts.impedance, basis: 'declared 目标 + solvedPerLayer 公式解算（IPC-2141 闭式近似，非 2D 场解）' },
+      diffPairs: { count: counts.diffPairs, basis: 'declared gap/targetZdiff + solved 表' },
+      lengthGroups: { count: counts.lengthGroups, basis: 'declared toleranceMil（声明容差，未量实测长度）' },
+      referencePlanes: { count: counts.referencePlanes, basis: 'declared net/layer（声明层与网）' }
+    },
+    requires_copper: {
+      impedance: { count: counts.impedance, needs: '实测铜几何（线宽/铜厚/介质）→ 实测 Z0' },
+      diffPairs: { count: counts.diffPairs, needs: '实测走线 → 实测差分阻抗' },
+      lengthGroups: { count: counts.lengthGroups, needs: '实测走线端点 → 实测等长偏差' },
+      referencePlanes: { count: counts.referencePlanes, needs: '实际铺铜 → 覆盖/缺口' },
+      crosstalk: { count: counts.crosstalkPairs, needs: '实际相邻走线几何 → 串扰对' }
+    },
+    declaredOnly: Object.entries(tiers).every(([, v]) => (
+      Array.isArray(v) ? v.every((t) => t === 'declared only') : v === 'no_copper'
+    )),
+    declaredOnlyScope: `${counts.impedance} 阻抗 / ${counts.diffPairs} 差分对 / ${counts.lengthGroups} 等长组 / ${counts.referencePlanes} 参考平面 / ${counts.crosstalkPairs} 串扰对`
+  };
   return {
     schema: 'hs-summary/1',
     pcb: String(pcbFile),
     generatedAt: new Date().toISOString(),
-    counts: {
-      impedance: imp.rows.length, diffPairs: diff.rows.length,
-      lengthGroups: len.rows.length, referencePlanes: ref.rows.length,
-      crosstalkPairs: xt.pairCount
-    },
-    tiers
+    counts,
+    tiers,
+    scope
   };
 }
 

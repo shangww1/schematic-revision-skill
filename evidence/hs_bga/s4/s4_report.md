@@ -240,3 +240,37 @@
 - `cases/test_hs_bga_s3.py`、`cases/test_numbers_consistency.py`：nats 45、DRC 46→38、去耦 20 对。
 - `cases/test_sch_layout_clean.py`：页面尺寸上限 POWER_USB 1400×1050、MCU_CLK 2620×2650（宽度随真实球位/新增随附位增加，高度未增）；布局项全部为 0。
 - `cases/test_sch_module_labels.py`：三页视图为真实客户端导出 PNG，通过。
+
+---
+
+## 阶段 2 增量：规格门 / 规则基线 / 约束门（2026-12-23）
+
+> 本阶段**不重跑真实 EDA 证据**；hs_bga PCB 证据的新字段由离线重算补齐（`computedBy=offline-recompute`、`pendingStage4Rerun=true`），待阶段 4 统一重跑覆盖。
+
+### 1. 规格门（`src/revision_spec.py` + `src/agent.py`）
+
+- 契约字段：`spec_id / snapshot_sha256 / scope_refs / allowed_actions / forbidden_refs / pass_criteria[] / rollback_policy`（+`layout_mode` / `carrier_ref`）。`snapshot_sha256` 取网表规范化哈希 `beforeHash`；`forbidden_refs` = 设计位号全集 − `scope_refs`（safe-carrier 模式剔除 0 引脚载体 MH1）。
+- `spec_gate(spec, snapshot)`：原因码 `SPEC_INVALID / SPEC_STALE / SPEC_UNKNOWN_REF / SPEC_FORBIDDEN_OVERLAP / SPEC_NO_ACTIONS / SPEC_UNKNOWN_ACTION / SPEC_UNKNOWN_CRITERION / SPEC_BAD_ROLLBACK_POLICY`。
+- `criteria_check(spec, evidence, phase=None)`：14 类判据，严格 `is True`，并做证据自洽校验（防伪造：`equivalent=True` 但 `changes` 非空、负对照 `status=PASS` 但 `diff.equivalent=True` → `EVIDENCE_CONTRADICTORY`）。
+- `run_real_revision` 接线：意图编译后立即 `spec_gate`（不过 → `SPEC_REJECTED`，只做过只读导出、**未调用任何 mutate/save**；证据 `revision_spec.json` / `spec_gate.json`）；APPLY 后 `criteria_check(phase="pre")` 并入 `can_save`（不过 → 既有 ROLLBACK 路径）；读回后全量 `criteria_check` 进 `report.criteria`（`persisted` 仍单独决定 `COMMIT` vs `IN-MEMORY-ONLY`）。
+- 测试：`cases/test_revision_spec.py` **30 passed**——S1.5（move+reattach）与 canonical（safe-carrier, MH1）两份现有证据 `criteria_check` 全绿；**23 条注入负样本**（越权 ref、过期 snapshot、未知 action、未知 criterion、缺字段、伪造证据、persisted=False、读回哈希不符、DRC/结构新增、意图未达成、引脚脱线、网络规模变化、回滚策略非法等）全部 REJECT 且带原因码；含 fake-bridge 接线测试（`SPEC_REJECTED` 时零 mutate 调用）。
+
+### 2. 规则基线（`rules/pcb-rules.baseline.json` + `src/rule_baseline.py`）
+
+- 基线内容：5 个规则文件 sha256（`pcb-rules.hs_bga.json` / `pcb-rules.ina199.json` / `pcb-rules.json` / `jlc-dfm-standards.json` / `board-profile.hs_bga.json`）+ hs_bga R1–R5 快照（enabled / level / thresholds / listSizes）；`allowed_disabled_categories: []`（一个都不许关）。
+- 加载处校验（`run_pcb_route` 开头）：已登记规则文件哈希不符 → `ABORTED / RULE_BASELINE_MISMATCH`（不进布线会话）；未登记规则文件（如测试用临时严格规则）→ `unregistered`，允许运行但报告如实标注。
+- `verify_rules_doc`：禁用规则 → `RULE_DISABLED`；改阈值/降级/删条目/加规则 → `RULE_BASELINE_MISMATCH`。`check_disabled_categories`：非白名单禁用类别 → `RULE_CATEGORY_DISABLED`。
+- `rules/pcb-rules.hs_bga.json` 只增顶层 `constraint_gate` 标注；R1–R5 阈值数值未动（`clearance_mil=3.94 / min_track_mil=3.75 / R4 groups=[]`）。
+- 测试：`cases/test_rule_baseline.py` **13 passed**（改阈值/禁用规则/降级/删条目/加规则→REJECT；恢复→通过；哈希不符→mismatch；未登记→unregistered；缺基线→`RULE_BASELINE_MISSING`；真实证据派生 `constraint_gate` enforced=[R3,R5]）。
+
+### 3. 约束门字段（P5/P6/P10 detail）
+
+- `pcb_orchestrator.py` 的 `run_pcb_route` 在 EVAL（及回滚分支）后统一 `attach_rule_gate`，向 `P5/P6/P10.detail` 注入 `rule_set_sha256`、`disabled_categories`、`constraint_gate`：
+  - `constraint_gate.rules`：R1/R2/R4 在无铺铜条件下 `enforced="declared_only"`（review status=skip + 原因）；R3/R5 `enforced=true`（violations=0；R3 checked=20）；`highspeed.enforced="declared_only"`（12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对）；`drc`：codes D001–D006 全启用、disabled=[]、mode=routed。
+- 既有证据离线回填（`scripts/pcb_gate_fields.py`）：`pcb/commit` 与 `pcb/rollback` 各自 `pcb_run_report.json` 的 P5/P6/P10 detail 已补齐三字段并重建该目录 `MANIFEST.sha256.json`；`facts.json` 增 `ruleBaseline` 块（旧键与数值不动）；全树 `MANIFEST.sha256.json` 重建（`--verify` 156 files match）。
+- 测试：`pcb_cases/test_pcb_m4_offline.py` 增 2 例（三字段随 run 写出；规则哈希不符 → ABORTED 且不开会话）。
+
+### 4. 高速报告 `scope` 拆分（`scripts/highspeed_report.js`）
+
+- `summary.json` 新增 `scope`：`measurable`（无铜可算：声明值 + solvedPerLayer/solved 公式解算、声明容差、声明层）与 `requires_copper`（需铺铜后实测：Z0 / 差分阻抗 / 走线长度 / 覆盖 / 串扰），并给出 `declaredOnly` 与 `declaredOnlyScope = "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"`。
+- s2 五份报告重跑后计数不变（12 / 2 / 3 / 2 / 0）；`cases/test_hs_bga_highspeed.py` 增断言（12 passed）。

@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-24T00:15:15+0800",
+  "generatedAt": "2026-12-24T00:25:32+0800",
   "root": "evidence/hs_bga",
   "fileCount": 156,
   "excludedRuntimeOutputs": [
@@ -189,9 +189,9 @@
       "mtime": "2026-12-20T10:00:05Z"
     },
     "pcb/commit/MANIFEST.sha256.json": {
-      "sha256": "c237f36a539a7646347b554faba66954a156f05f040c91827979999a3cdf2454",
+      "sha256": "f152d92d6404b4a820b8a008cf3a2347db860af4206e79672d003e96f59ca58c",
       "size": 3335,
-      "mtime": "2026-12-23T16:15:12Z"
+      "mtime": "2026-12-23T16:25:30Z"
     },
     "pcb/commit/netlist_after.json": {
       "sha256": "c14a80e2b533bb5198fafc0dd75d8aab97d0d8ffe6585fd9e4fb09b9351180a0",
@@ -204,9 +204,9 @@
       "mtime": "2026-12-20T09:40:45Z"
     },
     "pcb/commit/pcb_run_report.json": {
-      "sha256": "38bedec19dab5429d56b5f84ef503872c7914e486ab4831c7281d8f642c96e32",
-      "size": 19340,
-      "mtime": "2026-12-23T16:15:12Z"
+      "sha256": "653515046c9c485f4be857dc36cd9dc6ebc1e5379b8169b5280e97216448b1d0",
+      "size": 19652,
+      "mtime": "2026-12-23T16:25:30Z"
     },
     "pcb/commit/postcheck.json": {
       "sha256": "909d1c391de146ac13fc1e8503274c003a1ce6f371049e016e47609b27855fb3",
@@ -494,9 +494,9 @@
       "mtime": "2026-12-20T10:00:06Z"
     },
     "pcb/rollback/MANIFEST.sha256.json": {
-      "sha256": "50e84c9744182a6ba1fe83f435523c4856e0cf2f7be6ef99cf94b93ecfb3178b",
+      "sha256": "03cf5c0c1526b0318fb986ad6ede6712685a90f3f1bbb557f431e4645cbe2375",
       "size": 3476,
-      "mtime": "2026-12-23T16:15:12Z"
+      "mtime": "2026-12-23T16:25:30Z"
     },
     "pcb/rollback/netlist_after.json": {
       "sha256": "f7b181b61b76ff5888562af79eef1a2be82e3a0a1d4d0ed5ec3536c09c989d60",
@@ -509,9 +509,9 @@
       "mtime": "2026-12-20T09:41:55Z"
     },
     "pcb/rollback/pcb_run_report.json": {
-      "sha256": "5d68b0b9a55478910d656bcbb9836a17e56f38afc348df884de73cae0868415d",
-      "size": 20013,
-      "mtime": "2026-12-23T16:15:12Z"
+      "sha256": "9c30ed78985282063635f87276390f3cab88a3d5ffcb4efbb4ce70812162ebb7",
+      "size": 20325,
+      "mtime": "2026-12-23T16:25:30Z"
     },
     "pcb/rollback/postcheck.json": {
       "sha256": "9ff65c1e3e549baf03a2f58efc1cbae42abcb9c3afff61f332021a74b6b96826",
@@ -626,27 +626,27 @@
     "s2/crosstalk.json": {
       "sha256": "6a8e173c7822b20a472d2a4dc9faadbb51ac677f5f440e4a9fab9184835e261b",
       "size": 214,
-      "mtime": "2026-12-20T09:43:44Z"
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/diff_pair_report.json": {
       "sha256": "70675a08f227dbe593b6e2db6433c809aa915d3e5d68c91271328fd6a5e01509",
       "size": 3175,
-      "mtime": "2026-12-20T09:43:44Z"
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/impedance_report.json": {
       "sha256": "2b1b2c350a2bfbe9d4b14b2a7166078c5dd90e907eed73245e90376ba20913f0",
       "size": 17001,
-      "mtime": "2026-12-20T09:43:45Z"
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/length_match.json": {
       "sha256": "eb98fe9a754e855a7d0e667ccbd12f70768ccf986ac0f931c6e370b16a9016c3",
       "size": 2705,
-      "mtime": "2026-12-20T09:43:45Z"
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/reference_plane.json": {
       "sha256": "30b87625adfce5128663c63d4af68b3386a8e6b1ed4974c8c877363f800b5a9d",
       "size": 710,
-      "mtime": "2026-12-20T09:43:45Z"
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/s2_report.md": {
       "sha256": "98984c910f7a36098f62d7b5aee6efef6f72ae0a89c0eac50c107bf342b1b08d",
@@ -654,9 +654,9 @@
       "mtime": "2026-12-19T07:44:27Z"
     },
     "s2/summary.json": {
-      "sha256": "ce6e8655a6b335c4e276a2fac206784dc9c10bb29cbee273b7b6f8e076a49b1e",
-      "size": 842,
-      "mtime": "2026-12-20T09:43:45Z"
+      "sha256": "3632e87ed661af087e8e69f749059077f9f5e74c7f8afb9e7ccb56e266a94358",
+      "size": 2111,
+      "mtime": "2026-12-23T16:24:14Z"
     },
     "s2/translation_sample.json": {
       "sha256": "027f2d5d46d4fa28040e9790b577f2588e201320cf23f6ef09e5495e77cfc3c7",
@@ -669,9 +669,9 @@
       "mtime": "2026-12-19T16:55:38Z"
     },
     "s4/s4_report.md": {
-      "sha256": "844d4e8534a7ca99a8407c0c2b1050a366f992d430de03389063472e4465d7b1",
-      "size": 27269,
-      "mtime": "2026-12-20T10:06:27Z"
+      "sha256": "7e306e7e1c2c041561ebbcdf22623a57bc07473eb2c79c21fd652c5262889755",
+      "size": 32595,
+      "mtime": "2026-12-23T16:25:18Z"
     },
     "schematic/erc_report.json": {
       "sha256": "18d9ebf72f776170c4aaefaf887c8938387a119028ab1f1ee50dff3b33649937",

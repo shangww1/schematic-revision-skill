@@ -150,3 +150,53 @@ console.log(JSON.stringify({
     assert "I010" in out["i010"], out
     assert "I011" in out["i011"], out
     assert "I012" in out["i012"], out
+
+
+# --------------------------------------------------------------------------- 阶段 2：scope 拆分
+def test_summary_scope_splits_measurable_and_requires_copper():
+    """summary.json 必须拆 measurable（现在可算）与 requires_copper（要铺铜后实测），
+    并明示 declared only 范围（12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对）。"""
+    s = json.loads((S2 / "summary.json").read_text(encoding="utf-8"))
+    assert s["schema"] == "hs-summary/1"
+    scope = s["scope"]
+    assert scope["declaredOnly"] is True
+    assert scope["declaredOnlyScope"] == "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
+    # measurable 的计数与 counts 一致（同一批声明目标）
+    m = scope["measurable"]
+    assert m["impedance"]["count"] == s["counts"]["impedance"] == 12
+    assert m["diffPairs"]["count"] == s["counts"]["diffPairs"] == 2
+    assert m["lengthGroups"]["count"] == s["counts"]["lengthGroups"] == 3
+    assert m["referencePlanes"]["count"] == s["counts"]["referencePlanes"] == 2
+    # requires_copper 五类齐全（含串扰 0 对）
+    rc = scope["requires_copper"]
+    assert set(rc) == {"impedance", "diffPairs", "lengthGroups", "referencePlanes", "crosstalk"}
+    assert rc["crosstalk"]["count"] == s["counts"]["crosstalkPairs"] == 0
+    for k, v in rc.items():
+        assert v.get("needs"), "requires_copper.%s 缺 needs 说明" % k
+    for k, v in m.items():
+        assert v.get("basis"), "measurable.%s 缺 basis 说明" % k
+
+
+# --------------------------------------------------------------------------- 阶段 2：scope 拆分
+def test_summary_scope_splits_measurable_and_requires_copper():
+    """summary.json 必须拆 measurable（现在可算）与 requires_copper（要铺铜后实测），
+    并明示 declared only 范围（12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对）。"""
+    s = json.loads((S2 / "summary.json").read_text(encoding="utf-8"))
+    assert s["schema"] == "hs-summary/1"
+    scope = s["scope"]
+    assert scope["declaredOnly"] is True
+    assert scope["declaredOnlyScope"] == "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
+    # measurable 的计数与 counts 一致（同一批声明目标）
+    m = scope["measurable"]
+    assert m["impedance"]["count"] == s["counts"]["impedance"] == 12
+    assert m["diffPairs"]["count"] == s["counts"]["diffPairs"] == 2
+    assert m["lengthGroups"]["count"] == s["counts"]["lengthGroups"] == 3
+    assert m["referencePlanes"]["count"] == s["counts"]["referencePlanes"] == 2
+    # requires_copper 五类齐全（含串扰 0 对）
+    rc = scope["requires_copper"]
+    assert set(rc) == {"impedance", "diffPairs", "lengthGroups", "referencePlanes", "crosstalk"}
+    assert rc["crosstalk"]["count"] == s["counts"]["crosstalkPairs"] == 0
+    for k, v in rc.items():
+        assert v.get("needs"), "requires_copper.%s 缺 needs 说明" % k
+    for k, v in m.items():
+        assert v.get("basis"), "measurable.%s 缺 basis 说明" % k

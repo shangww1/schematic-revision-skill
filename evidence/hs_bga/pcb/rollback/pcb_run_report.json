@@ -169,7 +169,8 @@
             "lengthGroups": 3,
             "referencePlanes": 2,
             "crosstalkPairs": 0
-          }
+          },
+          "declaredOnlyScope": "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
         },
         "drc": {
           "codes": [
@@ -334,7 +335,8 @@
             "lengthGroups": 3,
             "referencePlanes": 2,
             "crosstalkPairs": 0
-          }
+          },
+          "declaredOnlyScope": "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
         },
         "drc": {
           "codes": [
@@ -486,7 +488,8 @@
             "lengthGroups": 3,
             "referencePlanes": 2,
             "crosstalkPairs": 0
-          }
+          },
+          "declaredOnlyScope": "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
         },
         "drc": {
           "codes": [

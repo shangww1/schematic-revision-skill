@@ -1,7 +1,7 @@
 {
   "schema": "hs-summary/1",
   "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
-  "generatedAt": "2026-12-20T09:43:33.142Z",
+  "generatedAt": "2026-12-23T16:24:14.718Z",
   "counts": {
     "impedance": 12,
     "diffPairs": 2,
@@ -38,5 +38,49 @@
       "declared only"
     ],
     "crosstalk": "no_copper"
+  },
+  "scope": {
+    "measurable": {
+      "impedance": {
+        "count": 12,
+        "basis": "declared 目标 + solvedPerLayer 公式解算（IPC-2141 闭式近似，非 2D 场解）"
+      },
+      "diffPairs": {
+        "count": 2,
+        "basis": "declared gap/targetZdiff + solved 表"
+      },
+      "lengthGroups": {
+        "count": 3,
+        "basis": "declared toleranceMil（声明容差，未量实测长度）"
+      },
+      "referencePlanes": {
+        "count": 2,
+        "basis": "declared net/layer（声明层与网）"
+      }
+    },
+    "requires_copper": {
+      "impedance": {
+        "count": 12,
+        "needs": "实测铜几何（线宽/铜厚/介质）→ 实测 Z0"
+      },
+      "diffPairs": {
+        "count": 2,
+        "needs": "实测走线 → 实测差分阻抗"
+      },
+      "lengthGroups": {
+        "count": 3,
+        "needs": "实测走线端点 → 实测等长偏差"
+      },
+      "referencePlanes": {
+        "count": 2,
+        "needs": "实际铺铜 → 覆盖/缺口"
+      },
+      "crosstalk": {
+        "count": 0,
+        "needs": "实际相邻走线几何 → 串扰对"
+      }
+    },
+    "declaredOnly": true,
+    "declaredOnlyScope": "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"
   }
 }
