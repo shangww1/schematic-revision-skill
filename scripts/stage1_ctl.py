@@ -288,12 +288,12 @@ def check_s1_6(_state=None) -> tuple[bool, list[str]]:
     return ok, msgs
 
 
-def check_s1_7(_state=None) -> tuple[bool, list[str]]:
+def check_s1_7(_state=None, _prospective: str | None = None) -> tuple[bool, list[str]]:
     try:
         s = _load()["stage1"]
     except Exception as e:  # noqa: BLE001
         return False, ["STATE 不可读：%s" % e]
-    status = s.get("status")
+    status = _prospective or s.get("status")
     if status == "no_go":
         p = EV / "NEGATIVE.md"
         if not p.exists() or p.stat().st_size < 100:
@@ -396,7 +396,11 @@ def cmd_done(args: argparse.Namespace) -> int:
     st = _load()
     s = st["stage1"]
     sub = args.sub
-    ok, msgs = CHECKS[sub](s)
+    if sub == "S1.7":
+        # S1.7 的验收对象就是它自己即将写入的终态：按 --go 预判 done / no_go 再校验产物
+        ok, msgs = CHECKS[sub](s, _prospective="done" if args.go else "no_go")
+    else:
+        ok, msgs = CHECKS[sub](s)
     if not ok and not args.force:
         print("check %s FAIL，不标记 done：" % sub)
         for m in msgs:

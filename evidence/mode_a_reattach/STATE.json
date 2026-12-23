@@ -1,11 +1,11 @@
 {
   "stage1": {
     "started_at": "2026-12-22T23:46:24+0800",
-    "active_min": 80,
+    "active_min": 84,
     "current": "S1.7",
-    "status": "pending",
-    "last_commit": "fb96c34",
-    "next_action": "S1.7：收尾结算（Go 分支）——更新 AGENTS.md 的 Mode A 口径一句 + STATE 记 allowed_actions 含 move+reattach",
+    "status": "done",
+    "last_commit": "477141b",
+    "next_action": "阶段 1 完成（Go）→ 进入阶段 2：规格门 + 双门禁 + 规则基线（12-31 起）",
     "open_questions": [],
     "results": {
       "S1.0": {
@@ -68,6 +68,18 @@
         "suiteCases": "157 passed, 27 skipped",
         "checkFrozen": "PASS",
         "canonicalDecision": "canonical real_loop_report/layout_decision NOT overwritten because scripts/check_frozen.py freezes them vs 22b3da4; G19 evidence lives at evidence/mode_a_reattach/s1_5/ and docs point there"
+      },
+      "S1.7": {
+        "ok": true,
+        "at": "2026-12-23T22:54:28+0800",
+        "verdict": "go",
+        "allowed_actions_includes": "move+reattach",
+        "stage2_note": "阶段 2 的 allowed_actions 含 move+reattach；safe-carrier 仍为默认",
+        "deliverables": [
+          "cases/test_mode_a_reattach.py",
+          "evidence/mode_a_reattach/s1_5/",
+          "README/ACCEPTANCE G19/SKILL 口径"
+        ]
       }
     }
   }
