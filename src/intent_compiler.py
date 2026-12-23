@@ -240,3 +240,52 @@ def compile_intent(text: str, netlist: dict[str, Any] | None = None,
 
 def load_samples(path: str | Path) -> list[dict[str, Any]]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def intent_fulfilled(intent: dict[str, Any], layout_decision: dict[str, Any]) -> dict[str, Any]:
+    """判断「意图要求的 scope 元件是否真的被搬动了」。
+
+    背景：Mode A 真实闭环里 LLM 的 scope_refs 常是 scope 内一组器件，但护栏会退而用
+    0 引脚载波 MH1 做位移，导致 layoutDiff.equivalent=true 但用户意图并未执行。
+    本函数把「意图是否被真实执行」显式判定出来：
+
+    - 命中条件：`moved_ref`（缺省退回 `layout_ref`）∈ intent.scope_refs，且位移 ≠ 0；
+    - 或 `scope_displacements`（{ref: {dx,dy}} 或 {ref: [dx,dy]}）中至少 1 个 scope 元件位移 ≠ 0。
+
+    返回的 dict 含 `intent_fulfilled` 布尔字段（可直接写进 layoutDecision.intent_fulfilled）。
+    """
+    scope = [str(x) for x in (intent.get("scope_refs") or [])]
+    moved_ref = str(layout_decision.get("moved_ref") or layout_decision.get("layout_ref") or "")
+    dx = layout_decision.get("dx")
+    dy = layout_decision.get("dy")
+    if dx is None and isinstance(layout_decision.get("before"), dict) and isinstance(layout_decision.get("after"), dict):
+        b, a = layout_decision["before"], layout_decision["after"]
+        dx = a.get("x", 0) - b.get("x", 0)
+        dy = a.get("y", 0) - b.get("y", 0)
+    moved_ok = bool(dx or dy)
+    disp_map = layout_decision.get("scope_displacements") or {}
+    disp_in_scope: list[str] = []
+    for ref in scope:
+        d = disp_map.get(ref)
+        if isinstance(d, dict):
+            if d.get("dx") or d.get("dy"):
+                disp_in_scope.append(ref)
+        elif isinstance(d, (list, tuple)) and len(d) >= 2 and (d[0] or d[1]):
+            disp_in_scope.append(ref)
+    hit_direct = moved_ref in scope and moved_ok
+    ok = bool(hit_direct or disp_in_scope)
+    reason = (
+        "moved_ref %s 在 scope 内且位移≠0" % moved_ref if hit_direct
+        else ("scope_displacements 命中 %s" % disp_in_scope if disp_in_scope
+              else "moved_ref %s 不在 scope 内或无位移（未执行 scope 内元件搬移）" % moved_ref)
+    )
+    return {
+        "intent_fulfilled": ok,
+        "moved_ref": moved_ref,
+        "moved_in_scope": moved_ref in scope,
+        "dx": dx,
+        "dy": dy,
+        "scope_refs": scope,
+        "scope_displacement_hits": disp_in_scope,
+        "reason": reason,
+    }

@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -88,7 +89,12 @@ def _write_md(state: dict) -> None:
 
 
 def _run_pytest(args: list[str]) -> tuple[int, str]:
-    candidates = [[sys.executable, "-m", "pytest"], [shutil.which("pytest") or "pytest"]]
+    # 解释器解析顺序：调用者解释器（若装了 pytest）→ STAGE1_PYTHON 指定的解释器 → PATH 上的 pytest
+    candidates = [[sys.executable, "-m", "pytest"]]
+    env_py = os.environ.get("STAGE1_PYTHON")
+    if env_py:
+        candidates.append([env_py, "-m", "pytest"])
+    candidates.append([shutil.which("pytest") or "pytest"])
     for cmd in candidates:
         try:
             p = subprocess.run(cmd + args, cwd=str(ROOT), capture_output=True, text=True, timeout=600)
@@ -97,6 +103,8 @@ def _run_pytest(args: list[str]) -> tuple[int, str]:
         except subprocess.TimeoutExpired:
             return 124, "pytest timeout"
         out = (p.stdout or "") + (p.stderr or "")
+        if "No module named pytest" in out or "No module named 'pytest'" in out:
+            continue
         tail = "\n".join([ln for ln in out.strip().splitlines() if ln.strip()][-2:])
         return p.returncode, tail
     return 127, "pytest not available"

@@ -40,6 +40,58 @@ def build_net_map(netlist: dict[str, Any]) -> dict[str, set[tuple[str, str, str]
     return dict(nets)
 
 
+def _pin_net_map(netlist: dict[str, Any]) -> dict[tuple[str, str], str | None]:
+    """(位号, 引脚号) -> 所属网络（无网络为 None）。
+
+    接受真实 CLI invoke 完整返回（含 "netlist"）或纯网表对象（含 "components"）。
+    """
+    nl = netlist.get("netlist") if isinstance(netlist.get("netlist"), dict) else netlist
+    out: dict[tuple[str, str], str | None] = {}
+    for comp in (nl.get("components") or {}).values():
+        if not isinstance(comp, dict):
+            continue
+        props = comp.get("props") or {}
+        designator = props.get("Designator") or comp.get("id", "?")
+        for key, pin in (comp.get("pinInfoMap") or {}).items():
+            if not isinstance(pin, dict):
+                continue
+            pn = pin.get("number") or key
+            net = pin.get("net") or None
+            out[(str(designator), str(pn))] = net
+    return out
+
+
+def pin_landing(before_netlist: dict[str, Any], after_netlist: dict[str, Any]) -> dict[str, Any]:
+    """引脚落点校验：每个元件引脚在改版后必须仍属于改版前的同一网络。
+
+    与 diff_nets 的差异：diff_nets 比较整个网络成员集合，而本函数逐引脚核对落点，
+    专门拦截「移动有引脚元件后 stub 脱线、旗标接错网名、引脚换网」这类局部破坏。
+
+    orphan 为 [位号, 引脚号] 的列表，为空即全部引脚仍在原网络（orphan 为空 = 通过）。
+    """
+    b = _pin_net_map(before_netlist)
+    a = _pin_net_map(after_netlist)
+    orphan: list[list[str]] = []
+    changes: list[dict[str, Any]] = []
+    kept = 0
+    for key in sorted(b):
+        bnet = b[key]
+        anet = a.get(key, None)
+        if bnet == anet:
+            if bnet is not None:
+                kept += 1
+            continue
+        orphan.append([key[0], key[1]])
+        changes.append({"ref": key[0], "pin": key[1], "beforeNet": bnet, "afterNet": anet})
+    return {
+        "orphan": orphan,
+        "kept": kept,
+        "checkedPins": len(b),
+        "passed": not orphan,
+        "changes": changes,
+    }
+
+
 def diff_nets(
     before: dict[str, set[tuple[str, str, str]]],
     after: dict[str, set[tuple[str, str, str]]],
