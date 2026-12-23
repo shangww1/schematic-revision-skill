@@ -156,6 +156,8 @@ def run_real_revision(
     # 原理图引脚与导线按几何重合连接：移动任何有引脚的元件都会脱线。
     # MH1 是安装孔图元（raw 符号矩形 + 空焊盘，无电气引脚），可做 netlist-equivalent 布局改动的载波。
     ref_layout: str = "MH1",
+    layout_mode: str = "safe-carrier",
+    reattach_analysis: str | Path | None = None,
     pristine_dir: str | Path | None = None,
     evidence_dir: str | Path | None = None,
     llm_evidence_path: str | Path | None = None,
@@ -167,14 +169,34 @@ def run_real_revision(
 
     llm_evidence_path 缺省为 None → compile_intent 走 canonical EVIDENCE_PATH，
     现有 DeepSeek 闭环行为完全不变；多模型实测时传入子目录路径做隔离。
+
+    layout_mode：
+    - "safe-carrier"（默认，行为与历史完全一致）：移动 0 引脚载波 MH1，网表不变；
+    - "move+reattach"（S1.5）：真正移动 scope 内的有引脚元件（默认 U2），对脱线引脚
+      画短 stub + 同网名 flag 重连（坐标取 reattach_analysis 的 chosen），并校验
+      pin_landing 与 stub 几何；默认目录见 DEFAULT_REATTACH_ANALYSIS。
     """
-    from netlist_diff import canonical_hash, diff_nets, load_real_netlist
+    from intent_compiler import intent_fulfilled
+    from netlist_diff import canonical_hash, diff_nets, load_real_netlist, pin_landing
     from orthogonal_check import (
+        check_reattach_stubs,
         check_stub_integrity,
         evaluate_guards,
         verify_before_save,
     )
     import workspace as ws
+
+    if layout_mode not in ("safe-carrier", "move+reattach"):
+        raise ValueError("unknown layout_mode: %r" % layout_mode)
+    reattach_plan: dict[str, Any] | None = None
+    if layout_mode == "move+reattach":
+        ana_path = Path(reattach_analysis) if reattach_analysis else (
+            Path(__file__).resolve().parents[1] / "evidence" / "mode_a_reattach" / "s1_1" / "analysis.json"
+        )
+        _ana = json.loads(ana_path.read_text(encoding="utf-8"))
+        if not _ana.get("chosen") or len(_ana["chosen"].get("stubs") or []) < 1:
+            raise RuntimeError("reattach analysis has no chosen stubs: %s" % ana_path)
+        reattach_plan = _ana
 
     repo = Path(__file__).resolve().parents[1]
     ev = Path(evidence_dir) if evidence_dir else repo / "evidence"
@@ -231,20 +253,43 @@ def run_real_revision(
         pinned_scope = sorted(
             set(intent.get("scope_refs") or []) & set(before_map)
         )
-        layout_decision = {
-            "llm_scope_refs": list(intent.get("scope_refs") or []),
-            "pinned_scope_refs_rejected": pinned_scope,
-            "layout_ref": ref_layout,
-            "layout_ref_source": "safe_zero_pin_primitive" if pinned_scope
-                                 else "no_pinned_scope_refs",
-            "rationale": (
-                "%s 是真实存在但无电气引脚的图元（安装孔），移动它不改变任何网络成员；"
-                "若直接搬移 scope 中的有引脚元件（如 U2/I2C），会破坏坐标重合连通，"
-                "必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。" % ref_layout
-            ),
-        }
+        if layout_mode == "move+reattach":
+            _chosen = reattach_plan["chosen"]
+            _target = str(reattach_plan.get("ref") or "U2")
+            layout_decision = {
+                "mode": "move+reattach",
+                "llm_scope_refs": list(intent.get("scope_refs") or []),
+                "pinned_scope_refs_rejected": [],
+                "layout_ref": _target,
+                "moved_ref": _target,
+                "layout_ref_source": "move_with_net_flag_reattach",
+                "target_in_scope": _target in set(intent.get("scope_refs") or []),
+                "displacement": dict(_chosen["displacement"]),
+                "dx": _chosen["displacement"]["dx"],
+                "dy": _chosen["displacement"]["dy"],
+                "reattached_pins": [s["pin"] for s in _chosen.get("stubs") or []],
+                "rationale": (
+                    "真正移动 scope 内的有引脚元件 %s（位移 %s），移动后用短 stub + 同网名 "
+                    "net flag 重连全部脱线引脚；stub 坐标取自 S1.1 几何扫描的 chosen。"
+                    % (_target, _chosen["displacement"])
+                ),
+            }
+            layout_ref = _target
+        else:
+            layout_decision = {
+                "llm_scope_refs": list(intent.get("scope_refs") or []),
+                "pinned_scope_refs_rejected": pinned_scope,
+                "layout_ref": ref_layout,
+                "layout_ref_source": "safe_zero_pin_primitive" if pinned_scope
+                                     else "no_pinned_scope_refs",
+                "rationale": (
+                    "%s 是真实存在但无电气引脚的图元（安装孔），移动它不改变任何网络成员；"
+                    "若直接搬移 scope 中的有引脚元件（如 U2/I2C），会破坏坐标重合连通，"
+                    "必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。" % ref_layout
+                ),
+            }
+            layout_ref = ref_layout
         _write_json(ev / "layout_decision.json", layout_decision)
-        layout_ref = ref_layout
 
         # 3) 负对照：真实改位号 -> diff 必须非 0（打破循环论证的关键门）
         probe_ref = mut_ref + "_PROBE"
@@ -296,24 +341,66 @@ def run_real_revision(
         revert_diff = diff_nets(before_map, revert_map)
 
         # 5) 正向：布局改动 -> 网表成员必须不变
-        bridge.invoke(
-            session_id, "mutate_layout.js",
-            args={"ref": layout_ref, "dx": 200, "dy": 0},
-            log_name="cli_mutate_layout.json",
-        )
+        pin_landing_res: dict[str, Any] | None = None
+        reattach_stubs: list[dict[str, Any]] = []
+        if layout_mode == "move+reattach":
+            _chosen5 = reattach_plan["chosen"]
+            reattach_stubs = list(_chosen5.get("stubs") or [])
+            _mut_args = {
+                "ref": layout_ref,
+                "dx": _chosen5["displacement"]["dx"],
+                "dy": _chosen5["displacement"]["dy"],
+                "reattach": reattach_stubs,
+            }
+            _mut_res = bridge.invoke(
+                session_id, "mutate_layout.js",
+                args=_mut_args,
+                log_name="cli_mutate_layout.json",
+                out=ev / "cli_mutate_layout.json",
+            )
+            layout_decision["before"] = _mut_res.get("before")
+            layout_decision["after"] = _mut_res.get("after")
+            layout_decision["reattach_result"] = _mut_res.get("reattached")
+            # 意图是否真的被执行：moved_ref ∈ scope 且位移≠0
+            _ful = intent_fulfilled(intent, layout_decision)
+            layout_decision["intent_fulfilled"] = _ful["intent_fulfilled"]
+            layout_decision["intent_fulfilled_detail"] = _ful
+            _write_json(ev / "layout_decision.json", layout_decision)
+        else:
+            bridge.invoke(
+                session_id, "mutate_layout.js",
+                args={"ref": layout_ref, "dx": 200, "dy": 0},
+                log_name="cli_mutate_layout.json",
+            )
         bridge.invoke(
             session_id, "export_netlist.js",
             args={"requirePageCount": require_page_count},
             log_name="cli_export_after_layout.json",
             out=ev / "netlist_after_layout.json",
         )
-        after_map = build_net_map(load_real_netlist(ev / "netlist_after_layout.json"))
+        after_netlist = load_real_netlist(ev / "netlist_after_layout.json")
+        after_map = build_net_map(after_netlist)
         after_diff = diff_nets(before_map, after_map)
-        after_stub = check_stub_integrity(after_map, before_map=before_map)
+        if layout_mode == "move+reattach":
+            pin_landing_res = pin_landing(before_netlist, after_netlist)
+            _dx = layout_decision.get("dx") or 0
+            _dy = layout_decision.get("dy") or 0
+            _moved_tips = {
+                str(p["num"]): (p["tip"][0] + _dx, p["tip"][1] + _dy)
+                for p in (reattach_plan or {}).get("u2", {}).get("pins", [])
+            }
+            after_stub = check_stub_integrity(
+                after_map, before_map=before_map,
+                reattach_stubs=reattach_stubs,
+                pin_positions=_moved_tips,
+            )
+        else:
+            after_stub = check_stub_integrity(after_map, before_map=before_map)
         can_save = (
             verify_before_save(after_diff)
             and after_stub["passed"]
             and revert_diff["equivalent"]
+            and (pin_landing_res is None or pin_landing_res["passed"])
         )
 
         if not can_save:
@@ -432,7 +519,9 @@ def run_real_revision(
             "intent": intent,
             "selectedRef": mut_ref,
             "layoutRef": layout_ref,
+            "layoutMode": layout_mode,
             "layoutDecision": layout_decision,
+            "pinLanding": pin_landing_res,
             "beforeHash": before_hash,
             "afterWriteHash": canonical_hash(after_map),
             "readbackHash": readback_hash,

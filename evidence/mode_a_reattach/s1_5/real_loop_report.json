@@ -1,0 +1,481 @@
+{
+  "status": "PASS",
+  "clientVersion": "4.1.128.eafc08c8",
+  "sessionId": "55531a9e-90f5-4916-a915-ddec785a09c5",
+  "project": "<REPO>\\.work\\runs\\s1-5-20261223-221716\\pen_mb\\pen_mb.eprj3",
+  "workspaceReset": {
+    "pristine": "<PRISTINE>",
+    "workspace": "<REPO>\\.work\\runs\\s1-5-20261223-221716\\pen_mb",
+    "fileCount": 3
+  },
+  "intentSource": "llm",
+  "intent": {
+    "intent": "把 I2C 相关器件聚拢，其它别动",
+    "is_layout_only": true,
+    "modules": [
+      "I2C"
+    ],
+    "scope_nets": [
+      "I2C_SCL",
+      "I2C_SDA"
+    ],
+    "scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "locked_nets": [
+      "3V3",
+      "BTN_A",
+      "BTN_B",
+      "EN_RESET",
+      "GND",
+      "I2C_SCL",
+      "I2C_SDA",
+      "IMU1_INT",
+      "IMU2_INT",
+      "LED_A",
+      "LED_DRV",
+      "NC",
+      "UART_RX",
+      "UART_TX",
+      "VBUS_5V",
+      "VBUS_SENSE"
+    ],
+    "assertions": [
+      {
+        "type": "netlist_equivalent",
+        "rule": "仅调整元件位置，不新增、删除或改接任何网络连接，网表保持等价"
+      },
+      {
+        "type": "scope_only",
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7，其余器件位置不变"
+      },
+      {
+        "type": "net_unchanged",
+        "rule": "I2C_SCL 与 I2C_SDA 的端点成员集合改版前后保持一致"
+      }
+    ],
+    "rationale": "意图为纯布局调整：将 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7 聚拢摆放。不改动任何连接，网表等价，其它器件与网络位置保持原样。",
+    "derived_fields": [
+      "locked_nets"
+    ],
+    "source": "llm",
+    "fallback_reason": null
+  },
+  "selectedRef": "U7",
+  "layoutRef": "U2",
+  "layoutMode": "move+reattach",
+  "layoutDecision": {
+    "mode": "move+reattach",
+    "llm_scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "pinned_scope_refs_rejected": [],
+    "layout_ref": "U2",
+    "moved_ref": "U2",
+    "layout_ref_source": "move_with_net_flag_reattach",
+    "target_in_scope": true,
+    "displacement": {
+      "dx": -80,
+      "dy": 0
+    },
+    "dx": -80,
+    "dy": 0,
+    "reattached_pins": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "rationale": "真正移动 scope 内的有引脚元件 U2（位移 {'dx': -80, 'dy': 0}），移动后用短 stub + 同网名 net flag 重连全部脱线引脚；stub 坐标取自 S1.1 几何扫描的 chosen。",
+    "before": {
+      "x": 1580,
+      "y": 350
+    },
+    "after": {
+      "x": 1500,
+      "y": 350
+    },
+    "reattach_result": [
+      {
+        "pin": "1",
+        "net": "3V3",
+        "tip": [
+          1455,
+          335
+        ],
+        "end": [
+          1415,
+          335
+        ],
+        "flagPos": [
+          1415,
+          335
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "1f9093e5f037219a",
+        "flagId": "70bd4dfecb1da668"
+      },
+      {
+        "pin": "3",
+        "net": "I2C_SCL",
+        "tip": [
+          1455,
+          345
+        ],
+        "end": [
+          1415,
+          345
+        ],
+        "flagPos": [
+          1415,
+          345
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "1c0e19ef3be753c4",
+        "flagId": "0e43d0570df7a296"
+      },
+      {
+        "pin": "5",
+        "net": "NC",
+        "tip": [
+          1455,
+          355
+        ],
+        "end": [
+          1415,
+          355
+        ],
+        "flagPos": [
+          1415,
+          355
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "80593e91f1fe7998",
+        "flagId": "07df642ca01a63ef"
+      },
+      {
+        "pin": "7",
+        "net": "GND",
+        "tip": [
+          1455,
+          365
+        ],
+        "end": [
+          1415,
+          365
+        ],
+        "flagPos": [
+          1415,
+          365
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "e6ca9930b36ec71c",
+        "flagId": "e99b5d034b8af0a0"
+      },
+      {
+        "pin": "2",
+        "net": "GND",
+        "tip": [
+          1545,
+          335
+        ],
+        "end": [
+          1585,
+          335
+        ],
+        "flagPos": [
+          1585,
+          335
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "ab8c92182a73f35b",
+        "flagId": "5998449f9bac095d"
+      },
+      {
+        "pin": "4",
+        "net": "I2C_SDA",
+        "tip": [
+          1545,
+          345
+        ],
+        "end": [
+          1585,
+          345
+        ],
+        "flagPos": [
+          1585,
+          345
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "2f118b2443b3f995",
+        "flagId": "7a45008c0bda8391"
+      },
+      {
+        "pin": "6",
+        "net": "NC",
+        "tip": [
+          1545,
+          355
+        ],
+        "end": [
+          1585,
+          355
+        ],
+        "flagPos": [
+          1585,
+          355
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "4066e7d30dcd83ac",
+        "flagId": "1168472b3807f751"
+      },
+      {
+        "pin": "8",
+        "net": "IMU1_INT",
+        "tip": [
+          1545,
+          365
+        ],
+        "end": [
+          1585,
+          365
+        ],
+        "flagPos": [
+          1585,
+          365
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "5c0d11786baa48fa",
+        "flagId": "d1f985d4e0337a96"
+      }
+    ],
+    "intent_fulfilled": true,
+    "intent_fulfilled_detail": {
+      "intent_fulfilled": true,
+      "moved_ref": "U2",
+      "moved_in_scope": true,
+      "dx": -80,
+      "dy": 0,
+      "scope_refs": [
+        "J2",
+        "R1",
+        "R2",
+        "U2",
+        "U3",
+        "U7"
+      ],
+      "scope_displacement_hits": [],
+      "reason": "moved_ref U2 在 scope 内且位移≠0"
+    }
+  },
+  "pinLanding": {
+    "orphan": [],
+    "kept": 77,
+    "checkedPins": 77,
+    "passed": true,
+    "changes": []
+  },
+  "beforeHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "afterWriteHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "readbackHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "netlistStats": {
+    "before": {
+      "nets": 16,
+      "endpoints": 77,
+      "components": 24
+    },
+    "afterLayout": {
+      "nets": 16,
+      "endpoints": 77
+    },
+    "readback": {
+      "nets": 16,
+      "endpoints": 77
+    }
+  },
+  "revertDiff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "layoutDiff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "guards": {
+    "stub": {
+      "isolated_networks": {},
+      "passed": true
+    },
+    "readback": {
+      "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "passed": true
+    },
+    "assertions": [
+      {
+        "type": "netlist_equivalent",
+        "ok": true,
+        "rule": "仅调整元件位置，不新增、删除或改接任何网络连接，网表保持等价"
+      },
+      {
+        "type": "scope_only",
+        "ok": null,
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7，其余器件位置不变"
+      },
+      {
+        "type": "net_unchanged",
+        "ok": true,
+        "rule": "I2C_SCL 与 I2C_SDA 的端点成员集合改版前后保持一致"
+      }
+    ],
+    "assertions_ok": true,
+    "can_save": true,
+    "passed": true
+  },
+  "saveProbe": {
+    "saved": true,
+    "diskFile": "<REPO>//.work//runs//s1-5-20261223-221716//pen_mb//pen_mb.eprj3",
+    "existsInFileSystem": true,
+    "probeError": null,
+    "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+  },
+  "diskEvidence": {
+    "method": "sha256 fingerprints: pristine -> preRun -> preSave -> postSave",
+    "pristineManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 506461,
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 306,
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798014024.711,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+      }
+    },
+    "preRunManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 506461,
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 306,
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798014024.711,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+      }
+    },
+    "preSaveManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 568493,
+        "mtime": 1798035549.453,
+        "sha256": "12c54a005e782abfc9f70a1b62e39e354a23218468d8d790f28727f4f2483a59"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 304,
+        "mtime": 1798035523.369,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798035548.654,
+        "sha256": "595e7f13800b9f823653f1344c8187e78b7ceaaf3b3c0167f260f5dfad528cde"
+      }
+    },
+    "postSaveManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 568493,
+        "mtime": 1798035549.453,
+        "sha256": "12c54a005e782abfc9f70a1b62e39e354a23218468d8d790f28727f4f2483a59"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 304,
+        "mtime": 1798035523.369,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798035548.654,
+        "sha256": "595e7f13800b9f823653f1344c8187e78b7ceaaf3b3c0167f260f5dfad528cde"
+      }
+    },
+    "changedOnSaveWindow": [],
+    "differsFromPristine": [
+      "pen_mb.eprj3",
+      "sch/Schematic1/P1.esch2",
+      "sch/Schematic1/Schematic1.ecfg"
+    ],
+    "persisted": true,
+    "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
+    "saveProbeRaw": {
+      "saved": true,
+      "diskFile": "<REPO>//.work//runs//s1-5-20261223-221716//pen_mb//pen_mb.eprj3",
+      "existsInFileSystem": true,
+      "probeError": null,
+      "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+    },
+    "note": "save_and_probe 的 probeError 只说明扩展外部交互权限未启用，不作为落盘依据，也不妨碍目录式工程的自动同步。"
+  },
+  "drc": {
+    "gate": true,
+    "errorCount": 0,
+    "warnCount": 0,
+    "baselineErrorCount": 0,
+    "newErrors": []
+  },
+  "structureValidation": {
+    "errors": [],
+    "warnings": []
+  },
+  "structure": {
+    "totalErrorCount": 0,
+    "baselineTotalErrorCount": 0,
+    "dedupBaselineErrorCount": 0,
+    "newErrorCount": 0,
+    "countingRule": "totalErrorCount 为 validate.js 逐条输出；dedupBaselineErrorCount 为同一规则+对象的去重集合，仅用于判定新增。"
+  },
+  "structureBaselineErrorCount": 0,
+  "newStructureErrors": [],
+  "verdict": "COMMIT"
+}

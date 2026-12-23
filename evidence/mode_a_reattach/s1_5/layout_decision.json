@@ -1,0 +1,221 @@
+{
+  "mode": "move+reattach",
+  "llm_scope_refs": [
+    "J2",
+    "R1",
+    "R2",
+    "U2",
+    "U3",
+    "U7"
+  ],
+  "pinned_scope_refs_rejected": [],
+  "layout_ref": "U2",
+  "moved_ref": "U2",
+  "layout_ref_source": "move_with_net_flag_reattach",
+  "target_in_scope": true,
+  "displacement": {
+    "dx": -80,
+    "dy": 0
+  },
+  "dx": -80,
+  "dy": 0,
+  "reattached_pins": [
+    "1",
+    "3",
+    "5",
+    "7",
+    "2",
+    "4",
+    "6",
+    "8"
+  ],
+  "rationale": "真正移动 scope 内的有引脚元件 U2（位移 {'dx': -80, 'dy': 0}），移动后用短 stub + 同网名 net flag 重连全部脱线引脚；stub 坐标取自 S1.1 几何扫描的 chosen。",
+  "before": {
+    "x": 1580,
+    "y": 350
+  },
+  "after": {
+    "x": 1500,
+    "y": 350
+  },
+  "reattach_result": [
+    {
+      "pin": "1",
+      "net": "3V3",
+      "tip": [
+        1455,
+        335
+      ],
+      "end": [
+        1415,
+        335
+      ],
+      "flagPos": [
+        1415,
+        335
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "1f9093e5f037219a",
+      "flagId": "70bd4dfecb1da668"
+    },
+    {
+      "pin": "3",
+      "net": "I2C_SCL",
+      "tip": [
+        1455,
+        345
+      ],
+      "end": [
+        1415,
+        345
+      ],
+      "flagPos": [
+        1415,
+        345
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "1c0e19ef3be753c4",
+      "flagId": "0e43d0570df7a296"
+    },
+    {
+      "pin": "5",
+      "net": "NC",
+      "tip": [
+        1455,
+        355
+      ],
+      "end": [
+        1415,
+        355
+      ],
+      "flagPos": [
+        1415,
+        355
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "80593e91f1fe7998",
+      "flagId": "07df642ca01a63ef"
+    },
+    {
+      "pin": "7",
+      "net": "GND",
+      "tip": [
+        1455,
+        365
+      ],
+      "end": [
+        1415,
+        365
+      ],
+      "flagPos": [
+        1415,
+        365
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "e6ca9930b36ec71c",
+      "flagId": "e99b5d034b8af0a0"
+    },
+    {
+      "pin": "2",
+      "net": "GND",
+      "tip": [
+        1545,
+        335
+      ],
+      "end": [
+        1585,
+        335
+      ],
+      "flagPos": [
+        1585,
+        335
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "ab8c92182a73f35b",
+      "flagId": "5998449f9bac095d"
+    },
+    {
+      "pin": "4",
+      "net": "I2C_SDA",
+      "tip": [
+        1545,
+        345
+      ],
+      "end": [
+        1585,
+        345
+      ],
+      "flagPos": [
+        1585,
+        345
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "2f118b2443b3f995",
+      "flagId": "7a45008c0bda8391"
+    },
+    {
+      "pin": "6",
+      "net": "NC",
+      "tip": [
+        1545,
+        355
+      ],
+      "end": [
+        1585,
+        355
+      ],
+      "flagPos": [
+        1585,
+        355
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "4066e7d30dcd83ac",
+      "flagId": "1168472b3807f751"
+    },
+    {
+      "pin": "8",
+      "net": "IMU1_INT",
+      "tip": [
+        1545,
+        365
+      ],
+      "end": [
+        1585,
+        365
+      ],
+      "flagPos": [
+        1585,
+        365
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "5c0d11786baa48fa",
+      "flagId": "d1f985d4e0337a96"
+    }
+  ],
+  "intent_fulfilled": true,
+  "intent_fulfilled_detail": {
+    "intent_fulfilled": true,
+    "moved_ref": "U2",
+    "moved_in_scope": true,
+    "dx": -80,
+    "dy": 0,
+    "scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "scope_displacement_hits": [],
+    "reason": "moved_ref U2 在 scope 内且位移≠0"
+  }
+}

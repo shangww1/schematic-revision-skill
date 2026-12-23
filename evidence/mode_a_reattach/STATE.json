@@ -1,11 +1,11 @@
 {
   "stage1": {
     "started_at": "2026-12-22T23:46:24+0800",
-    "active_min": 46,
-    "current": "S1.5",
+    "active_min": 70,
+    "current": "S1.6",
     "status": "pending",
-    "last_commit": "d65e24f",
-    "next_action": "S1.5：run_real_revision 增 layout_mode='move+reattach'，独立副本真实闭环（硬门 2）",
+    "last_commit": "cae5c78",
+    "next_action": "S1.6：新增 cases/test_mode_a_reattach.py 真实门用例 + canonical 证据/文档更新（先备份安全载波版）",
     "open_questions": [],
     "results": {
       "S1.0": {
@@ -45,6 +45,19 @@
         "at": "2026-12-23T16:48:38+0800",
         "guardsUnitPassed": 9,
         "suiteCases": "156 passed, 26 skipped"
+      },
+      "S1.5": {
+        "ok": true,
+        "at": "2026-12-23T22:36:15+0800",
+        "go": true,
+        "verdict": "COMMIT",
+        "moved_ref": "U2",
+        "dx": -80,
+        "dy": 0,
+        "intent_fulfilled": true,
+        "pin_landing_orphan": 0,
+        "persisted": true,
+        "intentSource": "llm"
       }
     }
   }
