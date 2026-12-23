@@ -6,9 +6,7 @@
     "status": "done",
     "last_commit": "477141b",
     "next_action": "阶段 1 完成（Go）→ 进入阶段 2：规格门 + 双门禁 + 规则基线（12-31 起）",
-    "open_questions": [
-      "B7 push 未完成（2026-12-23 22:56 代理 502），本地提交 5db9e45 已成立；下次联网或进入阶段 2 前补推 origin/main"
-    ],
+    "open_questions": [],
     "results": {
       "S1.0": {
         "ok": true,
