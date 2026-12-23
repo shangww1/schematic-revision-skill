@@ -183,5 +183,40 @@
       "source": "clearance 3.94 mil = 0.1 mm（JLC 6 层标准工艺）；min_track 3.75 mil = 0.09525 mm 系实测 EDA 自动布线器在 BGA 焊盘入口（pad-entry 缩颈）使用的最小线宽（S3 实测：8 mil 类宽在线路主体，BGA 逃逸段缩至 3.75 mil）——位于 JLC 6 层高级工艺 0.09 mm 以内、但低于标准 0.1 mm，列为已知工艺折衷（报告如实记录）",
       "tier": "router-measured"
     }
+  },
+  "constraint_gate": {
+    "schema": "constraint-gate/1",
+    "note": "阶段 2 标注：每条规则在本板的 enforced 语义（只增标注，不改 R1–R5 阈值数值）。运行报告 P5/P6/P10 会带出同名 constraint_gate 块与 rule_set_sha256。",
+    "rules": {
+      "R1": {
+        "enforced": "declared_only",
+        "reason": "无地铜（无铺铜）时无法计算环路面积；铺铜后复评"
+      },
+      "R2": {
+        "enforced": "declared_only",
+        "reason": "无地铜多边形（无铺铜）时不判回流连续性；铺铜后复评"
+      },
+      "R3": {
+        "enforced": true,
+        "reason": "去耦 20 对（C6–C23 3V3 / C32–C33 3V3）逐对实测距离，level=warn（不阻断）"
+      },
+      "R4": {
+        "enforced": "declared_only",
+        "reason": "groups 为空（无分流采样电路）→ 规则 skip"
+      },
+      "R5": {
+        "enforced": true,
+        "reason": "clearance_mil=3.94 / min_track_mil=3.75 由 DRC 执行（level=error）"
+      }
+    },
+    "highspeed": {
+      "enforced": "declared_only",
+      "reason": "无铺铜：12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对 仅为声明（见 evidence/hs_bga/s2/summary.json 的 scope）"
+    },
+    "drc": {
+      "tool": "scripts/pcb_drc_full.js (scripts/lib/drc.js)",
+      "codes": ["D001", "D002", "D003", "D004", "D005", "D006"],
+      "allowsDisabledCategories": []
+    }
   }
 }
