@@ -184,6 +184,7 @@ def run_real_revision(
         evaluate_guards,
         verify_before_save,
     )
+    from revision_spec import build_spec, criteria_check, evidence_from_report, spec_gate
     import workspace as ws
 
     if layout_mode not in ("safe-carrier", "move+reattach"):
@@ -245,6 +246,45 @@ def run_real_revision(
         intent = compile_intent(intent_text, netlist=before_netlist,
                                 evidence_path=llm_evidence_path)
         assert_intent_guards(intent, before_map)
+
+        # 2.1) 规格门（阶段 2）：把意图写成机器可检契约，先过门再允许任何写操作。
+        #      口径如实：此时仅做了只读导出与意图编译，未调用任何 mutate/save；
+        #      不过门 → SPEC_REJECTED（原因码见 revision_spec.spec_gate）。
+        design_refs = sorted({
+            str(c.get("props", {}).get("Designator"))
+            for c in (before_netlist.get("components") or {}).values()
+            if isinstance(c, dict) and (c.get("props") or {}).get("Designator")
+        })
+        spec = build_spec(
+            intent,
+            snapshot_sha256=before_hash,
+            design_refs=design_refs,
+            layout_mode=layout_mode,
+            carrier_ref=ref_layout if layout_mode == "safe-carrier" else None,
+        )
+        spec_gate_res = spec_gate(spec, {"snapshot_sha256": before_hash, "refs": design_refs})
+        _write_json(ev / "revision_spec.json", spec)
+        _write_json(ev / "spec_gate.json", spec_gate_res)
+        if not spec_gate_res["passed"]:
+            _write_json(ev / "guard_real_path.json", {
+                "status": "SPEC_REJECTED",
+                "reason_codes": spec_gate_res["reason_codes"],
+                "spec_gate": spec_gate_res,
+                "spec_id": spec.get("spec_id"),
+            })
+            return {
+                "status": "SPEC_REJECTED",
+                "verdict": "SPEC_REJECTED",
+                "reason_code": (spec_gate_res["reason_codes"] or ["SPEC_INVALID"])[0],
+                "reason_codes": spec_gate_res["reason_codes"],
+                "clientVersion": doctor.get("bridgeVersion"),
+                "sessionId": session_id,
+                "intentSource": intent.get("source"),
+                "beforeHash": before_hash,
+                "spec": spec,
+                "specGate": spec_gate_res,
+            }
+
         mut_ref = pick_designator(intent, before_map, preferred=ref_mutate)
         # 布局载波不能从"有电气引脚的 scope 元件"里挑：EasyEDA 靠坐标重合连通，
         # 单独移动 U2 这类元件会脱线（实测有线引脚 79→4），护栏必然 ROLLBACK。
@@ -396,11 +436,24 @@ def run_real_revision(
             )
         else:
             after_stub = check_stub_integrity(after_map, before_map=before_map)
+
+        # 5.1) 判据校验（pre 阶段：APPLY 之后、保存之前可判的判据）——任一不过 → 既有回滚路径
+        _evidence_pre = evidence_from_report({
+            "layoutDiff": after_diff,
+            "revertDiff": revert_diff,
+            "layoutDecision": layout_decision,
+            "pinLanding": pin_landing_res,
+            "guards": {"stub": after_stub},
+            "beforeHash": before_hash,
+            "negativeControl": neg_record,
+        })
+        criteria_pre = criteria_check(spec, _evidence_pre, phase="pre")
         can_save = (
             verify_before_save(after_diff)
             and after_stub["passed"]
             and revert_diff["equivalent"]
             and (pin_landing_res is None or pin_landing_res["passed"])
+            and criteria_pre["passed"]
         )
 
         if not can_save:
@@ -410,6 +463,7 @@ def run_real_revision(
                 "revert_diff": revert_diff,
                 "after_diff": after_diff,
                 "stub": after_stub,
+                "criteria_pre": criteria_pre,
             })
             return {
                 "status": "ROLLBACK",
@@ -499,8 +553,38 @@ def run_real_revision(
         ]
         structure_ok = not new_struct_errors
 
+        # 9) 判据全量校验（阶段 2）：post 判据用真实读回/DRC/结构/落盘证据。
+        #    口径保持既有语义：persisted 单独决定 COMMIT vs IN-MEMORY-ONLY；
+        #    其余判据（含 pre 阶段已判的）任一不过 → passed=False → ROLLBACK。
+        _evidence_full = evidence_from_report({
+            "layoutDiff": after_diff,
+            "netlistStats": {
+                "before": {"nets": len(before_map),
+                           "endpoints": sum(len(v) for v in before_map.values())},
+                "afterLayout": {"nets": len(after_map),
+                                "endpoints": sum(len(v) for v in after_map.values())},
+                "readback": {"nets": len(readback_map),
+                             "endpoints": sum(len(v) for v in readback_map.values())},
+            },
+            "revertDiff": revert_diff,
+            "layoutDecision": layout_decision,
+            "pinLanding": pin_landing_res,
+            "guards": guards,
+            "diskEvidence": disk_evidence,
+            "beforeHash": before_hash,
+            "readbackHash": readback_hash,
+            "drc": {"gate": drc.get("gate"), "errorCount": drc.get("errorCount"),
+                    "warnCount": drc.get("warnCount"),
+                    "newErrors": new_drc_errors},
+            "structure": {"newErrorCount": len(new_struct_errors)},
+            "negativeControl": neg_record,
+        })
+        criteria_final = criteria_check(spec, _evidence_full)
+        _criteria_non_persist_ok = all(
+            r["passed"] for r in criteria_final["results"] if r["type"] != "persisted"
+        )
         _write_json(ev / "guard_real_path.json", guards)
-        passed = guards["passed"] and drc_ok and structure_ok
+        passed = bool(guards["passed"] and drc_ok and structure_ok and _criteria_non_persist_ok)
         # 落盘没被证实就只能是 IN-MEMORY-ONLY，不能宣称"可核验落盘"。
         verdict = "COMMIT" if (passed and persisted) else (
             "IN-MEMORY-ONLY" if passed else "ROLLBACK"
@@ -536,6 +620,9 @@ def run_real_revision(
             },
             "revertDiff": revert_diff,
             "layoutDiff": after_diff,
+            "spec": spec,
+            "specGate": spec_gate_res,
+            "criteria": criteria_final,
             "guards": guards,
             "saveProbe": save_probe,
             "diskEvidence": disk_evidence,

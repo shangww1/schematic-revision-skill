@@ -79,10 +79,13 @@ def _canonical(obj: Any) -> str:
 
 
 def _criteria_for(layout_mode: str) -> list[dict[str, Any]]:
-    """按 layout_mode 产出判据清单（id 顺序固定，便于证据比对）。"""
+    """按 layout_mode 产出判据清单（id 顺序固定，便于证据比对）。
+
+    pre 阶段（APPLY 后、保存前可判）：网表等价 / 负对照 / 回退 / 移动目标合法性 / stub 完整；
+    post 阶段（保存与读回后）：三组网表规模保持 / 落盘 / 读回哈希 / DRC 无新增 / 结构无新增。
+    """
     pre: list[str] = [
         "netlist_equivalent",
-        "netlist_stats_preserved",
         "negative_control_broken",
         "revert_equivalent",
         "moved_ref_not_forbidden",
@@ -93,6 +96,7 @@ def _criteria_for(layout_mode: str) -> list[dict[str, Any]]:
     else:
         pre += ["carrier_not_in_scope"]
     post: list[str] = [
+        "netlist_stats_preserved",
         "persisted",
         "readback_hash_equal",
         "drc_no_new_errors",
@@ -485,8 +489,12 @@ def criteria_check(
 
 
 def evidence_from_report(report: dict[str, Any], negative_control: dict[str, Any] | None = None) -> dict[str, Any]:
-    """把 real_loop_report.json（+ 同目录 negative_control.json）转成 criteria_check 的扁平 evidence。"""
+    """把 real_loop_report.json（+ 同目录 negative_control.json）转成 criteria_check 的扁平 evidence。
+
+    `negative_control` 显式给出时优先；否则取 `report["negativeControl"]`（若存在）。
+    """
     r = report if isinstance(report, dict) else {}
+    neg = negative_control if negative_control is not None else r.get("negativeControl")
     return {
         "layoutDiff": r.get("layoutDiff"),
         "netlistStats": r.get("netlistStats"),
@@ -499,7 +507,7 @@ def evidence_from_report(report: dict[str, Any], negative_control: dict[str, Any
         "readbackHash": r.get("readbackHash"),
         "drc": r.get("drc"),
         "structure": r.get("structure"),
-        "negativeControl": negative_control,
+        "negativeControl": neg,
         "status": r.get("status"),
         "verdict": r.get("verdict"),
         "intentSource": r.get("intentSource"),

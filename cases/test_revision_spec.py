@@ -340,3 +340,183 @@ def test_negative_sample_count_at_least_8():
     """把上面的负样本聚合成一份清单，防止将来被删到不足 8 条。"""
     names = [n for n in globals() if n.startswith("test_gate_rejects_") or n.startswith("test_criteria_rejects_")]
     assert len(names) >= 8, names
+
+
+# --------------------------------------------------------------------------- 接线：spec_gate 拒绝 → 任何写操作都不得发生
+class _FakeBridge:
+    """只实现到 spec_gate 为止会用到的桥接方法，并记录每一次调用。"""
+
+    def __init__(self, netlist: dict):
+        self.calls: list[tuple] = []
+        self.netlist = netlist
+
+    def doctor(self):
+        return {"bridgeVersion": "fake-bridge-0"}
+
+    def reap_stale_sessions(self, path_prefix=None):
+        return []
+
+    def open_project(self, path):
+        self.calls.append(("open_project", str(path)))
+        return "sid-fake"
+
+    def invoke(self, session, js_name, *, args=None, timeout_ms=60000, log_name=None, out=None):
+        self.calls.append(("invoke", js_name))
+        if js_name == "export_netlist.js":
+            if out is not None:
+                p = Path(out)
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps({"netlist": self.netlist}, ensure_ascii=False), encoding="utf-8")
+            return {"netlist": self.netlist}
+        if js_name == "drc_probe.js":
+            return {"errors": [], "gate": True, "errorCount": 0, "warnCount": 0}
+        raise AssertionError("unexpected invoke: %s" % js_name)
+
+    def validate_structure(self, project_dir, out_log=None):
+        self.calls.append(("validate_structure",))
+        return {"errors": [], "warnings": []}
+
+    def close_session(self, session):
+        self.calls.append(("close_session", session))
+        return {"ok": True}
+
+    def session_list(self):
+        return {"value": []}
+
+
+_FAKE_NETLIST = {
+    "components": {
+        "c1": {"props": {"Designator": "U2", "Name": "MPU"},
+               "pinInfoMap": {"1": {"number": "1", "name": "VCC", "net": "3V3"},
+                              "2": {"number": "2", "name": "GND", "net": "GND"},
+                              "3": {"number": "3", "name": "SCL", "net": "I2C_SCL"},
+                              "4": {"number": "4", "name": "SDA", "net": "I2C_SDA"}}},
+        "c2": {"props": {"Designator": "R1", "Name": "RES"},
+               "pinInfoMap": {"1": {"number": "1", "name": "1", "net": "3V3"},
+                              "2": {"number": "2", "name": "2", "net": "I2C_SDA"}}},
+    }
+}
+
+
+def test_run_real_revision_rejects_spec_before_any_mutation(tmp_path):
+    """spec_gate 不过 → SPEC_REJECTED，且不调用任何 mutate（负对照/布局都不许跑）。
+
+    这里让"意图 scope（规则兜底按 I2C 模块给出 J2/R1/R2/U2/U3/U7）"与合成网表的
+    设计位号（只有 U2/R1）不一致 → spec_gate 必然报 SPEC_UNKNOWN_REF。
+    """
+    import agent
+
+    ev = tmp_path / "ev"
+    proj_dir = tmp_path / "pen_mb"
+    proj_dir.mkdir(parents=True)
+    project_index = proj_dir / "pen_mb.eprj3"
+
+    bridge = _FakeBridge(_FAKE_NETLIST)
+    rep = agent.run_real_revision(
+        bridge, project_index, "把 I2C 相关器件聚拢，其它别动",
+        require_page_count=1, evidence_dir=ev,
+    )
+
+    assert rep["status"] == "SPEC_REJECTED" and rep["verdict"] == "SPEC_REJECTED"
+    assert rep["reason_code"] == "SPEC_UNKNOWN_REF"
+    assert "SPEC_UNKNOWN_REF" in rep["reason_codes"]
+    # 关键：在 APPLY（含负对照）之前就被拦住 —— 没有任何 mutate 调用
+    invoked = [c[1] for c in bridge.calls if c[0] == "invoke"]
+    assert "mutate_layout.js" not in invoked
+    assert "mutate_designator.js" not in invoked
+    assert "export_netlist.js" in invoked  # 只做了只读导出
+    assert any(c[0] == "close_session" for c in bridge.calls)
+    # 证据落盘
+    assert (ev / "revision_spec.json").is_file() and (ev / "spec_gate.json").is_file()
+    guard = json.loads((ev / "guard_real_path.json").read_text(encoding="utf-8"))
+    assert guard["status"] == "SPEC_REJECTED" and guard["reason_codes"] == ["SPEC_UNKNOWN_REF"]
+
+
+# --------------------------------------------------------------------------- 接线：spec_gate 拒绝 → 任何写操作都不得发生
+class _FakeBridge:
+    """只实现到 spec_gate 为止会用到的桥接方法，并记录每一次调用。"""
+
+    def __init__(self, netlist: dict):
+        self.calls: list[tuple] = []
+        self.netlist = netlist
+
+    def doctor(self):
+        return {"bridgeVersion": "fake-bridge-0"}
+
+    def reap_stale_sessions(self, path_prefix=None):
+        return []
+
+    def open_project(self, path):
+        self.calls.append(("open_project", str(path)))
+        return "sid-fake"
+
+    def invoke(self, session, js_name, *, args=None, timeout_ms=60000, log_name=None, out=None):
+        self.calls.append(("invoke", js_name))
+        if js_name == "export_netlist.js":
+            if out is not None:
+                p = Path(out)
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps({"netlist": self.netlist}, ensure_ascii=False), encoding="utf-8")
+            return {"netlist": self.netlist}
+        if js_name == "drc_probe.js":
+            return {"errors": [], "gate": True, "errorCount": 0, "warnCount": 0}
+        raise AssertionError("unexpected invoke: %s" % js_name)
+
+    def validate_structure(self, project_dir, out_log=None):
+        self.calls.append(("validate_structure",))
+        return {"errors": [], "warnings": []}
+
+    def close_session(self, session):
+        self.calls.append(("close_session", session))
+        return {"ok": True}
+
+    def session_list(self):
+        return {"value": []}
+
+
+_FAKE_NETLIST = {
+    "components": {
+        "c1": {"props": {"Designator": "U2", "Name": "MPU"},
+               "pinInfoMap": {"1": {"number": "1", "name": "VCC", "net": "3V3"},
+                              "2": {"number": "2", "name": "GND", "net": "GND"},
+                              "3": {"number": "3", "name": "SCL", "net": "I2C_SCL"},
+                              "4": {"number": "4", "name": "SDA", "net": "I2C_SDA"}}},
+        "c2": {"props": {"Designator": "R1", "Name": "RES"},
+               "pinInfoMap": {"1": {"number": "1", "name": "1", "net": "3V3"},
+                              "2": {"number": "2", "name": "2", "net": "I2C_SDA"}}},
+    }
+}
+
+
+def test_run_real_revision_rejects_spec_before_any_mutation(tmp_path):
+    """spec_gate 不过 → SPEC_REJECTED，且不调用任何 mutate（负对照/布局都不许跑）。
+
+    这里让"意图 scope（规则兜底按 I2C 模块给出 J2/R1/R2/U2/U3/U7）"与合成网表的
+    设计位号（只有 U2/R1）不一致 → spec_gate 必然报 SPEC_UNKNOWN_REF。
+    """
+    import agent
+
+    ev = tmp_path / "ev"
+    proj_dir = tmp_path / "pen_mb"
+    proj_dir.mkdir(parents=True)
+    project_index = proj_dir / "pen_mb.eprj3"
+
+    bridge = _FakeBridge(_FAKE_NETLIST)
+    rep = agent.run_real_revision(
+        bridge, project_index, "把 I2C 相关器件聚拢，其它别动",
+        require_page_count=1, evidence_dir=ev,
+    )
+
+    assert rep["status"] == "SPEC_REJECTED" and rep["verdict"] == "SPEC_REJECTED"
+    assert rep["reason_code"] == "SPEC_UNKNOWN_REF"
+    assert "SPEC_UNKNOWN_REF" in rep["reason_codes"]
+    # 关键：在 APPLY（含负对照）之前就被拦住 —— 没有任何 mutate 调用
+    invoked = [c[1] for c in bridge.calls if c[0] == "invoke"]
+    assert "mutate_layout.js" not in invoked
+    assert "mutate_designator.js" not in invoked
+    assert "export_netlist.js" in invoked  # 只做了只读导出
+    assert any(c[0] == "close_session" for c in bridge.calls)
+    # 证据落盘
+    assert (ev / "revision_spec.json").is_file() and (ev / "spec_gate.json").is_file()
+    guard = json.loads((ev / "guard_real_path.json").read_text(encoding="utf-8"))
+    assert guard["status"] == "SPEC_REJECTED" and guard["reason_codes"] == ["SPEC_UNKNOWN_REF"]
