@@ -150,8 +150,8 @@
         "dx": -80,
         "dy": 0
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -159,8 +159,8 @@
         "dx": -40,
         "dy": 40
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -168,8 +168,8 @@
         "dx": 0,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -177,8 +177,8 @@
         "dx": -80,
         "dy": -40
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -186,8 +186,8 @@
         "dx": -40,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -195,8 +195,8 @@
         "dx": -40,
         "dy": 80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -204,8 +204,8 @@
         "dx": 40,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -213,8 +213,8 @@
         "dx": -120,
         "dy": 40
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -222,8 +222,8 @@
         "dx": -80,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -231,8 +231,8 @@
         "dx": 80,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -240,8 +240,8 @@
         "dx": -120,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -249,8 +249,8 @@
         "dx": -120,
         "dy": 80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -258,8 +258,8 @@
         "dx": 120,
         "dy": -80
       },
-      "clear_count": 6,
-      "total_stub": 240,
+      "clear_count": 8,
+      "total_stub": 320,
       "all_clear": true
     },
     {
@@ -267,8 +267,8 @@
         "dx": -80,
         "dy": 40
       },
-      "clear_count": 6,
-      "total_stub": 260,
+      "clear_count": 8,
+      "total_stub": 360,
       "all_clear": true
     },
     {
@@ -276,17 +276,26 @@
         "dx": -120,
         "dy": -40
       },
-      "clear_count": 6,
-      "total_stub": 260,
+      "clear_count": 8,
+      "total_stub": 360,
       "all_clear": true
+    },
+    {
+      "displacement": {
+        "dx": 120,
+        "dy": 80
+      },
+      "clear_count": 7,
+      "total_stub": 280,
+      "all_clear": false
     },
     {
       "displacement": {
         "dx": -40,
         "dy": -40
       },
-      "clear_count": 5,
-      "total_stub": 200,
+      "clear_count": 6,
+      "total_stub": 240,
       "all_clear": false
     },
     {
@@ -294,8 +303,17 @@
         "dx": 80,
         "dy": -40
       },
-      "clear_count": 5,
-      "total_stub": 200,
+      "clear_count": 6,
+      "total_stub": 240,
+      "all_clear": false
+    },
+    {
+      "displacement": {
+        "dx": 120,
+        "dy": 40
+      },
+      "clear_count": 6,
+      "total_stub": 240,
       "all_clear": false
     },
     {
@@ -303,26 +321,8 @@
         "dx": 80,
         "dy": 40
       },
-      "clear_count": 5,
-      "total_stub": 200,
-      "all_clear": false
-    },
-    {
-      "displacement": {
-        "dx": 120,
-        "dy": 40
-      },
-      "clear_count": 5,
-      "total_stub": 200,
-      "all_clear": false
-    },
-    {
-      "displacement": {
-        "dx": 120,
-        "dy": 80
-      },
-      "clear_count": 5,
-      "total_stub": 200,
+      "clear_count": 6,
+      "total_stub": 260,
       "all_clear": false
     }
   ],
@@ -373,6 +373,28 @@
         "flagPos": [
           1415,
           345
+        ],
+        "clear": true
+      },
+      {
+        "pin": "5",
+        "net": "NC",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          355
+        ],
+        "end": [
+          1415,
+          355
+        ],
+        "flagPos": [
+          1415,
+          355
         ],
         "clear": true
       },
@@ -443,6 +465,28 @@
         "clear": true
       },
       {
+        "pin": "6",
+        "net": "NC",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          355
+        ],
+        "end": [
+          1585,
+          355
+        ],
+        "flagPos": [
+          1585,
+          355
+        ],
+        "clear": true
+      },
+      {
         "pin": "8",
         "net": "IMU1_INT",
         "dir": [
@@ -466,7 +510,17 @@
       }
     ]
   },
+  "reattach_pins": [
+    "1",
+    "3",
+    "5",
+    "7",
+    "2",
+    "4",
+    "6",
+    "8"
+  ],
   "notes": [
-    "chosen 由 pins.js 权威热点 + geom.js 避碰扫描得出，6 个已连脚全部 clear；stub 起点 = 移动后引脚热点（坐标重合），flag 置于 stub 末端（Power/rotation=0）"
+    "chosen 由 pins.js 权威热点 + geom.js 避碰扫描得出，8 个接了导线的脚（含 NC 网）全部 clear；stub 起点 = 移动后引脚热点（坐标重合），flag 置于 stub 末端（Power/rotation=0）"
   ]
 }

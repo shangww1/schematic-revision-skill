@@ -1,0 +1,387 @@
+{
+  "schema": "s1-3-reattach-report/1",
+  "generatedAt": "2026-12-23T16:36:39+0800",
+  "equivalent": true,
+  "stats": {
+    "before": {
+      "nets": 16,
+      "endpoints": 77
+    },
+    "after": {
+      "nets": 16,
+      "endpoints": 77
+    }
+  },
+  "diff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "hashBefore": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "hashAfter": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "chosen": {
+    "displacement": {
+      "dx": -80,
+      "dy": 0
+    },
+    "stubs": [
+      {
+        "pin": "1",
+        "net": "3V3",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          335
+        ],
+        "end": [
+          1415,
+          335
+        ],
+        "flagPos": [
+          1415,
+          335
+        ],
+        "clear": true
+      },
+      {
+        "pin": "3",
+        "net": "I2C_SCL",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          345
+        ],
+        "end": [
+          1415,
+          345
+        ],
+        "flagPos": [
+          1415,
+          345
+        ],
+        "clear": true
+      },
+      {
+        "pin": "5",
+        "net": "NC",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          355
+        ],
+        "end": [
+          1415,
+          355
+        ],
+        "flagPos": [
+          1415,
+          355
+        ],
+        "clear": true
+      },
+      {
+        "pin": "7",
+        "net": "GND",
+        "dir": [
+          -1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1455,
+          365
+        ],
+        "end": [
+          1415,
+          365
+        ],
+        "flagPos": [
+          1415,
+          365
+        ],
+        "clear": true
+      },
+      {
+        "pin": "2",
+        "net": "GND",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          335
+        ],
+        "end": [
+          1585,
+          335
+        ],
+        "flagPos": [
+          1585,
+          335
+        ],
+        "clear": true
+      },
+      {
+        "pin": "4",
+        "net": "I2C_SDA",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          345
+        ],
+        "end": [
+          1585,
+          345
+        ],
+        "flagPos": [
+          1585,
+          345
+        ],
+        "clear": true
+      },
+      {
+        "pin": "6",
+        "net": "NC",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          355
+        ],
+        "end": [
+          1585,
+          355
+        ],
+        "flagPos": [
+          1585,
+          355
+        ],
+        "clear": true
+      },
+      {
+        "pin": "8",
+        "net": "IMU1_INT",
+        "dir": [
+          1,
+          0
+        ],
+        "stubLen": 40,
+        "tip": [
+          1545,
+          365
+        ],
+        "end": [
+          1585,
+          365
+        ],
+        "flagPos": [
+          1585,
+          365
+        ],
+        "clear": true
+      }
+    ]
+  },
+  "mutate": {
+    "ref": "U2",
+    "id": "75bae560ffed52cf",
+    "page": "P1",
+    "before": {
+      "x": 1580,
+      "y": 350
+    },
+    "after": {
+      "x": 1500,
+      "y": 350
+    },
+    "dx": -80,
+    "dy": 0,
+    "reattached": [
+      {
+        "pin": "1",
+        "net": "3V3",
+        "tip": [
+          1455,
+          335
+        ],
+        "end": [
+          1415,
+          335
+        ],
+        "flagPos": [
+          1415,
+          335
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "2e4e85f269613440",
+        "flagId": "08560cc33b671b2d"
+      },
+      {
+        "pin": "3",
+        "net": "I2C_SCL",
+        "tip": [
+          1455,
+          345
+        ],
+        "end": [
+          1415,
+          345
+        ],
+        "flagPos": [
+          1415,
+          345
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "d468112464ce2f69",
+        "flagId": "aa6638678ea7ec93"
+      },
+      {
+        "pin": "5",
+        "net": "NC",
+        "tip": [
+          1455,
+          355
+        ],
+        "end": [
+          1415,
+          355
+        ],
+        "flagPos": [
+          1415,
+          355
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "4399125d35363abf",
+        "flagId": "438a7754806d3016"
+      },
+      {
+        "pin": "7",
+        "net": "GND",
+        "tip": [
+          1455,
+          365
+        ],
+        "end": [
+          1415,
+          365
+        ],
+        "flagPos": [
+          1415,
+          365
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "313c6164ddf50f71",
+        "flagId": "3b2ad30da83cf4bf"
+      },
+      {
+        "pin": "2",
+        "net": "GND",
+        "tip": [
+          1545,
+          335
+        ],
+        "end": [
+          1585,
+          335
+        ],
+        "flagPos": [
+          1585,
+          335
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "3fb0a3b1b5512429",
+        "flagId": "9338b75450dae8bc"
+      },
+      {
+        "pin": "4",
+        "net": "I2C_SDA",
+        "tip": [
+          1545,
+          345
+        ],
+        "end": [
+          1585,
+          345
+        ],
+        "flagPos": [
+          1585,
+          345
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "1d48f61b8ace983e",
+        "flagId": "ac3b8c3310ed327b"
+      },
+      {
+        "pin": "6",
+        "net": "NC",
+        "tip": [
+          1545,
+          355
+        ],
+        "end": [
+          1585,
+          355
+        ],
+        "flagPos": [
+          1585,
+          355
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "ba9ea9a357584f8a",
+        "flagId": "0315351974b8f289"
+      },
+      {
+        "pin": "8",
+        "net": "IMU1_INT",
+        "tip": [
+          1545,
+          365
+        ],
+        "end": [
+          1585,
+          365
+        ],
+        "flagPos": [
+          1585,
+          365
+        ],
+        "wireOk": true,
+        "flagOk": true,
+        "wireId": "022df075900a34dd",
+        "flagId": "2691de7f46a2ca80"
+      }
+    ]
+  },
+  "note": "独立副本真实 CLI：移动 U2(dx,dy) + 对 6 个已连脚画短 stub + 同网名 flag；成员级 netlist diff 判定电气等价"
+}

@@ -1,0 +1,177 @@
+{
+  "ref": "U2",
+  "id": "75bae560ffed52cf",
+  "page": "P1",
+  "before": {
+    "x": 1580,
+    "y": 350
+  },
+  "after": {
+    "x": 1500,
+    "y": 350
+  },
+  "dx": -80,
+  "dy": 0,
+  "reattached": [
+    {
+      "pin": "1",
+      "net": "3V3",
+      "tip": [
+        1455,
+        335
+      ],
+      "end": [
+        1415,
+        335
+      ],
+      "flagPos": [
+        1415,
+        335
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "2e4e85f269613440",
+      "flagId": "08560cc33b671b2d"
+    },
+    {
+      "pin": "3",
+      "net": "I2C_SCL",
+      "tip": [
+        1455,
+        345
+      ],
+      "end": [
+        1415,
+        345
+      ],
+      "flagPos": [
+        1415,
+        345
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "d468112464ce2f69",
+      "flagId": "aa6638678ea7ec93"
+    },
+    {
+      "pin": "5",
+      "net": "NC",
+      "tip": [
+        1455,
+        355
+      ],
+      "end": [
+        1415,
+        355
+      ],
+      "flagPos": [
+        1415,
+        355
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "4399125d35363abf",
+      "flagId": "438a7754806d3016"
+    },
+    {
+      "pin": "7",
+      "net": "GND",
+      "tip": [
+        1455,
+        365
+      ],
+      "end": [
+        1415,
+        365
+      ],
+      "flagPos": [
+        1415,
+        365
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "313c6164ddf50f71",
+      "flagId": "3b2ad30da83cf4bf"
+    },
+    {
+      "pin": "2",
+      "net": "GND",
+      "tip": [
+        1545,
+        335
+      ],
+      "end": [
+        1585,
+        335
+      ],
+      "flagPos": [
+        1585,
+        335
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "3fb0a3b1b5512429",
+      "flagId": "9338b75450dae8bc"
+    },
+    {
+      "pin": "4",
+      "net": "I2C_SDA",
+      "tip": [
+        1545,
+        345
+      ],
+      "end": [
+        1585,
+        345
+      ],
+      "flagPos": [
+        1585,
+        345
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "1d48f61b8ace983e",
+      "flagId": "ac3b8c3310ed327b"
+    },
+    {
+      "pin": "6",
+      "net": "NC",
+      "tip": [
+        1545,
+        355
+      ],
+      "end": [
+        1585,
+        355
+      ],
+      "flagPos": [
+        1585,
+        355
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "ba9ea9a357584f8a",
+      "flagId": "0315351974b8f289"
+    },
+    {
+      "pin": "8",
+      "net": "IMU1_INT",
+      "tip": [
+        1545,
+        365
+      ],
+      "end": [
+        1585,
+        365
+      ],
+      "flagPos": [
+        1585,
+        365
+      ],
+      "wireOk": true,
+      "flagOk": true,
+      "wireId": "022df075900a34dd",
+      "flagId": "2691de7f46a2ca80"
+    }
+  ]
+}

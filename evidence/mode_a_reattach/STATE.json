@@ -1,11 +1,11 @@
 {
   "stage1": {
     "started_at": "2026-12-22T23:46:24+0800",
-    "active_min": 28,
-    "current": "S1.3",
+    "active_min": 38,
+    "current": "S1.4",
     "status": "pending",
-    "last_commit": "cea2c1e",
-    "next_action": "S1.3：mutate_layout.js 增 --reattach 并用 analysis.chosen(dx=-80,dy=0) 做单步真实验证",
+    "last_commit": "a061984",
+    "next_action": "S1.4：src 三处新增 pin_landing / intent_fulfilled / stub 校验 + cases/test_reattach_guards.py（离线）",
     "open_questions": [],
     "results": {
       "S1.0": {
@@ -29,6 +29,16 @@
         "v1": 5,
         "v2": 6,
         "targetNet": "I2C_SCL"
+      },
+      "S1.3": {
+        "ok": true,
+        "at": "2026-12-23T16:38:01+0800",
+        "equivalent": true,
+        "nets": 16,
+        "endpoints": 77,
+        "reattached": 8,
+        "dx": -80,
+        "dy": 0
       }
     }
   }

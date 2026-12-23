@@ -152,6 +152,10 @@ function main() {
   });
   const connected = pins.filter((p) => p.connected);
   const nc = pins.filter((p) => !p.connected).map((p) => p.num);
+  // 需要重连的是「母本中接了任意导线」的全部引脚，含名为 NC 的网络：
+  // pen_mb 的 U2.5/XDA 与 U2.6/XCL 在母本里连到 "NC" 网，计入 77 端，
+  // 移动后若不按网名 NC 重连，网表会丢 2 端（77→75）。
+  const reattachPins = pins.filter((p) => !!p.net);
 
   // 候选位移扫描
   const dxs = [-120, -80, -40, 0, 40, 80, 120];
@@ -169,7 +173,7 @@ function main() {
       let totalStub = 0;
       let allClear = true;
 
-      for (const pin of connected) {
+      for (const pin of reattachPins) {
         const tip = { x: pin.tip[0] + dx, y: pin.tip[1] + dy };
         const dir = { x: pin.dir[0], y: pin.dir[1] };
         let pick = null;
@@ -281,10 +285,11 @@ function main() {
     all_clear_candidate_count: candidates.filter((c) => c.all_clear).length,
     candidates: candidates.slice(0, 20),
     chosen,
+    reattach_pins: reattachPins.map((p) => p.num),
     notes: chosen
-      ? ['chosen 由 pins.js 权威热点 + geom.js 避碰扫描得出，6 个已连脚全部 clear；'
+      ? ['chosen 由 pins.js 权威热点 + geom.js 避碰扫描得出，' + reattachPins.length + ' 个接了导线的脚（含 NC 网）全部 clear；'
         + 'stub 起点 = 移动后引脚热点（坐标重合），flag 置于 stub 末端（Power/rotation=0）']
-      : ['无 6 脚全 clear 的候选；按 S1.0 §0.5 默认决策换 R1（2 脚）或调整候选位移网格']
+      : ['无 ' + reattachPins.length + ' 脚全 clear 的候选；按 S1.0 §0.5 默认决策换 R1（2 脚）或调整候选位移网格']
   };
 
   const outDir = path.dirname(args.out);
