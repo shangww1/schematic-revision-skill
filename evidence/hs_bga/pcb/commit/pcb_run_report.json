@@ -111,7 +111,101 @@
         }
       },
       "dataSource": "offline-parse (scripts/pcb_route_rate.js ← drc.pcbGeometry)",
-      "tier": "offline-parse"
+      "tier": "offline-parse",
+      "rule_set_sha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+      "disabled_categories": [],
+      "constraint_gate": {
+        "schema": "constraint-gate/1",
+        "ruleSetSha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+        "rules": [
+          {
+            "id": "R1",
+            "name": "环路面积",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜（GND/AGND 多边形缺失）→ 不判环路"
+          },
+          {
+            "id": "R2",
+            "name": "回流连续性",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜多边形（FILL/POUR/POURED 解析不到）→ 不判"
+          },
+          {
+            "id": "R3",
+            "name": "去耦距离",
+            "level": "warn",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0,
+            "checked": 20
+          },
+          {
+            "id": "R4",
+            "name": "开尔文接法",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无 shunt/sense/current 声明组（三方齐备才判）"
+          },
+          {
+            "id": "R5",
+            "name": "线宽/间距",
+            "level": "error",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0
+          }
+        ],
+        "highspeed": {
+          "enforced": "declared_only",
+          "reason": "无铺铜：阻抗/差分/等长/参考平面/串扰仅为声明（见 s2/summary.json 的 scope）",
+          "counts": {
+            "impedance": 12,
+            "diffPairs": 2,
+            "lengthGroups": 3,
+            "referencePlanes": 2,
+            "crosstalkPairs": 0
+          }
+        },
+        "drc": {
+          "codes": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "enabled": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "disabled": [],
+          "mode": "routed"
+        },
+        "summary": {
+          "enforced": [
+            "R3",
+            "R5"
+          ],
+          "declaredOnly": [
+            "R1",
+            "R2",
+            "R4",
+            "highspeed"
+          ]
+        },
+        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
+        "pendingStage4Rerun": true
+      }
     }
   },
   "P6": {
@@ -182,7 +276,101 @@
         }
       },
       "reasons": [],
-      "tier": "offline-parse"
+      "tier": "offline-parse",
+      "rule_set_sha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+      "disabled_categories": [],
+      "constraint_gate": {
+        "schema": "constraint-gate/1",
+        "ruleSetSha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+        "rules": [
+          {
+            "id": "R1",
+            "name": "环路面积",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜（GND/AGND 多边形缺失）→ 不判环路"
+          },
+          {
+            "id": "R2",
+            "name": "回流连续性",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜多边形（FILL/POUR/POURED 解析不到）→ 不判"
+          },
+          {
+            "id": "R3",
+            "name": "去耦距离",
+            "level": "warn",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0,
+            "checked": 20
+          },
+          {
+            "id": "R4",
+            "name": "开尔文接法",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无 shunt/sense/current 声明组（三方齐备才判）"
+          },
+          {
+            "id": "R5",
+            "name": "线宽/间距",
+            "level": "error",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0
+          }
+        ],
+        "highspeed": {
+          "enforced": "declared_only",
+          "reason": "无铺铜：阻抗/差分/等长/参考平面/串扰仅为声明（见 s2/summary.json 的 scope）",
+          "counts": {
+            "impedance": 12,
+            "diffPairs": 2,
+            "lengthGroups": 3,
+            "referencePlanes": 2,
+            "crosstalkPairs": 0
+          }
+        },
+        "drc": {
+          "codes": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "enabled": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "disabled": [],
+          "mode": "routed"
+        },
+        "summary": {
+          "enforced": [
+            "R3",
+            "R5"
+          ],
+          "declaredOnly": [
+            "R1",
+            "R2",
+            "R4",
+            "highspeed"
+          ]
+        },
+        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
+        "pendingStage4Rerun": true
+      }
     }
   },
   "P7": {
@@ -231,7 +419,101 @@
         "violationsAfter": 0
       },
       "reasons": [],
-      "tier": "offline-parse"
+      "tier": "offline-parse",
+      "rule_set_sha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+      "disabled_categories": [],
+      "constraint_gate": {
+        "schema": "constraint-gate/1",
+        "ruleSetSha256": "4320d6eb2e030b7c501da88b392a2ef5119ffd54478a17415e6e3164f9df20bb",
+        "rules": [
+          {
+            "id": "R1",
+            "name": "环路面积",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜（GND/AGND 多边形缺失）→ 不判环路"
+          },
+          {
+            "id": "R2",
+            "name": "回流连续性",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无地铜多边形（FILL/POUR/POURED 解析不到）→ 不判"
+          },
+          {
+            "id": "R3",
+            "name": "去耦距离",
+            "level": "warn",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0,
+            "checked": 20
+          },
+          {
+            "id": "R4",
+            "name": "开尔文接法",
+            "level": "warn",
+            "enforced": "declared_only",
+            "reviewStatus": "skip",
+            "reason": "无 shunt/sense/current 声明组（三方齐备才判）"
+          },
+          {
+            "id": "R5",
+            "name": "线宽/间距",
+            "level": "error",
+            "enforced": true,
+            "reviewStatus": "pass",
+            "violations": 0
+          }
+        ],
+        "highspeed": {
+          "enforced": "declared_only",
+          "reason": "无铺铜：阻抗/差分/等长/参考平面/串扰仅为声明（见 s2/summary.json 的 scope）",
+          "counts": {
+            "impedance": 12,
+            "diffPairs": 2,
+            "lengthGroups": 3,
+            "referencePlanes": 2,
+            "crosstalkPairs": 0
+          }
+        },
+        "drc": {
+          "codes": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "enabled": [
+            "D001",
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006"
+          ],
+          "disabled": [],
+          "mode": "routed"
+        },
+        "summary": {
+          "enforced": [
+            "R3",
+            "R5"
+          ],
+          "declaredOnly": [
+            "R1",
+            "R2",
+            "R4",
+            "highspeed"
+          ]
+        },
+        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
+        "pendingStage4Rerun": true
+      }
     }
   },
   "states": [

@@ -1095,3 +1095,79 @@ def test_rollback_writes_eda_readback_without_affecting_p7(tmp_path, monkeypatch
     assert erb["attempted"] is True
     rb = json.loads((ev / "rollback.json").read_text(encoding="utf-8"))
     assert "edaReadback" in rb and rb["edaReadback"]["attempted"] is True
+
+
+# --------------------------------------------------------------------------- 阶段 2：规则门与约束门
+def test_run_pcb_route_attaches_rule_gate_fields(tmp_path, monkeypatch):
+    """P5/P6/P10 detail 必带 rule_set_sha256 / disabled_categories / constraint_gate（阶段 2）。"""
+    board_dir, pcb_path, ev, info = _setup_happy(tmp_path, monkeypatch)
+    bridge = FakeBridge(pcb_path=pcb_path)
+    report = po.run_pcb_route(bridge, board_dir, None, evidence_dir=ev,
+                              timeout_ms=2000, poll_interval_ms=5)
+    assert report["verdict"] == "COMMIT"
+    sha = po.rule_baseline.verify_rules_file(po.LEGACY_RULES).get("sha256")
+    assert sha and len(sha) == 64
+    for k in ("P5", "P6", "P10"):
+        d = report[k]["detail"]
+        assert d["rule_set_sha256"] == sha, k
+        assert d["disabled_categories"] == [], k
+        g = d["constraint_gate"]
+        assert g["schema"] == "constraint-gate/1" and g["ruleSetSha256"] == sha
+        assert g["computedBy"] == "pcb_orchestrator.run_pcb_route"
+        assert g["pendingStage4Rerun"] is False
+        assert isinstance(g["rules"], list) and g["rules"]
+        assert g["drc"]["codes"] == ["D001", "D002", "D003", "D004", "D005", "D006"]
+
+
+def test_run_pcb_route_refuses_when_rules_hash_mismatch(tmp_path, monkeypatch):
+    """已登记规则文件哈希不符 → 拒绝运行（ABORTED / RULE_BASELINE_MISMATCH，不进布线作业）。"""
+    board_dir, pcb_path, ev, info = _setup_happy(tmp_path, monkeypatch)
+    bridge = FakeBridge(pcb_path=pcb_path)
+    fake = {"status": "mismatch", "reason_code": "RULE_BASELINE_MISMATCH",
+            "sha256": "0" * 64, "expectedSha256": "1" * 64,
+            "path": "rules/pcb-rules.ina199.json"}
+    monkeypatch.setattr(po.rule_baseline, "verify_rules_file", lambda p, **kw: dict(fake))
+    report = po.run_pcb_route(bridge, board_dir, None, evidence_dir=ev,
+                              timeout_ms=2000, poll_interval_ms=5)
+    assert report["verdict"] == "ABORTED"
+    assert report["reason"] == "RULE_BASELINE_MISMATCH"
+    assert report["ruleBaseline"]["status"] == "mismatch"
+    assert not any(c[0] == "open_project" for c in bridge.calls), "不得进入布线会话"
+
+
+# --------------------------------------------------------------------------- 阶段 2：规则门与约束门
+def test_run_pcb_route_attaches_rule_gate_fields(tmp_path, monkeypatch):
+    """P5/P6/P10 detail 必带 rule_set_sha256 / disabled_categories / constraint_gate（阶段 2）。"""
+    board_dir, pcb_path, ev, info = _setup_happy(tmp_path, monkeypatch)
+    bridge = FakeBridge(pcb_path=pcb_path)
+    report = po.run_pcb_route(bridge, board_dir, None, evidence_dir=ev,
+                              timeout_ms=2000, poll_interval_ms=5)
+    assert report["verdict"] == "COMMIT"
+    sha = po.rule_baseline.verify_rules_file(po.LEGACY_RULES).get("sha256")
+    assert sha and len(sha) == 64
+    for k in ("P5", "P6", "P10"):
+        d = report[k]["detail"]
+        assert d["rule_set_sha256"] == sha, k
+        assert d["disabled_categories"] == [], k
+        g = d["constraint_gate"]
+        assert g["schema"] == "constraint-gate/1" and g["ruleSetSha256"] == sha
+        assert g["computedBy"] == "pcb_orchestrator.run_pcb_route"
+        assert g["pendingStage4Rerun"] is False
+        assert isinstance(g["rules"], list) and g["rules"]
+        assert g["drc"]["codes"] == ["D001", "D002", "D003", "D004", "D005", "D006"]
+
+
+def test_run_pcb_route_refuses_when_rules_hash_mismatch(tmp_path, monkeypatch):
+    """已登记规则文件哈希不符 → 拒绝运行（ABORTED / RULE_BASELINE_MISMATCH，不进布线作业）。"""
+    board_dir, pcb_path, ev, info = _setup_happy(tmp_path, monkeypatch)
+    bridge = FakeBridge(pcb_path=pcb_path)
+    fake = {"status": "mismatch", "reason_code": "RULE_BASELINE_MISMATCH",
+            "sha256": "0" * 64, "expectedSha256": "1" * 64,
+            "path": "rules/pcb-rules.ina199.json"}
+    monkeypatch.setattr(po.rule_baseline, "verify_rules_file", lambda p, **kw: dict(fake))
+    report = po.run_pcb_route(bridge, board_dir, None, evidence_dir=ev,
+                              timeout_ms=2000, poll_interval_ms=5)
+    assert report["verdict"] == "ABORTED"
+    assert report["reason"] == "RULE_BASELINE_MISMATCH"
+    assert report["ruleBaseline"]["status"] == "mismatch"
+    assert not any(c[0] == "open_project" for c in bridge.calls), "不得进入布线会话"

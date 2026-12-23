@@ -36,6 +36,7 @@ if str(ROOT / "src") not in sys.path:
 
 import pcb_reviewer as pv  # noqa: E402
 import pcb_translate  # noqa: E402
+import rule_baseline  # noqa: E402
 from pcb_constraints import load_board_summary  # noqa: E402
 from pcb_reviewer import sha256_file  # noqa: E402
 
@@ -1070,6 +1071,53 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
         e.update(detail)
         states.append(e)
 
+    # 规则基线门（阶段 2）：已登记规则文件哈希不符 → 拒绝运行（ABORTED / RULE_BASELINE_MISMATCH）；
+    # 未登记规则文件（如测试用临时规则）→ 允许运行，但报告如实标 unregistered（不得作验收证据）。
+    rule_bl = rule_baseline.verify_rules_file(rd)
+    if rule_bl.get("status") == "mismatch":
+        mark("BASELINE", False, reason_code="RULE_BASELINE_MISMATCH",
+             expected=rule_bl.get("expectedSha256"), actual=rule_bl.get("sha256"))
+        return _finalize(ev, "ABORTED", states,
+                         {"P5": None, "P6": None, "P7": None, "P10": None},
+                         t_start=t_start, targets=[], extra={
+                             "reason": "RULE_BASELINE_MISMATCH",
+                             "ruleSetSha256": rule_bl.get("sha256"),
+                             "ruleBaseline": rule_bl,
+                         })
+
+    rules_doc_for_gate: dict[str, Any] | None = None
+    try:
+        rules_doc_for_gate = json.loads(Path(rd).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - 规则文件不可解析时 gate 字段留空
+        rules_doc_for_gate = None
+    highspeed_summary_for_gate: dict[str, Any] | None = None
+    _bid = str(prof.get("board_id") or board_id or "")
+    if _bid:
+        _hsp = ROOT / "evidence" / _bid / "s2" / "summary.json"
+        if _hsp.is_file():
+            try:
+                highspeed_summary_for_gate = json.loads(_hsp.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                highspeed_summary_for_gate = None
+
+    def attach_rule_gate(review_doc: dict[str, Any] | None = None,
+                         drc_docs: list[Any] | None = None) -> None:
+        """把 rule_set_sha256 / disabled_categories / constraint_gate 写进 P5/P6/P10 detail。"""
+        nodes = [evals.get(k) for k in ("P5", "P6", "P10")]
+        if not any(isinstance(n, dict) and isinstance(n.get("detail"), dict) for n in nodes):
+            return
+        sha = rule_bl.get("sha256") if isinstance(rule_bl, dict) else None
+        disabled = rule_baseline.derive_disabled_categories(drc_docs, rules_doc_for_gate)
+        gate = rule_baseline.build_constraint_gate(
+            rules_doc_for_gate, review_doc=review_doc,
+            highspeed_summary=highspeed_summary_for_gate, drc_docs=drc_docs,
+            rule_set_sha256=sha, computed_by="pcb_orchestrator.run_pcb_route")
+        for n in nodes:
+            if isinstance(n, dict) and isinstance(n.get("detail"), dict):
+                n["detail"]["rule_set_sha256"] = sha
+                n["detail"]["disabled_categories"] = disabled
+                n["detail"]["constraint_gate"] = gate
+
     # 1) BOARD + key_nets 解析：显式 key_nets > profile > constraints > 通用兜底
     board = load_board_summary(pcb_path, board_id=board_id, rules_path=rd)
     targets = resolve_key_nets(board, key_nets=key_nets, profile=prof, constraints=constraints)
@@ -1195,6 +1243,8 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
     disk: dict[str, Any] | None = None
     evals: dict[str, Any] = {"P5": None, "P6": None, "P7": None, "P10": None}
     facts_after: dict[str, Any] | None = None
+    after_review: dict[str, Any] | None = None
+    after_drc: dict[str, Any] | None = None
 
     try:
         session = bridge.open_project(find_project(board_dir))
@@ -1304,6 +1354,8 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
                                      facts_before=facts_before, facts_after=facts_after,
                                      expect=expect))
             evals.update(evaluate_p10(before_dfm, after_dfm, expect=expect))
+            # 阶段 2：三字段（rule_set_sha256 / disabled_categories / constraint_gate）进 P5/P6/P10 detail
+            attach_rule_gate(review_doc=after_review, drc_docs=[before_drc, after_drc])
             mark("POSTCHECK", bool(facts_after),
                  copperLayers=facts_after.get("copperLayers"), pads=facts_after.get("pads"),
                  bga=facts_after.get("bga"), expect=expect or None)
@@ -1352,6 +1404,8 @@ def run_pcb_route(bridge: Any, board_dir: str | Path, constraints: dict[str, Any
             "state": (pj or {}).get("state"),
             "partial": (pj or {}).get("partial"),
         })["P5"]
+        attach_rule_gate(review_doc=after_review,
+                         drc_docs=[before_drc] + ([after_drc] if after_drc else []))
     trigger = failed_reason if failed_reason is not None else "forced"
     rr = restore_from_copy(pcb_path, before_copy)
     fp_after = semantic_fingerprint(pcb_path)

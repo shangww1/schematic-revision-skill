@@ -18,12 +18,14 @@
   evidence/hs_bga/pcb/client_drc.json
   evidence/hs_bga/s2/summary.json
   rules/pcb-rules.hs_bga.json
+  rules/pcb-rules.baseline.json
   examples/hs_bga/sch/Schematic1/*.esch2（三页原理图）
 
 输出：evidence/hs_bga/facts.json
 注意：重建后需重跑 `python scripts/hs_bga_evidence_manifest.py` 以刷新 MANIFEST。
 """
 import collections
+import hashlib
 import json
 import re
 import sys
@@ -76,6 +78,10 @@ def main():
     rv = J(E / "pcb" / "commit" / "review_after.json")
     rules = J(ROOT / "rules" / "pcb-rules.hs_bga.json")["rules"]
     cm = J(E / "cost" / "cost_model.json")
+    bl = J(ROOT / "rules" / "pcb-rules.baseline.json")
+    rules_sha = hashlib.sha256((ROOT / "rules" / "pcb-rules.hs_bga.json").read_bytes()).hexdigest()
+    bl_entry = (bl.get("files") or {}).get("rules/pcb-rules.hs_bga.json") or {}
+    disabled_cats = (((commit.get("P6") or {}).get("detail") or {}).get("disabled_categories") or [])
 
     # schematic label scan (same logic as cases/test_hs_bga_loop.py::_scan_sch_labels)
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -275,6 +281,16 @@ def main():
                 "otherGroupsZero": all(g["count"] == 0 for g in pcbdrc["groups"] if g["name"] not in ("Connection Error", "Netlist Error")),
                 "note": "placement-only：未铺铜的 No Connection 328；另有 1 条 Netlist Error（rule=Import Changes）——客户端对『未经导入同步的生成工程』的聚合提示（原理图↔PCB 逐引脚网表 0 差异已验证）；间距/物理/差分/面板/爬电分组全 0",
             },
+        },
+        "ruleBaseline": {
+            "file": "rules/pcb-rules.baseline.json",
+            "schema": bl.get("schema"),
+            "rulesFile": "rules/pcb-rules.hs_bga.json",
+            "ruleSetSha256": rules_sha,
+            "baselineStatus": "match" if rules_sha == bl_entry.get("sha256") else "mismatch",
+            "disabledCategories": list(disabled_cats),
+            "note": "规则哈希基线 + 禁用类别登记（阶段 2）；P5/P6/P10 detail 带 rule_set_sha256 / disabled_categories / constraint_gate"
+                    "（既有证据为离线重算补齐，待阶段 4 真实重跑覆盖）",
         },
         "costModel": {
             "source": "cost/cost_model.json",

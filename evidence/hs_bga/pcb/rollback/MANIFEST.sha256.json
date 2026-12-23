@@ -1,6 +1,6 @@
 {
   "schema": "pcb-manifest/1",
-  "generatedAt": "2026-12-20T17:42:47+0800",
+  "generatedAt": "2026-12-24T00:15:12+0800",
   "files": {
     "after.epcb2.gz": {
       "sha256": "bd36f83461e546eee7746498cc9dab4f1d3f07c9758f2b730f68bdbe23185d06",
@@ -59,8 +59,8 @@
       "size": 38738
     },
     "pcb_run_report.json": {
-      "sha256": "40719addb1ecad774afe428b7e4490d09382f66174026f5e7054da140321d62a",
-      "size": 11634
+      "sha256": "5d68b0b9a55478910d656bcbb9836a17e56f38afc348df884de73cae0868415d",
+      "size": 20013
     },
     "postcheck.json": {
       "sha256": "9ff65c1e3e549baf03a2f58efc1cbae42abcb9c3afff61f332021a74b6b96826",
