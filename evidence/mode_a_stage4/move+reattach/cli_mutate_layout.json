@@ -30,8 +30,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "929ec136d61db569",
-      "flagId": "9c443a59eac9a83e"
+      "wireId": "849f595b0801f879",
+      "flagId": "5d826c98c0b561b3"
     },
     {
       "pin": "3",
@@ -50,8 +50,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "c8b9d70a6ff22d75",
-      "flagId": "cc19fe83d01cdd31"
+      "wireId": "959efb8773ae6351",
+      "flagId": "0d794caa1a033ff3"
     },
     {
       "pin": "5",
@@ -70,8 +70,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "576304126c0f7e98",
-      "flagId": "11a3810a63ff4635"
+      "wireId": "40fc1fd6f3a58bb5",
+      "flagId": "5091bf013a68cd3e"
     },
     {
       "pin": "7",
@@ -90,8 +90,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "a8372bb71a9b1038",
-      "flagId": "e44411a08c397a48"
+      "wireId": "1b7eaf66b062150b",
+      "flagId": "bb20719bb62d2039"
     },
     {
       "pin": "2",
@@ -110,8 +110,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "70778e7a0670f02a",
-      "flagId": "a59b0e87f99a235f"
+      "wireId": "1c6236ba1f27a44f",
+      "flagId": "7bd8093e879faf3b"
     },
     {
       "pin": "4",
@@ -130,8 +130,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "27bb1aea76ffae36",
-      "flagId": "bb8d89fb866d0475"
+      "wireId": "adf93dd5c6b277cf",
+      "flagId": "0a28cc34ea2e5aba"
     },
     {
       "pin": "6",
@@ -150,8 +150,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "6740df71422a3206",
-      "flagId": "39645ecd7fef3c4f"
+      "wireId": "4e8580018267b999",
+      "flagId": "803e1f67ee127041"
     },
     {
       "pin": "8",
@@ -170,8 +170,8 @@
       ],
       "wireOk": true,
       "flagOk": true,
-      "wireId": "93a4cf47315c0197",
-      "flagId": "3b7b765ce22f65e0"
+      "wireId": "b596c85e00c853e0",
+      "flagId": "6717754b09ad8b21"
     }
   ]
 }

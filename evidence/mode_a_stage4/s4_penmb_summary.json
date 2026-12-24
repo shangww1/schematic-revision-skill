@@ -20,5 +20,17 @@
       "persisted": true,
       "evidenceDir": "evidence/mode_a_stage4/move+reattach"
     }
-  ]
+  ],
+  "eco": {
+    "verdict": "COMMIT",
+    "ok": true,
+    "guards": {
+      "G10": true,
+      "G11": true,
+      "G12": true
+    },
+    "equivalent": true,
+    "identityPreserved": true,
+    "evidenceDir": "evidence/eco_stage4/eco-s4-3675782"
+  }
 }

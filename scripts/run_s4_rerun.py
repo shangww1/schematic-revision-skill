@@ -189,6 +189,10 @@ def _step_highspeed(staging: Path) -> dict:
         "--design", str(EVID / "s1" / "hs_bga_design.json"),
         "--out", str(out),
     ], label="highspeed_report", timeout=300)
+    # highspeed_report.js 会把传入的 --pcb 绝对路径写进各报告的 pcb 字段；统一脱敏后落盘
+    if proc.returncode == 0:
+        for p in sorted(out.glob("*.json")):
+            _write_json(p, _j(p))
     summ = out / "summary.json"
     d = _j(summ) if summ.is_file() else {}
     return {"rc": proc.returncode, "counts": d.get("counts")}

@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\s4-penmb-safe-carrier-355361\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\s4-penmb-safe-carrier-576682\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {
