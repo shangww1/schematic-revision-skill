@@ -1,0 +1,120 @@
+{
+  "schema": "hs-bga-s5-frame-check/1",
+  "outDir": "录制素材/hs_bga",
+  "tag": "#嘉立创EDA AI生态热身赛",
+  "shots": [
+    {
+      "duration": 24.0,
+      "size": 407800,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B15",
+      "mp4": "B15_设计规模与设计事实.mp4",
+      "frames": [
+        "B15_a.png",
+        "B15_b.png",
+        "B15_c.png"
+      ],
+      "captureSec": 24,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 32.0,
+      "size": 857122,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B16",
+      "mp4": "B16_原理图闭环与ERC.mp4",
+      "frames": [
+        "B16_a.png",
+        "B16_b.png",
+        "B16_c.png"
+      ],
+      "captureSec": 32,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 26.0,
+      "size": 517872,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B17",
+      "mp4": "B17_PCB布线COMMIT.mp4",
+      "frames": [
+        "B17_a.png",
+        "B17_b.png",
+        "B17_c.png"
+      ],
+      "captureSec": 26,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 22.0,
+      "size": 363050,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B18",
+      "mp4": "B18_强制回滚ROLLBACK.mp4",
+      "frames": [
+        "B18_a.png",
+        "B18_b.png",
+        "B18_c.png"
+      ],
+      "captureSec": 22,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 24.0,
+      "size": 366562,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B19",
+      "mp4": "B19_制造一致性M5.mp4",
+      "frames": [
+        "B19_a.png",
+        "B19_b.png",
+        "B19_c.png"
+      ],
+      "captureSec": 24,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 28.0,
+      "size": 795761,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B20",
+      "mp4": "B20_客户端DRC与诚实边界.mp4",
+      "frames": [
+        "B20_a.png",
+        "B20_b.png",
+        "B20_c.png"
+      ],
+      "captureSec": 28,
+      "deviceScale": 1.5
+    },
+    {
+      "duration": 22.0,
+      "size": 461091,
+      "width": 1920,
+      "height": 1280,
+      "fps": null,
+      "shot": "B21",
+      "mp4": "B21_证据索引与校验.mp4",
+      "frames": [
+        "B21_a.png",
+        "B21_b.png",
+        "B21_c.png"
+      ],
+      "captureSec": 22,
+      "deviceScale": 1.5
+    }
+  ],
+  "note": "每段抽 a/b/c 三帧到 .work/s5_check/ 供人工核对；mp4 不进仓库。"
+}
