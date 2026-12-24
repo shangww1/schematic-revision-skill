@@ -48,9 +48,9 @@ def test_multimodel_pass_rows_version_and_evidence():
     cov = _j(EVID / "multimodel_coverage.json")
     f = _frozen_commit()
     rows = cov["rows"]
-    assert len(rows) == 8
-    assert [r for r in rows if r["gateway_type"] == "official"] and [
-        r for r in rows if r["gateway_type"] == "aggregator"]
+    official = [r for r in rows if r["gateway_type"] == "official"]
+    aggregator = [r for r in rows if r["gateway_type"] == "aggregator"]
+    assert len(official) == 4 and len(aggregator) >= 11 and len(rows) == len(official) + len(aggregator)
     for r in rows:
         if r["status"] != "PASS":
             continue

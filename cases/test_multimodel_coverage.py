@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """阶段 3：多模型同题复跑口径表守卫（离线，无真实调用）。
 
-- 口径表 8 行：官方网关 4 + 聚合网关 4，字段齐全（version_sha / sample_id /
+- 口径表 15 行：官方网关 4 + 聚合网关 11（阶段 4 起含 CodingPlan 新开放模型），字段齐全（version_sha / sample_id /
   gateway_type / model_id / 是否同题复跑）；
 - 没实测的行不得声称已复跑（same_task_rerun=false、evidence_dir=null）；
 - 未提供 key 标 NOT_PROVIDED，不得写成已复跑；
@@ -33,7 +33,7 @@ def test_coverage_table_fields_and_counts():
     assert cov["schema"] == "multimodel-coverage/1"
     assert cov["sample_id"] == mm.SAMPLE_ID
     rows = cov["rows"]
-    assert len(rows) == 8
+    assert len(rows) == 15
     for r in rows:
         for k in REQUIRED_ROW_KEYS:
             assert k in r, (r.get("target_id"), k)
@@ -43,11 +43,13 @@ def test_coverage_table_fields_and_counts():
         assert isinstance(r["same_task_rerun"], bool)
     official = [r for r in rows if r["gateway_type"] == "official"]
     aggregator = [r for r in rows if r["gateway_type"] == "aggregator"]
-    assert len(official) == 4 and len(aggregator) == 4
+    assert len(official) == 4 and len(aggregator) == 11
     assert {r["model_id"] for r in official} == {
         "deepseek-flash", "kimi-k3.1-pro", "glm-5.3", "MiniMax-M3.1-Flash"}
     assert {r["model_id"] for r in aggregator} == {
-        "doubao-seed-2.1-pro", "glm-5.4", "kimi-k3.1-pro", "minimax-m4"}
+        "doubao-seed-2.1-pro", "glm-5.4", "glm-5.3", "glm-5.2",
+        "kimi-k3.1-pro", "kimi-k3.1", "kimi-k3", "kimi-k2.6", "kimi-k3-pro",
+        "minimax-m4", "claude-sonnet-4"}
     # 阶段 3 尚未实测：没有任何行可以声称同题复跑
     for r in rows:
         if r["status"] in ("PENDING_STAGE4_RERUN", "NOT_PROVIDED"):
@@ -75,7 +77,7 @@ def test_not_provided_rows_never_claim_rerun(monkeypatch, tmp_path):
     monkeypatch.delenv("ARK_API_KEY", raising=False)
     cov = mm.build_coverage(out_root=tmp_path / "out", entries=[], version_sha="0" * 40)
     rows = cov["rows"]
-    assert len(rows) == 8
+    assert len(rows) == 15
     for r in rows:
         assert r["key_status"] == "NOT_PROVIDED"
         assert r["status"] == "NOT_PROVIDED"

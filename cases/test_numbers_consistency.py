@@ -264,10 +264,9 @@ def test_stage3_multimodel_coverage_guard():
     cov = json.loads(_text("evidence/multimodel_coverage.json"))
     assert cov["schema"] == "multimodel-coverage/1"
     rows = cov["rows"]
-    assert len(rows) == 8
     official = [r for r in rows if r["gateway_type"] == "official"]
     aggregator = [r for r in rows if r["gateway_type"] == "aggregator"]
-    assert (len(official), len(aggregator)) == (4, 4)
+    assert len(official) == 4 and len(aggregator) == 11 and len(rows) == 15
     for r in rows:
         for k in ("version_sha", "sample_id", "gateway_type", "model_id", "same_task_rerun"):
             assert k in r, (r.get("target_id"), k)
