@@ -1,16 +1,23 @@
 {
   "schema": "pcb-job-log/1",
-  "jobId": "fe-auto-mxvnop0y-bw1dne",
+  "jobId": "fe-auto-my15jcke-xr9vbw",
   "polls": [
     {
-      "t_ms": 1039,
+      "t_ms": 1002,
       "state": "running",
       "progress": 20,
       "partial": null,
       "found": true
     },
     {
-      "t_ms": 7108,
+      "t_ms": 7045,
+      "state": "running",
+      "progress": 20,
+      "partial": null,
+      "found": true
+    },
+    {
+      "t_ms": 13062,
       "state": "completed",
       "progress": 100,
       "partial": false,
@@ -46,7 +53,7 @@
     ]
   },
   "lastStatus": {
-    "jobId": "fe-auto-mxvnop0y-bw1dne",
+    "jobId": "fe-auto-my15jcke-xr9vbw",
     "state": "completed",
     "progress": 100,
     "partial": false

@@ -1,7 +1,7 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-24T10:34:38+0800",
+  "generatedAt": "2026-12-24T14:14:44+0800",
   "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）。本文件由 scripts/rebuild_facts.py 生成。",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",

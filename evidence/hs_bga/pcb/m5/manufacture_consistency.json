@@ -1,6 +1,6 @@
 {
   "schema": "pcb-mfg-consistency/1",
-  "generatedAt": "2026-12-20T17:46:57+0800",
+  "generatedAt": "2026-12-24T14:12:40+0800",
   "tier": "offline-parse+eda-export",
   "config": {
     "material": "FR4",
@@ -153,7 +153,7 @@
           {
             "name": "Gerber_TopSolderMaskLayer.GTS",
             "layerId": 5,
-            "bytes": 9740,
+            "bytes": 9777,
             "draws": 0,
             "flashes": 328,
             "hasContent": true
@@ -169,7 +169,7 @@
           {
             "name": "Gerber_TopPasteMaskLayer.GTP",
             "layerId": 7,
-            "bytes": 19931,
+            "bytes": 19937,
             "draws": 456,
             "flashes": 281,
             "hasContent": true
@@ -301,12 +301,12 @@
   "sources": {
     "gerber": {
       "path": "manufacture/gerber.zip",
-      "sha256": "21d81e083743141a82b17093bb75c4f505d8256484ab683465a55975ab9fcfec",
-      "bytes": 41629,
+      "sha256": "01fe5737d9528a30378bda7d7f34b0b951e4da11d96f0f00ac24f837e7a35ca0",
+      "bytes": 41618,
       "zipEntries": 15,
       "meta": {
         "name": "M5_GERBER",
-        "size": 41629,
+        "size": 41618,
         "type": "application/zip"
       }
     },
@@ -320,7 +320,7 @@
     },
     "netlistOnline": {
       "path": "manufacture/netlist_online.json",
-      "sha256": "4735b7895eede28f649cc2e29e28919e90eac672764f5cf6e60e11c4dda925ad",
+      "sha256": "79b63a9d2fbdd55e4ed94501a78cc5cbb5fc350ee7e209c98ec416cba28ecb73",
       "version": "2.0.0"
     },
     "offlinePadNetlist": {
@@ -329,7 +329,7 @@
     },
     "offlineFacts": {
       "path": "manufacture/offline_facts.json",
-      "sha256": "b2b7a6d91a49c3e285958798708dfc3ecdf6b9ed9d5ae03fcf3f9d73bc03ded4"
+      "sha256": "04e71b303f3ad7c31b4d31025300a2402757ecb9aca430af510a2d0a3b666101"
     }
   }
 }

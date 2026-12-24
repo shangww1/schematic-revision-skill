@@ -1,33 +1,33 @@
 {
   "schema": "pcb-disk-persistence/1",
   "before": {
-    "file_sha256": "f069a9397354deb46e501dccf2004b777f767b35d00aa2793a2604e1109fbb54",
+    "file_sha256": "72f62292b952c6699bcc6658be35228c1b43a44aa53cfe4625be42e81c91fe5c",
     "size": 941679,
     "tracks": 6
   },
   "after": {
-    "file_sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+    "file_sha256": "fa32651a8aad9e08d64581ea556afbc5538ce69071bc8fedda886a7e0c356956",
     "size": 966340,
     "tracks": 98
   },
   "stableReads": [
     {
-      "t_ms": 1,
-      "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+      "t_ms": 0,
+      "sha256": "fa32651a8aad9e08d64581ea556afbc5538ce69071bc8fedda886a7e0c356956",
       "size": 966340,
-      "mtime_ns": 1797759672265171800
+      "mtime_ns": 1798091992912027700
     },
     {
-      "t_ms": 504,
-      "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+      "t_ms": 503,
+      "sha256": "fa32651a8aad9e08d64581ea556afbc5538ce69071bc8fedda886a7e0c356956",
       "size": 966340,
-      "mtime_ns": 1797759672265171800
+      "mtime_ns": 1798091992912027700
     },
     {
-      "t_ms": 1006,
-      "sha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+      "t_ms": 1005,
+      "sha256": "fa32651a8aad9e08d64581ea556afbc5538ce69071bc8fedda886a7e0c356956",
       "size": 966340,
-      "mtime_ns": 1797759672265171800
+      "mtime_ns": 1798091992912027700
     }
   ],
   "stable": true,

@@ -1,7 +1,7 @@
 {
   "schema": "hs-summary/1",
-  "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
-  "generatedAt": "2026-12-23T16:24:14.718Z",
+  "pcb": "C:\\Users\\<USER>\\Desktop\\嘉立创创造\\schematic-revision-skill-pen_mb\\examples\\hs_bga\\pcb\\PCB1.epcb2",
+  "generatedAt": "2026-12-24T06:12:41.593Z",
   "counts": {
     "impedance": 12,
     "diffPairs": 2,

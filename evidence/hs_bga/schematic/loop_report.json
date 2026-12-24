@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-cli-loop/1",
-  "generatedAt": "2026-12-20T17:51:26+0800",
+  "generatedAt": "2026-12-24T13:58:27+0800",
   "verdict": "PASS",
   "tier": "real-cli",
   "board": "hs_bga",

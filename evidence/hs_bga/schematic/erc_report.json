@@ -1,11 +1,11 @@
 {
   "schema": "hs-bga-client-sch-drc/1",
-  "generatedAt": "2026-12-20T18:00:42+0800",
+  "generatedAt": "2026-12-24T13:58:50+0800",
   "tool": "lceda-pro CLI + eda.sch_Drc.check (strict verbose + boolean gate), per page",
   "note": "CLI 无 drc/erc 子命令；DRC 引擎是编辑器 API。check(true,false,true) 返回明细数组，check(true,false,false) 返回布尔门禁（strict 下 warning 也计不通过）。逐页执行。",
   "result": {
     "probeAction": "sch_drc_all_pages",
-    "generatedAt": "2026-12-20T10:00:28.749Z",
+    "generatedAt": "2026-12-24T05:58:32.900Z",
     "pages": [
       {
         "page": "IO_MECH",

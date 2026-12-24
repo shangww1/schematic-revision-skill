@@ -1,7 +1,7 @@
 {
   "schema": "pcb-run-report/1",
   "runId": "rollback",
-  "generatedAt": "2026-12-20T17:42:47+0800",
+  "generatedAt": "2026-12-24T14:11:54+0800",
   "verdict": "ROLLBACK",
   "keyNets": [
     "USB_DP",
@@ -204,8 +204,8 @@
             "highspeed"
           ]
         },
-        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
-        "pendingStage4Rerun": true
+        "computedBy": "pcb_orchestrator.run_pcb_route",
+        "pendingStage4Rerun": false
       }
     }
   },
@@ -370,8 +370,8 @@
             "highspeed"
           ]
         },
-        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
-        "pendingStage4Rerun": true
+        "computedBy": "pcb_orchestrator.run_pcb_route",
+        "pendingStage4Rerun": false
       }
     }
   },
@@ -384,8 +384,8 @@
       "method": "byte-level restore",
       "semanticBefore": "5641b7c5ea7a6f268dbe2e366a903763e542b0c361d78d9bf6bd39c33bf82f24",
       "semanticAfter": "5641b7c5ea7a6f268dbe2e366a903763e542b0c361d78d9bf6bd39c33bf82f24",
-      "fileShaBefore": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
-      "fileShaAfter": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
+      "fileShaBefore": "22c4549a52b34b12963f8e08c16aaab5a7238b80d567bcaf26ddca1b79c38347",
+      "fileShaAfter": "22c4549a52b34b12963f8e08c16aaab5a7238b80d567bcaf26ddca1b79c38347",
       "stackupShaBefore": "202d11136a7b6591d05edbbdd594737d857a3dd5397efe2305ac4d042998f28d",
       "stackupShaAfter": "202d11136a7b6591d05edbbdd594737d857a3dd5397efe2305ac4d042998f28d",
       "reasons": [],
@@ -523,8 +523,8 @@
             "highspeed"
           ]
         },
-        "computedBy": "offline-recompute (scripts/pcb_gate_fields.py)",
-        "pendingStage4Rerun": true
+        "computedBy": "pcb_orchestrator.run_pcb_route",
+        "pendingStage4Rerun": false
       }
     }
   },
@@ -532,7 +532,7 @@
     {
       "state": "FANOUT",
       "ok": true,
-      "t_ms": 879,
+      "t_ms": 1073,
       "ref": "U4",
       "balls": 144,
       "innerBalls": 100,
@@ -545,7 +545,7 @@
     {
       "state": "LOAD",
       "ok": true,
-      "t_ms": 1107,
+      "t_ms": 1273,
       "pcb": "PCB1.epcb2",
       "tracks": 6,
       "stackup": "202d11136a7b6591"
@@ -553,69 +553,69 @@
     {
       "state": "PROPS",
       "ok": true,
-      "t_ms": 1109,
+      "t_ms": 1275,
       "classes": 1,
       "skipNets": 37
     },
     {
       "state": "BEFORE",
       "ok": true,
-      "t_ms": 2107,
+      "t_ms": 2365,
       "drcTotal": 46,
       "dfmViolations": 148
     },
     {
       "state": "OPEN",
       "ok": true,
-      "t_ms": 19297,
-      "tabId": "da68d212ed24c400@666fa5148e548112548fd084451c5596c1219e3a572051e346845294e412cd52"
+      "t_ms": 28409,
+      "tabId": "da68d212ed24c400@6c218ae0ad7167eb78716e284dfbc74d69474517c833ce8ca64ba726751c1b2b"
     },
     {
       "state": "GROUP",
       "ok": true,
-      "t_ms": 19297,
-      "groupId": "apigroup-da68d212ed24c400-1797759732263-1",
+      "t_ms": 28409,
+      "groupId": "apigroup-da68d212ed24c400-1798092670778-1",
       "error": null
     },
     {
       "state": "START",
       "ok": true,
-      "t_ms": 20323,
-      "jobId": "fe-auto-mxvnq827-1ghdf4"
+      "t_ms": 29321,
+      "jobId": "fe-auto-my15y8z9-flc6e6"
     },
     {
       "state": "POLL",
       "ok": true,
-      "t_ms": 28345,
+      "t_ms": 43140,
       "jobState": "completed",
       "partial": false,
-      "polls": 2,
+      "polls": 3,
       "timedOut": false
     },
     {
       "state": "COMMIT",
       "ok": true,
-      "t_ms": 29362,
-      "groupId": "apigroup-da68d212ed24c400-1797759732263-1",
+      "t_ms": 44149,
+      "groupId": "apigroup-da68d212ed24c400-1798092670778-1",
       "error": null
     },
     {
       "state": "SAVE",
       "ok": true,
-      "t_ms": 30885,
+      "t_ms": 45919,
       "error": null
     },
     {
       "state": "VERIFY_DISK",
       "ok": true,
-      "t_ms": 35063,
+      "t_ms": 50345,
       "stable": true,
       "persisted": true
     },
     {
       "state": "REVIEW",
       "ok": true,
-      "t_ms": 36177,
+      "t_ms": 51441,
       "rate": 0.7857,
       "drcTotal": 38,
       "tracks": true
@@ -623,7 +623,7 @@
     {
       "state": "POSTCHECK",
       "ok": true,
-      "t_ms": 36499,
+      "t_ms": 51785,
       "copperLayers": 6,
       "pads": 328,
       "bga": {
@@ -642,7 +642,7 @@
     {
       "state": "EVAL",
       "ok": true,
-      "t_ms": 36500,
+      "t_ms": 51786,
       "P5": true,
       "P6": true,
       "P10": true
@@ -650,22 +650,22 @@
     {
       "state": "ROLLBACK",
       "ok": true,
-      "t_ms": 54101,
+      "t_ms": 72192,
       "trigger": "forced",
       "forced": true
     },
     {
       "state": "EVIDENCE",
       "ok": true,
-      "t_ms": 54101
+      "t_ms": 72192
     },
     {
       "state": "CLEANUP",
       "ok": true,
-      "t_ms": 54104
+      "t_ms": 72193
     }
   ],
-  "timingMs": 54104,
+  "timingMs": 72193,
   "props": {
     "optimization": 2,
     "existingPrimitiveMode": "keep",
@@ -733,33 +733,33 @@
   "diskPersistence": {
     "schema": "pcb-disk-persistence/1",
     "before": {
-      "file_sha256": "e774edeba284e7b14da4bb442ca5ff9156a9b82f5a20642e3d84d3c5381e751d",
+      "file_sha256": "22c4549a52b34b12963f8e08c16aaab5a7238b80d567bcaf26ddca1b79c38347",
       "size": 941679,
       "tracks": 6
     },
     "after": {
-      "file_sha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
+      "file_sha256": "56ef8348fa640908717b857f16ce230c67e811de3bdb0716540b71a0e88294c1",
       "size": 966340,
       "tracks": 98
     },
     "stableReads": [
       {
         "t_ms": 1,
-        "sha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
+        "sha256": "56ef8348fa640908717b857f16ce230c67e811de3bdb0716540b71a0e88294c1",
         "size": 966340,
-        "mtime_ns": 1797759743762590400
+        "mtime_ns": 1798092688009081800
       },
       {
-        "t_ms": 504,
-        "sha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
+        "t_ms": 505,
+        "sha256": "56ef8348fa640908717b857f16ce230c67e811de3bdb0716540b71a0e88294c1",
         "size": 966340,
-        "mtime_ns": 1797759743762590400
+        "mtime_ns": 1798092688009081800
       },
       {
-        "t_ms": 1005,
-        "sha256": "0cdcd8cb7d17f20a5bb5ccf71069b59d1739a6a566fb583433e5b39b8d4d9236",
+        "t_ms": 1008,
+        "sha256": "56ef8348fa640908717b857f16ce230c67e811de3bdb0716540b71a0e88294c1",
         "size": 966340,
-        "mtime_ns": 1797759743762590400
+        "mtime_ns": 1798092688009081800
       }
     ],
     "stable": true,

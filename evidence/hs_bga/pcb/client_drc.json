@@ -1,16 +1,16 @@
 {
   "schema": "hs-bga-client-pcb-drc/1",
-  "generatedAt": "2026-12-20T18:00:52+0800",
+  "generatedAt": "2026-12-24T13:59:10+0800",
   "tool": "lceda-pro CLI + eda.pcb_Drc.checkDetailed({includeGroups:true})",
   "note": "state=incomplete 或 failedItems>0 表示结果不完整，不得视为通过；违规明细见 violations / byRule。",
   "result": {
     "probeAction": "pcb_drc_client",
-    "generatedAt": "2026-12-20T10:00:44.486Z",
+    "generatedAt": "2026-12-24T05:58:51.126Z",
     "open": {
       "pcbCount": 1,
       "pcbName": "PCB1",
       "pcbUuid": "da68d212ed24c400",
-      "tabId": "da68d212ed24c400@9f726f3427c4e29300444cb1fab862f1f8a6c786f155560857d12c7a17cc07ad",
+      "tabId": "da68d212ed24c400@9131e6e8758ff1945b6c22c9aed11aba7a3e7c909ab8d2cc2a0343c63cc32c13",
       "ready": true,
       "activated": true
     },
@@ -18,7 +18,7 @@
     "state": "failed",
     "totalCount": 329,
     "failedItems": 0,
-    "checkedAt": 1797760852777,
+    "checkedAt": 1798091950670,
     "groups": [
       {
         "name": "Clearance Error",

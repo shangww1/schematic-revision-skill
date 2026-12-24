@@ -1,9 +1,9 @@
 {
   "schema": "pcb-extra-checks/1",
-  "pcb": "evidence/hs_bga/pcb/commit/after.epcb2.gz",
-  "pcbSha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+  "pcb": ".work/s4_staging/20261224-135759/pcb/commit/after.epcb2.gz",
+  "pcbSha256": "fa32651a8aad9e08d64581ea556afbc5538ce69071bc8fedda886a7e0c356956",
   "pcbBytes": 966340,
-  "generatedAt": "2026-12-24T02:34:29.827Z",
+  "generatedAt": "2026-12-24T06:12:41.255Z",
   "tier": "warn-only",
   "method": "offline-parse",
   "warnOnly": true,

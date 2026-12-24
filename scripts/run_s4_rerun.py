@@ -173,6 +173,10 @@ def _step_extra_checks(staging: Path) -> dict:
         "--pcb", str(pcb_gz), "--profile", str(PROFILE), "--out", str(out),
     ], label="extra_checks", timeout=300)
     doc = _j(out) if out.is_file() else {}
+    if doc and proc.returncode == 0:
+        # pcb 字段规范为 canonical 相对路径（提升后口径稳定；sha 基于文件内容与路径无关）
+        doc["pcb"] = "evidence/hs_bga/pcb/commit/after.epcb2.gz"
+        _write_json(out, doc)
     return {"rc": proc.returncode, "counts": doc.get("counts"),
             "warnOnly": doc.get("warnOnly"), "participationInP6Gate": doc.get("participationInP6Gate")}
 

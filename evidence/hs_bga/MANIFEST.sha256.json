@@ -1,6 +1,6 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-24T13:55:41+0800",
+  "generatedAt": "2026-12-24T14:14:46+0800",
   "root": "evidence/hs_bga",
   "fileCount": 160,
   "excludedRuntimeOutputs": [
@@ -22,9 +22,9 @@
       "mtime": "2026-12-20T10:06:12Z"
     },
     "facts.json": {
-      "sha256": "a556f74cce4dc56d5d791f04efdb5c39c0c954656c7177cec5a1dd8e7da6d87b",
+      "sha256": "789df70873ee5300ff88b6532f04f1c7c22033374ed3809211ac197f9eda9280",
       "size": 7251,
-      "mtime": "2026-12-24T02:34:38Z"
+      "mtime": "2026-12-24T06:14:44Z"
     },
     "p0/probe_report.md": {
       "sha256": "535a643441d8e978424162712e926b37994c6eac4d0f63b163320502dc187878",
@@ -72,64 +72,64 @@
       "mtime": "2026-12-19T06:57:48Z"
     },
     "pcb/client_drc.json": {
-      "sha256": "ef35b7c10f2b5dbc1e6256770771d50f932115d48f74cbb04e987d4e27d77b8c",
+      "sha256": "379ff2bd780db5b3c91efa17361642bce473148f79864b25a4eb1f5cb001002b",
       "size": 32176,
-      "mtime": "2026-12-20T10:00:52Z"
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "pcb/commit/after.epcb2.gz": {
-      "sha256": "d653ddb3165a4c3c5e89cd06c755ce680dc8ed522b90c7bd96f5573c2388e8a2",
-      "size": 61016,
-      "mtime": "2026-12-20T09:41:18Z"
+      "sha256": "f40e7376a6be85516066b55e02dbccf5fa712d753ccec36486faf9375ff855fc",
+      "size": 61028,
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/before.epcb2.gz": {
-      "sha256": "7442b7f0bb65b4bed6ca5b6c334792aeab76b75b566cd13abccabe05bb32b9e6",
-      "size": 59904,
-      "mtime": "2026-12-20T09:40:44Z"
+      "sha256": "a061d3a14aa755e580bcb3272d2263e05c0e7ff373ec2827b3129cc4cd4c16d5",
+      "size": 59901,
+      "mtime": "2026-12-24T05:59:15Z"
     },
     "pcb/commit/dfm_after.json": {
-      "sha256": "0d1a73571b1a6b05fc7195550f14a1db6fccc01209411ce99bd8fb8fd33a3a79",
+      "sha256": "12a697c08471b910af56714eb6bf99ef741d8daa5082375707bf25ed9dc7edb3",
       "size": 6789,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/dfm_before.json": {
-      "sha256": "380f0fbff304f3a506b8a1623a5fe6e670ff9e7652470cb05cdfc59bab07982b",
+      "sha256": "5e9425b33d9ca21a777f579565d7e13662fc3b3bb746302cba8aa773d1c4a8e2",
       "size": 9997,
-      "mtime": "2026-12-20T09:40:45Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/disk_persistence.json": {
-      "sha256": "be2c52a2066ff0180d889dae1627fad2b4e0fdd118ade2fd8fa630ea4ffd779b",
+      "sha256": "14cceeebd0d89fd329e8e19421bb8eaf138da0b466fea6d1ac5a3f4b5f4cbb4f",
       "size": 1065,
-      "mtime": "2026-12-20T09:41:16Z"
+      "mtime": "2026-12-24T05:59:57Z"
     },
     "pcb/commit/drc_after.json": {
       "sha256": "e24afd4c4a983f513d5eabac9f6ef807495a0ce1cd9a4fb2baab6471a0b9c947",
       "size": 329,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/drc_after_full.json": {
-      "sha256": "ebbec2590c705c02e3481363cc449dc9dc0073a8a54d4e82722daf24c092d24d",
+      "sha256": "4f5fbddc52340f68b607fafe9c1e136defea1097691af7d2ee293f0a1263f2a2",
       "size": 14546,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/drc_before.json": {
       "sha256": "ab045e6d199d131d202e03935b51d69c68fdc80902738432e7c7e6a7550b92c2",
       "size": 329,
-      "mtime": "2026-12-20T09:40:45Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/drc_before_full.json": {
-      "sha256": "dada8614f4a046413b1787096d87a1cd82f23b32540bd5dd51f02c733fbb4c1b",
+      "sha256": "eb746adf831023754a098c6005c1916dd64a287e4dfc0c4d64230ee37e2d0587",
       "size": 17514,
-      "mtime": "2026-12-20T09:40:45Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/fanout_plan.json": {
-      "sha256": "808848ea311b5bb672a9024161218e051e62e8e7711c9ff8c9a3a371a2ae3168",
-      "size": 3603,
-      "mtime": "2026-12-20T09:40:43Z"
+      "sha256": "5e572b06755296c9cba468045b29029f8a87383a2e05d0b8b851b5dcefc8909b",
+      "size": 3622,
+      "mtime": "2026-12-24T05:59:15Z"
     },
     "pcb/commit/job_log.json": {
-      "sha256": "cef6df9f44501983cc0c65ec705718bdc0dce5bfe0f7eb1f588ed3d573e0c53f",
-      "size": 1117,
-      "mtime": "2026-12-20T09:41:10Z"
+      "sha256": "660a719e58cbb4d3431f2511d05ad0ba7af499f8a524a23eb6db132b3e533651",
+      "size": 1249,
+      "mtime": "2026-12-24T05:59:50Z"
     },
     "pcb/commit/logs/cli_doctor.json": {
       "sha256": "4f4716b6f866bd4a1232f983fd3175cde524075fb79d7c8515d8c03b93963e08",
@@ -192,79 +192,79 @@
       "mtime": "2026-12-20T10:00:05Z"
     },
     "pcb/commit/MANIFEST.sha256.json": {
-      "sha256": "f152d92d6404b4a820b8a008cf3a2347db860af4206e79672d003e96f59ca58c",
+      "sha256": "ae592748fecbf0e175e52f579763ca737d7d94ac9ded2a0cdbba98893a4f1912",
       "size": 3335,
-      "mtime": "2026-12-23T16:25:30Z"
+      "mtime": "2026-12-24T05:59:59Z"
     },
     "pcb/commit/netlist_after.json": {
-      "sha256": "c14a80e2b533bb5198fafc0dd75d8aab97d0d8ffe6585fd9e4fb09b9351180a0",
+      "sha256": "8f32ef986ad2170ffb427a675e3ae3eaefb5861791c2a6fac3b26c609d65f89c",
       "size": 38740,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/netlist_before.json": {
-      "sha256": "d05e0f3af4744f6f82019a157c8d65b571c881481982482f4eea05be979a941a",
+      "sha256": "9906adbcb79e2b3f44492d30f16bccc0f73794e9155c48e39bdd43ed7c5092d1",
       "size": 38738,
-      "mtime": "2026-12-20T09:40:45Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/pcb_run_report.json": {
-      "sha256": "653515046c9c485f4be857dc36cd9dc6ebc1e5379b8169b5280e97216448b1d0",
-      "size": 19652,
-      "mtime": "2026-12-23T16:25:30Z"
+      "sha256": "edbc1f88578de15c64f1029af9b2f8a846a0710abbb3212641358fce424c6dc0",
+      "size": 19607,
+      "mtime": "2026-12-24T05:59:59Z"
     },
     "pcb/commit/postcheck.json": {
-      "sha256": "909d1c391de146ac13fc1e8503274c003a1ce6f371049e016e47609b27855fb3",
+      "sha256": "24353398eeee3f67e5d2fbbf743dfae149e056c53272ca68900b68a5c9735445",
       "size": 845,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:59Z"
     },
     "pcb/commit/props.json": {
       "sha256": "3d86448f6658ebc2798a9c54c06c5ddcbf124a7a5d5fc89e7d352adefee9bc59",
       "size": 1054,
-      "mtime": "2026-12-20T09:40:44Z"
+      "mtime": "2026-12-24T05:59:15Z"
     },
     "pcb/commit/review_after.json": {
-      "sha256": "47b35b6cbf053880684ca87fd57f9e128e13cacd99a493198faef28a9c0120aa",
+      "sha256": "69a5ac887771c2130ea855eba3ff7c8a10266eb2552e8dcbb581937db9c60111",
       "size": 1747,
-      "mtime": "2026-12-20T09:41:17Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/review_before.json": {
-      "sha256": "b8fe86a035c5bb57be7bb160f7958f09ca7d2c51f16957c747be8802d0abdea6",
+      "sha256": "5b5571bdedbafecc4e1eb29e6c11ade647338049ee00394561d910e7148ca4d1",
       "size": 1745,
-      "mtime": "2026-12-20T09:40:44Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/rollback.json": {
-      "sha256": "e28734ac7da5881241d44bb5c3b6e3da534fb8776a5e18fec3730d593fb29347",
+      "sha256": "116be912f6db9e067d6735b408cd29fb630a90e9d8963f9ddb25503f012bbc33",
       "size": 205,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:59Z"
     },
     "pcb/commit/route_rate_after.json": {
-      "sha256": "d070389748d09728e840d922b2ee718c4d9d3a8419f4c90d0fefdafa47e8c64a",
+      "sha256": "d4b52679e596ba265ae9b100b02509dafe206cf0d495b2f2255c3e6edc07b9e7",
       "size": 2614,
-      "mtime": "2026-12-20T09:41:18Z"
+      "mtime": "2026-12-24T05:59:58Z"
     },
     "pcb/commit/route_rate_before.json": {
-      "sha256": "99cdeea8d2c4d5740780c745b19877aadc91297aee5714e7a1128aaac17f46e4",
+      "sha256": "629f638ac01c9d42fecae08e3b9572dff371dca6d7c60aa30860532f800360bf",
       "size": 2701,
-      "mtime": "2026-12-20T09:40:45Z"
+      "mtime": "2026-12-24T05:59:16Z"
     },
     "pcb/commit/route_result.json": {
-      "sha256": "9702178ed9a5b0f52651a0a9abe2d92c84788462d978bc9bd46a419230663d42",
+      "sha256": "4007dfdb9e123728027bd314c773a94c878467d07388bd1e2f0460b4270000d4",
       "size": 1507,
-      "mtime": "2026-12-20T09:41:10Z"
+      "mtime": "2026-12-24T05:59:51Z"
     },
     "pcb/commit/translation.json": {
       "sha256": "7c3b158db73bb0cf7c16ff6621c2080da7b7a0d7df3106c345d5861253940b35",
       "size": 1463,
-      "mtime": "2026-12-20T09:40:44Z"
+      "mtime": "2026-12-24T05:59:15Z"
     },
     "pcb/extra_checks.json": {
-      "sha256": "564d58f1a5ad4b09eee7cee375615473b632b4e882293aac216de4bc96bf022e",
-      "size": 4428,
-      "mtime": "2026-12-24T02:34:29Z"
+      "sha256": "3ca1305262f63e5c91b9265975ccfc6c3cea1f3d0ed72d876c8c0881252cbd9f",
+      "size": 4445,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "pcb/layout_check.json": {
-      "sha256": "d057e9df852f609cad5e88764e8af95366f22dd26d90c9b6b613048b106cd659",
-      "size": 2494,
-      "mtime": "2026-12-20T09:44:08Z"
+      "sha256": "b2fce52b06f53d0b177046d2929c2631d2deea63518072da1d1359cb41712b71",
+      "size": 2672,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "pcb/m5/logs/cli_doctor.json": {
       "sha256": "96405beb2ab94caebf596c5253bece48d92b7a96388e8f45b75056ea959c1124",
@@ -317,124 +317,124 @@
       "mtime": "2026-12-20T10:00:12Z"
     },
     "pcb/m5/MANIFEST.sha256.json": {
-      "sha256": "61d0c77df9768d2f0b1c5bcae2bd8eedd8dd3855e836a0aa7e14b6947c6e91d8",
+      "sha256": "35d3a2485f7c8a80b85a8e4d78e569a76114c823d02d7577a1aae067999f7caf",
       "size": 1746,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/m5/manufacture/bom.csv": {
       "sha256": "24a320c85dd734f31e52027852bc78f40bcc99f3427b5b512be43e72191b7a34",
       "size": 1091,
-      "mtime": "2026-12-20T09:46:50Z"
+      "mtime": "2026-12-24T06:12:33Z"
     },
     "pcb/m5/manufacture/gerber.zip": {
-      "sha256": "21d81e083743141a82b17093bb75c4f505d8256484ab683465a55975ab9fcfec",
-      "size": 41629,
-      "mtime": "2026-12-20T09:46:48Z"
+      "sha256": "01fe5737d9528a30378bda7d7f34b0b951e4da11d96f0f00ac24f837e7a35ca0",
+      "size": 41618,
+      "mtime": "2026-12-24T06:12:31Z"
     },
     "pcb/m5/manufacture/layers.json": {
-      "sha256": "ac111a4a19876c6efa5a61af0a729a16dabbea4f1279ad433ea0d1152146ae8d",
+      "sha256": "13c8513c0b5bd6e50f130c0a4ed907c06373e7bc258e88d3ea2dac00870182b1",
       "size": 29336,
-      "mtime": "2026-12-20T09:46:52Z"
+      "mtime": "2026-12-24T06:12:35Z"
     },
     "pcb/m5/manufacture/netlist_online.json": {
-      "sha256": "4735b7895eede28f649cc2e29e28919e90eac672764f5cf6e60e11c4dda925ad",
+      "sha256": "79b63a9d2fbdd55e4ed94501a78cc5cbb5fc350ee7e209c98ec416cba28ecb73",
       "size": 115144,
-      "mtime": "2026-12-20T09:46:55Z"
+      "mtime": "2026-12-24T06:12:38Z"
     },
     "pcb/m5/manufacture/offline_facts.json": {
-      "sha256": "b2b7a6d91a49c3e285958798708dfc3ecdf6b9ed9d5ae03fcf3f9d73bc03ded4",
+      "sha256": "04e71b303f3ad7c31b4d31025300a2402757ecb9aca430af510a2d0a3b666101",
       "size": 1285,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/m5/manufacture/offline_pad_netlist.json": {
       "sha256": "64263e0f6090481afa1ab441f1344c5770891e758ada3ebb8af4678aff74a61b",
       "size": 38738,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/m5/manufacture/pnp.csv": {
       "sha256": "87ec2eef432b1eca5d99bc7438714ff5235cab0917ba9cedaf980f28b630c165",
       "size": 10572,
-      "mtime": "2026-12-20T09:46:51Z"
+      "mtime": "2026-12-24T06:12:34Z"
     },
     "pcb/m5/manufacture/vias_online.json": {
-      "sha256": "e873b513c31fc6c137fecf77eadad0312a6adc042de723ec9cf1484d11161293",
+      "sha256": "0a0ab0f117b3c5cacad699e5a8a05c57970c28a855657bee1b0ae6d9c5293cb4",
       "size": 324,
-      "mtime": "2026-12-20T09:46:53Z"
+      "mtime": "2026-12-24T06:12:36Z"
     },
     "pcb/m5/manufacture_consistency.json": {
-      "sha256": "fb7a288249162d517127b89563e9cfc3715346df2029625eeaf71bd2403f30f7",
+      "sha256": "914f6752612bf76b878dac249509e61dded894af9f26f27c877e8fe794b284f0",
       "size": 8887,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/m5/negative_control.json": {
-      "sha256": "26187442f4ce6a2db670f50eefa49aae6d4f32266e4b8531ccd9bc15c14eea2c",
+      "sha256": "c3975eea3f4c177e15a53c224590825d61ee10b7119ee852880879052783b7cb",
       "size": 4565,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/m5/pcb_mfg_report.json": {
-      "sha256": "c2318a5f956410084d2bd33dda102a53e1ef3e6e860f387896bc7c0021e0b8ef",
+      "sha256": "949100ec158ebe6fee146c7806cf8068031ce4aa851efea7e9dade3f98d0fbde",
       "size": 1830,
-      "mtime": "2026-12-20T09:46:57Z"
+      "mtime": "2026-12-24T06:12:40Z"
     },
     "pcb/rollback/after.epcb2.gz": {
-      "sha256": "bd36f83461e546eee7746498cc9dab4f1d3f07c9758f2b730f68bdbe23185d06",
-      "size": 61031,
-      "mtime": "2026-12-20T09:42:29Z"
+      "sha256": "0d0a645808fb3f503d093642ef9070886f39179d62484b30db4b842bba0c0a68",
+      "size": 61024,
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/before.epcb2.gz": {
-      "sha256": "f151930f1e9507c4b66ebd7c410db54620d988ccbac919cd2b369f8b4e0f8d48",
-      "size": 59906,
-      "mtime": "2026-12-20T09:41:54Z"
+      "sha256": "89b4516b110100c9f242ac0581522ee0d080b27e0475d5cc6bfbd1c07982b962",
+      "size": 59903,
+      "mtime": "2026-12-24T06:10:43Z"
     },
     "pcb/rollback/dfm_after.json": {
-      "sha256": "38bd07e45744baf40ed6869fe980267be55c50ebc53637aa01ac09d92dea1805",
+      "sha256": "6e574fc5376ec6647fbbca831b0a4256f1a50d455baf3db6d9e0d47bab3a8e86",
       "size": 6789,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/dfm_before.json": {
-      "sha256": "e6a08b869a26c7b9094282d9f1ad6eb0a8553843b8e6c2dae0ecd554d83833c1",
+      "sha256": "ab500fce0cf4927a5de83c3954ce6d619fed38bba43ffda7214e5d31a9f40080",
       "size": 9997,
-      "mtime": "2026-12-20T09:41:55Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/disk_persistence.json": {
-      "sha256": "581b20f19d1adde9fa3da866753b7782d543de6ef0da32a929a12bed8537b8ac",
+      "sha256": "e2cb33a882b07c956cf27b90bbf8aaec595a3bf610fcd8b9defa6b610952acc6",
       "size": 1065,
-      "mtime": "2026-12-20T09:42:28Z"
+      "mtime": "2026-12-24T06:11:32Z"
     },
     "pcb/rollback/drc_after.json": {
       "sha256": "e24afd4c4a983f513d5eabac9f6ef807495a0ce1cd9a4fb2baab6471a0b9c947",
       "size": 329,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/drc_after_full.json": {
-      "sha256": "fa1d83b0dc4af5c556abc289308b8c9eb6097946a3c6c067dff4a727b32fd482",
+      "sha256": "1806f360c3b16c674af4e59c00d14782fc4d55320b3c2fc30e55ec4bb4fc1373",
       "size": 14546,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/drc_before.json": {
       "sha256": "ab045e6d199d131d202e03935b51d69c68fdc80902738432e7c7e6a7550b92c2",
       "size": 329,
-      "mtime": "2026-12-20T09:41:55Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/drc_before_full.json": {
-      "sha256": "c3e8975f8b351f34b5eeeb7688b4a74b9312e37b2fc91a4993a7660754bcbac9",
+      "sha256": "05e26e98cb4a0efa4f7be1cdee3dfab092334a2cd29fb2bc91be3e3c9048d93b",
       "size": 17514,
-      "mtime": "2026-12-20T09:41:55Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/eda_readback.json": {
-      "sha256": "d3c2d6bec42d4c15ab0bf43c8bd3d3b7ec55f234c1218044166c876bb7c2a4dc",
+      "sha256": "590f3896b914df2890e0e7b7711538b45b6f78532fdd47dffb31f3349d97714c",
       "size": 896,
-      "mtime": "2026-12-20T09:42:47Z"
+      "mtime": "2026-12-24T06:11:54Z"
     },
     "pcb/rollback/fanout_plan.json": {
-      "sha256": "330970f4bc73353bc45aa967f94564406dcb1885e8b224241e811e6f176c2af5",
-      "size": 3605,
-      "mtime": "2026-12-20T09:41:53Z"
+      "sha256": "3c57addc6d75660065d8172ddef863c5b21d9e30f58d5c5896ceabb8d1ccf6f2",
+      "size": 3624,
+      "mtime": "2026-12-24T06:10:43Z"
     },
     "pcb/rollback/job_log.json": {
-      "sha256": "e6287da56fc62c0a647f618e0799ec95838ef27ae4f074201fd35d618833eeb7",
-      "size": 1116,
-      "mtime": "2026-12-20T09:42:21Z"
+      "sha256": "8932128f748d53ef6d36fe7255572cff62e2465aa194f42445cfc35494dd5651",
+      "size": 1248,
+      "mtime": "2026-12-24T06:11:25Z"
     },
     "pcb/rollback/logs/cli_doctor.json": {
       "sha256": "22457f4f5d5a54e2ac8fdd3a526d82dada1697b492b25ee97f0423d631c44771",
@@ -502,69 +502,69 @@
       "mtime": "2026-12-20T10:00:06Z"
     },
     "pcb/rollback/MANIFEST.sha256.json": {
-      "sha256": "03cf5c0c1526b0318fb986ad6ede6712685a90f3f1bbb557f431e4645cbe2375",
+      "sha256": "4e370666566635b5b2093f5285a2d6e3208d3d6c9253f9f16281024fadeb38a7",
       "size": 3476,
-      "mtime": "2026-12-23T16:25:30Z"
+      "mtime": "2026-12-24T06:11:54Z"
     },
     "pcb/rollback/netlist_after.json": {
-      "sha256": "f7b181b61b76ff5888562af79eef1a2be82e3a0a1d4d0ed5ec3536c09c989d60",
+      "sha256": "fa0dfa4da9543078b925dfcd27206465568fa2d031139fec24c6bc29671144a8",
       "size": 38740,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/netlist_before.json": {
-      "sha256": "344857d59f2d72037f3b3460b996d0556739997f7c0a4237220bee68a33bc8b5",
+      "sha256": "77223d24e0125f7909c06570935fb5886d3450fd6fdc97512fc962db7a4af64a",
       "size": 38738,
-      "mtime": "2026-12-20T09:41:55Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/pcb_run_report.json": {
-      "sha256": "9c30ed78985282063635f87276390f3cab88a3d5ffcb4efbb4ce70812162ebb7",
-      "size": 20325,
-      "mtime": "2026-12-23T16:25:30Z"
+      "sha256": "c1fa5e54ac9daea1a767b8897b64cff79e959a2b9c558d90d6450b2bdc607708",
+      "size": 20281,
+      "mtime": "2026-12-24T06:11:54Z"
     },
     "pcb/rollback/postcheck.json": {
-      "sha256": "9ff65c1e3e549baf03a2f58efc1cbae42abcb9c3afff61f332021a74b6b96826",
+      "sha256": "29e47d858d91eee9abd1d6738d71ae2a425d3ce0a37e31bdaaeb89b6804029ba",
       "size": 845,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:34Z"
     },
     "pcb/rollback/props.json": {
       "sha256": "3d86448f6658ebc2798a9c54c06c5ddcbf124a7a5d5fc89e7d352adefee9bc59",
       "size": 1054,
-      "mtime": "2026-12-20T09:41:54Z"
+      "mtime": "2026-12-24T06:10:43Z"
     },
     "pcb/rollback/review_after.json": {
-      "sha256": "055e033fcf03d5a74112cfa099dbc3f8a42e7da61fec2db382b4e0956e923941",
+      "sha256": "9a52239fe6e928ede6f89864f229e6629c3290c032bfdd3b111ee573c2b5ab7f",
       "size": 1747,
-      "mtime": "2026-12-20T09:42:28Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/review_before.json": {
-      "sha256": "bfa19bfd58771a8e7c46f32536fb22fbdf44d5bce4c1abf9f2f7a6e19de43739",
+      "sha256": "5a6f6ba88f5836a718b92a08ff9eef2d3f5f422461f7abc85b1e373a817dc779",
       "size": 1745,
-      "mtime": "2026-12-20T09:41:54Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/rollback.json": {
-      "sha256": "f429fe804279ef0b8ed97e2fae4b025a77d53ba761f7b68184523e1534446ebf",
+      "sha256": "dbb3cac829ccc53205abbb45f8e1eed537f1e31f78c65a628040ebb706b811a7",
       "size": 1779,
-      "mtime": "2026-12-20T09:42:47Z"
+      "mtime": "2026-12-24T06:11:54Z"
     },
     "pcb/rollback/route_rate_after.json": {
-      "sha256": "214f938a7dbff6c1331e534a5d29382d846e452dac38f4976822156352a3081c",
+      "sha256": "04b22877954f2a2f358938d39313e5ee35d4998633346aac0ce40ba840c7c120",
       "size": 2614,
-      "mtime": "2026-12-20T09:42:29Z"
+      "mtime": "2026-12-24T06:11:33Z"
     },
     "pcb/rollback/route_rate_before.json": {
-      "sha256": "f81e4aca58852d340b535cea8f51888d3a9a2a51de67d396de785cfd356b1881",
+      "sha256": "2263797afce173457f8b3d1da4c16e573024089a802aec1ee5601cfd4b42b82a",
       "size": 2701,
-      "mtime": "2026-12-20T09:41:55Z"
+      "mtime": "2026-12-24T06:10:44Z"
     },
     "pcb/rollback/route_result.json": {
-      "sha256": "5bcc7676f5e392f42d7c4a4ad8c8c9dc3de43fa610ea7782354a0289c2851217",
+      "sha256": "9ec8f7bd27060918e60291754e3eb01809467fdcef4fbcbd636606d9927b960e",
       "size": 1507,
-      "mtime": "2026-12-20T09:42:22Z"
+      "mtime": "2026-12-24T06:11:26Z"
     },
     "pcb/rollback/translation.json": {
       "sha256": "7c3b158db73bb0cf7c16ff6621c2080da7b7a0d7df3106c345d5861253940b35",
       "size": 1463,
-      "mtime": "2026-12-20T09:41:54Z"
+      "mtime": "2026-12-24T06:10:43Z"
     },
     "pcb/s3_views/hs_bga_bga_zoom_placement.png": {
       "sha256": "c002f5f20a73b369f70c1d82727e3dd5ee715b13d98236c8938b6962365e9b49",
@@ -632,29 +632,29 @@
       "mtime": "2026-12-20T09:44:00Z"
     },
     "s2/crosstalk.json": {
-      "sha256": "6a8e173c7822b20a472d2a4dc9faadbb51ac677f5f440e4a9fab9184835e261b",
-      "size": 214,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "c87ff9f6eb6265641fb15c906ecab53fb98f3c00a6084002755411c011c5f3f1",
+      "size": 298,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/diff_pair_report.json": {
-      "sha256": "70675a08f227dbe593b6e2db6433c809aa915d3e5d68c91271328fd6a5e01509",
-      "size": 3175,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "f40d0abbb2cde12949258d0ec05c92d2761f0609dbc15cb04ec67a8905906286",
+      "size": 3259,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/impedance_report.json": {
-      "sha256": "2b1b2c350a2bfbe9d4b14b2a7166078c5dd90e907eed73245e90376ba20913f0",
-      "size": 17001,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "d73960d76e75d4676e4f80d29827a813c2d3dde90dbd75559e1b800b6ebc1bb7",
+      "size": 17085,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/length_match.json": {
-      "sha256": "eb98fe9a754e855a7d0e667ccbd12f70768ccf986ac0f931c6e370b16a9016c3",
-      "size": 2705,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "9df4e0a07b930543414c864bb2623e0b1fca837f96f9d7f021399047ffd0e2f8",
+      "size": 2789,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/reference_plane.json": {
-      "sha256": "30b87625adfce5128663c63d4af68b3386a8e6b1ed4974c8c877363f800b5a9d",
-      "size": 710,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "6229146937c2ba6f8a64540fd65966b66d3abf9f6b675a69b9abac573d5e7fc5",
+      "size": 794,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/s2_report.md": {
       "sha256": "98984c910f7a36098f62d7b5aee6efef6f72ae0a89c0eac50c107bf342b1b08d",
@@ -662,9 +662,9 @@
       "mtime": "2026-12-19T07:44:27Z"
     },
     "s2/summary.json": {
-      "sha256": "3632e87ed661af087e8e69f749059077f9f5e74c7f8afb9e7ccb56e266a94358",
-      "size": 2111,
-      "mtime": "2026-12-23T16:24:14Z"
+      "sha256": "688d9cbf618aa552e82b46060862611fa7839172e5ed85bda4ce9d7d581fe196",
+      "size": 2195,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "s2/translation_sample.json": {
       "sha256": "027f2d5d46d4fa28040e9790b577f2588e201320cf23f6ef09e5495e77cfc3c7",
@@ -697,9 +697,9 @@
       "mtime": "2026-12-24T05:50:36Z"
     },
     "schematic/erc_report.json": {
-      "sha256": "18d9ebf72f776170c4aaefaf887c8938387a119028ab1f1ee50dff3b33649937",
+      "sha256": "38743b8337c98bd971f316d2a83eb76371ef00fbadf6e20e1ef3e47b4fc0131f",
       "size": 1622,
-      "mtime": "2026-12-20T10:00:42Z"
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "schematic/logs/cli_doctor.json": {
       "sha256": "da4dd6277a6ac831e1f35ca631458be04bd378f3ba10d8bccd6ef2ffd254b6a6",
@@ -777,24 +777,24 @@
       "mtime": "2026-12-20T09:51:17Z"
     },
     "schematic/loop_report.json": {
-      "sha256": "debb0267ddd138985c33471d2a71eb2953a25870d791e5ee6d940a691be9b3fe",
+      "sha256": "4960d34e77b1d33215ab076fd32ecf6726a4f5e20f22a7f0f18d9f06f8724b69",
       "size": 1865,
-      "mtime": "2026-12-20T09:51:26Z"
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "schematic/netlist_before.json": {
-      "sha256": "c7dfe129a2c3a0d08330bba118730e278cf793e387212c50bcb95679bce829b1",
+      "sha256": "2813439c80f761b9379b6a5916702e3a0b5585d506ddee43686de74e496d1b88",
       "size": 151979,
-      "mtime": "2026-12-20T09:51:17Z"
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "schematic/netlist_readback.json": {
-      "sha256": "c7dfe129a2c3a0d08330bba118730e278cf793e387212c50bcb95679bce829b1",
+      "sha256": "2813439c80f761b9379b6a5916702e3a0b5585d506ddee43686de74e496d1b88",
       "size": 151979,
-      "mtime": "2026-12-20T09:51:22Z"
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "schematic/save_probe.json": {
-      "sha256": "de66dd58764147bcdb64c2a6a716cd5231c392d72f3d7b84f97216ed1ac84197",
-      "size": 286,
-      "mtime": "2026-12-20T09:51:26Z"
+      "sha256": "05c3658d76f4691fca1f7f7ab885f1541aa56d697556ac26e49111673f877106",
+      "size": 292,
+      "mtime": "2026-12-24T06:14:43Z"
     },
     "schematic/views/IO_MECH.png": {
       "sha256": "9e69fc90fdc61a85b99c4308ef952ab8d9787b53f5d22d51783d7488b2346a5b",

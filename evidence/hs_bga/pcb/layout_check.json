@@ -1,6 +1,6 @@
 {
   "schema": "pcb-layout-check/1",
-  "pcb": "examples/hs_bga/pcb/PCB1.epcb2",
+  "pcb": "<REPO>\\examples\\hs_bga\\pcb\\PCB1.epcb2",
   "counts": {
     "pads": 328,
     "refs": 77,

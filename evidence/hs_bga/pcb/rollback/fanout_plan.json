@@ -1,8 +1,8 @@
 {
   "schema": "pcb-bga-fanout/1",
-  "pcb": ".work/runs/s3-rollback-174144/hs_bga/pcb/PCB1.epcb2",
+  "pcb": ".work/runs/s4-pcb-rollback-20261224-141036-36578/hs_bga/pcb/PCB1.epcb2",
   "ref": "U4",
-  "generatedAt": "2026-12-20T09:41:53.755Z",
+  "generatedAt": "2026-12-24T06:10:43.370Z",
   "method": "deterministic dog-bone plan (grid reconstructed from pad centres; no LLM)",
   "grid": {
     "cols": 12,
