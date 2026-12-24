@@ -77,7 +77,7 @@ SEGMENTS = [
                "规则哈希基线 match，禁用类别为空；附加几何检查 warn-only",
                "python scripts/hs_bga_evidence_manifest.py --verify 通过"],
      "evidence": ["facts.json", "MANIFEST.sha256.json", "README.md",
-                  "s4/report.md", "s5/storyboard.md"]},
+                  "s4/s4_report.md", "s5/storyboard.md"]},
 ]
 
 
