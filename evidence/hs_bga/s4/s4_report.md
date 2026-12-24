@@ -274,3 +274,39 @@
 
 - `summary.json` 新增 `scope`：`measurable`（无铜可算：声明值 + solvedPerLayer/solved 公式解算、声明容差、声明层）与 `requires_copper`（需铺铜后实测：Z0 / 差分阻抗 / 走线长度 / 覆盖 / 串扰），并给出 `declaredOnly` 与 `declaredOnlyScope = "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对"`。
 - s2 五份报告重跑后计数不变（12 / 2 / 3 / 2 / 0）；`cases/test_hs_bga_highspeed.py` 增断言（12 passed）。
+
+---
+
+## 阶段 3 增量：类型化动作 / 附加几何检查 / 多模型口径表（2026-12-24）
+
+> 本阶段**不重跑** hs_bga 全量真实证据；多模型正式全量复跑留到阶段 4 代码冻结后统一执行。
+
+### 1. 类型化动作（`rules/action-registry.json` + `src/action_registry.py` + `CLIBridge.invoke_action`）
+
+- 18 个登记动作，首批覆盖：`open_project / reset_workspace / export_netlist / mutate_layout / export_gerber / run_drc / save / close_session / abort`；
+  另登记代码实际在用的 `mutate_designator_probe / apply_eco / probe_component / export_bom / export_pnp / export_vias / export_layers / export_mfg_netlist / pcb_route_invoke`。
+- 每个动作登记 `name / script / params_schema / preconditions / postconditions(readback) / failure_semantics / retryable / access`（+ `transport / requires_session / timeout_ms`）。
+- `CLIBridge.invoke_action(name, params)`：强制查表 → 参数校验（`UNKNOWN_ACTION / ACTION_PARAM_INVALID / ACTION_NO_SESSION / ACTION_SCRIPT_MISSING / ACTION_REGISTRY_INVALID`）→ 执行 → 写 `steps/<ts>/<seq>_<action>.json`（入参、返回摘要、判据、耗时、ok/error，脱敏+截断）。
+- `src/` 下 23 处裸脚本调用全部改为 `call_action(...)`；`grep` 兼容层检查仅剩 `src/action_registry.py` 1 行（测试替身/旧式桥 fallback，已标 deprecated）；`CLIBridge.invoke` 保留并标 `[DEPRECATED]`。
+- 真实门 `RUN_REAL_CLI=1 cases/test_mode_a_reattach.py`（`move+reattach`）实测 **2 passed / 45.99s**：`PASS / COMMIT / intentSource=llm`，临时证据目录生成 **11 个 steps 动作日志**；样例见 `evidence/action_steps_sample/`。
+- 测试：`cases/test_action_registry.py` **46 passed**（每个动作 ≥1 正例 + ≥1 负例；含未登记动作、缺会话、缺脚本、非法 registry、CLI 调用前拒绝、失败步骤落盘、兼容层）。
+
+### 2. 附加几何检查（`scripts/pcb_extra_checks.js` + `evidence/hs_bga/pcb/extra_checks.json`）
+
+- 阈值写入 `rules/board-profile.hs_bga.json` 的 `extra_checks`（`stub_max_len_mil=2.0 / diagonal_min_len_mil=10.0 / angle_tolerance_deg=0.5 / t_junction_tol_mil=0.5 / body_max_pads=4 / via_in_pad_margin_mil=0 / edge_clearance_mil=10.0`）；
+  改后重生成 `rules/pcb-rules.baseline.json`（仅 board-profile sha 变化；`rule_baseline --verify` 全 match）。
+- 对 `evidence/hs_bga/pcb/commit/after.epcb2.gz`（98 走线 / 16 过孔 / 328 焊盘 / 0 铺铜）离线只读检查：
+  **碎线 0 / 长斜线 0 / 盘中孔 0 / 板边距 0**（已知无问题类别报 0）；**T 分叉 5、穿器件 7**（warn，如实记录，未隐藏）。
+- `tier=warn-only`、`warnOnly=true`、`participationInP6Gate=false`：**不参与 P6 门**；`P6.passed` 仍为 true，`pcb_run_report.json` 的 P6 detail 不含该检查。
+- `scripts/rebuild_facts.py` 增 `extraChecks` 块 → `facts.json`（只增键）；全树 MANIFEST 重建（157 files match）。
+- 测试：`cases/test_pcb_extra_checks.py` **4 passed**（真实板口径 + P6 不受影响 + 重跑一致 + 合成几何六类各命中 1 次）。
+
+### 3. 多模型同题复跑口径表（`scripts/run_multimodel_loop.py` + `evidence/multimodel_coverage.*`）
+
+- 脚本三种模式：`--worker`（单目标完整闭环）、`--only`（冒烟/单家）、`--coverage-only`（只生成口径表）；`--python` / `MULTIMODEL_PYTHON` 指定 worker 解释器（需 httpx，含预检）。
+- 8 个目标分开列示：官方网关 4（`deepseek-flash / kimi-k3.1-pro / glm-5.3 / MiniMax-M3.1-Flash`）+ 聚合网关 4（`doubao-seed-2.1-pro / glm-5.4 / kimi-k3.1-pro / minimax-m4`）；`target_id` 用 `gateway:id` 防同名冲突。
+- 口径表字段：`version_sha / sample_id / gateway_type / provider / model_id / key_env / key_source / key_status / same_task_rerun / status / evidence_dir`；
+  阶段 3 状态为 `PENDING_STAGE4_RERUN`（有 key）或 `NOT_PROVIDED`（无 key），**均 `same_task_rerun=false`**；**阶段 3 未声称已全量复跑**。
+- 密钥只从本机 `models.json` / 进程环境注入子进程 env，不打印、不落盘；`write_coverage` 写前扫描并拒绝密钥形态 token。
+- 单家冒烟 `--only official:deepseek-flash`（输出写 `.work`，不入库）：`status=PASS / verdict=COMMIT / intentSource=llm`、`layoutDiff.equivalent=true`、`persisted=true`、负对照 `equivalent=false`，生成 11 个 steps 日志。
+- 测试：`cases/test_multimodel_coverage.py` **6 passed**；`cases/test_numbers_consistency.py` 增两条阶段 3 守卫。

@@ -15,6 +15,7 @@
   evidence/hs_bga/pcb/m5/manufacture_consistency.json
   evidence/hs_bga/pcb/m5/negative_control.json
   evidence/hs_bga/pcb/layout_check.json
+  evidence/hs_bga/pcb/extra_checks.json
   evidence/hs_bga/pcb/client_drc.json
   evidence/hs_bga/s2/summary.json
   rules/pcb-rules.hs_bga.json
@@ -45,6 +46,7 @@ REQUIRED = [
     E / "pcb" / "m5" / "manufacture_consistency.json",
     E / "pcb" / "m5" / "negative_control.json",
     E / "pcb" / "layout_check.json",
+    E / "pcb" / "extra_checks.json",
     E / "pcb" / "client_drc.json",
     E / "s2" / "summary.json",
     ROOT / "rules" / "pcb-rules.hs_bga.json",
@@ -72,6 +74,7 @@ def main():
     m5 = J(E / "pcb" / "m5" / "manufacture_consistency.json")
     nc = J(E / "pcb" / "m5" / "negative_control.json")
     lay = J(E / "pcb" / "layout_check.json")
+    ec = J(E / "pcb" / "extra_checks.json")
     s2 = J(E / "s2" / "summary.json")
     erc = J(E / "schematic" / "erc_report.json")["result"]
     pcbdrc = J(E / "pcb" / "client_drc.json")["result"]
@@ -292,6 +295,18 @@ def main():
             "note": "规则哈希基线 + 禁用类别登记（阶段 2）；P5/P6/P10 detail 带 rule_set_sha256 / disabled_categories / constraint_gate"
                     "（既有证据为离线重算补齐，待阶段 4 真实重跑覆盖）",
         },
+        "extraChecks": {
+            "source": "pcb/extra_checks.json",
+            "schema": ec.get("schema"),
+            "tier": ec.get("tier"),
+            "warnOnly": ec.get("warnOnly"),
+            "participationInP6Gate": ec.get("participationInP6Gate"),
+            "thresholdsSource": "rules/board-profile.hs_bga.json#extra_checks",
+            "counts": ec.get("counts"),
+            "knownCleanCategories": ec.get("knownCleanCategories"),
+            "totalWarnings": ec.get("totalWarnings"),
+            "note": "阶段 3 附加几何检查（碎线/长斜线/T分叉/穿器件/盘中孔/板边距）；仅 warn，不参与 P6 门",
+        },
         "costModel": {
             "source": "cost/cost_model.json",
             "caliber": cm["caliber"],
@@ -312,6 +327,7 @@ def main():
     print("pcbRoute", {k: facts["pcbRoute"][k] for k in ("required", "routed", "routeRate", "drcBefore", "drcAfter", "decapWarningCount")})
     print("decap", facts["pcb"]["decapPairsChecked"], facts["pcb"]["decapDistMinMil"], facts["pcb"]["decapDistMaxMil"])
     print("clientDrc pcb", facts["clientDrc"]["pcb"]["byType"], facts["clientDrc"]["pcb"]["byRule"], facts["clientDrc"]["pcb"]["otherGroupsZero"])
+    print("extraChecks", facts["extraChecks"]["counts"], "warnOnly", facts["extraChecks"]["warnOnly"])
     return 0
 
 

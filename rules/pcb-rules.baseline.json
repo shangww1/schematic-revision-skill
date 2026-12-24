@@ -1,6 +1,6 @@
 {
   "schema": "pcb-rules-baseline/1",
-  "generatedAt": "2026-12-24T00:06:48+0800",
+  "generatedAt": "2026-12-24T10:34:29+0800",
   "note": "规则与阈值不可悄悄放宽：已登记规则文件字节变化或阈值调整会在加载处被拒（RULE_BASELINE_MISMATCH）；不允许禁用任何 DRC 类别（allowed_disabled_categories 为空）。改动规则文件后须重新生成本基线；基线自身由 cases/test_rule_baseline.py 守卫。",
   "files": {
     "rules/pcb-rules.hs_bga.json": {
@@ -20,8 +20,8 @@
       "size": 9893
     },
     "rules/board-profile.hs_bga.json": {
-      "sha256": "64ed96ed5ca3235e7e8636a56148fc006f14809debdcd451a44462dbf9b4a6d7",
-      "size": 1161
+      "sha256": "dfa44ea068a464f958bd28336dc6ad14ce5feb20a2eb56c3baf1f551324f0f0f",
+      "size": 1519
     }
   },
   "rules": {

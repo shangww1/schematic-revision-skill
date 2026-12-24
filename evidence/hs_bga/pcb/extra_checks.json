@@ -1,0 +1,204 @@
+{
+  "schema": "pcb-extra-checks/1",
+  "pcb": "evidence/hs_bga/pcb/commit/after.epcb2.gz",
+  "pcbSha256": "fde9261242e9716f66b0f2046dcc920bf7fafb59f507e3eb62e3418d6576288d",
+  "pcbBytes": 966340,
+  "generatedAt": "2026-12-24T02:34:29.827Z",
+  "tier": "warn-only",
+  "method": "offline-parse",
+  "warnOnly": true,
+  "participationInP6Gate": false,
+  "profile": "rules/board-profile.hs_bga.json",
+  "profileNote": null,
+  "thresholds": {
+    "stub_max_len_mil": 2,
+    "diagonal_min_len_mil": 10,
+    "angle_tolerance_deg": 0.5,
+    "t_junction_tol_mil": 0.5,
+    "body_max_pads": 4,
+    "via_in_pad_margin_mil": 0,
+    "edge_clearance_mil": 10,
+    "note": "阶段 3 附加几何检查阈值（scripts/pcb_extra_checks.js）；首版仅 warn，不参与 P6 门"
+  },
+  "geometry": {
+    "pads": 328,
+    "tracks": 98,
+    "vias": 16,
+    "pours": 0,
+    "outline": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 2800,
+      "y2": 2200
+    }
+  },
+  "categories": {
+    "short_stubs": {
+      "count": 0,
+      "level": "warn",
+      "truncated": false,
+      "findings": []
+    },
+    "long_diagonals": {
+      "count": 0,
+      "level": "warn",
+      "truncated": false,
+      "findings": []
+    },
+    "t_junctions": {
+      "count": 5,
+      "level": "warn",
+      "truncated": false,
+      "findings": [
+        {
+          "x": 1440.3,
+          "y": 830,
+          "layer": 1,
+          "kind": "endpoint-on-track",
+          "net": "USB_DP",
+          "hostNet": "USB_DP"
+        },
+        {
+          "x": 1610.67,
+          "y": 600.04,
+          "layer": 1,
+          "kind": "branch",
+          "degree": 3
+        },
+        {
+          "x": 1890.2,
+          "y": 257.53,
+          "layer": 1,
+          "kind": "branch",
+          "degree": 3
+        },
+        {
+          "x": 2000.43,
+          "y": 229.97,
+          "layer": 1,
+          "kind": "branch",
+          "degree": 4
+        },
+        {
+          "x": 2150.04,
+          "y": 229.97,
+          "layer": 1,
+          "kind": "branch",
+          "degree": 3
+        }
+      ]
+    },
+    "body_crossings": {
+      "count": 7,
+      "level": "warn",
+      "truncated": false,
+      "findings": [
+        {
+          "ref": "C37",
+          "layer": 1,
+          "net": "QSPI_CLK",
+          "trackLenMil": 125.27,
+          "insideMil": 1.79,
+          "componentNets": [
+            "GND",
+            "VCAP_2"
+          ]
+        },
+        {
+          "ref": "C37",
+          "layer": 1,
+          "net": "QSPI_CLK",
+          "trackLenMil": 37.4,
+          "insideMil": 34.17,
+          "componentNets": [
+            "GND",
+            "VCAP_2"
+          ]
+        },
+        {
+          "ref": "C18",
+          "layer": 1,
+          "net": "USB_DN",
+          "trackLenMil": 242.13,
+          "insideMil": 35.43,
+          "componentNets": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C19",
+          "layer": 1,
+          "net": "USB_DN",
+          "trackLenMil": 242.13,
+          "insideMil": 35.43,
+          "componentNets": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C20",
+          "layer": 1,
+          "net": "USB_DN",
+          "trackLenMil": 242.13,
+          "insideMil": 35.43,
+          "componentNets": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C23",
+          "layer": 1,
+          "net": "USB_DN",
+          "trackLenMil": 242.13,
+          "insideMil": 35.43,
+          "componentNets": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C7",
+          "layer": 1,
+          "net": "QSPI_CLK",
+          "trackLenMil": 37.4,
+          "insideMil": 35.43,
+          "componentNets": [
+            "3V3",
+            "GND"
+          ]
+        }
+      ]
+    },
+    "via_in_pad": {
+      "count": 0,
+      "level": "warn",
+      "truncated": false,
+      "findings": []
+    },
+    "edge_clearance": {
+      "count": 0,
+      "level": "warn",
+      "truncated": false,
+      "findings": []
+    }
+  },
+  "counts": {
+    "short_stubs": 0,
+    "long_diagonals": 0,
+    "t_junctions": 5,
+    "body_crossings": 7,
+    "via_in_pad": 0,
+    "edge_clearance": 0
+  },
+  "knownCleanCategories": [
+    "edge_clearance",
+    "long_diagonals",
+    "short_stubs",
+    "via_in_pad"
+  ],
+  "totalWarnings": 12,
+  "summary": "12 warning(s) (warn-only; P6 gate unaffected)"
+}

@@ -37,6 +37,7 @@ if str(ROOT / "src") not in sys.path:
 import pcb_reviewer as pv  # noqa: E402
 import pcb_translate  # noqa: E402
 import rule_baseline  # noqa: E402
+from action_registry import call_action  # noqa: E402
 from pcb_constraints import load_board_summary  # noqa: E402
 from pcb_reviewer import sha256_file  # noqa: E402
 
@@ -733,7 +734,8 @@ def _invoke(bridge: Any, session: str, action: str, *, log_name: str,
             timeout_ms: int = 180000, **args: Any) -> dict[str, Any]:
     payload = {"action": action}
     payload.update(args)
-    return bridge.invoke(session, INVOKE_JS, args=payload, timeout_ms=timeout_ms, log_name=log_name)
+    return call_action(bridge, "pcb_route_invoke", payload, session=session,
+                       timeout_ms=timeout_ms, log_name=log_name)
 
 
 def _close(bridge: Any, session: str) -> None:

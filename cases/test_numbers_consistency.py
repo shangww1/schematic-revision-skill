@@ -215,3 +215,61 @@ def test_historical_samples_labeled_and_numbers_preserved():
         assert "历史样例" in head, "%s 未在开头标注历史样例" % doc
     assert "176" in _text("evidence/cross_model.md")
     assert "759→763" in _text("evidence/VIDEO_SCRIPT_G18.md")
+
+
+# ---------------------------------------------------------------------------
+# 阶段 3：typed actions / 附加几何检查 / 多模型口径表守卫
+# ---------------------------------------------------------------------------
+
+def test_stage3_action_registry_and_extra_checks_guard():
+    reg = json.loads(_text("rules/action-registry.json"))
+    assert reg["schema"] == "action-registry/1"
+    actions = reg["actions"]
+    for k in ("open_project", "reset_workspace", "export_netlist", "mutate_layout",
+              "export_gerber", "run_drc", "save", "close_session", "abort"):
+        assert k in actions, "首批动作缺失: %s" % k
+    for n, e in actions.items():
+        for f in ("name", "script", "params_schema", "preconditions", "postconditions",
+                  "failure_semantics", "retryable", "access"):
+            assert f in e, (n, f)
+        if e.get("transport") == "script":
+            assert (ROOT / "scripts" / e["script"]).is_file(), (n, e["script"])
+    # 阶段 2 的 revision_spec.KNOWN_ACTIONS 必须全部登记（allowed_actions 对齐）
+    import revision_spec as rs  # noqa: PLC0415 - 测试内延迟导入避免依赖顺序
+
+    assert set(rs.KNOWN_ACTIONS) <= set(actions)
+
+    ec = json.loads(_text("evidence/hs_bga/pcb/extra_checks.json"))
+    assert ec["schema"] == "pcb-extra-checks/1"
+    assert ec["warnOnly"] is True and ec["participationInP6Gate"] is False
+    for k in ("short_stubs", "long_diagonals", "via_in_pad", "edge_clearance"):
+        assert ec["counts"][k] == 0, k
+    facts = json.loads(_text("evidence/hs_bga/facts.json"))
+    assert facts["extraChecks"]["counts"] == ec["counts"]
+    assert facts["extraChecks"]["participationInP6Gate"] is False
+    assert "G21" in _text("ACCEPTANCE.md")
+
+
+def test_stage3_multimodel_coverage_guard():
+    cov = json.loads(_text("evidence/multimodel_coverage.json"))
+    assert cov["schema"] == "multimodel-coverage/1"
+    rows = cov["rows"]
+    assert len(rows) == 8
+    official = [r for r in rows if r["gateway_type"] == "official"]
+    aggregator = [r for r in rows if r["gateway_type"] == "aggregator"]
+    assert (len(official), len(aggregator)) == (4, 4)
+    for r in rows:
+        for k in ("version_sha", "sample_id", "gateway_type", "model_id", "same_task_rerun"):
+            assert k in r, (r.get("target_id"), k)
+        assert r["status"] in ("PASS", "FAIL", "PENDING_STAGE4_RERUN", "NOT_PROVIDED")
+        if r["status"] in ("PENDING_STAGE4_RERUN", "NOT_PROVIDED"):
+            # 未实测的行绝不能声称同题复跑或挂证据目录
+            assert r["same_task_rerun"] is False and r["evidence_dir"] is None
+        if r["status"] == "PASS":
+            assert r["same_task_rerun"] is True and r["evidence_dir"]
+            meta = json.loads(
+                (ROOT / r["evidence_dir"] / "run_meta.json").read_text(encoding="utf-8"))
+            assert meta["version_sha"] == r["version_sha"] == cov["version_sha_base"]
+    md = _text("evidence/MULTIMODEL_COVERAGE.md")
+    for r in rows:
+        assert r["model_id"] in md

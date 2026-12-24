@@ -30,6 +30,7 @@
 - 布局与原理图标注（2026-12-20 真实器件/球位批次）：去耦 20 对（C6–C23 3V3 / C32 / C33）到 U4 最近焊盘 **39–196.4 mil**，全部 ≤200，告警 0；0 个器件重叠；最小焊盘边距 110.2 mil；原理图 3 页 **10 个模块框 / 10 个中文标题 / 19 行中文说明 / 3 条页面注记**（真实客户端截图 `schematic/views/{POWER_USB,MCU_CLK,IO_MECH}.png`）；重合度量 `scripts/sch_layout_metrics.py`：TT/TB/TW/WB/BB/PT/PX/LA/LO/越框 全 0，可见电源文本标签 0
 - 回滚（`pcb/rollback/pcb_run_report.json`）：**`verdict=ROLLBACK`**、`P7 passed=true`，字节 sha256 / 语义指纹 / 叠层摘要均回到 before
 - 制造一致性（`pcb/m5/`）：L1–L4 **PASS**，`layerCount=6`，内层 15–18 有 Gerber 且非空；负对照 **17/17**
+- 附加几何检查（`pcb/extra_checks.json`，阶段 3，**warn-only、不参与 P6 门**）：碎线 0 / 长斜线 0 / 盘中孔 0 / 板边距 0；穿器件 7、T 分叉 5（仅告警，如实记录）
 
 ## 3. 证据清单
 
@@ -56,6 +57,7 @@
 | `s4/s4_report.md` | S4 报告（含 2026-12-19 原理图标注 + PCB 重排整改记录） |
 | `schematic/views/POWER_USB.png` 等 3 张 | 真实 `lceda-pro` 渲染的三页原理图（含模块框 + 中文标题/说明 + 页面注记） |
 | `pcb/layout_check.json` | 新布局量化检查（重叠、边距、去耦距离、关键器件到 U4 距离） |
+| `pcb/extra_checks.json` | 阶段 3 附加几何检查（碎线/长斜线/T 分叉/穿器件/盘中孔/板边距；阈值取 board-profile 的 extra_checks；warn-only，不参与 P6 门） |
 | `probes/api_dump.json` | 客户端 `eda.*` 全量 API 枚举（确认存在 `sch_PrimitiveRectangle/Text.create`、`sch_ManufactureData.getPngFile`） |
 | `cost/cost_model.json`、`cost/cost_report.md` | S6 成本模型：实测算力 136.27 s、LLM 0 次；基准/高假设两档 + 敏感性分析（单价为假设，非报价） |
 

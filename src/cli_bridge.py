@@ -42,6 +42,10 @@ class CLIBridge:
         self.log_dir = Path(log_dir)
         self.log_dir.mkdir(parents=True, exist_ok=True)
         self.calls: list[dict[str, Any]] = []
+        # 步骤日志：与 logs 同级（evidence/logs -> evidence/steps/<ts>/<seq>_<action>.json）
+        self.steps_dir = self.log_dir.parent / "steps"
+        self._step_stamp: str | None = None
+        self._step_seq = 0
 
     # ---------- low level ----------
     def _run(self, argv: list[str], log_name: str, timeout_ms: int = 180000) -> dict[str, Any]:
@@ -110,7 +114,7 @@ class CLIBridge:
         time.sleep(1.2)
         return str(sid)
 
-    def invoke(
+    def _invoke_raw(
         self,
         session: str,
         js_name: str,
@@ -143,6 +147,151 @@ class CLIBridge:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return value
+
+    def invoke(
+        self,
+        session: str,
+        js_name: str,
+        *,
+        args: dict[str, Any] | None = None,
+        timeout_ms: int = 180000,
+        log_name: str | None = None,
+        out: str | Path | None = None,
+    ) -> dict[str, Any]:
+        """[DEPRECATED] 旧式裸脚本调用，仅保留兼容；业务代码一律走 invoke_action。"""
+        return self._invoke_raw(
+            session, js_name, args=args, timeout_ms=timeout_ms, log_name=log_name, out=out
+        )
+
+    def _step_json_path(self, name: str) -> Path:
+        if self._step_stamp is None:
+            self._step_stamp = time.strftime("%Y%m%d-%H%M%S")
+        self._step_seq += 1
+        d = self.steps_dir / self._step_stamp
+        d.mkdir(parents=True, exist_ok=True)
+        return d / ("%02d_%s.json" % (self._step_seq, name))
+
+    def _log_step(
+        self,
+        name: str,
+        entry: dict[str, Any],
+        params: dict[str, Any],
+        session: str | None,
+        out: str | Path | None,
+        log_name: str | None,
+        started: float,
+        ok: bool,
+        result: Any,
+        error: str | None,
+    ) -> None:
+        """写 steps/<ts>/<seq>_<action>.json：入参、返回摘要、判据、耗时。失败不掩盖主流程。"""
+        try:
+            from redact import redact_text
+        except Exception:  # pragma: no cover
+            def redact_text(t: str) -> str:  # noqa: E306
+                return t
+
+        result_summary: Any = None
+        if ok:
+            try:
+                raw = json.dumps(result, ensure_ascii=False, default=str)
+            except Exception as exc:  # noqa: BLE001
+                raw = json.dumps({"unserializable": str(exc)})
+            if len(raw) <= 2000:
+                result_summary = {"result": result}
+            else:
+                result_summary = {"resultBytes": len(raw), "resultPreview": raw[:2000]}
+        rec = {
+            "schema": "action-step/1",
+            "action": name,
+            "access": entry.get("access"),
+            "transport": entry.get("transport"),
+            "script": entry.get("script"),
+            "requiresSession": bool(entry.get("requires_session")),
+            "params": params,
+            "session": session,
+            "out": str(out) if out is not None else None,
+            "logName": log_name,
+            "ok": bool(ok),
+            "verdict": "PASS" if ok else "FAIL",
+            "error": error,
+            "resultSummary": result_summary,
+            "postconditions": entry.get("postconditions"),
+            "failureSemantics": entry.get("failure_semantics"),
+            "startedAt": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(started)),
+            "durationMs": int((time.time() - started) * 1000),
+        }
+        try:
+            text = redact_text(json.dumps(rec, ensure_ascii=False, indent=2, default=str) + "\n")
+            self._step_json_path(name).write_text(text, encoding="utf-8")
+        except Exception:  # noqa: BLE001 - 步骤日志失败不得掩盖主流程
+            pass
+
+    def invoke_action(
+        self,
+        name: str,
+        params: dict[str, Any] | None = None,
+        *,
+        session: str | None = None,
+        out: str | Path | None = None,
+        log_name: str | None = None,
+        timeout_ms: int | None = None,
+    ) -> Any:
+        """类型化动作唯一执行入口（阶段 3）：查表 → 参数校验 → 执行 → 写 steps 日志。"""
+        from action_registry import ActionError, build_payload, get_action, validate_params
+
+        entry = get_action(name)
+        p = validate_params(entry, params)
+        if entry.get("requires_session") and not session:
+            raise ActionError("ACTION_NO_SESSION: %s requires a session id" % name)
+        t0 = time.time()
+        ok = False
+        result: Any = None
+        err: str | None = None
+        try:
+            transport = entry.get("transport")
+            tmo = int(timeout_ms or entry.get("timeout_ms") or 180000)
+            if transport == "script":
+                payload = build_payload(entry, p)
+                result = self._invoke_raw(
+                    str(session), entry["script"], args=payload, timeout_ms=tmo,
+                    log_name=log_name, out=out,
+                )
+            elif transport == "bridge_method":
+                method = str(entry.get("method"))
+                if method == "open_project":
+                    result = self.open_project(p["project_path"])
+                elif method == "close_session":
+                    result = self.close_session(str(session))
+                elif method == "abort_session":
+                    result = self.abort_session(str(session))
+                else:  # pragma: no cover - registry 校验已拦截
+                    raise ActionError("ACTION_REGISTRY_INVALID: unknown method %r" % method)
+            elif transport == "local":
+                handler = str(entry.get("handler"))
+                if handler == "workspace.reset_workspace":
+                    import workspace as ws
+
+                    result = ws.reset_workspace(p["pristine"], p["workspace"])
+                else:  # pragma: no cover
+                    raise ActionError("ACTION_REGISTRY_INVALID: unknown handler %r" % handler)
+            else:  # pragma: no cover
+                raise ActionError("ACTION_REGISTRY_INVALID: unknown transport %r" % transport)
+            ok = True
+            return result
+        except Exception as exc:  # noqa: BLE001
+            err = "%s: %s" % (type(exc).__name__, exc)
+            raise
+        finally:
+            self._log_step(name, entry, p, session, out, log_name, t0, ok, result, err)
+
+    def abort_session(self, session: str) -> dict[str, Any]:
+        """强制中止会话（session abort）。"""
+        return self._run(
+            ["session", "abort", "--session", str(session)],
+            "cli_session_abort.json",
+            timeout_ms=60000,
+        )
 
     def close_session(self, session: str) -> dict[str, Any]:
         """关闭会话并确认真的没了；close 失败则用 abort 兜底。
@@ -264,9 +413,8 @@ class CLIBridge:
         try:
             # 走渲染侧执行体（invoke --code-file）：渲染沙箱无 CommonJS，
             # 带 require 的 eco_apply.js 只能在 node 宿主里跑，不能当 code-file。
-            out = self.invoke(session, "eco_apply_invoke.js",
-                              args={"contract": contract}, timeout_ms=timeout_ms,
-                              log_name="cli_eco_apply.json")
+            out = self.invoke_action("apply_eco", {"contract": contract}, session=session,
+                                     timeout_ms=timeout_ms, log_name="cli_eco_apply.json")
         finally:
             self.close_session(session)
         return out
@@ -282,9 +430,9 @@ class CLIBridge:
         """
         session = self.open_project(project)
         try:
-            out = self.invoke(session, "probe_component.js",
-                              args={"ref": ref}, timeout_ms=timeout_ms,
-                              log_name="cli_probe_component_%s.json" % ref)
+            out = self.invoke_action("probe_component", {"ref": ref}, session=session,
+                                     timeout_ms=timeout_ms,
+                                     log_name="cli_probe_component_%s.json" % ref)
         finally:
             self.close_session(session)
         return out

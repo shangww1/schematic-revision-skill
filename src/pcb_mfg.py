@@ -33,9 +33,19 @@ if str(ROOT / "src") not in sys.path:
 
 import pcb_mfg_validate as mv  # noqa: E402
 import pcb_orchestrator as po  # noqa: E402
+from action_registry import call_action  # noqa: E402
 from pcb_reviewer import sha256_file  # noqa: E402
 
 INVOKE_JS = "pcb_mfg_invoke.js"
+# 制造导出动作 → 类型化动作名（rules/action-registry.json）
+MFG_ACTIONS = {
+    "gerber": "export_gerber",
+    "bom": "export_bom",
+    "pnp": "export_pnp",
+    "vias": "export_vias",
+    "layers": "export_layers",
+    "netlist": "export_mfg_netlist",
+}
 OFFLINE_JS = ROOT / "scripts" / "pcb_mfg_offline.js"
 EVIDENCE_DIR = ROOT / "evidence" / "pcb" / "M5"
 
@@ -66,8 +76,11 @@ def write_manifest(root: str | Path) -> Path:
 
 
 def _invoke(bridge: Any, session: str, action: str, *, timeout_ms: int = 240000) -> dict[str, Any]:
-    return bridge.invoke(session, INVOKE_JS, args={"action": action}, timeout_ms=timeout_ms,
-                         log_name="m5_%s.json" % action)
+    name = MFG_ACTIONS.get(action)
+    if name is None:
+        raise ValueError("unregistered manufacture action: %r" % action)
+    return call_action(bridge, name, {}, session=session, timeout_ms=timeout_ms,
+                       log_name="m5_%s.json" % action)
 
 
 def export_manufacture(bridge: Any, board_dir: str | Path, out_dir: str | Path, *,

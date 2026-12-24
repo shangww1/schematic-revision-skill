@@ -20,6 +20,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from action_registry import call_action
+
 ROOT = Path(__file__).resolve().parents[1]
 GEN_APPLY = ROOT / "scripts" / "gen_apply.js"
 RESOLVE_SCRIPT = ROOT / "scripts" / "resolve_devices.js"
@@ -45,10 +47,10 @@ def _export(bridge, session, out: Path, tag: str, *, timeout_ms: int = 420000, r
     last: Exception | None = None
     for attempt in (1, 2):
         try:
-            bridge.invoke(session, "export_netlist.js",
-                          args={"requirePageCount": require_page_count},
-                          timeout_ms=timeout_ms,
-                          log_name="cli_export_%s.json" % tag, out=out)
+            call_action(bridge, "export_netlist",
+                        {"requirePageCount": require_page_count},
+                        session=session, timeout_ms=timeout_ms,
+                        log_name="cli_export_%s.json" % tag, out=out)
             return out
         except Exception as exc:  # noqa: BLE001
             last = exc
@@ -324,7 +326,8 @@ def run_generation(
     try:
         before_path = evidence_dir / "netlist_before.json"
         _export(bridge, sid, before_path, "before")
-        drc_baseline = bridge.invoke(sid, "drc_probe.js", log_name="cli_drc_baseline.json")
+        drc_baseline = call_action(bridge, "run_drc", {}, session=sid,
+                                   log_name="cli_drc_baseline.json")
         structure_baseline = bridge.validate_structure(
             project.parent, evidence_dir / "logs" / "cli_validate_structure_baseline.json")
     finally:
@@ -498,7 +501,7 @@ def run_generation(
     try:
         readback_path = evidence_dir / "netlist_readback.json"
         _export(bridge, sid, readback_path, "readback")
-        drc = bridge.invoke(sid, "drc_probe.js", log_name="cli_drc.json")
+        drc = call_action(bridge, "run_drc", {}, session=sid, log_name="cli_drc.json")
         structure = bridge.validate_structure(
             project.parent, evidence_dir / "logs" / "cli_validate_structure.json")
     finally:

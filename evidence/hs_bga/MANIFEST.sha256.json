@@ -1,8 +1,8 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-24T00:25:32+0800",
+  "generatedAt": "2026-12-24T10:46:18+0800",
   "root": "evidence/hs_bga",
-  "fileCount": 156,
+  "fileCount": 157,
   "excludedRuntimeOutputs": [
     "s4/frozen_check.json",
     "s4/regression_report.json"
@@ -19,9 +19,9 @@
       "mtime": "2026-12-20T10:06:12Z"
     },
     "facts.json": {
-      "sha256": "36ec9da394edfbbc58de2c74b031cb5a05408f4dcc5a1546b18e2f66051eacf1",
-      "size": 6517,
-      "mtime": "2026-12-23T16:15:14Z"
+      "sha256": "a556f74cce4dc56d5d791f04efdb5c39c0c954656c7177cec5a1dd8e7da6d87b",
+      "size": 7251,
+      "mtime": "2026-12-24T02:34:38Z"
     },
     "p0/probe_report.md": {
       "sha256": "535a643441d8e978424162712e926b37994c6eac4d0f63b163320502dc187878",
@@ -252,6 +252,11 @@
       "sha256": "7c3b158db73bb0cf7c16ff6621c2080da7b7a0d7df3106c345d5861253940b35",
       "size": 1463,
       "mtime": "2026-12-20T09:40:44Z"
+    },
+    "pcb/extra_checks.json": {
+      "sha256": "564d58f1a5ad4b09eee7cee375615473b632b4e882293aac216de4bc96bf022e",
+      "size": 4428,
+      "mtime": "2026-12-24T02:34:29Z"
     },
     "pcb/layout_check.json": {
       "sha256": "d057e9df852f609cad5e88764e8af95366f22dd26d90c9b6b613048b106cd659",
@@ -589,9 +594,9 @@
       "mtime": "2026-12-19T13:05:58Z"
     },
     "README.md": {
-      "sha256": "b7a2160d9af50aab40ea3e63168766a7421cb72735f47beeb513a26cdda31dbf",
-      "size": 8343,
-      "mtime": "2026-12-20T10:06:27Z"
+      "sha256": "d642fcc8fa437b226dec205132d49baeeea50921189803c0cd4c43018f0daf36",
+      "size": 8832,
+      "mtime": "2026-12-24T02:40:25Z"
     },
     "s1/hs_bga_design.json": {
       "sha256": "b3d87f0d5c33be4e86c89647769c096a3721eb312d8c8e648f13ba25808c532e",
@@ -669,9 +674,9 @@
       "mtime": "2026-12-19T16:55:38Z"
     },
     "s4/s4_report.md": {
-      "sha256": "7e306e7e1c2c041561ebbcdf22623a57bc07473eb2c79c21fd652c5262889755",
-      "size": 32595,
-      "mtime": "2026-12-23T16:25:18Z"
+      "sha256": "c373a5d79ed1a1163a948b7d6f0f17e0914a726e4e18d2a973bd2f347100b261",
+      "size": 37194,
+      "mtime": "2026-12-24T02:45:55Z"
     },
     "schematic/erc_report.json": {
       "sha256": "18d9ebf72f776170c4aaefaf887c8938387a119028ab1f1ee50dff3b33649937",

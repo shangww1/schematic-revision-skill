@@ -1,7 +1,7 @@
 {
   "schema": "hs-bga-facts/1",
   "board": "hs_bga",
-  "generatedAt": "2026-12-24T00:15:14+0800",
+  "generatedAt": "2026-12-24T10:34:38+0800",
   "note": "数字唯一来源：设计 JSON + 真实 EDA 导出/闭环证据；对外文档口径 B 必须与此一致（cases/test_numbers_consistency.py 守卫）。本文件由 scripts/rebuild_facts.py 生成。",
   "sources": {
     "design": "evidence/hs_bga/s1/hs_bga_design.json",
@@ -218,6 +218,30 @@
     "baselineStatus": "match",
     "disabledCategories": [],
     "note": "规则哈希基线 + 禁用类别登记（阶段 2）；P5/P6/P10 detail 带 rule_set_sha256 / disabled_categories / constraint_gate（既有证据为离线重算补齐，待阶段 4 真实重跑覆盖）"
+  },
+  "extraChecks": {
+    "source": "pcb/extra_checks.json",
+    "schema": "pcb-extra-checks/1",
+    "tier": "warn-only",
+    "warnOnly": true,
+    "participationInP6Gate": false,
+    "thresholdsSource": "rules/board-profile.hs_bga.json#extra_checks",
+    "counts": {
+      "short_stubs": 0,
+      "long_diagonals": 0,
+      "t_junctions": 5,
+      "body_crossings": 7,
+      "via_in_pad": 0,
+      "edge_clearance": 0
+    },
+    "knownCleanCategories": [
+      "edge_clearance",
+      "long_diagonals",
+      "short_stubs",
+      "via_in_pad"
+    ],
+    "totalWarnings": 12,
+    "note": "阶段 3 附加几何检查（碎线/长斜线/T分叉/穿器件/盘中孔/板边距）；仅 warn，不参与 P6 门"
   },
   "costModel": {
     "source": "cost/cost_model.json",

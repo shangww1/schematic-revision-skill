@@ -37,5 +37,15 @@
     "dfm_bga_item": 17
   },
   "timeout_ms": 1800000,
-  "poll_interval_ms": 5000
+  "poll_interval_ms": 5000,
+  "extra_checks": {
+    "note": "阶段 3 附加几何检查阈值（scripts/pcb_extra_checks.js）；首版仅 warn，不参与 P6 门",
+    "stub_max_len_mil": 2.0,
+    "diagonal_min_len_mil": 10.0,
+    "angle_tolerance_deg": 0.5,
+    "t_junction_tol_mil": 0.5,
+    "body_max_pads": 4,
+    "via_in_pad_margin_mil": 0.0,
+    "edge_clearance_mil": 10.0
+  }
 }

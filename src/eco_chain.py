@@ -26,6 +26,7 @@ from eco_guards import evaluate_eco, negative_control
 from gen_compiler import load_pool, name_matches, node_resolver
 from netlist_diff import diff_nets
 from redact import redact
+from action_registry import call_action
 
 
 def _write_json(path: Path, obj: Any) -> None:
@@ -267,7 +268,7 @@ def run_eco(
     try:
         after_path = ev / "netlist_after.json"
         _export(bridge, sid, after_path, "after")
-        drc = bridge.invoke(sid, "drc_probe.js", log_name="cli_drc_after.json")
+        drc = call_action(bridge, "run_drc", {}, session=sid, log_name="cli_drc_after.json")
     finally:
         bridge.close_session(sid)
     after = _nets(after_path)

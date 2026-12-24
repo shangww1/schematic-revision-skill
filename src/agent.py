@@ -185,6 +185,7 @@ def run_real_revision(
         verify_before_save,
     )
     from revision_spec import build_spec, criteria_check, evidence_from_report, spec_gate
+    from action_registry import call_action
     import workspace as ws
 
     if layout_mode not in ("safe-carrier", "move+reattach"):
@@ -223,9 +224,10 @@ def run_real_revision(
         session_id = bridge.open_project(str(project_index))
 
         # 1) before：真实 CLI 导出
-        before = bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        before = call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_export_before.json",
             out=ev / "netlist_before.json",
         )
@@ -235,8 +237,8 @@ def run_real_revision(
 
         # 示例工程自带 DRC/结构问题（如 DIFFERENCEPAIRINPAIR、LINE 缺 WIRE 引用）。
         # 门禁口径不是"绝对 0 错误"，而是"不得新增错误"——基线先留证。
-        drc_baseline = bridge.invoke(
-            session_id, "drc_probe.js", log_name="cli_drc_baseline.json"
+        drc_baseline = call_action(
+            bridge, "run_drc", {}, session=session_id, log_name="cli_drc_baseline.json"
         )
         structure_baseline = bridge.validate_structure(
             project_dir, ev / "logs" / "cli_validate_structure_baseline.json"
@@ -333,14 +335,15 @@ def run_real_revision(
 
         # 3) 负对照：真实改位号 -> diff 必须非 0（打破循环论证的关键门）
         probe_ref = mut_ref + "_PROBE"
-        bridge.invoke(
-            session_id, "mutate_designator.js",
-            args={"ref": mut_ref, "newRef": probe_ref},
-            log_name="cli_mutate_negative.json",
+        call_action(
+            bridge, "mutate_designator_probe",
+            {"ref": mut_ref, "newRef": probe_ref},
+            session=session_id, log_name="cli_mutate_negative.json",
         )
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_export_after_negative.json",
             out=ev / "netlist_after_negative.json",
         )
@@ -366,14 +369,15 @@ def run_real_revision(
             raise RuntimeError("negative control failed: real mutation produced diff=0")
 
         # 4) 回退
-        bridge.invoke(
-            session_id, "mutate_designator.js",
-            args={"ref": probe_ref, "newRef": mut_ref},
-            log_name="cli_mutate_revert.json",
+        call_action(
+            bridge, "mutate_designator_probe",
+            {"ref": probe_ref, "newRef": mut_ref},
+            session=session_id, log_name="cli_mutate_revert.json",
         )
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_export_after_revert.json",
             out=ev / "netlist_after_revert.json",
         )
@@ -392,9 +396,9 @@ def run_real_revision(
                 "dy": _chosen5["displacement"]["dy"],
                 "reattach": reattach_stubs,
             }
-            _mut_res = bridge.invoke(
-                session_id, "mutate_layout.js",
-                args=_mut_args,
+            _mut_res = call_action(
+                bridge, "mutate_layout", _mut_args,
+                session=session_id,
                 log_name="cli_mutate_layout.json",
                 out=ev / "cli_mutate_layout.json",
             )
@@ -407,14 +411,15 @@ def run_real_revision(
             layout_decision["intent_fulfilled_detail"] = _ful
             _write_json(ev / "layout_decision.json", layout_decision)
         else:
-            bridge.invoke(
-                session_id, "mutate_layout.js",
-                args={"ref": layout_ref, "dx": 200, "dy": 0},
-                log_name="cli_mutate_layout.json",
+            call_action(
+                bridge, "mutate_layout",
+                {"ref": layout_ref, "dx": 200, "dy": 0},
+                session=session_id, log_name="cli_mutate_layout.json",
             )
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_export_after_layout.json",
             out=ev / "netlist_after_layout.json",
         )
@@ -479,10 +484,10 @@ def run_real_revision(
         # 异步发生。因此 preSave→postSave 这个窗口天然会漏掉同步（本轮实测过：
         # 落盘其实成功了，但 changedOnSave 为空）。权威口径是"与只读母本比对"。
         disk_before = _disk_fingerprint(project_dir)
-        save_probe = bridge.invoke(
-            session_id, "save_and_probe.js",
-            args={"diskFile": str(project_index)},
-            log_name="cli_save_probe.json",
+        save_probe = call_action(
+            bridge, "save",
+            {"diskFile": str(project_index)},
+            session=session_id, log_name="cli_save_probe.json",
         )
         # 给双向同步一个短暂窗口，再取最终指纹。
         disk_after = disk_before
@@ -521,9 +526,10 @@ def run_real_revision(
         _write_json(ev / "disk_persistence.json", disk_evidence)
 
         # 7) 读回：保存后再导出真实网表
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_export_readback.json",
             out=ev / "netlist_readback.json",
         )
@@ -535,7 +541,7 @@ def run_real_revision(
         )
 
         # 8) DRC + 结构校验：只拦"新增错误"，基线问题如实记录但不误判为回退。
-        drc = bridge.invoke(session_id, "drc_probe.js", log_name="cli_drc.json")
+        drc = call_action(bridge, "run_drc", {}, session=session_id, log_name="cli_drc.json")
         structure = bridge.validate_structure(project_dir, ev / "logs" / "cli_validate_structure.json")
 
         def _error_rule(item: Any) -> str:
@@ -685,6 +691,7 @@ def run_layout_hazard_probe(
     """
     from netlist_diff import canonical_hash, diff_nets, load_real_netlist
     from orthogonal_check import check_stub_integrity, verify_before_save
+    from action_registry import call_action
     import workspace as ws
 
     repo = Path(__file__).resolve().parents[1]
@@ -705,23 +712,25 @@ def run_layout_hazard_probe(
             pass
         session_id = bridge.open_project(str(project_index))
 
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_hazard_export_before.json",
             out=ev / "netlist_hazard_before.json",
         )
         before = build_net_map(load_real_netlist(ev / "netlist_hazard_before.json"))
         before_hash = canonical_hash(before)
 
-        bridge.invoke(
-            session_id, "mutate_layout.js",
-            args={"ref": ref_hazard, "dx": dx, "dy": dy},
-            log_name="cli_hazard_mutate_layout.json",
+        call_action(
+            bridge, "mutate_layout",
+            {"ref": ref_hazard, "dx": dx, "dy": dy},
+            session=session_id, log_name="cli_hazard_mutate_layout.json",
         )
-        bridge.invoke(
-            session_id, "export_netlist.js",
-            args={"requirePageCount": require_page_count},
+        call_action(
+            bridge, "export_netlist",
+            {"requirePageCount": require_page_count},
+            session=session_id,
             log_name="cli_hazard_export_after.json",
             out=ev / "netlist_hazard_after.json",
         )
