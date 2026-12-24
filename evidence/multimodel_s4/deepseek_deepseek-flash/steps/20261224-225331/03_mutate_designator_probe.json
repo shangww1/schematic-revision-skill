@@ -1,0 +1,38 @@
+{
+  "schema": "action-step/1",
+  "action": "mutate_designator_probe",
+  "access": "write",
+  "transport": "script",
+  "script": "mutate_designator.js",
+  "requiresSession": true,
+  "params": {
+    "ref": "U7",
+    "newRef": "U7_PROBE"
+  },
+  "session": "7ee37d60-f419-44f9-af32-47747f0d3226",
+  "out": null,
+  "logName": "cli_mutate_negative.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "result": {
+      "id": "6234c55a59af5e50",
+      "page": "P1",
+      "original": "U7",
+      "mutated": "U7_PROBE",
+      "note": "call again with swapped args to revert"
+    }
+  },
+  "postconditions": {
+    "readback": "export_netlist 显示新位号（diff≠0）；回退后必须恢复原网表",
+    "field": "components"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": false
+  },
+  "startedAt": "2026-12-24T22:53:37",
+  "durationMs": 2299
+}

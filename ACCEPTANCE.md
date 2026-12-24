@@ -13,7 +13,7 @@
 | G6 | 意图约束 | LLM 输出结构化契约；虚构网络/位号被拒；断言在真实路径执行 | `evidence/llm_call.json`、`evidence/guard_real_path.json` | 已验证（本轮） |
 | G7 | 端到端可编辑 | `validate.js` 与 DRC **不得新增错误**（基线问题如实记录，口径见下注） | `evidence/logs/cli_validate_structure*.json`、`evidence/logs/cli_drc*.json`、`evidence/real_loop_report.json` | 已验证（本轮） |
 | G8 | 可复现 | `pytest cases/ -q` 全绿（真实用例按 env gate 运行或 skip 记 BLOCKED） | `pytest -q` 输出 | 单元测试 |
-| G9 | 多模型 | ≥2 个 model id 驱动同一流程，全部通过案例 1–6 与真实闭环；含**厂商官方网关直连** | `evidence/cross_model.md`、`evidence/multimodel/*/real_loop_report.json` | 已验证（本轮 pen_mb：4 家官方网关直连 / 4 个 model id；方舟聚合网关 4 条为历史样例 esp32-s31 证据，未复测） |
+| G9 | 多模型 | ≥2 个 model id 驱动同一流程，全部通过案例 1–6 与真实闭环；含**厂商官方网关直连** | `evidence/cross_model.md` §8、`evidence/multimodel_s4/*/real_loop_report.json`、`evidence/multimodel_coverage.json` | 已验证（阶段 4 同题复跑：4 家官方网关直连 4 个 model id + 方舟 Code Plan 聚合网关 11 个 model id，共 15 个全部 PASS/COMMIT/llm，`version_sha=38fd767`；旧 `evidence/multimodel/` 为历史样例 esp32-s31 证据，原样保留不混算） |
 | G10 | 受控电气变更（ECO） | 器件重选+引脚重映射，引脚映射逐脚落到实测网表 | `evidence/eco/*/eco_guards.json` | 已验证（本轮 pen_mb，C3 100nF→1µF 同封装 0603 替料，`CL10A105KB8NNNC`/C15849） |
 | G11 | ECO 记录逐项核验 | 实测网表 diff 与 ECO 计划变更一一对应 | `evidence/eco/*/eco_guards.json` | 已验证（本轮 pen_mb，16 网/77 端零变化，`diff_match=true`） |
 | G12 | BOM 联动 | bom_delta 与元件变更一致 | `evidence/eco/*/eco_contract_final.json` | 已验证（本轮，replace 记 1 出 1 进） |
@@ -26,6 +26,7 @@
 | G19 | Mode A 真搬移（`move+reattach`，仅 U2 一个器件） | 真正移动 scope 内 **U2**（`1580,350 → 1500,350`，dx=-80, dy=0），对 8 个引脚（6 已连 + 2 个 NC 脚）各画 40 mil stub + 同网名 flag 重连；`status=PASS / verdict=COMMIT / intentSource=llm`，before / after / readback 均 **16 网 / 77 端**，`layoutDiff.equivalent=true`，`moved_ref=U2` 且位移≠0，`intent_fulfilled=true`，`pinLanding.orphan=[]` 且 `kept=77`，`persisted=true`，beforeHash=readbackHash；负对照 `equivalent=false`；DRC / 结构新增 0；stub 几何校验 8/8 通过。**仅 U2 一个器件，不是全部 I²C 器件聚拢** | `evidence/mode_a_reattach/s1_5/real_loop_report.json`、`layout_decision.json`、`pinLanding`（同报告内）、`negative_control.json`、`evidence/mode_a_reattach/s1_1/analysis.json`、`cases/test_mode_a_reattach.py` | **已验证（本轮）** |
 | G20 | 规格门 + 规则基线（阶段 2） | 用户意图 → 机器可检契约：`spec_gate`（8 类原因码，不过 → `SPEC_REJECTED`，APPLY 前拦截、未调任何 mutate/save）+ `criteria_check`（14 类判据、严格 `is True`、证据自洽防伪造）+ 规则哈希基线（5 文件 sha256 + R1–R5 阈值快照，改阈值/禁用规则/禁用类别 → 拒绝，`allowed_disabled_categories=[]`）+ P5/P6/P10 detail 带 `rule_set_sha256 / disabled_categories / constraint_gate`；离线注入负样本 23 条全部 REJECT 带原因码；两份现有证据 `criteria_check` 全绿 | `src/revision_spec.py`、`src/rule_baseline.py`、`rules/pcb-rules.baseline.json`、`cases/test_revision_spec.py`、`cases/test_rule_baseline.py`、`evidence/hs_bga/pcb/commit/pcb_run_report.json`（P5/P6/P10 detail）、`evidence/hs_bga/s2/summary.json`（scope） | **已验证（本轮：离线注入 + 规则基线守卫）** |
 | G21 | 类型化动作 + 附加几何检查 + 同题多模型口径（阶段 3） | 23 处裸脚本调用收敛为 18 个登记动作（`rules/action-registry.json`；`CLIBridge.invoke_action` 查表 + 参数校验 + `steps/<ts>/<seq>_<action>.json`；`grep -rn "\.invoke(" src/ \| grep -v invoke_action` 仅剩兼容层 1 行并标 deprecated）；hs_bga 附加几何检查（碎线/长斜线/T 分叉/穿器件/盘中孔/板边距，阈值取 `board-profile` 的 `extra_checks`；**warn-only、不参与 P6 门**）：碎线 0 / 长斜线 0 / 盘中孔 0 / 板边距 0，穿器件 7、T 分叉 5 如实告警；多模型同题口径表 8 行（官方 4 + 聚合 4；字段含 `version_sha / sample_id / gateway_type / model_id / 是否同题复跑`；有 key 标 `PENDING_STAGE4_RERUN`、无 key 标 `NOT_PROVIDED`，阶段 3 未声称已全量复跑；仅 `official:deepseek-flash` 单家冒烟 PASS/COMMIT/llm，证据写 `.work` 不入库） | `rules/action-registry.json`、`src/action_registry.py`、`src/cli_bridge.py`、`scripts/pcb_extra_checks.js`、`evidence/hs_bga/pcb/extra_checks.json`、`scripts/run_multimodel_loop.py`、`evidence/multimodel_coverage.json`、`evidence/MULTIMODEL_COVERAGE.md`、`evidence/action_steps_sample/`、`cases/test_action_registry.py`、`cases/test_pcb_extra_checks.py`、`cases/test_multimodel_coverage.py` | **已验证（本轮：离线注入 + 真实门 1 次 + 单家冒烟）** |
+| G22 | 阶段 4：统一真实重跑 + B15–B21 工具样片 + 多模型 S4 同题复跑 | ① hs_bga 统一重跑（staging → 门禁 → 提升）：原理图闭环 81/328/45 哈希相等结构 0/0、ERC 0/0/0、客户端 DRC 328 No Connection + 1 Import Changes、PCB `COMMIT`（P5/P6/P10）、强制 `ROLLBACK`（P7）、M5 L1–L4 PASS（6 层、负对照 17/17），**与 B 批次零数字漂移**（11/14 = 78.57%、DRC 46→38、DFM 2→1）；② B15–B21 七段工具样片（静态证据页 + Chrome kiosk 抓帧，1920×1280，数字读自 `facts.json`，含 `#嘉立创EDA AI生态热身赛`，mp4 存 `录制素材/hs_bga/` 不入库；分镜 `s5/storyboard.md`、抽帧核对 `s5/frame_check.json`）；③ 多模型同题复跑 **15/15 PASS**（官方网关 4 + 方舟 Code Plan 聚合网关 11，含 `glm-5.3/5.2`、`kimi-k3.1/k3/k2.6/k3-pro`、`claude-sonnet-4` 等新开放模型），`version_sha=38fd767`（代码冻结提交，其后提交仅证据/文档，`test_s4_evidence.py` 守卫 `git diff` 为空）；④ pen_mb 当前代码验证：`mode_a_stage4` safe-carrier / move+reattach 两模式 COMMIT + ECO COMMIT（写非冻结新目录） | `scripts/run_s4_rerun.py`、`scripts/s5_build_pages.py`、`scripts/s5_record.py`、`scripts/write_regression_report.py`、`evidence/hs_bga/s5/*`、`evidence/multimodel_s4/*`、`evidence/multimodel_coverage.json`、`evidence/cross_model.md` §8、`evidence/mode_a_stage4/`、`evidence/eco_stage4/`、`cases/test_s4_evidence.py` | **已验证（本轮）** |
 
 > **结构校验口径**：`validate.js` 逐条输出总数为 `structure.totalErrorCount`；
 > `structure.dedupBaselineErrorCount` 是"规则+对象"去重后的基线集合，**只用于判定新增错误**。
@@ -51,7 +52,7 @@
 
 > **决策边界口径**：AI 仅执行"已想好方案 → 受约束变更"的编译与落地；拓扑结构与芯片/器件选型属人的决策，不在本项目的自动化范围内。G18 中的器件由用户给定型号，经真实商城搜库（`getByLcscIds` 料号精确 / `batchSearchDevices` 关键字）核验后才落地，**不是** AI 自主选型。ECO（Mode B）同理：换哪个型号由用户给定，AI 只做契约编译、引脚映射自动求解与落地核验。
 
-> **G9 脚注（口径不叠加）**：上表 G9 在 pen_mb 上实测「4 家官方网关直连 / 4 个 model id」；另有两组**独立**的多模型证据（历史样例 esp32-s31），各自计数、**不并入上述 4 个**：
+> **G9 脚注（口径不叠加）**：上表 G9 在 pen_mb 上阶段 4 同题复跑实测「4 家官方网关直连 + 方舟 Code Plan 聚合网关 11 个 model id，共 15 个全部 PASS」（`evidence/multimodel_s4/`）；另有两组**独立**的多模型证据（历史样例 esp32-s31 的 G18 生成闭环），各自计数、**不并入上述 15 个**：
 > - `cross_model.md` §1.4：G18 **生成闭环**，4 家厂商官方网关直连，4 个 model id；
 > - `cross_model.md` §1.5：G18 生成闭环经**火山方舟 Code Plan** 聚合网关，4 个 model id
 >   （`doubao-seed-2.1-pro` / `kimi-k3.1-pro` / `glm-5.4` / `minimax-m4.1`），四家均 `COMMIT`。
@@ -96,7 +97,7 @@
 - 成本模型（S6）：`evidence/hs_bga/cost/{cost_model.json,cost_report.md}`；实测 LLM 0 次 / 算力 136.27 s，`C_total` 基准 ¥0.114、高假设 ¥1.136（单价为假设，非报价；不含 EDA 授权与人工工时）。
 - 布局与标注：去耦 20 对（C6–C23 3V3 / C32 / C33，按真实 VDD 球位）39–196.4 mil 全部 ≤200，告警 **0**；SDIO 组在板右（布通 11/14）；原理图 3 页 10 个模块框 + 中文类型标题 + 19 行中文说明 + 3 条页面注记（真实客户端截图见 `evidence/hs_bga/schematic/views/`）；`scripts/sch_layout_metrics.py` 实测 TT/TB/TW/WB/BB/PT/PX/LA/LO/越框全部为 0，可见电源文本标签 0。
 - 高危声明：高速五报告为 `declared only`（无铺铜）；入口缩颈 3.75 mil 属工艺折衷；等长未达标（见 s3 报告）；PCB 客户端 DRC 除 328 条未布线 No Connection 外，另有 1 条 Netlist Error（rule=Import Changes）——生成工程未经客户端「导入变更」同步的聚合提示，逐引脚网表 0 差异已复核（见 facts.json clientDrc.pcb.note）。
-- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+- 视频分段：**B15–B21** 已生成工具样片（静态证据页 + Chrome kiosk 抓帧，数字读自 `facts.json`，存 `录制素材/hs_bga/`，非实时操作录屏；分镜/口播/字幕见 `evidence/hs_bga/s5/storyboard.md`，抽帧核对见 `evidence/hs_bga/s5/frame_check.json`）。
 
 ## 验收方法
 
@@ -107,8 +108,8 @@
 5. DRC/结构门禁采用相对基线口径：pen_mb 基线 DRC 0 / 结构 0；历史样例 esp32-s31 自带 `DIFFERENCEPAIRINPAIR`（1 条）与结构告警（逐条 1106 / 去重 726），只拦新增错误，不谎称绝对零错误。
 6. 多模型验证使用**同一作品版本、同一组测试样例、同一条意图**（"把 I2C 相关器件聚拢，其它别动"），每个 model id 跑一次完整真实 CLI 闭环，通过标准为：`status=PASS`、`verdict=COMMIT`、`intentSource=llm`、`layoutDiff.equivalent=true`、负对照 `equivalent=false`、`diskEvidence.persisted=true`。
    **口径说明**：「同一条意图」指**输入意图**相同；多模型这 4 条闭环实际执行的布局载波是 0 引脚图元 `MH1`（安装孔，`safe-carrier` 模式），scope 内有引脚元件未移动，故这些 `layoutDiff.equivalent=true` 证明的是"改布局不破坏电气"的护栏，**不等于已经完成器件聚拢**（见 `evidence/layout_decision.json` 与 README「已知限制」）。单器件真搬移 `move+reattach` 的证据见 G19（`evidence/mode_a_reattach/s1_5/`，仅 U2 一个器件）。
-   本轮在 pen_mb 上实测 **4 家厂商官方网关直连 / 4 个 model id**：DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`。
-   另：**1 个聚合网关**（火山方舟 Code Plan）下的 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）为历史样例 `esp32-s31` 上的证据，未在 pen_mb 复测，单独列示、不与官方网关混算。逐条实测记录见 `evidence/cross_model.md`。
+   阶段 4 同题复跑在 pen_mb 上实测 **4 家厂商官方网关直连**：DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`。
+   另：**1 个聚合网关**（火山方舟 Code Plan）下 11 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `glm-5.3` / `glm-5.2` / `kimi-k3.1-pro` / `kimi-k3.1` / `kimi-k3` / `kimi-k2.6` / `kimi-k3-pro` / `minimax-m4` / `claude-sonnet-4`）阶段 4 已在 pen_mb 同题复跑通过，单独列示、不与官方网关混算；`evidence/multimodel/` 旧目录为历史样例 `esp32-s31` 证据，原样保留。逐条实测记录见 `evidence/cross_model.md` §8。
 7. 密钥只经环境变量注入（`DEEPSEEK_API_KEY` / `KIMI_API_KEY` / `ZHIPU_API_KEY` / `MINIMAX_API_KEY` / `ARK_API_KEY` 等），证据文件字段白名单脱敏。
    `scripts/check_no_secrets.py` 提供四层检测（精确 key / 滑段 / 格式正则含 `ve-` 与 `id.secret` / 高熵兜底），覆盖 worktree、tracked、history、evidence、stdin 五个扫描面；`cases/test_no_secrets.py` 作为硬门，0 命中。
 8. 落盘结论以 `disk_persistence.json` 的 sha256 差异为准；`save()` 返回值与 `probeError` 均不作为依据。

@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 9dbe578d-94e4-4389-a62c-865aecd813ea --code-file <REPO>/scripts/drc_probe.js --timeout 180000 --args {}
+COMMAND: <EDA_EXE> invoke --session a108befa-e76d-492d-a7ab-c29e7e6aed87 --code-file <REPO>/scripts/drc_probe.js --timeout 180000 --args {}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"gate":true,"rawCount":0,"errorCount":0,"warnCount":0,"errors":[],"warnings":[],"raw":"[]","note":"PASS criterion is errorCount===0; warnings are recorded but not treated as failure"},"logs":[],"durationMs":107}
+{"ok":true,"value":{"gate":true,"rawCount":0,"errorCount":0,"warnCount":0,"errors":[],"warnings":[],"raw":"[]","note":"PASS criterion is errorCount===0; warnings are recorded but not treated as failure"},"logs":[],"durationMs":232}
 
 ---STDERR---
-[1224/155047.461:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/225628.921:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

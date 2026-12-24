@@ -135,4 +135,4 @@ python scripts/pack_evidence.py --all              # 重新压缩（幂等）
 - 全部证据在 `evidence/hs_bga/`：索引见 `evidence/hs_bga/README.md`，权威事实 `evidence/hs_bga/facts.json`，全树哈希 `evidence/hs_bga/MANIFEST.sha256.json`（`python scripts/hs_bga_evidence_manifest.py --verify` 可复核）。
 - 规模与实测：**81 元件 / 45 网 / 328 引脚**（真实 `lceda-pro` 导出，3 页）；**6 铜层**（层 id `[1,2,15,16,17,18]`）；`U4` STM32F446ZEJ6 UFBGA144 共 **144 球**；`pcb/commit` 为 **`verdict=COMMIT`**（布通率 **11/14 = 78.57%**，DRC 46→38，DFM error 2→1，布局 R3 20 对告警 0），`pcb/rollback` 为 `ROLLBACK` 且 P7 通过，`pcb/m5` 为 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）。
 - `schematic/` 为真实 CLI 原理图闭环（3 页 / 81 件 / 328 引脚 / 45 网，before 与 readback 哈希相等）；`s4/` 为全量回归与冻结校验。
-- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+- 视频分段：**B15–B21** 已生成工具样片（静态证据页 + Chrome kiosk 抓帧，数字读自 `facts.json`，存 `录制素材/hs_bga/`，非实时操作录屏；分镜/口播/字幕见 `evidence/hs_bga/s5/storyboard.md`，抽帧核对见 `evidence/hs_bga/s5/frame_check.json`）。

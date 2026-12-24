@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-kimi-k3-pro-9904049\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-kimi-k3-pro-5072347\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {

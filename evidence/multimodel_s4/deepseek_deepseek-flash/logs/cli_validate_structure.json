@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-deepseek-deepseek-flash-8264663\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-deepseek-deepseek-flash-3985658\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {

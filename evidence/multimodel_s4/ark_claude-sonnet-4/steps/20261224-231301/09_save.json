@@ -1,0 +1,37 @@
+{
+  "schema": "action-step/1",
+  "action": "save",
+  "access": "write",
+  "transport": "script",
+  "script": "save_and_probe.js",
+  "requiresSession": true,
+  "params": {
+    "diskFile": "<REPO>\\.work\\runs\\mm-ark-claude-sonnet-4-5168047\\pen_mb\\pen_mb.eprj3"
+  },
+  "session": "b8a33e03-1f08-4e40-b08c-c243dd8a1b30",
+  "out": null,
+  "logName": "cli_save_probe.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "result": {
+      "saved": true,
+      "diskFile": "<REPO>//.work//runs//mm-ark-claude-sonnet-4-5168047//pen_mb//pen_mb.eprj3",
+      "existsInFileSystem": true,
+      "probeError": null,
+      "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+    }
+  },
+  "postconditions": {
+    "readback": "返回 save 状态；随后以 sha256 指纹对比 postSave 与只读母本",
+    "field": "ok"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": true
+  },
+  "startedAt": "2026-12-24T23:13:30",
+  "durationMs": 985
+}

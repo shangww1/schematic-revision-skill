@@ -21,7 +21,7 @@
 ## 口径 A：原理图段 · pen_mb（24 元件 / 16 网络 / 77 绑定端）
 
 - 唯一数字源：`evidence/real_loop_report.json` 的 `netlistStats`；母本 `examples/pen_mb/`（1 页）为 **24 元件 / 16 网络 / 77 绑定端**，before / afterLayout / readback 三组均为 **16 网 / 77 端**。
-- 覆盖能力：G1–G16 电气等价改版、负对照（端点 77 → 69）、ECO（G10–G12）、多模型（4 家官方网关 / 4 个 model id）、G19 真搬移（`move+reattach`）。
+- 覆盖能力：G1–G16 电气等价改版、负对照（端点 77 → 69）、ECO（G10–G12）、多模型（4 家官方网关 + 方舟聚合 11 个 model id = 15 个同题复跑 PASS）、G19 真搬移（`move+reattach`）。
 - G19 真搬移（`move+reattach`，证据 `evidence/mode_a_reattach/s1_5/`）：真正移动 scope 内 **U2**（`1580,350 → 1500,350`，dx=-80, dy=0），对 8 个引脚（6 已连 + 2 个 NC 脚）各画 40 mil stub + 同网名 flag 重连；`status=PASS / verdict=COMMIT / intentSource=llm`，before / after / readback 均 **16 网 / 77 端**，`equivalent=true`、`moved_ref=U2`、`intent_fulfilled=true`、`pinLanding.orphan=[]`、`persisted=true`。**仅 U2 一个器件，不是全部 I²C 器件聚拢**。
 - 视频分段：**B01–B08**（原理图段，已录制并冻结）；B09–B14 为既有 PCB 段素材，同样保持零改动。
 
@@ -33,7 +33,7 @@
 - 制造一致性：M5 L1–L4 **PASS**，`layerCount=6`，内层 15–18 Gerber 存在且非空，负对照 **17/17**。
 - 成本模型（S6，AI 直接成本口径，单价为假设）：实测 LLM 0 次调用、算力 136.27 s；`C_total` 基准 ¥0.114 / 高假设 ¥1.136（不含 EDA 授权与人工工时，非报价）。
 - 高速能力：阻抗 / 差分 / 等长 / 参考平面 / 串扰五份报告；当前无铺铜，档位诚实标为 `declared only`。
-- 视频分段：**B15–B21**（S5 录制计划，尚未生成）。
+- 视频分段：**B15–B21** 已生成工具样片（静态证据页 + Chrome kiosk 抓帧，数字读自 `facts.json`，存 `录制素材/hs_bga/`，非实时操作录屏；分镜/口播/字幕见 `evidence/hs_bga/s5/storyboard.md`，抽帧核对见 `evidence/hs_bga/s5/frame_check.json`）。
 - 布局整改（2026-12-20 真实器件/球位批次）：去耦 20 对（C6–C23 3V3 / C32 / C33）到 U4 最近焊盘 **39–196.4 mil，全部 ≤200，R3 告警 0**（C9/C23 已按真实 VDD 球位挪近）；晶振/串阻/Flash/ADC 就近摆放；SDIO 组在板右；
   原理图 10 个模块框选并按功能标注中文类型与说明（3 页 10 框 / 10 中文标题 / 19 行中文说明 / 3 条页面注记），**文字—文字 / 文字—元件 / 文字—走线零重合**；真实客户端截图 `evidence/hs_bga/schematic/views/`。
 - 未声称：全板 100% 布通、自动铺铜（R1/R2 skip）、高速规则被 EDA 强制、下单打板验证；详见 `evidence/hs_bga/s3/s3_report.md` 与 `evidence/hs_bga/README.md` §5。
@@ -188,8 +188,8 @@ PUSH_CHECKLIST.md        推送前检查清单与失败处理
 - **决策边界与搜库字段边界**：本项目不做拓扑/芯片选型决策；器件必须来自用户给定型号并由真实商城搜库核验，搜不到即 REJECT。搜库结构化字段只有 `uuid / title / displayTitle / description / attributes / symbol / footprint`，`attributes` 含 `Supplier Part`（料号）、`Value`、`Package`，但**不含电压/容值/精度/库存/价格**，因此选型权衡无法从结构化字段自证。
 - **Mode B（ECO）的真实边界是「同封装替料」，不是「跨封装换型」**：`replace` 的容差为「引脚号集合完全一致 + 符号体宽/高偏差各 ≤5%」。实测 7 个 14 脚 IMU 无一同时满足（如 QMI8658C 高偏差 25%），跨封装（14 脚→25 脚）一律 `REPLACE_REJECTED`。本轮案例因此落在同封装无源件（pen_mb 的 C3 100nF→1µF，0603/2 脚；自绘电容符号与官方 0603 电容符号同外框 21×17，满足 ≤5% 容差）。另：所有器件 `pins[].direction` 实测均为 `Undefined`，故 G10 按引脚名语义 + 别名表判定，**未声称电气类型匹配**。证据见 `evidence/eco/`（`S0_FINDINGS.md` 记录容差实测过程）。
 - 离线测试基于历史快照验证逻辑，不能替代真实 EDA 联调。
-- 多模型：在 pen_mb 上已实测 **4 家厂商官方网关直连**的完整真实闭环（DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`，4 个 model id）；**火山方舟聚合网关** 4 个 model id（`doubao-seed-2.1-pro` / `glm-5.4` / `kimi-k3.1-pro` / `minimax-m4`）为历史样例 `esp32-s31` 上的证据，尚未在 pen_mb 复测。逐条记录见 `evidence/cross_model.md`。
-  **口径**：按独立厂商官方网关计 **4**（pen_mb 复测）/ model id 计 **4**；聚合网关 4 条单独列示为历史样例证据，不与厂商网关混算。
+- 多模型（阶段 4 同题复跑，代码冻结提交 `38fd767`）：在 pen_mb 上实测 **4 家厂商官方网关直连**（DeepSeek `deepseek-flash`、Kimi `kimi-k3.1-pro`、智谱 `glm-5.3`、MiniMax `MiniMax-M3.1-Flash`）+ **火山方舟 Code Plan 聚合网关 11 个 model id**（`doubao-seed-2.1-pro` / `glm-5.4` / `glm-5.3` / `glm-5.2` / `kimi-k3.1-pro` / `kimi-k3.1` / `kimi-k3` / `kimi-k2.6` / `kimi-k3-pro` / `minimax-m4` / `claude-sonnet-4`），**15/15 全部 PASS/COMMIT/llm**；逐条记录见 `evidence/cross_model.md` §8，机器口径表 `evidence/multimodel_coverage.json`，证据 `evidence/multimodel_s4/`。
+  **口径**：按独立厂商官方网关计 **4**、按 model id 计 **15**（官方 4 + 聚合 11）；聚合网关与官方网关**分开列示、不混算**；`evidence/multimodel/` 下的旧目录为 2026-12-19 历史样例（esp32-s31）证据，原样保留、不并入本表。
 - **刻意选用非最先进型号**：本项目看重普及性与兼容性，因此验证目标是"通用模型能否被护栏接住"，而非"最强模型能做什么"。设计上因此不强制结构化输出、不猜 `reasoning_effort`、不依赖 tool calling。
 - 各厂商参数差异是真实存在的，`chat()` 会**自动降级**（识别 400 后按阶梯退让，上限 4 步，全部记入证据 `adaptations`）：`kimi-k3.1-pro` 只接受 `temperature=1`；`MiniMax` 系不支持 `response_format=json_object`；智谱只给 base URL（需补 `/chat/completions`）。手动开关 `LLM_TEMPERATURE` / `LLM_NO_RESPONSE_FORMAT` 仍可强制覆盖，`LLM_ADAPTATIONS=0` 可关闭自动降级。
 - `onlyReasoning` 模型（思考不可关闭）存在截断风险：`chat()` 会读 `finish_reason`，`length` 时抛明确的 `truncated` 错误（区别于"返回的不是 JSON"），并可用 `LLM_MAX_TOKENS` / `LLM_TRUNCATION_RETRY=1` 兜底。

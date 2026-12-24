@@ -310,3 +310,57 @@
 - 密钥只从本机 `models.json` / 进程环境注入子进程 env，不打印、不落盘；`write_coverage` 写前扫描并拒绝密钥形态 token。
 - 单家冒烟 `--only official:deepseek-flash`（输出写 `.work`，不入库）：`status=PASS / verdict=COMMIT / intentSource=llm`、`layoutDiff.equivalent=true`、`persisted=true`、负对照 `equivalent=false`，生成 11 个 steps 日志。
 - 测试：`cases/test_multimodel_coverage.py` **6 passed**；`cases/test_numbers_consistency.py` 增两条阶段 3 守卫。
+
+---
+
+## 阶段 4：统一真实重跑 / 多模型 S4 同题复跑 / B15–B21 工具样片（2026-12-24）
+
+> 代码冻结提交 F = `38fd767`（`version_sha` 基准）；其后提交仅证据/文档（`cases/test_s4_evidence.py` 以 `git diff F -- src/ scripts/ rules/ cases/ pcb_cases/` 为空机器守卫）。
+> 用户拍板 4 项：冻结证据写新目录不动旧目录、方舟使用有效 Code Plan key、画面带字幕条且先审稿后录、数字漂移以新 facts 为准。
+
+### 1. hs_bga 统一重跑（`scripts/run_s4_rerun.py hs`，staging → 门禁 → 白名单提升）
+
+- 全部先写 `.work/s4_staging/<stamp>/`，门禁全过才按白名单 `copytree/copyfile` 提升到 `evidence/hs_bga/`（不删目录），随后 `rebuild_facts.py` + `hs_bga_evidence_manifest.py` 重建。
+- 实测门禁（2026-12-24，串行、干净 env）：
+  - 原理图闭环：`PASS`，81 / 328 / 45，before = readback 哈希相等，结构 0 错 0 警，会话已关闭；
+  - ERC（三页）：0 fatalError / 0 error / 0 warn，布尔门禁通过；客户端 PCB DRC（placement-only）：328 No Connection + 1 Netlist Error（rule=Import Changes），其余分组 0；
+  - PCB COMMIT：`verdict=COMMIT`，P5/P6/P10 通过，布通 **11/14 = 78.57%**（P5）、DRC **46→38**（D004 45→37、D006 1→1）、DFM error **2→1**、违规 148→0；
+  - PCB 强制回滚：`verdict=ROLLBACK`，P7 通过；
+  - M5：L1–L4 `PASS`，`layerCount=6`，负对照 **17/17**；
+  - layout_check / extra_checks（warn-only：碎线 0 / 长斜线 0 / 盘中孔 0 / 板边距 0；T 分叉 5、穿器件 7）/ 高速五报告（12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰，declared only）全部通过。
+- **结论：与 B 批次零数字漂移**（`facts.pcbRoute` / `extraChecks` / `clientDrc` 逐键比对一致），因此四份对外文档的路径数字无需改写。
+- 成本模型：不重算单价假设（`cost_model.json` 保留；LLM 0 次、算力 136.27 s 为 B 批次实测口径）。
+- **过程中的失败与修复（如实记录）**：首次运行因连续 EDA 会话未释放，`rollback OPEN not_activated` + M5 gerber 240 s 超时 → 脚本加「步骤间 reap + 4 s 冷却、M5 480 s + 重试 1 次、`--resume` 复用已通过 staging」；提升后发现 `extra_checks.json` 的 `pcb` 字段写成 staging 绝对路径 → 规范为 canonical 相对路径；s2 高速报告重跑带入本机绝对路径 → 在 `_step_highspeed` 统一 `redact()` 落盘（并清理了误入 git 历史的 s2 脏 blob，`--scope personal` 0 命中）。
+- 源码侧：`cases/test_hs_bga_loop.py` 抽出 `run_schematic_loop(ev_dir, cli)` 供重跑脚本复用；布通率 / DRC / DFM 等漂移敏感断言改为「facts ↔ 证据一致 + 门禁布尔」；`CALIBER_B` 百分比改为由 `facts.pcbRoute.routeRate` 动态计算。
+
+### 2. pen_mb 当前代码验证（写非冻结新目录，`evidence/mode_a_stage4/`、`evidence/eco_stage4/`）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| Mode A `safe-carrier` | PASS / COMMIT / `intentSource=llm` / `equivalent=true` / `persisted=true` | `evidence/mode_a_stage4/safe-carrier/` |
+| Mode A `move+reattach` | PASS / COMMIT / `intentSource=llm` / `equivalent=true` / `pinLanding.orphan=[]` / `persisted=true` | `evidence/mode_a_stage4/move+reattach/` |
+| Mode B ECO（C3 100nF→1µF 同封装替料） | COMMIT / G10–G12 全绿 / 网表等价 / 器件身份保持 | `evidence/eco_stage4/eco-s4-3675782/` |
+
+三个目录均不在 `check_frozen.py` 冻结清单内 → 冻结校验仍 PASS。
+
+### 3. 多模型 s4 同题复跑（代码冻结提交 `38fd767`，`evidence/multimodel_s4/`）
+
+- **15/15 全部 PASS**：`status=PASS` / `verdict=COMMIT` / `intentSource=llm` / `layoutDiff.equivalent=true` / 负对照 `equivalent=false` / `persisted=true`，`version_sha=38fd767`、`sample_id=pen_mb-24c-16n-77e`、同一意图，默认 `layout_mode=safe-carrier`。
+- 官方网关 4 家：`deepseek-flash`、`kimi-k3.1-pro`、`glm-5.3`、`MiniMax-M3.1-Flash`。
+- 方舟 Code Plan 聚合网关 11 个 model id：`doubao-seed-2.1-pro`、`glm-5.4`、`glm-5.3`、`glm-5.2`、`kimi-k3.1-pro`、`kimi-k3.1`、`kimi-k3`、`kimi-k2.6`、`kimi-k3-pro`、`minimax-m4`、`claude-sonnet-4`（其中 7 个为 Code Plan 新开放模型：glm-5.3 / glm-5.2 / kimi-k3.1 / kimi-k3 / kimi-k2.6 / kimi-k3-pro / claude-sonnet-4）。
+- 参数适配（探测确认）：`kimi` 系列只接受 `temperature=1` → `LLM_TEMPERATURE=1`；`glm-5.x` 思考型 → `LLM_MAX_TOKENS=16000` + `LLM_TRUNCATION_RETRY=1` + `LLM_TIMEOUT=300`；`claude-sonnet-4` 支持 `temperature=0` 与 `response_format`。
+- 口径表 `evidence/multimodel_coverage.json`（15 行，官方 4 / 聚合 11 分开列示）、`evidence/MULTIMODEL_COVERAGE.md`、`evidence/cross_model.md` §8；旧 `evidence/multimodel/`（历史样例 esp32-s31）原样保留、不混算。
+- 过程：第一把方舟 key 实测 `400 InvalidSubscription`（账号无有效 CodingPlan 订阅）→ 向用户说明并换 key；第二把 key 在 `/api/plan/v3` 端点可用（记为 `plan` 端点，非 `/api/coding/v3`）。
+
+### 4. B15–B21 工具样片（`scripts/s5_build_pages.py` + `scripts/s5_record.py`）
+
+- 7 段静态证据页（深底 `#080c11` / 高亮 `#ffd54a`，步骤自动高亮 + 底部字幕条 + 页脚 `#嘉立创EDA AI生态热身赛`），数字全部读自 `facts.json`，`--check` 确定性复核通过；文案与代码分离（`s5/copy.json`）。
+- 录制：Chrome kiosk + gdigrab 1 fps + ffmpeg 拼接 1920×1280 30 fps；**高 DPI 修正**：物理 2880×1920（缩放 200%）下以 `--force-device-scale-factor=1.5` 使 1920×1280 页面铺满，关闭鼠标光标绘制。
+- 实测 7 段全部 1920×1280、时长 22–32 s、合计约 3 分钟；`s5/frame_check.json` 记录每段三帧抽帧核对；成片在仓库外 `录制素材/hs_bga/`（`.gitignore` 忽略，不入库）；B01–B14 冻结视频（`录制素材/人工/raw/` 14 段）未增未改。
+- 偏差：原计划「扩展 `录制工具/b01_pages.py`」→ 改为仓库内自包含 `scripts/s5_build_pages.py` / `scripts/s5_record.py`（`录制工具/` 不在 git 且写死 `人工/raw`，直接扩展会破坏冻结且不可复跑）。
+
+### 5. 验证与守卫
+
+- `cases/` 262 passed / 29 skipped、`pcb_cases/` 139 passed / 17 skipped、`eco_cases/` 21 passed / 1 skipped（`CODEBUDDY_SAFE_DELETE_ENABLED=0`，零失败）。
+- `test_numbers_consistency.py` / `test_no_secrets.py` / `test_multimodel_coverage.py` / `test_s4_evidence.py` 全过。
+- `hs_bga_evidence_manifest.py --verify` 通过；`check_frozen.py` PASS（pen_mb 冻结段与 B01–B14 未动）；`check_no_secrets.py --scope personal / evidence` 0 命中。

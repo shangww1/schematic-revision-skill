@@ -13,12 +13,12 @@
     {
       "type": "scope_only",
       "ok": null,
-      "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件，其他器件保持不动"
+      "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件 J2、R1、R2、U2、U3、U7，其他位号保持不动"
     },
     {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "聚拢布局不得改变任何电气连接"
+      "rule": "聚拢布局不得改变任何电气连接，改版前后网表等价"
     }
   ],
   "assertions_ok": true,

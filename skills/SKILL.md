@@ -98,7 +98,7 @@ pytest cases/test_no_secrets.py -q
 - PCB 工作流：`run_pcb_route(profile=rules/board-profile.hs_bga.json)` → 确定性 BGA 扇出（`scripts/pcb_bga_fanout_plan.js`）→ 官方自动布线 → P5/P6/P10 门禁 → 提交或字节级回滚（P7 含叠层摘要）。
 - 实测结果：**`verdict=COMMIT`**，布通率 **11/14 = 78.57%**（余 `SD_D0`、`SD_D1` 部分段），DRC 46→38，DFM error 2→1、违规 148→0；强制回滚 P7 通过；M5 L1–L4 **PASS**（`layerCount=6`，负对照 17/17）；布局 R3 去耦 20 对全部 ≤200 mil（39–196.4，告警 0）；原理图 10 个模块框 + 中文标题/19 行中文说明/3 条页面注记，TT/TB/TW/WB/BB/PT/PX/LA/LO/越框全部为 0、可见电源文本 0。
 - 验证入口：`pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py cases/test_multilayer_preamble.py pcb_cases/test_mfg_6layer.py -q`；真实闭环 `RUN_REAL_CLI=1 pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q`。
-- 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；PCB 客户端 DRC 另有 1 条 Netlist Error（rule=Import Changes，生成工程未做客户端导入同步的聚合提示，逐引脚网表 0 差异）；视频分段 **B15–B21** 属 S5 录制计划（尚未生成）。
+- 诚实边界：无自动铺铜（R1/R2 skip，高速五报告 `declared only`）；布通率非全板；PCB 客户端 DRC 另有 1 条 Netlist Error（rule=Import Changes，生成工程未做客户端导入同步的聚合提示，逐引脚网表 0 差异）；视频分段 **B15–B21** 已出工具样片（静态证据页 + kiosk 抓帧，数字读自 `facts.json`，存 `录制素材/hs_bga/`，非实时操作录屏；分镜见 `evidence/hs_bga/s5/storyboard.md`）。
 
 ---
 

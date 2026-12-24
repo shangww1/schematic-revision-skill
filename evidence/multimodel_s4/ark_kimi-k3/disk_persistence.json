@@ -37,35 +37,35 @@
   "preSaveManifest": {
     "sch/Schematic1/P1.esch2": {
       "size": 513026,
-      "mtime": 1798099721.036,
-      "sha256": "90b33d0c165bfb0256dbae2d6390d12010c6ac775b69162992bf4e12371644bd"
+      "mtime": 1798124992.695,
+      "sha256": "860ec78aa6552156888b57f8f51c087fdc790f83e46bd88241c07c1d4f24580a"
     },
     "sch/Schematic1/Schematic1.ecfg": {
       "size": 304,
-      "mtime": 1798099669.692,
+      "mtime": 1798124932.939,
       "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
     },
     "pen_mb.eprj3": {
       "size": 1699,
-      "mtime": 1798099721.363,
-      "sha256": "f44b5d3ea42a53e449e90b06a35a1ba905085845ceb2f91819191d741a58a19f"
+      "mtime": 1798124993.025,
+      "sha256": "51a46cee523901fe4430fc25e3fdc5532adc6382eb87eaf5f9d002592d9011c4"
     }
   },
   "postSaveManifest": {
     "sch/Schematic1/P1.esch2": {
       "size": 513026,
-      "mtime": 1798099721.036,
-      "sha256": "90b33d0c165bfb0256dbae2d6390d12010c6ac775b69162992bf4e12371644bd"
+      "mtime": 1798124992.695,
+      "sha256": "860ec78aa6552156888b57f8f51c087fdc790f83e46bd88241c07c1d4f24580a"
     },
     "sch/Schematic1/Schematic1.ecfg": {
       "size": 304,
-      "mtime": 1798099669.692,
+      "mtime": 1798124932.939,
       "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
     },
     "pen_mb.eprj3": {
       "size": 1699,
-      "mtime": 1798099721.363,
-      "sha256": "f44b5d3ea42a53e449e90b06a35a1ba905085845ceb2f91819191d741a58a19f"
+      "mtime": 1798124993.025,
+      "sha256": "51a46cee523901fe4430fc25e3fdc5532adc6382eb87eaf5f9d002592d9011c4"
     }
   },
   "changedOnSaveWindow": [],
@@ -78,7 +78,7 @@
   "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
   "saveProbeRaw": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-9648322//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-4915791//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

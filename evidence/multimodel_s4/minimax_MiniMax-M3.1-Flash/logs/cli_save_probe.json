@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session 94e9515a-b98c-4a17-a9da-65f1395ebfc7 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-8658197//pen_mb//pen_mb.eprj3"}
+COMMAND: <EDA_EXE> invoke --session c4040988-f3aa-4b4e-8aa9-435418a85250 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-4193716//pen_mb//pen_mb.eprj3"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-8658197//pen_mb//pen_mb.eprj3","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":6}
+{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-4193716//pen_mb//pen_mb.eprj3","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":9}
 
 ---STDERR---
-[1224/155157.676:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/225722.872:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "6759147f-7859-4527-a6b5-a7222c46ba0d",
-  "project": "<REPO>\\.work\\runs\\mm-ark-doubao-seed-2.1-pro-8734274\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "4fd53c84-a029-4afb-8235-83da54cf0669",
+  "project": "<REPO>\\.work\\runs\\mm-ark-doubao-seed-2.1-pro-4251482\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-doubao-seed-2.1-pro-8734274\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-doubao-seed-2.1-pro-4251482\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -48,14 +48,14 @@
     "assertions": [
       {
         "type": "scope_only",
-        "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件，其他器件保持不动"
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件 J2、R1、R2、U2、U3、U7，其他位号保持不动"
       },
       {
         "type": "netlist_equivalent",
-        "rule": "聚拢布局不得改变任何电气连接"
+        "rule": "聚拢布局不得改变任何电气连接，改版前后网表等价"
       }
     ],
-    "rationale": "将连接到 I2C_SCL、I2C_SDA 的接插件、上拉电阻及相关芯片就近聚拢，属于布局调整，不修改网表连接。",
+    "rationale": "I2C 总线相关器件包括连接器、上拉电阻及挂载器件，将其聚拢可缩短走线并便于布线；同时要求其他器件不动且网络连接保持不变。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -444,12 +444,12 @@
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件，其他器件保持不动"
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 相关器件 J2、R1、R2、U2、U3、U7，其他位号保持不动"
       },
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "聚拢布局不得改变任何电气连接"
+        "rule": "聚拢布局不得改变任何电气连接，改版前后网表等价"
       }
     ],
     "assertions_ok": true,
@@ -458,7 +458,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-doubao-seed-2.1-pro-8734274//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-doubao-seed-2.1-pro-4251482//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -502,35 +502,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798098796.142,
-        "sha256": "93cb34eb3a4ff3d5ec6aca0ba82cfc06197fbf813422bb44a663b6d475f6fc91"
+        "mtime": 1798124306.092,
+        "sha256": "ba4a731782b96b7cab751f6a88e587791e0e0bccf174f2604b94a8c93622e1b0"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098754.228,
+        "mtime": 1798124268.193,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798098796.48,
-        "sha256": "21d68f4ea439b285c679520611df32b94abe78b65281acb378ec1cddfcd00d4d"
+        "mtime": 1798124306.427,
+        "sha256": "ad56ea92d159e1ef8865f44f7562887b420a2e938bf3360d46d92b3304cb52b7"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798098796.142,
-        "sha256": "93cb34eb3a4ff3d5ec6aca0ba82cfc06197fbf813422bb44a663b6d475f6fc91"
+        "mtime": 1798124306.092,
+        "sha256": "ba4a731782b96b7cab751f6a88e587791e0e0bccf174f2604b94a8c93622e1b0"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098754.228,
+        "mtime": 1798124268.193,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798098796.48,
-        "sha256": "21d68f4ea439b285c679520611df32b94abe78b65281acb378ec1cddfcd00d4d"
+        "mtime": 1798124306.427,
+        "sha256": "ad56ea92d159e1ef8865f44f7562887b420a2e938bf3360d46d92b3304cb52b7"
       }
     },
     "changedOnSaveWindow": [],
@@ -543,7 +543,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-doubao-seed-2.1-pro-8734274//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-doubao-seed-2.1-pro-4251482//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

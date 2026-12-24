@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "bfdaec79-42dd-4f93-9730-1c56d3bbd535",
-  "project": "<REPO>\\.work\\runs\\mm-kimi-kimi-k3.1-pro-8330930\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "2b8c8dba-42bf-4f25-8bc0-8b83f297de92",
+  "project": "<REPO>\\.work\\runs\\mm-kimi-kimi-k3.1-pro-4042857\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-kimi-kimi-k3.1-pro-8330930\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-kimi-kimi-k3.1-pro-4042857\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -47,15 +47,15 @@
     ],
     "assertions": [
       {
-        "type": "netlist_equivalent",
-        "rule": "仅调整物理布局，改版前后所有网络连接及成员集合保持不变。"
+        "type": "scope_only",
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 以完成聚拢，其它元件保持不动。"
       },
       {
-        "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
+        "type": "netlist_equivalent",
+        "rule": "仅调整布局，改版前后网表等价，所有网络的成员集合与连接关系保持不变。"
       }
     ],
-    "rationale": "I2C_SCL 与 I2C_SDA 的关联器件为 J2、R1、R2、U2、U3、U7，仅聚拢这些器件，其它器件不动，且不改变任何电气连接。",
+    "rationale": "I2C_SCL 与 I2C_SDA 的直接连接器件为 J2、R1、R2、U2、U3、U7，仅允许这些器件聚拢移动；其余器件不动，所有网络连接保持不变。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -442,14 +442,14 @@
     },
     "assertions": [
       {
-        "type": "netlist_equivalent",
-        "ok": true,
-        "rule": "仅调整物理布局，改版前后所有网络连接及成员集合保持不变。"
-      },
-      {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 以完成聚拢，其它元件保持不动。"
+      },
+      {
+        "type": "netlist_equivalent",
+        "ok": true,
+        "rule": "仅调整布局，改版前后网表等价，所有网络的成员集合与连接关系保持不变。"
       }
     ],
     "assertions_ok": true,
@@ -458,7 +458,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-kimi-kimi-k3.1-pro-8330930//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-kimi-kimi-k3.1-pro-4042857//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -502,35 +502,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798098406.584,
-        "sha256": "6d5c1e9eb0e9a9c3756a8136b87bd57296d53e24a62baf96ffacdd6e99f9736c"
+        "mtime": 1798124107.601,
+        "sha256": "8aba4da2242f5e9c691f56ee65d9cbbbf0685edc499d7e4b3817bc54234e6690"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098350.454,
+        "mtime": 1798124060.486,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798098406.913,
-        "sha256": "b2e45b9c86d68e4954300d84e6e6433369e9222fa328b0cb9d5d8554398ec8c6"
+        "mtime": 1798124107.94,
+        "sha256": "1467ea7fb91995ae405947004aea7f067b49f4acec373d4d20694f55704aa738"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798098406.584,
-        "sha256": "6d5c1e9eb0e9a9c3756a8136b87bd57296d53e24a62baf96ffacdd6e99f9736c"
+        "mtime": 1798124107.601,
+        "sha256": "8aba4da2242f5e9c691f56ee65d9cbbbf0685edc499d7e4b3817bc54234e6690"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098350.454,
+        "mtime": 1798124060.486,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798098406.913,
-        "sha256": "b2e45b9c86d68e4954300d84e6e6433369e9222fa328b0cb9d5d8554398ec8c6"
+        "mtime": 1798124107.94,
+        "sha256": "1467ea7fb91995ae405947004aea7f067b49f4acec373d4d20694f55704aa738"
       }
     },
     "changedOnSaveWindow": [],
@@ -543,7 +543,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-kimi-kimi-k3.1-pro-8330930//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-kimi-kimi-k3.1-pro-4042857//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

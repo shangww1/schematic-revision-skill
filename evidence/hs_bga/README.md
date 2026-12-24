@@ -18,6 +18,7 @@
 | S4 原理图闭环 | `schematic/` | 真实 `lceda-pro` 打开/导出/校验/保存/读回闭环（81 件 / 328 引脚 / 45 网 / 3 页） |
 | S4 收尾 | `s4/` | 全量回归报告、冻结校验、S4 报告 |
 | S6 成本模型 | `cost/` | `cost_model.json` + `cost_report.md`（AI 直接成本 `C_llm + C_compute`，单价标注为假设） |
+| 阶段 4 样片 | `s5/` | B15–B21 分镜（`storyboard.md`）、口播/字幕文案（`copy.json`）、数字映射（`facts_field_map.json`）、静态证据页（`pages/B15..B21.html`）、抽帧核对（`frame_check.json`）；mp4 成品在仓库外 `录制素材/hs_bga/`（`.gitignore` 忽略，不入库） |
 
 ## 2. 权威数字（`facts.json` 摘要）
 
@@ -58,6 +59,9 @@
 | `schematic/views/POWER_USB.png` 等 3 张 | 真实 `lceda-pro` 渲染的三页原理图（含模块框 + 中文标题/说明 + 页面注记） |
 | `pcb/layout_check.json` | 新布局量化检查（重叠、边距、去耦距离、关键器件到 U4 距离） |
 | `pcb/extra_checks.json` | 阶段 3 附加几何检查（碎线/长斜线/T 分叉/穿器件/盘中孔/板边距；阈值取 board-profile 的 extra_checks；warn-only，不参与 P6 门） |
+| `s5/storyboard.md`、`s5/copy.json`、`s5/facts_field_map.json` | 阶段 4 分镜稿（数字读自 `facts.json`，每段数字 token 可回到 facts 字段）、口播/字幕文案（与代码分离，改文案只改此 JSON）、分镜→facts 字段映射 |
+| `s5/frame_check.json` | 7 段样片录制记录（mp4 相对文件名、时长、1920×1280、三帧抽帧核对；不含本机绝对路径） |
+| `s5/pages/B15..B21.html` | 深底静态证据页（步骤自动高亮 + 底部字幕条 + 页脚话题标签 `#嘉立创EDA AI生态热身赛`）；由 `scripts/s5_build_pages.py` 确定性生成，`--check` 可复核（不入 MANIFEST） |
 | `probes/api_dump.json` | 客户端 `eda.*` 全量 API 枚举（确认存在 `sch_PrimitiveRectangle/Text.create`、`sch_ManufactureData.getPngFile`） |
 | `cost/cost_model.json`、`cost/cost_report.md` | S6 成本模型：实测算力 136.27 s、LLM 0 次；基准/高假设两档 + 敏感性分析（单价为假设，非报价） |
 
@@ -71,6 +75,11 @@ python scripts/hs_bga_evidence_manifest.py --verify
 pytest cases/test_hs_bga_loop.py cases/test_hs_bga_s3.py cases/test_hs_bga_highspeed.py -q
 node scripts/highspeed_report.js --pcb examples/hs_bga/pcb/PCB1.epcb2 \
      --design evidence/hs_bga/s1/hs_bga_design.json --out evidence/hs_bga/s2
+
+# 阶段 4 B15–B21 样片（先生成静态页，再 Chrome kiosk + ffmpeg 抓帧；输出 录制素材/hs_bga/）
+python scripts/s5_build_pages.py            # 生成 storyboard / copy / facts_field_map / pages/*.html
+python scripts/s5_build_pages.py --check    # 确定性复核
+python scripts/s5_record.py --only B17      # 单段重录（全部 7 段省略 --only）
 
 # 真实 CLI 原理图闭环（会重写 schematic/ 证据）
 RUN_REAL_CLI=1 LCEDA_PRO_EXE="<EDA_EXE>" pytest cases/test_hs_bga_loop.py::test_real_cli_schematic_loop -q
@@ -87,4 +96,4 @@ RUN_REAL_CLI_PCB=1 pytest pcb_cases/test_pcb_m5_mfg.py -q
 - BGA 入口缩颈线宽 3.75 mil（0.095 mm）属工艺折衷，R5 阈值如实标 `router-measured`。
 - 层约束未能在引擎层生效：`engineConfig.layers[].dir` 仅接受 H/V/null（`ANY` 被拒），三层列表只是方向提示而非白名单；`LAYER.layerType=PLANE` 被布线器拒绝（"top and bottom layer must be signal layers"）；因此布线仍可能用到 L18（本轮 2 段），L15 本轮未用（0 段）；见 `s4/s4_report.md` §D。
 - M5 未实际下单/打板；L3 只比孔数+孔径，不逐孔比坐标。
-- 视频 B15–B21 属 S5（尚未录制）；`cost/` 属 S6（已生成 `cost_model.json` / `cost_report.md`：AI 直接成本口径，基准 ¥0.114 / 高假设 ¥1.136，不含 EDA 授权与人工工时）。
+- 视频 B15–B21 已出**工具样片**（静态证据页 + Chrome kiosk 抓帧，数字读自 `facts.json`，非实时操作录屏；7 段 mp4 存 `录制素材/hs_bga/`，不入库；分镜与抽帧核对见 `s5/storyboard.md`、`s5/frame_check.json`）；`cost/` 属 S6（已生成 `cost_model.json` / `cost_report.md`：AI 直接成本口径，基准 ¥0.114 / 高假设 ¥1.136，不含 EDA 授权与人工工时）。

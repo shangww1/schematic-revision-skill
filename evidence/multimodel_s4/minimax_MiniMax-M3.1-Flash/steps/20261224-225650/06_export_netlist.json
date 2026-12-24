@@ -1,0 +1,32 @@
+{
+  "schema": "action-step/1",
+  "action": "export_netlist",
+  "access": "read",
+  "transport": "script",
+  "script": "export_netlist.js",
+  "requiresSession": true,
+  "params": {
+    "requirePageCount": 1
+  },
+  "session": "c4040988-f3aa-4b4e-8aa9-435418a85250",
+  "out": "<REPO>\\evidence\\multimodel_s4\\minimax_MiniMax-M3.1-Flash\\netlist_after_revert.json",
+  "logName": "cli_export_after_revert.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "resultBytes": 22851,
+    "resultPreview": "{\"fileName\": \"eco_probe.enet\", \"size\": 49467, \"textLength\": 49467, \"pages\": 1, \"pageNames\": [\"P1\"], \"netlist\": {\"version\": \"2.0.0\", \"projectId\": \"aa4c3fd3a1d898b6d7bf96cd66d9148b4b0f7b09f5ad10120e27429ff95ceebe\", \"components\": {\"gge1\": {\"props\": {\"Add into BOM\": \"yes\", \"Convert to PCB\": \"yes\", \"Device\": \"e39cfbf43f870271\", \"Footprint\": \"19df9350031cf6a1\", \"PCB Layer\": \"Default\", \"Name\": \"LDO_AMS1117_3V3\", \"Designator\": \"U1\", \"Symbol\": \"34f906c7c8dcfe4f\", \"Unique ID\": \"gge1\", \"Relevance\": \"[]\", \"Reuse Block\": \"\", \"Group ID\": \"\", \"Channel ID\": \"$1I2\", \"Description\": \"\", \"DeviceName\": \"LDO_AMS1117_3V3\", \"FootprintName\": \"SOT-223_AMS1117\"}, \"altLibs\": {\"devices\": [], \"footprints\": []}, \"pinInfoMap\": {\"1\": {\"name\": \"GND\", \"number\": \"1\", \"net\": \"GND\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"1\"}}, \"2\": {\"name\": \"VOUT\", \"number\": \"2\", \"net\": \"3V3\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"2\"}}, \"3\": {\"name\": \"VIN\", \"number\": \"3\", \"net\": \"VBUS_5V\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"3\"}}, \"4\": {\"name\": \"VOUT\", \"number\": \"4\", \"net\": \"3V3\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"4\"}}}}, \"gge2\": {\"props\": {\"Add into BOM\": \"yes\", \"Convert to PCB\": \"yes\", \"Device\": \"cdccdc0da1dcf751\", \"Footprint\": \"f11fd053052c204d\", \"PCB Layer\": \"Default\", \"Name\": \"CAP_PM\", \"Designator\": \"C1\", \"Symbol\": \"77d9343b2bbbf6c1\", \"Unique ID\": \"gge2\", \"Relevance\": \"[]\", \"Reuse Block\": \"\", \"Group ID\": \"\", \"Channel ID\": \"$1I3\", \"Description\": \"\", \"DeviceName\": \"CAP_PM\", \"FootprintName\": \"C0603\"}, \"altLibs\": {\"devices\": [], \"footprints\": []}, \"pinInfoMap\": {\"1\": {\"name\": \"1\", \"number\": \"1\", \"net\": \"VBUS_5V\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"1\"}}, \"2\": {\"name\": \"2\", \"number\": \"2\", \"net\": \"GND\", \"pinClass\": \"\", \"pinDifferentialPairClass\": \"\", \"props\": {\"Pin Number\": \"2\"}}}}, \"gge3\": {\"props\": {\"Add into BOM\": \"yes\", \"Convert to PCB\": "
+  },
+  "postconditions": {
+    "readback": "返回对象含 components / nets 字段（成员级可比对）",
+    "field": "components"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": false
+  },
+  "startedAt": "2026-12-24T22:57:14",
+  "durationMs": 3265
+}

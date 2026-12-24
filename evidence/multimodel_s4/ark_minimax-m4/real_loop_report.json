@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "e0e86410-ce65-45d6-b6ba-6e93561e5f58",
-  "project": "<REPO>\\.work\\runs\\mm-ark-minimax-m4-8972540\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "78952be5-a727-4716-8bc1-2f45979dd9c1",
+  "project": "<REPO>\\.work\\runs\\mm-ark-minimax-m4-4453360\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-minimax-m4-8972540\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-minimax-m4-4453360\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -48,14 +48,14 @@
     "assertions": [
       {
         "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余器件保持原位。"
       },
       {
         "type": "netlist_equivalent",
-        "rule": "改版前后全部网络连接关系及网络成员集合保持不变。"
+        "rule": "改版前后全部网络及其成员集合保持不变，不新增、删除或改接任何连接。"
       }
     ],
-    "rationale": "I2C_SCL 与 I2C_SDA 的端点器件为 J2、R1、R2、U2、U3、U7；仅聚拢这些器件，其余元件不动，并保持全部网表连接不变。",
+    "rationale": "“聚拢”且“其它别动”属于纯布局调整。按两条 I2C 网络的端点并集确定可移动器件，网表连接保持不变。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -444,12 +444,12 @@
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余器件保持原位。"
       },
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "改版前后全部网络连接关系及网络成员集合保持不变。"
+        "rule": "改版前后全部网络及其成员集合保持不变，不新增、删除或改接任何连接。"
       }
     ],
     "assertions_ok": true,
@@ -458,7 +458,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-minimax-m4-8972540//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-minimax-m4-4453360//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -502,35 +502,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798099037.798,
-        "sha256": "d8d8173656a6dbc03aa746c79312fe5f34b4ca244c3e5209c07795d8949015e4"
+        "mtime": 1798124510.255,
+        "sha256": "29fc2cf4e9bc330cec90290174e50ddcf7eae148ce77aff43d661569ca042d3a"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098992.396,
+        "mtime": 1798124470.641,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798099038.128,
-        "sha256": "dac2bd11295749c5a1f7dfa389d8f725ab94c3da8c3d7860d258b39509aaef0d"
+        "mtime": 1798124510.604,
+        "sha256": "80b87a4d425a24e5b41a36a2f8a3c0c79f771d42aaef08693643625918800608"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798099037.798,
-        "sha256": "d8d8173656a6dbc03aa746c79312fe5f34b4ca244c3e5209c07795d8949015e4"
+        "mtime": 1798124510.255,
+        "sha256": "29fc2cf4e9bc330cec90290174e50ddcf7eae148ce77aff43d661569ca042d3a"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798098992.396,
+        "mtime": 1798124470.641,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798099038.128,
-        "sha256": "dac2bd11295749c5a1f7dfa389d8f725ab94c3da8c3d7860d258b39509aaef0d"
+        "mtime": 1798124510.604,
+        "sha256": "80b87a4d425a24e5b41a36a2f8a3c0c79f771d42aaef08693643625918800608"
       }
     },
     "changedOnSaveWindow": [],
@@ -543,7 +543,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-minimax-m4-8972540//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-minimax-m4-4453360//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

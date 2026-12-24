@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-minimax-MiniMax-M3.1-Flash-8658197/pen_mb/pen_mb.eprj3 --headless true
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-minimax-MiniMax-M3.1-Flash-4193716/pen_mb/pen_mb.eprj3 --headless true
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"sessionId":"94e9515a-b98c-4a17-a9da-65f1395ebfc7","renderId":60,"path":"<REPO>/.work/runs/mm-minimax-MiniMax-M3.1-Flash-8658197/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":498}
+{"ok":true,"value":{"sessionId":"c4040988-f3aa-4b4e-8aa9-435418a85250","renderId":6,"path":"<REPO>/.work/runs/mm-minimax-MiniMax-M3.1-Flash-4193716/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":513}
 
 ---STDERR---
-[1224/155103.106:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/225635.811:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 
