@@ -1,0 +1,27 @@
+{
+  "stub": {
+    "isolated_networks": {},
+    "passed": true
+  },
+  "readback": {
+    "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "passed": true
+  },
+  "assertions": [
+    {
+      "type": "scope_only",
+      "ok": null,
+      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 以完成聚拢，其它元件位置保持不变。"
+    },
+    {
+      "type": "netlist_equivalent",
+      "ok": true,
+      "rule": "改版前后网表完全等价，所有网络的成员集合与连接关系均不得改变。"
+    }
+  ],
+  "assertions_ok": true,
+  "can_save": true,
+  "passed": true
+}

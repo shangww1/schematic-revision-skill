@@ -1,0 +1,9 @@
+COMMAND: <EDA_EXE> session close --session dabcd077-b24e-48e8-a9f9-6d6dd6e5c944 --destroy true
+EXIT: 0
+---STDOUT---
+
+{"ok":true,"value":{"sessionId":"dabcd077-b24e-48e8-a9f9-6d6dd6e5c944","status":"closed","headless":true},"logs":[],"durationMs":6}
+
+---STDERR---
+[1224/150816.767:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+

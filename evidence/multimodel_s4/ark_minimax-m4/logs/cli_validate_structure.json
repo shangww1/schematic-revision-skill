@@ -1,0 +1,10 @@
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-minimax-m4-6655280\pen_mb --json
+EXIT: 0
+---STDOUT---
+{
+  "errors": [],
+  "warnings": []
+}
+
+---STDERR---
+

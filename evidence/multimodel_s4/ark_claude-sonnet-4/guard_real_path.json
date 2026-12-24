@@ -1,0 +1,27 @@
+{
+  "stub": {
+    "isolated_networks": {},
+    "passed": true
+  },
+  "readback": {
+    "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "passed": true
+  },
+  "assertions": [
+    {
+      "type": "scope_only",
+      "ok": null,
+      "rule": "仅允许移动 I2C 总线上的相关器件，其他器件保持位置不变"
+    },
+    {
+      "type": "netlist_equivalent",
+      "ok": true,
+      "rule": "聚拢布局不得改变任何电气连接或网络成员关系"
+    }
+  ],
+  "assertions_ok": true,
+  "can_save": true,
+  "passed": true
+}

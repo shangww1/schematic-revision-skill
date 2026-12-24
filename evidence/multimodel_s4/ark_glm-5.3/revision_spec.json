@@ -1,0 +1,111 @@
+{
+  "spec_id": "spec-78ba44892842",
+  "schema": "revision-spec/1",
+  "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "scope_refs": [
+    "J2",
+    "R1",
+    "R2",
+    "U2",
+    "U7"
+  ],
+  "allowed_actions": [
+    "mutate_layout",
+    "mutate_designator_probe"
+  ],
+  "forbidden_refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D1",
+    "J1",
+    "J3",
+    "R3",
+    "R4",
+    "R8",
+    "R9",
+    "SW1",
+    "SW2",
+    "SW3",
+    "U1",
+    "U3"
+  ],
+  "pass_criteria": [
+    {
+      "id": "C1",
+      "type": "netlist_equivalent",
+      "phase": "pre",
+      "rule": "整张网表成员级 diff=0（layoutDiff.equivalent is True 且 changes 为空）"
+    },
+    {
+      "id": "C2",
+      "type": "negative_control_broken",
+      "phase": "pre",
+      "rule": "负对照 status=PASS 且 diff.equivalent is False（diff 非循环论证）"
+    },
+    {
+      "id": "C3",
+      "type": "revert_equivalent",
+      "phase": "pre",
+      "rule": "负对照回退后 revertDiff.equivalent is True"
+    },
+    {
+      "id": "C4",
+      "type": "moved_ref_not_forbidden",
+      "phase": "pre",
+      "rule": "layoutDecision.moved_ref ∉ forbidden_refs"
+    },
+    {
+      "id": "C5",
+      "type": "stub_integrity",
+      "phase": "pre",
+      "rule": "guards.stub.passed is True（无端点丢失）"
+    },
+    {
+      "id": "C6",
+      "type": "carrier_not_in_scope",
+      "phase": "pre",
+      "rule": "safe-carrier 载波不在 scope_refs 内（未改 scope 内有引脚元件）"
+    },
+    {
+      "id": "C7",
+      "type": "netlist_stats_preserved",
+      "phase": "post",
+      "rule": "before/afterLayout/readback 三组 nets 与 endpoints 全等且 >0"
+    },
+    {
+      "id": "C8",
+      "type": "persisted",
+      "phase": "post",
+      "rule": "diskEvidence.persisted is True（落盘已与母本有差异）"
+    },
+    {
+      "id": "C9",
+      "type": "readback_hash_equal",
+      "phase": "post",
+      "rule": "beforeHash == readbackHash（均非空 64 位 hex）"
+    },
+    {
+      "id": "C10",
+      "type": "drc_no_new_errors",
+      "phase": "post",
+      "rule": "drc.newErrors == []（相对基线无新增 DRC 错误）"
+    },
+    {
+      "id": "C11",
+      "type": "structure_no_new_errors",
+      "phase": "post",
+      "rule": "structure.newErrorCount == 0（相对基线无新增结构错误）"
+    }
+  ],
+  "rollback_policy": {
+    "gate_fail": "SPEC_REJECTED",
+    "criteria_fail": "ROLLBACK",
+    "no_persist": "IN-MEMORY-ONLY"
+  },
+  "layout_mode": "safe-carrier",
+  "carrier_ref": "MH1"
+}

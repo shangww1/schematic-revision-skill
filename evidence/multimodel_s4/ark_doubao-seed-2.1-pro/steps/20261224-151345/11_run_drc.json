@@ -1,0 +1,38 @@
+{
+  "schema": "action-step/1",
+  "action": "run_drc",
+  "access": "read",
+  "transport": "script",
+  "script": "drc_probe.js",
+  "requiresSession": true,
+  "params": {},
+  "session": "0dafa145-8218-40d6-95f7-a6961add2565",
+  "out": null,
+  "logName": "cli_drc.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "result": {
+      "gate": true,
+      "rawCount": 0,
+      "errorCount": 0,
+      "warnCount": 0,
+      "errors": [],
+      "warnings": [],
+      "raw": "[]",
+      "note": "PASS criterion is errorCount===0; warnings are recorded but not treated as failure"
+    }
+  },
+  "postconditions": {
+    "readback": "返回 errors/warnings 列表（与基线比对新增）",
+    "field": "errors"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": false
+  },
+  "startedAt": "2026-12-24T15:14:33",
+  "durationMs": 2475
+}

@@ -225,3 +225,46 @@ RUN_REAL_CLI=1 LLM_MODEL_ID=kimi-k3.1-pro LLM_TIMEOUT=300 \
 - 未做多模型并发压测（串行执行，避免 429 干扰结论）。
 - §1.5 只覆盖 Code Plan 网关当前开放的型号；`doubao-seed-2.2/3.0`、`kimi-k4`、`glm-5.5`、
   `minimax-m5` 在该网关均返回 404，未做任何替代型号冒充。
+
+
+---
+
+## 8. S4 同题同版本复跑（当前代码，阶段 4）
+
+> 口径：同一代码版本（`version_sha` = 代码冻结提交 `c98004e`，证据生成时 HEAD；其后提交仅为证据/文档）、
+同一样例（`sample_id = pen_mb-24c-16n-77e`）、同一条意图「把 I2C 相关器件聚拢，其它别动」，默认 `layout_mode=safe-carrier`；
+每个目标独立工作副本 + 独立证据目录 + 独立子进程 env；证据根目录 `evidence/multimodel_s4/`（旧 `evidence/multimodel/` 为历史样例，保持冻结不动、不混算）。
+
+实测 **15 / 15 全部 PASS**：`status=PASS`、`verdict=COMMIT`、`intentSource=llm`、`layoutDiff.equivalent=true`、负对照 `equivalent=false`、`persisted=true`；无一失败、未做任何静默重写。官方网关与聚合网关分开列示、不混算。
+
+### 8.1 厂商官方网关直连（4 家）
+
+| model id | 厂商 | 真实闭环 | 电气等价 | 意图编译 | 负对照 | 落盘 | 证据目录 |
+|---|---|---|---|---|---|---|---|
+| `deepseek-flash` | DeepSeek | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/deepseek_deepseek-flash/` |
+| `kimi-k3.1-pro` | 月之暗面 | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/kimi_kimi-k3.1-pro/` |
+| `glm-5.3` | 智谱 | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/zhipu_glm-5.3/` |
+| `MiniMax-M3.1-Flash` | MiniMax | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/minimax_MiniMax-M3.1-Flash/` |
+
+### 8.2 火山方舟 Code Plan 聚合网关（11 个 model id）
+
+> 阶段 4 起 Code Plan 开放模型扩到 11 个受支持目标：原有 4 个 + 新增 7 个（`glm-5.3` / `glm-5.2` / `kimi-k3.1` / `kimi-k3` / `kimi-k2.6` / `kimi-k3-pro` / `claude-sonnet-4`）。
+> 实测参数差异：`kimi` 系列只接受 `temperature=1`；`glm-5.x` 为思考型（`LLM_MAX_TOKENS=16000` + 截断重试 + `LLM_TIMEOUT=300`）；`claude-sonnet-4` 支持 `temperature=0` 与 `response_format`。
+
+| model id | 厂商 | 真实闭环 | 电气等价 | 意图编译 | 负对照 | 落盘 | 证据目录 |
+|---|---|---|---|---|---|---|---|
+| `doubao-seed-2.1-pro` | 字节（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_doubao-seed-2.1-pro/` |
+| `glm-5.4` | 智谱（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_glm-5.4/` |
+| `kimi-k3.1-pro` | 月之暗面（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_kimi-k3.1-pro/` |
+| `minimax-m4` | MiniMax（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_minimax-m4/` |
+| `glm-5.3` | 智谱（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_glm-5.3/` |
+| `glm-5.2` | 智谱（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_glm-5.2/` |
+| `kimi-k3.1` | 月之暗面（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_kimi-k3.1/` |
+| `kimi-k3` | 月之暗面（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_kimi-k3/` |
+| `kimi-k2.6` | 月之暗面（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_kimi-k2.6/` |
+| `kimi-k3-pro` | 月之暗面（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_kimi-k3-pro/` |
+| `claude-sonnet-4` | Anthropic（火山方舟 Code Plan） | PASS / COMMIT | ✅ | `mode=llm` | ✅ | ✅ | `evidence/multimodel_s4/ark_claude-sonnet-4/` |
+
+> 机器口径表：`evidence/multimodel_coverage.json`（15 行）；Markdown 表：`evidence/MULTIMODEL_COVERAGE.md`。
+> `evidence/multimodel/` 下的旧目录仍是 2026-12-19 历史样例（esp32-s31，176 网），原样保留、不并入本表。
+

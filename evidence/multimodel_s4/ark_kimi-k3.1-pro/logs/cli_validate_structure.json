@@ -1,0 +1,10 @@
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-kimi-k3.1-pro-6554453\pen_mb --json
+EXIT: 0
+---STDOUT---
+{
+  "errors": [],
+  "warnings": []
+}
+
+---STDERR---
+

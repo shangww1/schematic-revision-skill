@@ -1,0 +1,38 @@
+{
+  "schema": "multimodel-run/1",
+  "version_sha": "c98004e07b00baa240e4763d84b865a742e33a48",
+  "sample_id": "pen_mb-24c-16n-77e",
+  "gateway_type": "aggregator",
+  "provider": "ark",
+  "model_id": "kimi-k3",
+  "target_id": "aggregator:kimi-k3",
+  "key_env": "ARK_API_KEY",
+  "key_source": "env",
+  "key_status": "PROVIDED",
+  "same_task_rerun": true,
+  "intent": "把 I2C 相关器件聚拢，其它别动",
+  "evidenceDir": "evidence/multimodel_s4/ark_kimi-k3",
+  "ranAt": "2026-12-24T07:30:10Z",
+  "status": "PASS",
+  "verdict": "COMMIT",
+  "intentSource": "llm",
+  "layoutDiffEquivalent": true,
+  "persisted": true,
+  "negativeControlEquivalent": false,
+  "netlistStats": {
+    "before": {
+      "nets": 16,
+      "endpoints": 77,
+      "components": 24
+    },
+    "afterLayout": {
+      "nets": 16,
+      "endpoints": 77
+    },
+    "readback": {
+      "nets": 16,
+      "endpoints": 77
+    }
+  },
+  "error": null
+}

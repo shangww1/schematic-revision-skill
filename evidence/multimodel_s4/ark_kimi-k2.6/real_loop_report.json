@@ -1,0 +1,583 @@
+{
+  "status": "PASS",
+  "clientVersion": "4.1.128.eafc08c8",
+  "sessionId": "c527f5cf-3cff-4fd5-b86c-127a76e472c9",
+  "project": "<REPO>\\.work\\runs\\mm-ark-kimi-k2.6-7504446\\pen_mb\\pen_mb.eprj3",
+  "workspaceReset": {
+    "pristine": "<PRISTINE>",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-kimi-k2.6-7504446\\pen_mb",
+    "fileCount": 3
+  },
+  "intentSource": "llm",
+  "intent": {
+    "intent": "把 I2C 相关器件聚拢，其它别动",
+    "is_layout_only": true,
+    "modules": [
+      "I2C"
+    ],
+    "scope_nets": [
+      "I2C_SCL",
+      "I2C_SDA"
+    ],
+    "scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "locked_nets": [
+      "3V3",
+      "BTN_A",
+      "BTN_B",
+      "EN_RESET",
+      "GND",
+      "I2C_SCL",
+      "I2C_SDA",
+      "IMU1_INT",
+      "IMU2_INT",
+      "LED_A",
+      "LED_DRV",
+      "NC",
+      "UART_RX",
+      "UART_TX",
+      "VBUS_5V",
+      "VBUS_SENSE"
+    ],
+    "assertions": [
+      {
+        "type": "netlist_equivalent",
+        "rule": "仅进行布局聚拢与位置调整，改版前后网表连接关系完全等价，不增删改任何元件、引脚连接或网络"
+      },
+      {
+        "type": "scope_only",
+        "rule": "仅允许移动挂在 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7 以实现聚拢，其余元件（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1、SW2、SW3、U1）位置与连接一律不动"
+      },
+      {
+        "type": "net_unchanged",
+        "rule": "I2C_SCL、I2C_SDA 及其余全部网络的成员集合在改版前后保持不变"
+      }
+    ],
+    "rationale": "“聚拢、其它别动”属纯布局意图。I2C 相关器件由 I2C_SCL/I2C_SDA 网络成员确定为 J2、R1、R2、U2、U3、U7，仅这些位号允许移动，其余元件保持不动；所有网络成员集合锁定，布局系统会自动补全锁定全部网络，保证网表等价。",
+    "derived_fields": [
+      "locked_nets"
+    ],
+    "source": "llm",
+    "fallback_reason": null
+  },
+  "selectedRef": "U7",
+  "layoutRef": "MH1",
+  "layoutMode": "safe-carrier",
+  "layoutDecision": {
+    "llm_scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "pinned_scope_refs_rejected": [],
+    "layout_ref": "MH1",
+    "layout_ref_source": "no_pinned_scope_refs",
+    "rationale": "MH1 是真实存在但无电气引脚的图元（安装孔），移动它不改变任何网络成员；若直接搬移 scope 中的有引脚元件（如 U2/I2C），会破坏坐标重合连通，必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。"
+  },
+  "pinLanding": null,
+  "beforeHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "afterWriteHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "readbackHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "netlistStats": {
+    "before": {
+      "nets": 16,
+      "endpoints": 77,
+      "components": 24
+    },
+    "afterLayout": {
+      "nets": 16,
+      "endpoints": 77
+    },
+    "readback": {
+      "nets": 16,
+      "endpoints": 77
+    }
+  },
+  "revertDiff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "layoutDiff": {
+    "equivalent": true,
+    "changes": [],
+    "net_count_before": 16,
+    "net_count_after": 16,
+    "endpoint_count_before": 77,
+    "endpoint_count_after": 77
+  },
+  "spec": {
+    "spec_id": "spec-7441d12e3ced",
+    "schema": "revision-spec/1",
+    "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "allowed_actions": [
+      "mutate_layout",
+      "mutate_designator_probe"
+    ],
+    "forbidden_refs": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "D1",
+      "J1",
+      "J3",
+      "R3",
+      "R4",
+      "R8",
+      "R9",
+      "SW1",
+      "SW2",
+      "SW3",
+      "U1"
+    ],
+    "pass_criteria": [
+      {
+        "id": "C1",
+        "type": "netlist_equivalent",
+        "phase": "pre",
+        "rule": "整张网表成员级 diff=0（layoutDiff.equivalent is True 且 changes 为空）"
+      },
+      {
+        "id": "C2",
+        "type": "negative_control_broken",
+        "phase": "pre",
+        "rule": "负对照 status=PASS 且 diff.equivalent is False（diff 非循环论证）"
+      },
+      {
+        "id": "C3",
+        "type": "revert_equivalent",
+        "phase": "pre",
+        "rule": "负对照回退后 revertDiff.equivalent is True"
+      },
+      {
+        "id": "C4",
+        "type": "moved_ref_not_forbidden",
+        "phase": "pre",
+        "rule": "layoutDecision.moved_ref ∉ forbidden_refs"
+      },
+      {
+        "id": "C5",
+        "type": "stub_integrity",
+        "phase": "pre",
+        "rule": "guards.stub.passed is True（无端点丢失）"
+      },
+      {
+        "id": "C6",
+        "type": "carrier_not_in_scope",
+        "phase": "pre",
+        "rule": "safe-carrier 载波不在 scope_refs 内（未改 scope 内有引脚元件）"
+      },
+      {
+        "id": "C7",
+        "type": "netlist_stats_preserved",
+        "phase": "post",
+        "rule": "before/afterLayout/readback 三组 nets 与 endpoints 全等且 >0"
+      },
+      {
+        "id": "C8",
+        "type": "persisted",
+        "phase": "post",
+        "rule": "diskEvidence.persisted is True（落盘已与母本有差异）"
+      },
+      {
+        "id": "C9",
+        "type": "readback_hash_equal",
+        "phase": "post",
+        "rule": "beforeHash == readbackHash（均非空 64 位 hex）"
+      },
+      {
+        "id": "C10",
+        "type": "drc_no_new_errors",
+        "phase": "post",
+        "rule": "drc.newErrors == []（相对基线无新增 DRC 错误）"
+      },
+      {
+        "id": "C11",
+        "type": "structure_no_new_errors",
+        "phase": "post",
+        "rule": "structure.newErrorCount == 0（相对基线无新增结构错误）"
+      }
+    ],
+    "rollback_policy": {
+      "gate_fail": "SPEC_REJECTED",
+      "criteria_fail": "ROLLBACK",
+      "no_persist": "IN-MEMORY-ONLY"
+    },
+    "layout_mode": "safe-carrier",
+    "carrier_ref": "MH1"
+  },
+  "specGate": {
+    "passed": true,
+    "reason_codes": [],
+    "checks": [
+      {
+        "name": "required_fields",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "scope_refs_is_string_list",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "forbidden_refs_is_string_list",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "snapshot_sha256_format",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "snapshot_sha256": "6c86c1eec1140b24"
+        }
+      },
+      {
+        "name": "snapshot_fresh",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "spec": "6c86c1eec1140b24",
+          "snapshot": "6c86c1eec1140b24"
+        }
+      },
+      {
+        "name": "scope_refs_known",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "scope_forbidden_disjoint",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "allowed_actions_non_empty",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "allowed_actions_known",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "pass_criteria_non_empty",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "pass_criteria_known",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "name": "rollback_policy_valid",
+        "passed": true,
+        "reason_code": null,
+        "detail": null
+      }
+    ]
+  },
+  "criteria": {
+    "passed": true,
+    "phase": null,
+    "evaluated": 11,
+    "failed": 0,
+    "reason_codes": [],
+    "results": [
+      {
+        "id": "C1",
+        "type": "netlist_equivalent",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "equivalent": true
+        }
+      },
+      {
+        "id": "C2",
+        "type": "negative_control_broken",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "status": "PASS"
+        }
+      },
+      {
+        "id": "C3",
+        "type": "revert_equivalent",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "equivalent": true
+        }
+      },
+      {
+        "id": "C4",
+        "type": "moved_ref_not_forbidden",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "moved_ref": "MH1"
+        }
+      },
+      {
+        "id": "C5",
+        "type": "stub_integrity",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "passed": true
+        }
+      },
+      {
+        "id": "C6",
+        "type": "carrier_not_in_scope",
+        "phase": "pre",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "moved_ref": "MH1",
+          "carrier_ref": "MH1"
+        }
+      },
+      {
+        "id": "C7",
+        "type": "netlist_stats_preserved",
+        "phase": "post",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "nets": 16,
+          "endpoints": 77
+        }
+      },
+      {
+        "id": "C8",
+        "type": "persisted",
+        "phase": "post",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "persisted": true
+        }
+      },
+      {
+        "id": "C9",
+        "type": "readback_hash_equal",
+        "phase": "post",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "hash": "6c86c1eec114"
+        }
+      },
+      {
+        "id": "C10",
+        "type": "drc_no_new_errors",
+        "phase": "post",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "newErrors": []
+        }
+      },
+      {
+        "id": "C11",
+        "type": "structure_no_new_errors",
+        "phase": "post",
+        "passed": true,
+        "reason_code": null,
+        "detail": {
+          "newErrorCount": 0
+        }
+      }
+    ]
+  },
+  "guards": {
+    "stub": {
+      "isolated_networks": {},
+      "passed": true
+    },
+    "readback": {
+      "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "passed": true
+    },
+    "assertions": [
+      {
+        "type": "netlist_equivalent",
+        "ok": true,
+        "rule": "仅进行布局聚拢与位置调整，改版前后网表连接关系完全等价，不增删改任何元件、引脚连接或网络"
+      },
+      {
+        "type": "scope_only",
+        "ok": null,
+        "rule": "仅允许移动挂在 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7 以实现聚拢，其余元件（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1、SW2、SW3、U1）位置与连接一律不动"
+      },
+      {
+        "type": "net_unchanged",
+        "ok": true,
+        "rule": "I2C_SCL、I2C_SDA 及其余全部网络的成员集合在改版前后保持不变"
+      }
+    ],
+    "assertions_ok": true,
+    "can_save": true,
+    "passed": true
+  },
+  "saveProbe": {
+    "saved": true,
+    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k2.6-7504446//pen_mb//pen_mb.eprj3",
+    "existsInFileSystem": true,
+    "probeError": null,
+    "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+  },
+  "diskEvidence": {
+    "method": "sha256 fingerprints: pristine -> preRun -> preSave -> postSave",
+    "pristineManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 506461,
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 306,
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798014024.711,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+      }
+    },
+    "preRunManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 506461,
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 306,
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798014024.711,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+      }
+    },
+    "preSaveManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 513026,
+        "mtime": 1798097602.846,
+        "sha256": "7b8b58a363041aadbfdf91b93836c8fab9bc0bdf8403f400c1ea4a944827f48d"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 304,
+        "mtime": 1798097525.399,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798097603.175,
+        "sha256": "ed106e7f73b42eae96cbc7182f6f154f666fbd19401725b25aeda2b8093fd21e"
+      }
+    },
+    "postSaveManifest": {
+      "sch/Schematic1/P1.esch2": {
+        "size": 513026,
+        "mtime": 1798097602.846,
+        "sha256": "7b8b58a363041aadbfdf91b93836c8fab9bc0bdf8403f400c1ea4a944827f48d"
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "size": 304,
+        "mtime": 1798097525.399,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+      },
+      "pen_mb.eprj3": {
+        "size": 1699,
+        "mtime": 1798097603.175,
+        "sha256": "ed106e7f73b42eae96cbc7182f6f154f666fbd19401725b25aeda2b8093fd21e"
+      }
+    },
+    "changedOnSaveWindow": [],
+    "differsFromPristine": [
+      "pen_mb.eprj3",
+      "sch/Schematic1/P1.esch2",
+      "sch/Schematic1/Schematic1.ecfg"
+    ],
+    "persisted": true,
+    "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
+    "saveProbeRaw": {
+      "saved": true,
+      "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k2.6-7504446//pen_mb//pen_mb.eprj3",
+      "existsInFileSystem": true,
+      "probeError": null,
+      "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+    },
+    "note": "save_and_probe 的 probeError 只说明扩展外部交互权限未启用，不作为落盘依据，也不妨碍目录式工程的自动同步。"
+  },
+  "drc": {
+    "gate": true,
+    "errorCount": 0,
+    "warnCount": 0,
+    "baselineErrorCount": 0,
+    "newErrors": []
+  },
+  "structureValidation": {
+    "errors": [],
+    "warnings": []
+  },
+  "structure": {
+    "totalErrorCount": 0,
+    "baselineTotalErrorCount": 0,
+    "dedupBaselineErrorCount": 0,
+    "newErrorCount": 0,
+    "countingRule": "totalErrorCount 为 validate.js 逐条输出；dedupBaselineErrorCount 为同一规则+对象的去重集合，仅用于判定新增。"
+  },
+  "structureBaselineErrorCount": 0,
+  "newStructureErrors": [],
+  "verdict": "COMMIT"
+}

@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "reason_codes": [],
+  "checks": [
+    {
+      "name": "required_fields",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "scope_refs_is_string_list",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "forbidden_refs_is_string_list",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "snapshot_sha256_format",
+      "passed": true,
+      "reason_code": null,
+      "detail": {
+        "snapshot_sha256": "6c86c1eec1140b24"
+      }
+    },
+    {
+      "name": "snapshot_fresh",
+      "passed": true,
+      "reason_code": null,
+      "detail": {
+        "spec": "6c86c1eec1140b24",
+        "snapshot": "6c86c1eec1140b24"
+      }
+    },
+    {
+      "name": "scope_refs_known",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "scope_forbidden_disjoint",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "allowed_actions_non_empty",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "allowed_actions_known",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "pass_criteria_non_empty",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "pass_criteria_known",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    },
+    {
+      "name": "rollback_policy_valid",
+      "passed": true,
+      "reason_code": null,
+      "detail": null
+    }
+  ]
+}

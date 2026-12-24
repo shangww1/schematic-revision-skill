@@ -1,0 +1,32 @@
+{
+  "stub": {
+    "isolated_networks": {},
+    "passed": true
+  },
+  "readback": {
+    "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "passed": true
+  },
+  "assertions": [
+    {
+      "type": "netlist_equivalent",
+      "ok": true,
+      "rule": "仅调整元件布局位置/朝向以聚拢 I2C 器件，改版前后网表连接关系完全等价，不增删改任何连接。"
+    },
+    {
+      "type": "scope_only",
+      "ok": null,
+      "rule": "只允许移动 J2、R1、R2、U2、U3、U7，其余位号（含 C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）保持不动。"
+    },
+    {
+      "type": "net_unchanged",
+      "ok": true,
+      "rule": "I2C_SCL 与 I2C_SDA 的网络成员集合改版前后保持不变；布局类情形下全部网络成员集合均锁定。"
+    }
+  ],
+  "assertions_ok": true,
+  "can_save": true,
+  "passed": true
+}

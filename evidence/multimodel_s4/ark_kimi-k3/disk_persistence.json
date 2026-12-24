@@ -1,0 +1,87 @@
+{
+  "method": "sha256 fingerprints: pristine -> preRun -> preSave -> postSave",
+  "pristineManifest": {
+    "sch/Schematic1/P1.esch2": {
+      "size": 506461,
+      "mtime": 1797653647.029,
+      "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+    },
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 306,
+      "mtime": 1797653647.026,
+      "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+    },
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1798014024.711,
+      "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+    }
+  },
+  "preRunManifest": {
+    "sch/Schematic1/P1.esch2": {
+      "size": 506461,
+      "mtime": 1797653647.029,
+      "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4"
+    },
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 306,
+      "mtime": 1797653647.026,
+      "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c"
+    },
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1798014024.711,
+      "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec"
+    }
+  },
+  "preSaveManifest": {
+    "sch/Schematic1/P1.esch2": {
+      "size": 513026,
+      "mtime": 1798097486.2,
+      "sha256": "895df5bbe17a2d04dc94af6c4037dc11481b5c678a91edd1e93067717c2cb266"
+    },
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 304,
+      "mtime": 1798097430.518,
+      "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+    },
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1798097486.532,
+      "sha256": "8413968595c71272ed840e1551f890ae58c80c24f43c68a97525742336f9ddb6"
+    }
+  },
+  "postSaveManifest": {
+    "sch/Schematic1/P1.esch2": {
+      "size": 513026,
+      "mtime": 1798097486.2,
+      "sha256": "895df5bbe17a2d04dc94af6c4037dc11481b5c678a91edd1e93067717c2cb266"
+    },
+    "sch/Schematic1/Schematic1.ecfg": {
+      "size": 304,
+      "mtime": 1798097430.518,
+      "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
+    },
+    "pen_mb.eprj3": {
+      "size": 1699,
+      "mtime": 1798097486.532,
+      "sha256": "8413968595c71272ed840e1551f890ae58c80c24f43c68a97525742336f9ddb6"
+    }
+  },
+  "changedOnSaveWindow": [],
+  "differsFromPristine": [
+    "pen_mb.eprj3",
+    "sch/Schematic1/P1.esch2",
+    "sch/Schematic1/Schematic1.ecfg"
+  ],
+  "persisted": true,
+  "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
+  "saveProbeRaw": {
+    "saved": true,
+    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-7410328//pen_mb//pen_mb.eprj3",
+    "existsInFileSystem": true,
+    "probeError": null,
+    "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+  },
+  "note": "save_and_probe 的 probeError 只说明扩展外部交互权限未启用，不作为落盘依据，也不妨碍目录式工程的自动同步。"
+}
