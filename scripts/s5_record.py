@@ -168,6 +168,29 @@ def _extract_frames(ffmpeg: str, shot: str, mp4: Path, dur: float) -> list[str]:
     return names
 
 
+def _device_scale_factor() -> float:
+    """按物理屏幕尺寸计算 Chrome 设备缩放，让 1920×1280 的页面刚好铺满桌面。
+
+    背景：Windows 高 DPI（如 200%，物理 2880×1920）下 Chrome 的 CSS 视口只有
+    1440×960，固定 1920×1280 的页面会被右侧/底部裁掉。令缩放 = min(W/1920, H/1280)
+    则视口 = 1920×1280，页面完整铺满物理屏；抓帧仍是 2880×1920，拼接后为 1920×1280。
+    """
+    try:
+        u = ctypes.windll.user32
+        try:
+            u.SetProcessDPIAware()
+        except Exception:  # noqa: BLE001
+            pass
+        w, h = int(u.GetSystemMetrics(0)), int(u.GetSystemMetrics(1))
+        if w > 0 and h > 0:
+            s = min(w / 1920.0, h / 1280.0)
+            if s > 0.2:
+                return round(s, 4)
+    except Exception:  # noqa: BLE001
+        pass
+    return 1.5
+
+
 def record_one(shot: str, *, out_dir: Path, ffmpeg: str, ffprobe: str,
                capture_sec: int | None = None) -> dict[str, Any]:
     _assert_safe_out(out_dir)
@@ -182,10 +205,11 @@ def record_one(shot: str, *, out_dir: Path, ffmpeg: str, ffprobe: str,
         shutil.rmtree(png_dir, ignore_errors=True)
     png_dir.mkdir(parents=True, exist_ok=True)
     profile = TMP / ("chrome-profile-" + shot)
+    scale = _device_scale_factor()
     browser = subprocess.Popen([
         _find_browser(), "--kiosk", url, "--user-data-dir=%s" % profile,
         "--no-first-run", "--no-default-browser-check", "--disable-session-crashed-bubble",
-        "--hide-scrollbars",
+        "--hide-scrollbars", "--force-device-scale-factor=%.4f" % scale,
     ], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         hwnd = _wait_window(browser.pid, title_sub=shot, timeout=30)
@@ -203,7 +227,7 @@ def record_one(shot: str, *, out_dir: Path, ffmpeg: str, ffprobe: str,
             raise RuntimeError("page not visible on screen (YAVG=%.1f)" % y)
         # 1 fps 抓桌面
         subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "gdigrab",
-                        "-framerate", "1", "-draw_mouse", "1", "-i", "desktop",
+                        "-framerate", "1", "-draw_mouse", "0", "-i", "desktop",
                         "-t", str(cap), "-y", str(png_dir / "shot_%06d.png")],
                        check=True, timeout=cap + 120)
         pngs = sorted(png_dir.glob("shot_*.png"))
@@ -220,7 +244,7 @@ def record_one(shot: str, *, out_dir: Path, ffmpeg: str, ffprobe: str,
         frames = _extract_frames(ffmpeg, shot, mp4, info["duration"])
         info.update({"shot": shot, "mp4": mp4.name,
                      "width": info["width"], "height": info["height"],
-                     "frames": frames, "captureSec": cap})
+                     "frames": frames, "captureSec": cap, "deviceScale": scale})
         print("[%s] %s %.1fs %dx%d" % (shot, mp4.name, info["duration"],
                                        info["width"], info["height"]), flush=True)
         return info
