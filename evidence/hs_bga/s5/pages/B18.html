@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>B18 · 强制回滚 ROLLBACK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080c11;color:#e8eef5;font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+  width:1920px;height:1280px;overflow:hidden;display:flex;flex-direction:column}
+header{padding:38px 72px 22px;border-bottom:1px solid #1d2a38;display:flex;align-items:baseline;gap:24px}
+.tag{background:#ffd54a;color:#080c11;font-weight:700;padding:6px 16px;border-radius:6px;font-size:26px}
+h1{font-size:52px;font-weight:700;letter-spacing:1px}
+.sub{color:#8aa0b8;font-size:24px;margin-left:auto}
+main{flex:1;padding:38px 72px;display:flex;flex-direction:column;gap:20px}
+.step{background:#0e1722;border:1px solid #1d2a38;border-left:6px solid #294057;
+  border-radius:10px;padding:22px 28px;font-size:32px;display:flex;align-items:center;gap:22px;opacity:.42}
+.step.active{opacity:1;border-left-color:#ffd54a;background:#132031;box-shadow:0 0 28px rgba(255,213,74,.12)}
+.num{color:#ffd54a;font-family:"Cascadia Mono",Consolas,monospace;font-size:28px;font-weight:700}
+.views{display:flex;gap:18px;flex:1;align-items:flex-start}
+.views figure{flex:1;background:#0e1722;border:1px solid #1d2a38;border-radius:10px;padding:12px;text-align:center}
+.views img{max-width:100%;max-height:420px;object-fit:contain}
+.views figcaption{color:#8aa0b8;font-size:22px;margin-top:8px}
+.evidence{color:#6f859e;font-size:20px;line-height:1.6}
+.evidence code{color:#9fb6cc;font-family:"Cascadia Mono",Consolas,monospace}
+.evidence ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
+.subbar{background:#111c29;border-top:2px solid #ffd54a;padding:24px 72px;font-size:30px;color:#ffd54a;min-height:88px}
+footer{padding:18px 72px;display:flex;justify-content:space-between;color:#8aa0b8;font-size:22px;border-top:1px solid #1d2a38}
+.hashtag{color:#ffd54a;font-weight:600}
+</style></head><body>
+<header><span class="tag">B18</span><h1>强制回滚 ROLLBACK</h1><span class="sub">工具生成 · 数据来自真实闭环证据 · 非实时操作录屏</span></header>
+<main><div class="step" data-i="0"><span class="num">01</span>强制回滚触发 ROLLBACK</div><div class="step" data-i="1"><span class="num">02</span>P7 通过：字节 sha256 / 语义指纹 / 叠层摘要均回到 before</div><div class="step" data-i="2"><span class="num">03</span>证明提交可撤销、不是不可逆写入</div><div class="evidence">必开证据：<ul><li><code>pcb/rollback/pcb_run_report.json</code></li><li><code>pcb/rollback/rollback.json</code></li></ul></div></main>
+<div class="subbar" id="subbar">强制回滚 ROLLBACK</div>
+<footer><span>#嘉立创EDA AI生态热身赛</span><span>强制回滚触发 ROLLBACK，P7 通过：字节哈希、语义指纹与叠层摘要都回到 before，提交是可撤销的。</span></footer>
+<script>
+const steps=[...document.querySelectorAll('.step')];
+const subs=["强制回滚 ROLLBACK", "强制回滚触发 ROLLBACK", "P7 通过：字节 sha256 / 语义指纹 / 叠层摘要均回到 before", "证明提交可撤销、不是不可逆写入"];
+let i=0;
+function show(k){steps.forEach((s,j)=>s.classList.toggle('active',j===k));
+  document.getElementById('subbar').textContent=subs[k+1]||subs[0];}
+show(0);
+setInterval(()=>{i=(i+1)%steps.length;show(i);},3200);
+</script>
+</body></html>

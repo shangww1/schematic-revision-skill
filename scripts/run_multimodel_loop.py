@@ -44,7 +44,7 @@ SCHEMA_RUN = "multimodel-run/1"
 SCHEMA_COVERAGE = "multimodel-coverage/1"
 SAMPLE_ID = "pen_mb-24c-16n-77e"
 DEFAULT_INTENT = "把 I2C 相关器件聚拢，其它别动"
-DEFAULT_OUT_ROOT = "evidence/multimodel"
+DEFAULT_OUT_ROOT = "evidence/multimodel_s4"
 DEFAULT_COVERAGE_JSON = "evidence/multimodel_coverage.json"
 DEFAULT_COVERAGE_MD = "evidence/MULTIMODEL_COVERAGE.md"
 ARK_PLAN_BASE_URL = "https://ark.cn-beijing.volces.com/api/plan/v3"
@@ -335,11 +335,14 @@ def write_coverage(cov: dict[str, Any], json_path: str | Path, md_path: str | Pa
         mp = ROOT / mp
     jp.parent.mkdir(parents=True, exist_ok=True)
     mp.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(cov, ensure_ascii=False, indent=2) + "\n"
+    from redact import redact as _redact
+
+    safe = _redact(cov)
+    text = json.dumps(safe, ensure_ascii=False, indent=2) + "\n"
     if _KEY_LIKE_RE.search(text):
         raise RuntimeError("coverage contains key-like token; refusing to write")
     jp.write_text(text, encoding="utf-8")
-    mp.write_text(render_markdown(cov), encoding="utf-8")
+    mp.write_text(render_markdown(safe), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- worker
@@ -409,8 +412,10 @@ def run_worker(args: argparse.Namespace) -> int:
     except Exception as exc:  # noqa: BLE001
         meta.update({"status": "ERROR", "verdict": "ERROR", "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
         rc = 2
+    from redact import redact as _redact
+
     (model_dir / "run_meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(_redact(meta), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: meta.get(k) for k in ("target_id", "status", "verdict", "intentSource")},
                      ensure_ascii=False))
     return rc

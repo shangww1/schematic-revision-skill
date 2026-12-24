@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from cli_bridge import CLIBridge  # noqa: E402
+from redact import redact as _redact  # noqa: E402
 
 
 def main() -> int:
@@ -68,7 +69,7 @@ def main() -> int:
                 "result": val,
             }
             out_sch.parent.mkdir(parents=True, exist_ok=True)
-            out_sch.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            out_sch.write_text(json.dumps(_redact(doc), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print("sch drc:", json.dumps(val.get("totals"), ensure_ascii=False), "passed=", val.get("passed"))
             if not val.get("passed"):
                 code = 1
@@ -82,7 +83,7 @@ def main() -> int:
                 "result": val,
             }
             out_pcb.parent.mkdir(parents=True, exist_ok=True)
-            out_pcb.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            out_pcb.write_text(json.dumps(_redact(doc), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print("pcb drc:", "ok=", val.get("ok"), "state=", val.get("state"),
                   "totalCount=", val.get("totalCount"), "failedItems=", val.get("failedItems"),
                   "byRule=", json.dumps(val.get("byRule"), ensure_ascii=False))

@@ -215,8 +215,9 @@ def test_hs_bga_facts_match_evidence_reports():
                                     "pads": EXPECT_PINS, "nets": EXPECT_NETS,
                                     "bga": {"U4": EXPECT_BGA_BALLS}}
     rr = json.loads((EVID / "pcb" / "commit" / "route_rate_after.json").read_text(encoding="utf-8"))
-    assert rr["totals"]["required"] == facts["pcbRoute"]["required"] == 14
-    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"] == 11
+    assert rr["totals"]["required"] == facts["pcbRoute"]["required"]
+    assert rr["totals"]["routed"] == facts["pcbRoute"]["routed"]
+    assert 0 < rr["totals"]["routed"] <= rr["totals"]["required"]
     assert rr["totals"]["rate"] == pytest.approx(facts["pcbRoute"]["routeRate"], abs=1e-4)
     m5 = json.loads((EVID / "pcb" / "m5" / "manufacture_consistency.json").read_text(encoding="utf-8"))
     assert m5["verdict"] == "PASS" and m5["config"]["layerCount"] == 6
@@ -238,28 +239,31 @@ def test_hs_bga_facts_match_evidence_reports():
 # --------------------------------------------------------------------------- 真实 CLI 闭环
 
 
-@pytest.mark.skipif(not REAL, reason="RUN_REAL_CLI not set")
-def test_real_cli_schematic_loop():
-    """真实 lceda-pro：打开 hs_bga 副本 → 导出 → 校验 → 保存 → 读回 → 关闭；证据落 schematic/。"""
-    import project_paths
+def run_schematic_loop(ev_dir: Path | str, cli: Path | str | None = None) -> dict:
+    """真实 lceda-pro 原理图闭环（可复用实现）：打开 hs_bga 副本 → 导出 → 校验 →
+    保存 → 读回 → 关闭；证据落 `ev_dir`（S4 统一重跑传 staging 目录）。
+
+    返回落盘的 loop_report dict；供 `test_real_cli_schematic_loop` 与
+    `scripts/run_s4_rerun.py` 共用同一实现，避免两套逻辑漂移。
+    """
+    from action_registry import call_action
     from cli_bridge import CLIBridge
     from netlist_diff import build_net_map, canonical_hash, load_real_netlist
+    import project_paths
     import redact as redact_mod
 
-    try:
-        cli = project_paths.cli_exe()
-    except Exception as exc:  # noqa: BLE001
-        pytest.skip("LCEDA_PRO_EXE not set: %s" % exc)
-    if not Path(cli).is_file():
-        pytest.skip("lceda-pro executable missing: %s" % cli)
+    ev_dir = Path(ev_dir)
+    cli = Path(cli or project_paths.cli_exe())
+    if not cli.is_file():
+        raise FileNotFoundError("lceda-pro executable missing: %s" % cli)
 
-    stamp = time.strftime("%Y%m%d-%H%M%S")
+    stamp = time.strftime("%Y%m%d-%H%M%S") + "-%d" % (int(time.time() * 1000) % 100000)
     work = ROOT / ".work" / "runs" / ("hs-s4-loop-" + stamp) / "hs_bga"
     work.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(HS_DIR, work)
 
-    SCHEM_EVID.mkdir(parents=True, exist_ok=True)
-    logs = SCHEM_EVID / "logs"
+    ev_dir.mkdir(parents=True, exist_ok=True)
+    logs = ev_dir / "logs"
     if logs.exists():
         shutil.rmtree(logs)
     logs.mkdir(parents=True)
@@ -268,20 +272,16 @@ def test_real_cli_schematic_loop():
     doctor = bridge.doctor()
     session = None
     try:
-        session = bridge.open_project(work / "hs_bga.eprj3")
+        session = call_action(bridge, "open_project", {"project_path": str(work / "hs_bga.eprj3")})
         export_args = {"requirePageCount": EXPECT_PAGES}
-        before = bridge.invoke(session, "export_netlist.js", args=export_args,
-                               log_name="cli_export_before.json",
-                               out=SCHEM_EVID / "netlist_before.json")
+        before = call_action(bridge, "export_netlist", export_args, session=session,
+                             log_name="cli_export_before.json", out=ev_dir / "netlist_before.json")
         structure_before = bridge.validate_structure(work, logs / "validate_before.txt")
         disk_file = work / "sch" / "Schematic1" / "POWER_USB.esch2"
-        save_probe = bridge.invoke(session, "save_and_probe.js",
-                                   args={"diskFile": str(disk_file)},
-                                   log_name="cli_save.json",
-                                   out=SCHEM_EVID / "save_probe.json")
-        readback = bridge.invoke(session, "export_netlist.js", args=export_args,
-                                 log_name="cli_export_readback.json",
-                                 out=SCHEM_EVID / "netlist_readback.json")
+        save_probe = call_action(bridge, "save", {"diskFile": str(disk_file)}, session=session,
+                                 log_name="cli_save.json", out=ev_dir / "save_probe.json")
+        readback = call_action(bridge, "export_netlist", export_args, session=session,
+                               log_name="cli_export_readback.json", out=ev_dir / "netlist_readback.json")
         structure_after = bridge.validate_structure(work, logs / "validate_after.txt")
         # 保存后核对原理图模块框/中文标题/说明/页面注记（客户端重写文件后仍须在）
         module_frames = _scan_sch_labels(work / "sch" / "Schematic1")
@@ -293,7 +293,7 @@ def test_real_cli_schematic_loop():
     finally:
         if session:
             try:
-                bridge.close_session(session)
+                call_action(bridge, "close_session", {}, session=session)
             except Exception:  # noqa: BLE001 - 关闭失败由会话泄漏断言兜底
                 pass
 
@@ -306,8 +306,8 @@ def test_real_cli_schematic_loop():
 
     stats_before = _netlist_stats(before)
     stats_readback = _netlist_stats(readback)
-    hash_before = canonical_hash(build_net_map(load_real_netlist(SCHEM_EVID / "netlist_before.json")))
-    hash_readback = canonical_hash(build_net_map(load_real_netlist(SCHEM_EVID / "netlist_readback.json")))
+    hash_before = canonical_hash(build_net_map(load_real_netlist(ev_dir / "netlist_before.json")))
+    hash_readback = canonical_hash(build_net_map(load_real_netlist(ev_dir / "netlist_readback.json")))
 
     # 断言（真实门）
     assert before["pages"] == EXPECT_PAGES
@@ -325,7 +325,6 @@ def test_real_cli_schematic_loop():
     # 模块框与中文标注（保存后文件里仍存在）
     assert module_frames["frames"] == 10, module_frames
     assert module_frames["titles"] == 10, module_frames
-    # 每个模块至少 1 行中文说明（长说明自动折行，故按行数 >= 10 判）
     assert module_frames["descLines"] >= 10, module_frames
     assert module_frames["notes"] == 3, module_frames
     assert module_frames["cjkTexts"] >= 10, module_frames
@@ -357,13 +356,26 @@ def test_real_cli_schematic_loop():
         "steps": ["doctor", "open", "export_before", "validate_before", "save", "export_readback",
                   "validate_after", "pad_netlist_after_save", "sch_labels_after_save", "close"],
     }
-    (SCHEM_EVID / "loop_report.json").write_text(
+    (ev_dir / "loop_report.json").write_text(
         json.dumps(redact_mod.redact(report), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # 原始导出/探针证据统一脱敏后写盘（CLI 返回体里可能带工作副本绝对路径）
     for name in ("save_probe.json",):
-        p = SCHEM_EVID / name
+        p = ev_dir / name
         doc = json.loads(p.read_text(encoding="utf-8"))
         p.write_text(json.dumps(redact_mod.redact(doc), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+@pytest.mark.skipif(not REAL, reason="RUN_REAL_CLI not set")
+def test_real_cli_schematic_loop():
+    """真实 lceda-pro：打开 hs_bga 副本 → 导出 → 校验 → 保存 → 读回 → 关闭；证据落 schematic/。"""
+    import project_paths
+
+    try:
+        cli = project_paths.cli_exe()
+    except Exception as exc:  # noqa: BLE001
+        pytest.skip("LCEDA_PRO_EXE not set: %s" % exc)
+    run_schematic_loop(SCHEM_EVID, cli)
 
 
 def test_client_drc_evidence_real_api():

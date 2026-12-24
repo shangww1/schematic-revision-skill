@@ -1,0 +1,30 @@
+{
+  "B15": {
+    "voice": "这一板是高阶示例 hs_bga：81 元件、45 网、328 引脚、6 铜层，主控 U4 是 144 球的 UFBGA144，三页原理图加 20 对去耦。",
+    "subtitle": "设计规模与设计事实"
+  },
+  "B16": {
+    "voice": "真实客户端打开副本，导出、保存、读回，前后网表哈希相等、结构零错零警；三页 ERC 零错误零告警，这是可核验的原理图闭环。",
+    "subtitle": "原理图闭环与 ERC"
+  },
+  "B17": {
+    "voice": "真实自动布线提交：关键网布通 11/14 = 78.57%，P5 通过；DRC 46→38，DFM error 2→1、违规 148→0，落盘已证实。",
+    "subtitle": "PCB 布线 COMMIT"
+  },
+  "B18": {
+    "voice": "强制回滚触发 ROLLBACK，P7 通过：字节哈希、语义指纹与叠层摘要都回到 before，提交是可撤销的。",
+    "subtitle": "强制回滚 ROLLBACK"
+  },
+  "B19": {
+    "voice": "制造一致性 M5：L1 到 L4 全部 PASS，6 层，内层有 Gerber 且非空；17 例负对照全部拦截。",
+    "subtitle": "制造一致性 M5"
+  },
+  "B20": {
+    "voice": "客户端 DRC 如实呈现：未铺铜带来 328 条 No Connection，另有 1 条 Import Changes 提示，其余分组全零；边界是未铺铜、非全板布通、未打板，高速 12 阻抗/2 差分对/3 等长组/2 参考平面/0 串扰对仅是 declared only。",
+    "subtitle": "客户端 DRC 与诚实边界"
+  },
+  "B21": {
+    "voice": "facts.json 是口径 B 唯一数字源，证据全树 MANIFEST 校验、规则哈希基线 match，运行 --verify 即可复核。",
+    "subtitle": "证据索引与校验"
+  }
+}

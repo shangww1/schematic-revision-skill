@@ -1,11 +1,14 @@
 {
   "schema": "hs-bga-evidence-manifest/1",
-  "generatedAt": "2026-12-24T10:46:18+0800",
+  "generatedAt": "2026-12-24T13:55:41+0800",
   "root": "evidence/hs_bga",
-  "fileCount": 157,
+  "fileCount": 160,
   "excludedRuntimeOutputs": [
     "s4/frozen_check.json",
     "s4/regression_report.json"
+  ],
+  "excludedRuntimeOutputPrefixes": [
+    "s5/pages/"
   ],
   "files": {
     "cost/cost_model.json": {
@@ -677,6 +680,21 @@
       "sha256": "c373a5d79ed1a1163a948b7d6f0f17e0914a726e4e18d2a973bd2f347100b261",
       "size": 37194,
       "mtime": "2026-12-24T02:45:55Z"
+    },
+    "s5/copy.json": {
+      "sha256": "ab4ba9bbab545f31858efa33817544231335270e0ee3a08aacc434cb3b4b733d",
+      "size": 1650,
+      "mtime": "2026-12-24T05:50:36Z"
+    },
+    "s5/facts_field_map.json": {
+      "sha256": "40932ea4cfd5c580d09d0d5ce1173ebe7910511d21024a87e5e6d1d32668d857",
+      "size": 3502,
+      "mtime": "2026-12-24T05:50:36Z"
+    },
+    "s5/storyboard.md": {
+      "sha256": "357e5b0dd9d5bf9e90ad42f58e70b4a13754d958c497c405f030b4f52da90085",
+      "size": 6842,
+      "mtime": "2026-12-24T05:50:36Z"
     },
     "schematic/erc_report.json": {
       "sha256": "18d9ebf72f776170c4aaefaf887c8938387a119028ab1f1ee50dff3b33649937",

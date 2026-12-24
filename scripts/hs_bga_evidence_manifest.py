@@ -26,6 +26,13 @@ SCHEMA = "hs-bga-evidence-manifest/1"
 # 运行产物（每次重跑都会带新时间戳/新回归计数）：不纳入清单，避免"报告写入→清单失效"的循环。
 # 它们的可复现性由 scripts/check_frozen.py、回归脚本本身与 s4/s4_report.md 说明。
 RUNTIME_OUTPUTS = {"s4/regression_report.json", "s4/frozen_check.json"}
+# 前缀排除（目录级）：s5/pages/ 下由 s5_build_pages.py 生成的静态 HTML 页面，
+# 每次重生成会带细节变化；页面可复现性由生成器 + --check 模式保证，不纳入清单。
+RUNTIME_OUTPUT_PREFIXES = ("s5/pages/",)
+
+
+def _is_excluded(rel: str) -> bool:
+    return rel in RUNTIME_OUTPUTS or rel.startswith(RUNTIME_OUTPUT_PREFIXES)
 
 
 def _sha256(path: Path) -> str:
@@ -42,7 +49,7 @@ def build() -> dict:
         if not p.is_file() or p == MANIFEST:
             continue
         rel = p.relative_to(EVID).as_posix()
-        if rel in RUNTIME_OUTPUTS:
+        if _is_excluded(rel):
             continue
         st = p.stat()
         files[rel] = {
@@ -56,6 +63,7 @@ def build() -> dict:
         "root": "evidence/hs_bga",
         "fileCount": len(files),
         "excludedRuntimeOutputs": sorted(RUNTIME_OUTPUTS),
+        "excludedRuntimeOutputPrefixes": list(RUNTIME_OUTPUT_PREFIXES),
         "files": files,
     }
 
@@ -69,7 +77,7 @@ def verify() -> list[str]:
         problems.append("unexpected schema: %r" % man.get("schema"))
     files = man.get("files") or {}
     on_disk = {p.relative_to(EVID).as_posix() for p in EVID.rglob("*")
-               if p.is_file() and p != MANIFEST and p.relative_to(EVID).as_posix() not in RUNTIME_OUTPUTS}
+               if p.is_file() and p != MANIFEST and not _is_excluded(p.relative_to(EVID).as_posix())}
     for rel in sorted(on_disk - set(files)):
         problems.append("unlisted file: %s" % rel)
     for rel in sorted(set(files) - on_disk):

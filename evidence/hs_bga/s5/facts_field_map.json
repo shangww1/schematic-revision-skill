@@ -1,0 +1,152 @@
+{
+  "schema": "hs-bga-s5-facts-map/1",
+  "source": "facts.json",
+  "tag": "#嘉立创EDA AI生态热身赛",
+  "segments": [
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B19",
+    "B20",
+    "B21"
+  ],
+  "rows": [
+    {
+      "token": "81",
+      "facts_path": "design.components",
+      "label": "元件数"
+    },
+    {
+      "token": "45",
+      "facts_path": "netlist.nets",
+      "label": "网络数"
+    },
+    {
+      "token": "328",
+      "facts_path": "pcb.pads",
+      "label": "引脚数"
+    },
+    {
+      "token": "6",
+      "facts_path": "design.copperLayers",
+      "label": "铜层数"
+    },
+    {
+      "token": "144",
+      "facts_path": "design.bgaBalls",
+      "label": "BGA 球数"
+    },
+    {
+      "token": "3",
+      "facts_path": "design.pages",
+      "label": "原理图页数"
+    },
+    {
+      "token": "20",
+      "facts_path": "design.decouplingCaps",
+      "label": "去耦电容对数"
+    },
+    {
+      "token": "11",
+      "facts_path": "pcbRoute.routed",
+      "label": "布通关键网数"
+    },
+    {
+      "token": "14",
+      "facts_path": "pcbRoute.required",
+      "label": "关键网总数"
+    },
+    {
+      "token": "46",
+      "facts_path": "pcbRoute.drcBefore",
+      "label": "DRC 前"
+    },
+    {
+      "token": "38",
+      "facts_path": "pcbRoute.drcAfter",
+      "label": "DRC 后"
+    },
+    {
+      "token": "2",
+      "facts_path": "pcbRoute.dfmErrorBefore",
+      "label": "DFM error 前"
+    },
+    {
+      "token": "1",
+      "facts_path": "pcbRoute.dfmErrorAfter",
+      "label": "DFM error 后"
+    },
+    {
+      "token": "148",
+      "facts_path": "pcbRoute.dfmViolationsBefore",
+      "label": "DFM 违规前"
+    },
+    {
+      "token": "0",
+      "facts_path": "pcbRoute.dfmViolationsAfter",
+      "label": "DFM 违规后"
+    },
+    {
+      "token": "6",
+      "facts_path": "pcbRoute.m5LayerCount",
+      "label": "M5 层数"
+    },
+    {
+      "token": "17",
+      "facts_path": "pcbRoute.negativeControlCases",
+      "label": "M5 负对照数"
+    },
+    {
+      "token": "328",
+      "facts_path": "clientDrc.pcb.byType.No Connection",
+      "label": "No Connection 数"
+    },
+    {
+      "token": "1",
+      "facts_path": "clientDrc.pcb.byType.Netlist Error",
+      "label": "Netlist Error 数"
+    },
+    {
+      "token": "12",
+      "facts_path": "highspeed.impedanceTargets",
+      "label": "阻抗目标数"
+    },
+    {
+      "token": "2",
+      "facts_path": "highspeed.diffPairs",
+      "label": "差分对数"
+    },
+    {
+      "token": "3",
+      "facts_path": "highspeed.lengthGroups",
+      "label": "等长组数"
+    },
+    {
+      "token": "2",
+      "facts_path": "highspeed.referencePlanes",
+      "label": "参考平面数"
+    },
+    {
+      "token": "0",
+      "facts_path": "highspeed.crosstalkPairs",
+      "label": "串扰对数"
+    },
+    {
+      "token": "12",
+      "facts_path": "extraChecks.totalWarnings",
+      "label": "附加几何检查告警数"
+    },
+    {
+      "token": "match",
+      "facts_path": "ruleBaseline.baselineStatus",
+      "label": "规则基线状态"
+    },
+    {
+      "token": "78.57%",
+      "facts_path": "pcbRoute.routeRate",
+      "label": "布通率百分比（×100）"
+    }
+  ],
+  "note": "每个分镜数字 token 都能在 facts.json 对应字段找到同值；由 s5_build_pages.py 自动生成。"
+}
