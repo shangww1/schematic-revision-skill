@@ -1,0 +1,32 @@
+{
+  "stub": {
+    "isolated_networks": {},
+    "passed": true
+  },
+  "readback": {
+    "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+    "passed": true
+  },
+  "assertions": [
+    {
+      "type": "netlist_equivalent",
+      "ok": true,
+      "rule": "仅调整布局，不改变任何电气连接关系"
+    },
+    {
+      "type": "scope_only",
+      "ok": null,
+      "rule": "只移动与 I2C_SCL、I2C_SDA 相关的 J2、R1、R2、U2、U3、U7，其他器件保持不动"
+    },
+    {
+      "type": "net_unchanged",
+      "ok": true,
+      "rule": "I2C_SCL 与 I2C_SDA 的成员集合保持不变"
+    }
+  ],
+  "assertions_ok": true,
+  "can_save": true,
+  "passed": true
+}

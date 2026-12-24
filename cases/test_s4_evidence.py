@@ -76,6 +76,10 @@ def test_mode_a_stage4_two_modes():
         assert r["intentSource"] == "llm" and r["equivalent"] is True
         assert r["pinLandingOrphan"] == 0 and r["persisted"] is True
         assert (EVID.parent / r["evidenceDir"] / "real_loop_report.json").is_file()
+    eco = summary.get("eco")
+    assert eco and eco["ok"] is True and eco["verdict"] == "COMMIT"
+    assert eco["equivalent"] is True and eco["identityPreserved"] is True
+    assert (EVID.parent / eco["evidenceDir"]).is_dir()
 
 
 def test_s5_facts_field_map_and_storyboard():

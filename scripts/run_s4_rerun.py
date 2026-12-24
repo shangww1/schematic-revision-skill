@@ -383,11 +383,47 @@ def _penmb_mode(mode: str, cli: str, logs: Path) -> dict:
             "evidenceDir": "evidence/mode_a_stage4/" + mode}
 
 
+def _eco_stage4(cli: str, logs: Path) -> dict:
+    """Mode B ECO 真实闭环（写 evidence/eco_stage4/，不碰冻结的 evidence/eco/）。"""
+    import shutil
+    import time
+    from cli_bridge import CLIBridge
+    from eco_chain import run_eco
+    from gen_compiler import load_pool, node_resolver
+
+    pristine = project_paths.pristine_dir()
+    stamp = "eco-s4-%d" % (int(time.time() * 1000) % 10_000_000)
+    work = ROOT / ".work" / "runs" / stamp / "pen_mb"
+    work.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(pristine, work)
+    project = next(work.glob("*.eprj3"))
+    out = EVID.parent / "eco_stage4" / stamp
+    out.mkdir(parents=True, exist_ok=True)
+    br = _fresh_bridge(cli, logs / "eco")
+    intent = ("C3（当前器件 part=CAP_PM，0603 封装，100nF，无立创料号）换成 "
+              "CL10A105KB8NNNC（料号 C15849，1uF 0603）：同封装 0603 替料，"
+              "提升去耦余量，不改网络拓扑")
+    rep = run_eco(br, project, intent_text=intent,
+                  resolver=node_resolver(cli=cli, timeout=300),
+                  pool=load_pool(), evidence_dir=out)
+    guards = rep.get("guards") or {}
+    diff = rep.get("diff") or {}
+    ok = (rep.get("verdict") == "COMMIT" and all(guards.get(k) for k in ("G10", "G11", "G12"))
+          and diff.get("equivalent") is True and rep.get("identityPreserved") is True)
+    return {"verdict": rep.get("verdict"), "ok": ok,
+            "guards": {k: guards.get(k) for k in ("G10", "G11", "G12")},
+            "equivalent": diff.get("equivalent"),
+            "identityPreserved": rep.get("identityPreserved"),
+            "evidenceDir": "evidence/eco_stage4/" + stamp}
+
+
 def run_penmb() -> int:
     cli = str(project_paths.cli_exe())
     logs = ROOT / ".work" / "s4_staging" / "_logs_penmb"
     results = [_penmb_mode(m, cli, logs) for m in ("safe-carrier", "move+reattach")]
-    _write_json(EVID.parent / "mode_a_stage4" / "s4_penmb_summary.json", {"results": results})
+    eco = _eco_stage4(cli, logs)
+    _write_json(EVID.parent / "mode_a_stage4" / "s4_penmb_summary.json",
+                {"results": results, "eco": eco})
     for r in results:
         ok = (r["status"] == "PASS" and r["verdict"] == "COMMIT"
               and r["intentSource"] == "llm" and r["equivalent"] is True
@@ -395,7 +431,8 @@ def run_penmb() -> int:
         print("[penmb] %s -> %s" % (r["mode"], "PASS" if ok else "FAIL"), flush=True)
         if not ok:
             return 4
-    return 0
+    print("[penmb] ECO -> %s" % ("PASS" if eco["ok"] else "FAIL"), flush=True)
+    return 0 if eco["ok"] else 5
 
 
 def main() -> int:

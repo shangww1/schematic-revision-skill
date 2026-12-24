@@ -1,0 +1,124 @@
+{
+  "spec_id": "spec-dd04cd990692",
+  "schema": "revision-spec/1",
+  "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "scope_refs": [
+    "J2",
+    "R1",
+    "R2",
+    "U2",
+    "U3",
+    "U7"
+  ],
+  "allowed_actions": [
+    "mutate_layout",
+    "mutate_designator_probe"
+  ],
+  "forbidden_refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D1",
+    "J1",
+    "J3",
+    "MH1",
+    "R3",
+    "R4",
+    "R8",
+    "R9",
+    "SW1",
+    "SW2",
+    "SW3",
+    "U1"
+  ],
+  "pass_criteria": [
+    {
+      "id": "C1",
+      "type": "netlist_equivalent",
+      "phase": "pre",
+      "rule": "整张网表成员级 diff=0（layoutDiff.equivalent is True 且 changes 为空）"
+    },
+    {
+      "id": "C2",
+      "type": "negative_control_broken",
+      "phase": "pre",
+      "rule": "负对照 status=PASS 且 diff.equivalent is False（diff 非循环论证）"
+    },
+    {
+      "id": "C3",
+      "type": "revert_equivalent",
+      "phase": "pre",
+      "rule": "负对照回退后 revertDiff.equivalent is True"
+    },
+    {
+      "id": "C4",
+      "type": "moved_ref_not_forbidden",
+      "phase": "pre",
+      "rule": "layoutDecision.moved_ref ∉ forbidden_refs"
+    },
+    {
+      "id": "C5",
+      "type": "stub_integrity",
+      "phase": "pre",
+      "rule": "guards.stub.passed is True（无端点丢失）"
+    },
+    {
+      "id": "C6",
+      "type": "moved_ref_in_scope",
+      "phase": "pre",
+      "rule": "layoutDecision.moved_ref ∈ scope_refs 且位移≠0"
+    },
+    {
+      "id": "C7",
+      "type": "intent_fulfilled",
+      "phase": "pre",
+      "rule": "layoutDecision.intent_fulfilled is True（scope 元件真的被搬动）"
+    },
+    {
+      "id": "C8",
+      "type": "pin_landing_clean",
+      "phase": "pre",
+      "rule": "pinLanding.passed is True 且 orphan == []"
+    },
+    {
+      "id": "C9",
+      "type": "netlist_stats_preserved",
+      "phase": "post",
+      "rule": "before/afterLayout/readback 三组 nets 与 endpoints 全等且 >0"
+    },
+    {
+      "id": "C10",
+      "type": "persisted",
+      "phase": "post",
+      "rule": "diskEvidence.persisted is True（落盘已与母本有差异）"
+    },
+    {
+      "id": "C11",
+      "type": "readback_hash_equal",
+      "phase": "post",
+      "rule": "beforeHash == readbackHash（均非空 64 位 hex）"
+    },
+    {
+      "id": "C12",
+      "type": "drc_no_new_errors",
+      "phase": "post",
+      "rule": "drc.newErrors == []（相对基线无新增 DRC 错误）"
+    },
+    {
+      "id": "C13",
+      "type": "structure_no_new_errors",
+      "phase": "post",
+      "rule": "structure.newErrorCount == 0（相对基线无新增结构错误）"
+    }
+  ],
+  "rollback_policy": {
+    "gate_fail": "SPEC_REJECTED",
+    "criteria_fail": "ROLLBACK",
+    "no_persist": "IN-MEMORY-ONLY"
+  },
+  "layout_mode": "move+reattach",
+  "carrier_ref": null
+}
