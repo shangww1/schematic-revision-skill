@@ -139,8 +139,10 @@ def _step_m5(staging: Path, cli: str, logs: Path) -> dict:
                                   board_id="hs_bga", cli=cli, log_dir=logs / "m5",
                                   timeout_ms=480000)
             nc = staging / "pcb" / "m5" / "negative_control.json"
+            mc = staging / "pcb" / "m5" / "manufacture_consistency.json"
             nc_cases = len(_j(nc).get("cases") or []) if nc.is_file() else 0
-            return {"verdict": rep.get("verdict"), "layerCount": (rep.get("config") or {}).get("layerCount"),
+            layer_count = (_j(mc).get("config") or {}).get("layerCount") if mc.is_file() else None
+            return {"verdict": rep.get("verdict"), "layerCount": layer_count,
                     "negativeControlCases": nc_cases, "attempt": attempt + 1}
         except Exception as exc:  # noqa: BLE001 - 超时/会话冲突时 reap 后重试 1 次
             last_err = exc
@@ -280,8 +282,10 @@ def _cached_steps(st: Path) -> dict[str, Any]:
                               "p5": (r.get("P5") or {}).get("detail", {}).get("rate")}
     mp = st / "pcb" / "m5" / "pcb_mfg_report.json"
     nc = st / "pcb" / "m5" / "negative_control.json"
-    if mp.is_file() and nc.is_file():
-        cache["m5"] = {"verdict": "PASS", "layerCount": 6,
+    mc = st / "pcb" / "m5" / "manufacture_consistency.json"
+    if mp.is_file() and nc.is_file() and mc.is_file():
+        cache["m5"] = {"verdict": _j(mp).get("verdict"),
+                       "layerCount": (_j(mc).get("config") or {}).get("layerCount"),
                        "negativeControlCases": len(_j(nc).get("cases") or []), "attempt": 0}
     for key, rel in (("layout_check", "pcb/layout_check.json"),
                      ("extra_checks", "pcb/extra_checks.json"),
