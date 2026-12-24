@@ -1,6 +1,6 @@
 {
   "schema": "hs-impedance/1",
-  "file": "C:\\Users\\<USER>\\Desktop\\嘉立创创造\\schematic-revision-skill-pen_mb\\examples\\hs_bga\\pcb\\PCB1.epcb2",
+  "file": "<REPO>\\examples\\hs_bga\\pcb\\PCB1.epcb2",
   "tierNote": "闭式公式近似（IPC-2141），非 2D 场解",
   "stackTotalMil": 62.991,
   "rows": [
