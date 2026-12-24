@@ -11,14 +11,14 @@
   },
   "assertions": [
     {
-      "type": "scope_only",
-      "ok": null,
-      "rule": "仅允许调整 J2、R1、R2、U2、U3、U7 的布局位置，其它元件保持不动。"
-    },
-    {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "改版前后网表必须等价，不得增删元件、端点或改变任何网络连接。"
+      "rule": "仅调整物理布局，改版前后所有网络连接及成员集合保持不变。"
+    },
+    {
+      "type": "scope_only",
+      "ok": null,
+      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
     }
   ],
   "assertions_ok": true,

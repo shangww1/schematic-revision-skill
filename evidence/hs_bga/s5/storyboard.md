@@ -12,7 +12,7 @@
 | B18 | 强制回滚 ROLLBACK | 22s | `s5/pages/B18.html` | `pcb/rollback/pcb_run_report.json`、`pcb/rollback/rollback.json` |
 | B19 | 制造一致性 M5 | 24s | `s5/pages/B19.html` | `pcb/m5/pcb_mfg_report.json`、`pcb/m5/manufacture_consistency.json`、`pcb/m5/negative_control.json` |
 | B20 | 客户端 DRC 与诚实边界 | 28s | `s5/pages/B20.html` | `pcb/client_drc.json`、`schematic/erc_report.json`、`facts.json#highspeed`、`s2/summary.json`、`pcb/extra_checks.json` |
-| B21 | 证据索引与校验 | 22s | `s5/pages/B21.html` | `facts.json`、`MANIFEST.sha256.json`、`README.md`、`s4/report.md`、`s5/storyboard.md` |
+| B21 | 证据索引与校验 | 22s | `s5/pages/B21.html` | `facts.json`、`MANIFEST.sha256.json`、`README.md`、`s4/s4_report.md`、`s5/storyboard.md` |
 
 总时长约 178s（含每段 3s 预热；7 段合计约 3.0 分钟）
 
@@ -70,4 +70,4 @@
 - **口播**：facts.json 是口径 B 唯一数字源，证据全树 MANIFEST 校验、规则哈希基线 match，运行 --verify 即可复核。
 - **字幕条**：证据索引与校验
 - **步骤字幕**：facts.json 为口径 B 唯一数字源；证据目录全树 MANIFEST 校验 / 规则哈希基线 match，禁用类别为空；附加几何检查 warn-only / python scripts/hs_bga_evidence_manifest.py --verify 通过
-- **必开证据**：`facts.json`、`MANIFEST.sha256.json`、`README.md`、`s4/report.md`、`s5/storyboard.md`
+- **必开证据**：`facts.json`、`MANIFEST.sha256.json`、`README.md`、`s4/s4_report.md`、`s5/storyboard.md`

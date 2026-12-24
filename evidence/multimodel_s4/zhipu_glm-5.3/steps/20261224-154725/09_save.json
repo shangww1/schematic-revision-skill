@@ -1,0 +1,37 @@
+{
+  "schema": "action-step/1",
+  "action": "save",
+  "access": "write",
+  "transport": "script",
+  "script": "save_and_probe.js",
+  "requiresSession": true,
+  "params": {
+    "diskFile": "<REPO>\\.work\\runs\\mm-zhipu-glm-5.3-8425159\\pen_mb\\pen_mb.eprj3"
+  },
+  "session": "9dbe578d-94e4-4389-a62c-865aecd813ea",
+  "out": null,
+  "logName": "cli_save_probe.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "result": {
+      "saved": true,
+      "diskFile": "<REPO>//.work//runs//mm-zhipu-glm-5.3-8425159//pen_mb//pen_mb.eprj3",
+      "existsInFileSystem": true,
+      "probeError": null,
+      "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
+    }
+  },
+  "postconditions": {
+    "readback": "返回 save 状态；随后以 sha256 指纹对比 postSave 与只读母本",
+    "field": "ok"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": true
+  },
+  "startedAt": "2026-12-24T15:50:40",
+  "durationMs": 2412
+}

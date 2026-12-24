@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-minimax-MiniMax-M3.1-Flash-6323338\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-minimax-MiniMax-M3.1-Flash-8658197\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {

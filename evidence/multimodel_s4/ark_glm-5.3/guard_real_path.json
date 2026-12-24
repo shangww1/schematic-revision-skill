@@ -13,17 +13,22 @@
     {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "聚拢仅为布局位置调整，改版前后网表完全等价，所有电气连接关系保持不变"
+      "rule": "聚拢仅为布局调整，不改任何电气连接：改版前后网表等价，全部网络的成员集合与连接关系保持一致"
     },
     {
       "type": "scope_only",
       "ok": null,
-      "rule": "仅允许移动 I2C 专用器件 J2、R1、R2、U2、U7；其余元件（含主控 U3、去耦电容、按键、LED、UART 与电源部分）位置一律保持不变"
+      "rule": "仅允许移动 I2C 总线成员 J2、R1、R2、U2、U3、U7；其余元件（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）位置保持不变"
     },
     {
       "type": "net_unchanged",
       "ok": true,
-      "rule": "I2C_SCL 与 I2C_SDA 的成员集合改版前后必须保持不变，端点仍为 J2、R1/R2、U2、U3、U7"
+      "rule": "I2C_SCL 成员集合保持 {J2, R2, U2, U3, U7} 不变"
+    },
+    {
+      "type": "net_unchanged",
+      "ok": true,
+      "rule": "I2C_SDA 成员集合保持 {J2, R1, U2, U3, U7} 不变"
     }
   ],
   "assertions_ok": true,

@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-zhipu-glm-5.3-6213367/pen_mb/pen_mb.eprj3 --headless true
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-zhipu-glm-5.3-8425159/pen_mb/pen_mb.eprj3 --headless true
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"sessionId":"c7208063-4470-4ef5-8a4e-829fd8944527","renderId":44,"path":"<REPO>/.work/runs/mm-zhipu-glm-5.3-6213367/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":539}
+{"ok":true,"value":{"sessionId":"9dbe578d-94e4-4389-a62c-865aecd813ea","renderId":59,"path":"<REPO>/.work/runs/mm-zhipu-glm-5.3-8425159/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":493}
 
 ---STDERR---
-[1224/151018.199:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/154709.822:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

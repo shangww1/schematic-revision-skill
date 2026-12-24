@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-ark-glm-5.2-6940858/pen_mb/pen_mb.eprj3 --headless true
+COMMAND: <EDA_EXE> open --path <REPO>/.work/runs/mm-ark-glm-5.2-9227910/pen_mb/pen_mb.eprj3 --headless true
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"sessionId":"b4d0c324-03d9-498a-9315-4e3fcb54b382","renderId":51,"path":"<REPO>/.work/runs/mm-ark-glm-5.2-6940858/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":502}
+{"ok":true,"value":{"sessionId":"35551d97-5ee7-4126-ad56-9cd187f582bf","renderId":66,"path":"<REPO>/.work/runs/mm-ark-glm-5.2-9227910/pen_mb/pen_mb.eprj3","headless":true},"logs":[],"durationMs":530}
 
 ---STDERR---
-[1224/152225.623:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/160032.715:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

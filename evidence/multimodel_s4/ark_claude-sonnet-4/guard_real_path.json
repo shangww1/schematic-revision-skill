@@ -13,12 +13,12 @@
     {
       "type": "scope_only",
       "ok": null,
-      "rule": "仅允许移动 I2C 总线上的相关器件，其他器件保持位置不变"
+      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余器件保持不动"
     },
     {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "聚拢布局不得改变任何电气连接或网络成员关系"
+      "rule": "聚拢操作只调整布局，不得改变任何网络连接关系"
     }
   ],
   "assertions_ok": true,

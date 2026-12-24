@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "93e23a09-6505-479a-a6e1-5571a45ee5a6",
-  "project": "<REPO>\\.work\\runs\\mm-ark-glm-5.4-6484141\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "c43ea6a3-0e0e-4fed-b129-ab4a94000c7b",
+  "project": "<REPO>\\.work\\runs\\mm-ark-glm-5.4-8813928\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-glm-5.4-6484141\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-glm-5.4-8813928\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -48,18 +48,18 @@
     "assertions": [
       {
         "type": "netlist_equivalent",
-        "rule": "改版前后网表必须完全等价，仅允许移动 I2C 相关器件位置，禁止增删元件或改变任何连接"
+        "rule": "改版前后网表必须完全等价，所有网络的连接关系与成员集合不得改变"
       },
       {
         "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7（I2C_SCL/I2C_SDA 上的器件），其余器件位置保持不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 这六个 I2C 相关器件，其余元件保持原位不动"
       },
       {
         "type": "net_unchanged",
         "rule": "I2C_SCL 与 I2C_SDA 的成员集合改版前后必须保持不变"
       }
     ],
-    "rationale": "用户要求聚拢 I2C 相关器件且其它不动，属纯布局调整。I2C_SCL/I2C_SDA 涉及 J2、R1、R2、U2、U3、U7，作为可移动范围；所有网络连接与成员集合锁定不变。",
+    "rationale": "用户要求聚拢 I2C 相关器件且其它别动，属于纯布局调整。I2C_SCL 与 I2C_SDA 的并集成员为 J2、R1、R2、U2、U3、U7，作为可移动范围；所有网络连接关系锁定不变，改版后网表须与原版等价。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -448,12 +448,12 @@
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "改版前后网表必须完全等价，仅允许移动 I2C 相关器件位置，禁止增删元件或改变任何连接"
+        "rule": "改版前后网表必须完全等价，所有网络的连接关系与成员集合不得改变"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7（I2C_SCL/I2C_SDA 上的器件），其余器件位置保持不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 这六个 I2C 相关器件，其余元件保持原位不动"
       },
       {
         "type": "net_unchanged",
@@ -467,7 +467,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.4-6484141//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.4-8813928//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -511,35 +511,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096536.469,
-        "sha256": "a2e5a2fff3dbbf52bab1118e73dea7a0206a64675b9143aad98e025a8d80fbbb"
+        "mtime": 1798098868.376,
+        "sha256": "41d38b5b141f9a6fea8954d2bead0439f1c011c2b102cd3e1adf2c53ad86dc26"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096502.923,
+        "mtime": 1798098833.624,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096536.794,
-        "sha256": "a156a045be1402fe6ae58e739de2538ee06e6f5cebfa7200c8fbdb42501a049c"
+        "mtime": 1798098868.714,
+        "sha256": "96c1222d17404c39092de0df8f38632225c4152e85c87293966c09752318c7cf"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096536.469,
-        "sha256": "a2e5a2fff3dbbf52bab1118e73dea7a0206a64675b9143aad98e025a8d80fbbb"
+        "mtime": 1798098868.376,
+        "sha256": "41d38b5b141f9a6fea8954d2bead0439f1c011c2b102cd3e1adf2c53ad86dc26"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096502.923,
+        "mtime": 1798098833.624,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096536.794,
-        "sha256": "a156a045be1402fe6ae58e739de2538ee06e6f5cebfa7200c8fbdb42501a049c"
+        "mtime": 1798098868.714,
+        "sha256": "96c1222d17404c39092de0df8f38632225c4152e85c87293966c09752318c7cf"
       }
     },
     "changedOnSaveWindow": [],
@@ -552,7 +552,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.4-6484141//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.4-8813928//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

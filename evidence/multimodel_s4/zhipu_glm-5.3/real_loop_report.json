@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "c7208063-4470-4ef5-8a4e-829fd8944527",
-  "project": "<REPO>\\.work\\runs\\mm-zhipu-glm-5.3-6213367\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "9dbe578d-94e4-4389-a62c-865aecd813ea",
+  "project": "<REPO>\\.work\\runs\\mm-zhipu-glm-5.3-8425159\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-zhipu-glm-5.3-6213367\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-zhipu-glm-5.3-8425159\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -24,6 +24,7 @@
       "R1",
       "R2",
       "U2",
+      "U3",
       "U7"
     ],
     "locked_nets": [
@@ -47,18 +48,18 @@
     "assertions": [
       {
         "type": "netlist_equivalent",
-        "rule": "本次仅做布局聚拢，改版前后网表连接关系完全等价，禁止任何新增/删除/改接"
+        "rule": "聚拢仅为布局位置调整，禁止增删引脚、网络或改变连接关系，改版前后网表必须完全等价"
       },
       {
         "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U7；其余元件（含主控 U3）位置保持不变"
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 网络端点器件 J2、R1、R2、U2、U3、U7，其余位号位置一律保持原位"
       },
       {
         "type": "net_unchanged",
-        "rule": "I2C_SCL 与 I2C_SDA 的成员集合（J2、R1/R2、U2、U3、U7）改版前后必须保持不变"
+        "rule": "I2C_SCL 与 I2C_SDA 网络的成员集合在改版前后保持不变"
       }
     ],
-    "rationale": "聚拢属于纯布局意图，不涉及连接变更。I2C 相关器件依据 I2C_SCL/I2C_SDA 的挂接点识别为：连接器 J2、上拉电阻 R1/R2、外设 U2 与 U7。主控 U3 虽在 I2C 总线上，但同时连接按键、LED、UART、复位等所有模块，不属于可移动的 I2C 专属器件，按'其它别动'保持原位，聚拢围绕 U3 的 I2C 引脚进行以缩短总线走线。",
+    "rationale": "意图中的'聚拢'属于布局类操作，不涉及连接修改，故 is_layout_only 为真且必须断言网表等价。I2C 相关器件直接取自上下文中 I2C_SCL 与 I2C_SDA 两网络的全部端点位号（J2、R1、R2、U2、U3、U7），无发明位号；'其它别动'将其余元件排除在移动范围之外。布局情形下网络由系统自动补全锁定，此处仅显式列出核心 I2C 网络。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -74,6 +75,7 @@
       "R1",
       "R2",
       "U2",
+      "U3",
       "U7"
     ],
     "pinned_scope_refs_rejected": [],
@@ -117,7 +119,7 @@
     "endpoint_count_after": 77
   },
   "spec": {
-    "spec_id": "spec-78ba44892842",
+    "spec_id": "spec-7441d12e3ced",
     "schema": "revision-spec/1",
     "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
     "scope_refs": [
@@ -125,6 +127,7 @@
       "R1",
       "R2",
       "U2",
+      "U3",
       "U7"
     ],
     "allowed_actions": [
@@ -148,8 +151,7 @@
       "SW1",
       "SW2",
       "SW3",
-      "U1",
-      "U3"
+      "U1"
     ],
     "pass_criteria": [
       {
@@ -446,17 +448,17 @@
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "本次仅做布局聚拢，改版前后网表连接关系完全等价，禁止任何新增/删除/改接"
+        "rule": "聚拢仅为布局位置调整，禁止增删引脚、网络或改变连接关系，改版前后网表必须完全等价"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U7；其余元件（含主控 U3）位置保持不变"
+        "rule": "仅允许移动 I2C_SCL/I2C_SDA 网络端点器件 J2、R1、R2、U2、U3、U7，其余位号位置一律保持原位"
       },
       {
         "type": "net_unchanged",
         "ok": true,
-        "rule": "I2C_SCL 与 I2C_SDA 的成员集合（J2、R1/R2、U2、U3、U7）改版前后必须保持不变"
+        "rule": "I2C_SCL 与 I2C_SDA 网络的成员集合在改版前后保持不变"
       }
     ],
     "assertions_ok": true,
@@ -465,7 +467,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-zhipu-glm-5.3-6213367//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-zhipu-glm-5.3-8425159//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -509,35 +511,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096305.165,
-        "sha256": "9425c1ba9096c98f8f6b02e275babc5eb69fe0a88bb60873d9f7476b005992d9"
+        "mtime": 1798098639.377,
+        "sha256": "7b8a031176fb57a80f1c7ac232c9a6c25b67a9ab32ab792f6e14158c977edc64"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096233.389,
+        "mtime": 1798098445.258,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096305.499,
-        "sha256": "f8e37abc753642d6a406ea5ee25f2c31ddd8ea6b2d730b91d74c6b48402dd532"
+        "mtime": 1798098639.715,
+        "sha256": "83f520c6a4dd1774780950840e6ceb66c7455c30b77206abf6d466dff111170b"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096305.165,
-        "sha256": "9425c1ba9096c98f8f6b02e275babc5eb69fe0a88bb60873d9f7476b005992d9"
+        "mtime": 1798098639.377,
+        "sha256": "7b8a031176fb57a80f1c7ac232c9a6c25b67a9ab32ab792f6e14158c977edc64"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096233.389,
+        "mtime": 1798098445.258,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096305.499,
-        "sha256": "f8e37abc753642d6a406ea5ee25f2c31ddd8ea6b2d730b91d74c6b48402dd532"
+        "mtime": 1798098639.715,
+        "sha256": "83f520c6a4dd1774780950840e6ceb66c7455c30b77206abf6d466dff111170b"
       }
     },
     "changedOnSaveWindow": [],
@@ -550,7 +552,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-zhipu-glm-5.3-6213367//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-zhipu-glm-5.3-8425159//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

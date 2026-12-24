@@ -231,7 +231,7 @@ RUN_REAL_CLI=1 LLM_MODEL_ID=kimi-k3.1-pro LLM_TIMEOUT=300 \
 
 ## 8. S4 同题同版本复跑（当前代码，阶段 4）
 
-> 口径：同一代码版本（`version_sha` = 代码冻结提交 `c98004e`，证据生成时 HEAD；其后提交仅为证据/文档）、
+> 口径：同一代码版本（`version_sha` = 代码冻结提交 `7486fc6`，证据生成时 HEAD；其后提交仅为证据/文档）、
 同一样例（`sample_id = pen_mb-24c-16n-77e`）、同一条意图「把 I2C 相关器件聚拢，其它别动」，默认 `layout_mode=safe-carrier`；
 每个目标独立工作副本 + 独立证据目录 + 独立子进程 env；证据根目录 `evidence/multimodel_s4/`（旧 `evidence/multimodel/` 为历史样例，保持冻结不动、不混算）。
 

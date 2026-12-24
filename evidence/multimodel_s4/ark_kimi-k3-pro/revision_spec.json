@@ -1,5 +1,5 @@
 {
-  "spec_id": "spec-7441d12e3ced",
+  "spec_id": "spec-78ba44892842",
   "schema": "revision-spec/1",
   "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
   "scope_refs": [
@@ -7,7 +7,6 @@
     "R1",
     "R2",
     "U2",
-    "U3",
     "U7"
   ],
   "allowed_actions": [
@@ -31,7 +30,8 @@
     "SW1",
     "SW2",
     "SW3",
-    "U1"
+    "U1",
+    "U3"
   ],
   "pass_criteria": [
     {

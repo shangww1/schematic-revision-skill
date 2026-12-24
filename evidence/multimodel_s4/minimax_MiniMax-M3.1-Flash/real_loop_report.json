@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "1f6a2cce-1195-4c3b-9792-fc091b3c6a16",
-  "project": "<REPO>\\.work\\runs\\mm-minimax-MiniMax-M3.1-Flash-6323338\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "94e9515a-b98c-4a17-a9da-65f1395ebfc7",
+  "project": "<REPO>\\.work\\runs\\mm-minimax-MiniMax-M3.1-Flash-8658197\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-minimax-MiniMax-M3.1-Flash-6323338\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-minimax-MiniMax-M3.1-Flash-8658197\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -47,19 +47,19 @@
     ],
     "assertions": [
       {
-        "type": "net_unchanged",
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员及连接关系保持不变"
+        "type": "netlist_equivalent",
+        "rule": "仅调整器件布局，改版前后全部网络的连接关系及成员集合保持不变"
       },
       {
         "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其他元件的位置保持不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其他元件位置保持不变"
       },
       {
-        "type": "netlist_equivalent",
-        "rule": "仅调整 I2C 相关器件的布局，改版前后网表等价，所有网络成员集合保持不变"
+        "type": "net_unchanged",
+        "rule": "I2C_SCL、I2C_SDA 改版前后的网络成员集合保持不变"
       }
     ],
-    "rationale": "将直接连接 I2C_SCL 或 I2C_SDA 的器件聚拢；其余元件不移动、不改连接，网表保持等价。",
+    "rationale": "将 I2C_SCL、I2C_SDA 上的端点器件纳入聚拢范围，仅改变相对布局，不修改任何电气连接。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -446,19 +446,19 @@
     },
     "assertions": [
       {
-        "type": "net_unchanged",
+        "type": "netlist_equivalent",
         "ok": true,
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员及连接关系保持不变"
+        "rule": "仅调整器件布局，改版前后全部网络的连接关系及成员集合保持不变"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其他元件的位置保持不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其他元件位置保持不变"
       },
       {
-        "type": "netlist_equivalent",
+        "type": "net_unchanged",
         "ok": true,
-        "rule": "仅调整 I2C 相关器件的布局，改版前后网表等价，所有网络成员集合保持不变"
+        "rule": "I2C_SCL、I2C_SDA 改版前后的网络成员集合保持不变"
       }
     ],
     "assertions_ok": true,
@@ -467,7 +467,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-6323338//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-8658197//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -511,35 +511,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096386.889,
-        "sha256": "45b7b2bde3749a426bcd88bde19058106d99cbe86c862b99b75f7b4be4f680ba"
+        "mtime": 1798098716.449,
+        "sha256": "44ce3d50a9c6755ccee647711fdec2949b0fbc786b93f9d3565a39ecf4c37348"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096343.596,
+        "mtime": 1798098678.18,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096387.218,
-        "sha256": "db73a7b454d2c979ddbdb6fe4cb16d660650fd78aea9aae0611467bd437a89a4"
+        "mtime": 1798098716.783,
+        "sha256": "fb080616496531818c107704a2edd59a8b7bd77fc7a05ca3499aaef30aef82fa"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096386.889,
-        "sha256": "45b7b2bde3749a426bcd88bde19058106d99cbe86c862b99b75f7b4be4f680ba"
+        "mtime": 1798098716.449,
+        "sha256": "44ce3d50a9c6755ccee647711fdec2949b0fbc786b93f9d3565a39ecf4c37348"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096343.596,
+        "mtime": 1798098678.18,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096387.218,
-        "sha256": "db73a7b454d2c979ddbdb6fe4cb16d660650fd78aea9aae0611467bd437a89a4"
+        "mtime": 1798098716.783,
+        "sha256": "fb080616496531818c107704a2edd59a8b7bd77fc7a05ca3499aaef30aef82fa"
       }
     },
     "changedOnSaveWindow": [],
@@ -552,7 +552,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-6323338//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-minimax-MiniMax-M3.1-Flash-8658197//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

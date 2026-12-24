@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "dabcd077-b24e-48e8-a9f9-6d6dd6e5c944",
-  "project": "<REPO>\\.work\\runs\\mm-deepseek-deepseek-flash-6038944\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "93c982f3-483b-468b-b10b-df9fc4a67b15",
+  "project": "<REPO>\\.work\\runs\\mm-deepseek-deepseek-flash-8264663\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-deepseek-deepseek-flash-6038944\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-deepseek-deepseek-flash-8264663\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -13,7 +13,7 @@
     "intent": "把 I2C 相关器件聚拢，其它别动",
     "is_layout_only": true,
     "modules": [
-      "I2C"
+      "I2C通信接口"
     ],
     "scope_nets": [
       "I2C_SCL",
@@ -48,18 +48,18 @@
     "assertions": [
       {
         "type": "netlist_equivalent",
-        "rule": "仅调整 I2C 相关器件的位置，不改变任何连接关系，网表保持等价"
+        "rule": "仅调整 I2C_SCL 与 I2C_SDA 相关器件的摆放位置，完整保留包含全部 16 个网络的连接关系与端点成员，不新增、删除或改名任何网络"
       },
       {
         "type": "scope_only",
-        "rule": "只允许移动 J2、R1、R2、U2、U3、U7，其余器件保持不动"
+        "rule": "只有 J2、R1、R2、U2、U3、U7 允许移动，其它器件（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）保持原位不动"
       },
       {
         "type": "net_unchanged",
-        "rule": "I2C_SCL 与 I2C_SDA 的成员集合保持不变"
+        "rule": "I2C_SCL 的成员保持 J2、R2、U2、U3、U7 不变；I2C_SDA 的成员保持 J2、R1、U2、U3、U7 不变"
       }
     ],
-    "rationale": "意图为纯布局操作：将 I2C_SCL/I2C_SDA 相关器件 J2、R1、R2、U2、U3、U7 聚拢摆放，不涉及任何连线或网表修改，故全部网络锁定。",
+    "rationale": "意图为纯布局聚拢：聚焦网络 I2C_SCL、I2C_SDA 覆盖 J2、R1、R2、U2、U3、U7，需聚拢这些器件，并保持电气连接等价，其它器件与网络不变。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -448,17 +448,17 @@
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "仅调整 I2C 相关器件的位置，不改变任何连接关系，网表保持等价"
+        "rule": "仅调整 I2C_SCL 与 I2C_SDA 相关器件的摆放位置，完整保留包含全部 16 个网络的连接关系与端点成员，不新增、删除或改名任何网络"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "只允许移动 J2、R1、R2、U2、U3、U7，其余器件保持不动"
+        "rule": "只有 J2、R1、R2、U2、U3、U7 允许移动，其它器件（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）保持原位不动"
       },
       {
         "type": "net_unchanged",
         "ok": true,
-        "rule": "I2C_SCL 与 I2C_SDA 的成员集合保持不变"
+        "rule": "I2C_SCL 的成员保持 J2、R2、U2、U3、U7 不变；I2C_SDA 的成员保持 J2、R1、U2、U3、U7 不变"
       }
     ],
     "assertions_ok": true,
@@ -467,7 +467,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-deepseek-deepseek-flash-6038944//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-deepseek-deepseek-flash-8264663//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -511,35 +511,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096086.14,
-        "sha256": "0ea1430cd443d11a563723b86032db43089977abfb2bc8aec140ba820cda4e4d"
+        "mtime": 1798098312.953,
+        "sha256": "4155b80baba18e374bad0bfb170eaaf6390699e7cc25495bd855b901c01752d3"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096058.999,
+        "mtime": 1798098285.009,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096086.469,
-        "sha256": "2a7a664e2553854357ccd21056f127047b71b1c0dcbe6558526f60467955ab02"
+        "mtime": 1798098313.288,
+        "sha256": "c76aefaeb309d84a4391505f43a0202c0b6bdb16ea49667d4c24784a3922d64c"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798096086.14,
-        "sha256": "0ea1430cd443d11a563723b86032db43089977abfb2bc8aec140ba820cda4e4d"
+        "mtime": 1798098312.953,
+        "sha256": "4155b80baba18e374bad0bfb170eaaf6390699e7cc25495bd855b901c01752d3"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096058.999,
+        "mtime": 1798098285.009,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798096086.469,
-        "sha256": "2a7a664e2553854357ccd21056f127047b71b1c0dcbe6558526f60467955ab02"
+        "mtime": 1798098313.288,
+        "sha256": "c76aefaeb309d84a4391505f43a0202c0b6bdb16ea49667d4c24784a3922d64c"
       }
     },
     "changedOnSaveWindow": [],
@@ -552,7 +552,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-deepseek-deepseek-flash-6038944//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-deepseek-deepseek-flash-8264663//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

@@ -13,12 +13,12 @@
     {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "改版前后网表必须完全等价，仅允许移动 I2C 相关器件位置，禁止增删元件或改变任何连接"
+      "rule": "改版前后网表必须完全等价，所有网络的连接关系与成员集合不得改变"
     },
     {
       "type": "scope_only",
       "ok": null,
-      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7（I2C_SCL/I2C_SDA 上的器件），其余器件位置保持不变"
+      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 这六个 I2C 相关器件，其余元件保持原位不动"
     },
     {
       "type": "net_unchanged",

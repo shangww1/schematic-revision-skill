@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-claude-sonnet-4-7722740\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-claude-sonnet-4-34034\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {

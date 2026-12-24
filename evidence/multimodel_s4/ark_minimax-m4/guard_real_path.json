@@ -13,12 +13,12 @@
     {
       "type": "scope_only",
       "ok": null,
-      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余位号保持原位。"
+      "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余元件保持原位。"
     },
     {
       "type": "netlist_equivalent",
       "ok": true,
-      "rule": "仅调整器件布局，不改变任何网络连接及网络成员集合。"
+      "rule": "改版前后全部网络连接关系及网络成员集合保持不变。"
     }
   ],
   "assertions_ok": true,

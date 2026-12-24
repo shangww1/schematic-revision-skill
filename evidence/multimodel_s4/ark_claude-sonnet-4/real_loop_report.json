@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "888af6e9-68b9-4359-9d78-985e4613e75a",
-  "project": "<REPO>\\.work\\runs\\mm-ark-claude-sonnet-4-7722740\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "545d8275-437c-45a1-8899-8a3c6cca7786",
+  "project": "<REPO>\\.work\\runs\\mm-ark-claude-sonnet-4-34034\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-claude-sonnet-4-7722740\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-claude-sonnet-4-34034\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -48,14 +48,14 @@
     "assertions": [
       {
         "type": "scope_only",
-        "rule": "仅允许移动 I2C 总线上的相关器件，其他器件保持位置不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余器件保持不动"
       },
       {
         "type": "netlist_equivalent",
-        "rule": "聚拢布局不得改变任何电气连接或网络成员关系"
+        "rule": "聚拢操作只调整布局，不得改变任何网络连接关系"
       }
     ],
-    "rationale": "I2C 相关器件包括连接 I2C_SCL/I2C_SDA 的 J2、上拉电阻 R1/R2 及 U2、U3、U7。本次仅做布局聚拢，便于缩短走线和整理区域，不改网表，其他器件保持不动。",
+    "rationale": "I2C_SCL 和 I2C_SDA 上的器件包括连接器 J2、上拉电阻 R1/R2、控制器 U3 及外设 U2/U7，将这些器件聚拢；其余器件不移动，且保持网表不变。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -444,12 +444,12 @@
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 I2C 总线上的相关器件，其他器件保持位置不变"
+        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其余器件保持不动"
       },
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "聚拢布局不得改变任何电气连接或网络成员关系"
+        "rule": "聚拢操作只调整布局，不得改变任何网络连接关系"
       }
     ],
     "assertions_ok": true,
@@ -458,7 +458,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-claude-sonnet-4-7722740//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-claude-sonnet-4-34034//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -502,35 +502,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097789.308,
-        "sha256": "71a83936102d3caa7c2d5358320a5d8a4798b2ebac64c877f86f94c8978e952e"
+        "mtime": 1798100100.893,
+        "sha256": "77438b168a8db948b27d3f827e67ff3328e4b3d2bd72a20449a4adc707899559"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798097742.913,
+        "mtime": 1798100054.448,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097789.639,
-        "sha256": "047e932a0553859e08a8407305d29d915b4575f81ee2146e24966d6b56f422e6"
+        "mtime": 1798100101.239,
+        "sha256": "11e73d2fdc6732b84e8c856b999b9fba48500b0068a601e85c6a460cc2aa9316"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097789.308,
-        "sha256": "71a83936102d3caa7c2d5358320a5d8a4798b2ebac64c877f86f94c8978e952e"
+        "mtime": 1798100100.893,
+        "sha256": "77438b168a8db948b27d3f827e67ff3328e4b3d2bd72a20449a4adc707899559"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798097742.913,
+        "mtime": 1798100054.448,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097789.639,
-        "sha256": "047e932a0553859e08a8407305d29d915b4575f81ee2146e24966d6b56f422e6"
+        "mtime": 1798100101.239,
+        "sha256": "11e73d2fdc6732b84e8c856b999b9fba48500b0068a601e85c6a460cc2aa9316"
       }
     },
     "changedOnSaveWindow": [],
@@ -543,7 +543,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-claude-sonnet-4-7722740//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-claude-sonnet-4-34034//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

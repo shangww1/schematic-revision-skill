@@ -11,14 +11,19 @@
   },
   "assertions": [
     {
-      "type": "netlist_equivalent",
-      "ok": true,
-      "rule": "仅调整布局，改版前后所有网络的连接关系及成员集合保持不变。"
-    },
-    {
       "type": "scope_only",
       "ok": null,
       "rule": "仅允许移动 J2、R1、R2、U2、U3、U7，其它元件保持不动。"
+    },
+    {
+      "type": "netlist_equivalent",
+      "ok": true,
+      "rule": "仅调整布局以聚拢 I2C 相关器件，不改变任何元件、网络或连接关系。"
+    },
+    {
+      "type": "net_unchanged",
+      "ok": true,
+      "rule": "I2C_SCL 和 I2C_SDA 的成员集合保持不变。"
     }
   ],
   "assertions_ok": true,

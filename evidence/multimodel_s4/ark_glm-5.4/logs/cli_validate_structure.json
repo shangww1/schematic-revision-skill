@@ -1,4 +1,4 @@
-COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-glm-5.4-6484141\pen_mb --json
+COMMAND: node <REPO>\scripts\validate.js --dir <REPO>\.work\runs\mm-ark-glm-5.4-8813928\pen_mb --json
 EXIT: 0
 ---STDOUT---
 {

@@ -1,9 +1,9 @@
-COMMAND: <EDA_EXE> invoke --session dd2f90cf-df8e-4d5f-a1f6-493c2bd956d0 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3.1-pro-6554453//pen_mb//pen_mb.eprj3"}
+COMMAND: <EDA_EXE> invoke --session 991cbb0f-5957-4e9c-bd8d-7593829a5ca1 --code-file <REPO>/scripts/save_and_probe.js --timeout 180000 --args {"diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3.1-pro-8886870//pen_mb//pen_mb.eprj3"}
 EXIT: 0
 ---STDOUT---
 
-{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//mm-ark-kimi-k3.1-pro-6554453//pen_mb//pen_mb.eprj3","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":5}
+{"ok":true,"value":{"saved":true,"diskFile":"<REPO>//.work//runs//mm-ark-kimi-k3.1-pro-8886870//pen_mb//pen_mb.eprj3","existsInFileSystem":true,"probeError":null,"note":"save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"},"logs":[],"durationMs":6}
 
 ---STDERR---
-[1224/151718.307:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1224/155555.700:ERROR:electron\shell\common\node_bindings.cc:485] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 

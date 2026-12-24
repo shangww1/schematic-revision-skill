@@ -1,0 +1,48 @@
+{
+  "schema": "action-step/1",
+  "action": "mutate_layout",
+  "access": "write",
+  "transport": "script",
+  "script": "mutate_layout.js",
+  "requiresSession": true,
+  "params": {
+    "ref": "MH1",
+    "dx": 200,
+    "dy": 0
+  },
+  "session": "6759147f-7859-4527-a6b5-a7222c46ba0d",
+  "out": null,
+  "logName": "cli_mutate_layout.json",
+  "ok": true,
+  "verdict": "PASS",
+  "error": null,
+  "resultSummary": {
+    "result": {
+      "ref": "MH1",
+      "id": "6f334645098913a7",
+      "page": "P1",
+      "before": {
+        "x": 860,
+        "y": 1070
+      },
+      "after": {
+        "x": 1060,
+        "y": 1070
+      },
+      "dx": 200,
+      "dy": 0,
+      "reattached": []
+    }
+  },
+  "postconditions": {
+    "readback": "返回 before/after 坐标；随后 export_netlist 成员级 diff 必须等价",
+    "field": "after"
+  },
+  "failureSemantics": {
+    "on_error": "raise",
+    "error_type": "CLIError",
+    "partial": true
+  },
+  "startedAt": "2026-12-24T15:53:09",
+  "durationMs": 2926
+}

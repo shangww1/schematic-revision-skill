@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "b4d0c324-03d9-498a-9315-4e3fcb54b382",
-  "project": "<REPO>\\.work\\runs\\mm-ark-glm-5.2-6940858\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "35551d97-5ee7-4126-ad56-9cd187f582bf",
+  "project": "<REPO>\\.work\\runs\\mm-ark-glm-5.2-9227910\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-glm-5.2-6940858\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-glm-5.2-9227910\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -13,7 +13,9 @@
     "intent": "把 I2C 相关器件聚拢，其它别动",
     "is_layout_only": true,
     "modules": [
-      "I2C"
+      "I2C总线",
+      "IMU传感器",
+      "MCU"
     ],
     "scope_nets": [
       "I2C_SCL",
@@ -48,18 +50,18 @@
     "assertions": [
       {
         "type": "netlist_equivalent",
-        "rule": "改版前后网表连接关系完全等价，仅调整元件布局位置，不增删改任何连接"
+        "rule": "改版前后网表完全等价：所有网络的成员集合不变，仅元件坐标与走线改变"
       },
       {
         "type": "scope_only",
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 这些 I2C 相关器件，其余元件位置一律保持不变"
+        "rule": "仅允许移动 I2C 总线上的器件 J2、R1、R2、U2、U3、U7；其余位号（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）位置保持不变"
       },
       {
         "type": "net_unchanged",
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员集合改版前后保持不变；布局类改版下其余网络由系统自动锁定"
+        "rule": "I2C_SCL 与 I2C_SDA 的成员（J2、R1、R2、U2、U3、U7）保持不变，仅允许缩短或重排走线"
       }
     ],
-    "rationale": "聚拢为纯布局操作，不改变任何连接，故 is_layout_only=true 并要求网表等价。I2C 相关器件由 I2C_SCL/I2C_SDA 两网络端点推导：上拉 R1/R2、接口 J2、IMU U2/U7 及总线主控 U3。用户要求其它别动，故仅上述位号允许移动，所有网络成员集合保持不变。",
+    "rationale": "用户要求聚拢 I2C 相关器件且不改连接，属纯布局变更。I2C_SCL/I2C_SDA 两网络的端点（连接器 J2、上拉电阻 R1/R2、IMU 传感器 U2/U7、主控 U3）即 I2C 相关器件，允许移动；其余元件一律锁定位置。聚拢可缩短总线走线、改善信号完整性，但网表成员集合前后必须完全一致。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -448,17 +450,17 @@
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "改版前后网表连接关系完全等价，仅调整元件布局位置，不增删改任何连接"
+        "rule": "改版前后网表完全等价：所有网络的成员集合不变，仅元件坐标与走线改变"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "仅允许移动 J2、R1、R2、U2、U3、U7 这些 I2C 相关器件，其余元件位置一律保持不变"
+        "rule": "仅允许移动 I2C 总线上的器件 J2、R1、R2、U2、U3、U7；其余位号（C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）位置保持不变"
       },
       {
         "type": "net_unchanged",
         "ok": true,
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员集合改版前后保持不变；布局类改版下其余网络由系统自动锁定"
+        "rule": "I2C_SCL 与 I2C_SDA 的成员（J2、R1、R2、U2、U3、U7）保持不变，仅允许缩短或重排走线"
       }
     ],
     "assertions_ok": true,
@@ -467,7 +469,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.2-6940858//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.2-9227910//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -511,35 +513,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097254.513,
-        "sha256": "29597641686bacca87a6b96a651376fd86c2e5a6a75ad5ba5caefc63595b00f9"
+        "mtime": 1798099378.785,
+        "sha256": "72f3b12e7d3530cf0676346abb151ad55df0be2f26de06a74db9f751976970b9"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096961.194,
+        "mtime": 1798099248.317,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097254.845,
-        "sha256": "8ccf9d233fe0fed830fffc323cb8b61db0a74e07d807364a14390ea1b07260c4"
+        "mtime": 1798099379.113,
+        "sha256": "ee3f99b66352a3ced15283cbbc80e93cf5a32b092ae164194f80051c65a975e6"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097254.513,
-        "sha256": "29597641686bacca87a6b96a651376fd86c2e5a6a75ad5ba5caefc63595b00f9"
+        "mtime": 1798099378.785,
+        "sha256": "72f3b12e7d3530cf0676346abb151ad55df0be2f26de06a74db9f751976970b9"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798096961.194,
+        "mtime": 1798099248.317,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097254.845,
-        "sha256": "8ccf9d233fe0fed830fffc323cb8b61db0a74e07d807364a14390ea1b07260c4"
+        "mtime": 1798099379.113,
+        "sha256": "ee3f99b66352a3ced15283cbbc80e93cf5a32b092ae164194f80051c65a975e6"
       }
     },
     "changedOnSaveWindow": [],
@@ -552,7 +554,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.2-6940858//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-glm-5.2-9227910//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"

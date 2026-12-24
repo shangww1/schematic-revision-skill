@@ -1,6 +1,6 @@
 {
   "schema": "multimodel-run/1",
-  "version_sha": "c98004e07b00baa240e4763d84b865a742e33a48",
+  "version_sha": "7486fc64553b2f644d0add7fe5c4308091be24c1",
   "sample_id": "pen_mb-24c-16n-77e",
   "gateway_type": "aggregator",
   "provider": "ark",
@@ -12,7 +12,7 @@
   "same_task_rerun": true,
   "intent": "把 I2C 相关器件聚拢，其它别动",
   "evidenceDir": "evidence/multimodel_s4/ark_glm-5.3",
-  "ranAt": "2026-12-24T07:18:58Z",
+  "ranAt": "2026-12-24T07:57:35Z",
   "status": "PASS",
   "verdict": "COMMIT",
   "intentSource": "llm",

@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "clientVersion": "4.1.128.eafc08c8",
-  "sessionId": "64abb7e7-c99d-4761-8997-c982d5c50cfe",
-  "project": "<REPO>\\.work\\runs\\mm-ark-kimi-k3-pro-7621322\\pen_mb\\pen_mb.eprj3",
+  "sessionId": "eab8d43e-9984-4b62-92b6-3b2fe9b77530",
+  "project": "<REPO>\\.work\\runs\\mm-ark-kimi-k3-pro-9904049\\pen_mb\\pen_mb.eprj3",
   "workspaceReset": {
     "pristine": "<PRISTINE>",
-    "workspace": "<REPO>\\.work\\runs\\mm-ark-kimi-k3-pro-7621322\\pen_mb",
+    "workspace": "<REPO>\\.work\\runs\\mm-ark-kimi-k3-pro-9904049\\pen_mb",
     "fileCount": 3
   },
   "intentSource": "llm",
@@ -24,7 +24,6 @@
       "R1",
       "R2",
       "U2",
-      "U3",
       "U7"
     ],
     "locked_nets": [
@@ -48,18 +47,18 @@
     "assertions": [
       {
         "type": "netlist_equivalent",
-        "rule": "仅调整元件布局位置/朝向以聚拢 I2C 器件，改版前后网表连接关系完全等价，不增删改任何连接。"
+        "rule": "仅调整布局，不得增删器件、修改封装或改变任何引脚连接及网络成员。"
       },
       {
         "type": "scope_only",
-        "rule": "只允许移动 J2、R1、R2、U2、U3、U7，其余位号（含 C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）保持不动。"
+        "rule": "以 U3 为固定锚点，仅允许移动 J2、R1、R2、U2、U7，其余器件保持原位。"
       },
       {
         "type": "net_unchanged",
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员集合改版前后保持不变；布局类情形下全部网络成员集合均锁定。"
+        "rule": "I2C_SCL 与 I2C_SDA 的成员集合及连接关系保持不变。"
       }
     ],
-    "rationale": "聚拢属布局类意图。按 I2C_SCL/I2C_SDA 端点取并集确定相关器件 J2、R1、R2、U2、U3、U7 为可移动范围，其余器件别动；去耦电容等未直接挂在 I2C 网络上，不纳入。全网表连接与网络成员集合必须保持不变。",
+    "rationale": "I2C 相关器件包括 U3、U2、U7、J2 及上拉电阻 R1、R2。以主控 U3 为锚点聚拢其余器件，可尽量减少对按键、UART、电源等无关布局的扰动，全程不改变连接。",
     "derived_fields": [
       "locked_nets"
     ],
@@ -75,7 +74,6 @@
       "R1",
       "R2",
       "U2",
-      "U3",
       "U7"
     ],
     "pinned_scope_refs_rejected": [],
@@ -119,7 +117,7 @@
     "endpoint_count_after": 77
   },
   "spec": {
-    "spec_id": "spec-7441d12e3ced",
+    "spec_id": "spec-78ba44892842",
     "schema": "revision-spec/1",
     "snapshot_sha256": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
     "scope_refs": [
@@ -127,7 +125,6 @@
       "R1",
       "R2",
       "U2",
-      "U3",
       "U7"
     ],
     "allowed_actions": [
@@ -151,7 +148,8 @@
       "SW1",
       "SW2",
       "SW3",
-      "U1"
+      "U1",
+      "U3"
     ],
     "pass_criteria": [
       {
@@ -448,17 +446,17 @@
       {
         "type": "netlist_equivalent",
         "ok": true,
-        "rule": "仅调整元件布局位置/朝向以聚拢 I2C 器件，改版前后网表连接关系完全等价，不增删改任何连接。"
+        "rule": "仅调整布局，不得增删器件、修改封装或改变任何引脚连接及网络成员。"
       },
       {
         "type": "scope_only",
         "ok": null,
-        "rule": "只允许移动 J2、R1、R2、U2、U3、U7，其余位号（含 C1-C6、D1、J1、J3、R3、R4、R8、R9、SW1-SW3、U1）保持不动。"
+        "rule": "以 U3 为固定锚点，仅允许移动 J2、R1、R2、U2、U7，其余器件保持原位。"
       },
       {
         "type": "net_unchanged",
         "ok": true,
-        "rule": "I2C_SCL 与 I2C_SDA 的网络成员集合改版前后保持不变；布局类情形下全部网络成员集合均锁定。"
+        "rule": "I2C_SCL 与 I2C_SDA 的成员集合及连接关系保持不变。"
       }
     ],
     "assertions_ok": true,
@@ -467,7 +465,7 @@
   },
   "saveProbe": {
     "saved": true,
-    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-pro-7621322//pen_mb//pen_mb.eprj3",
+    "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-pro-9904049//pen_mb//pen_mb.eprj3",
     "existsInFileSystem": true,
     "probeError": null,
     "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
@@ -511,35 +509,35 @@
     "preSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097704.285,
-        "sha256": "2c7f02d3366ecd99a05f0ea7fc6ed8d3633ffa2abb4875c1b31a0863e09b13d5"
+        "mtime": 1798100016.076,
+        "sha256": "b29b395d439e162ae0249cd5a5845a6717ea7adfb615eeca9b17525d5a09befb"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798097641.933,
+        "mtime": 1798099924.334,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097704.621,
-        "sha256": "e6f13f4fded165f87c2352d229a7c874e74b129d4ae101e138fb79cb329a233c"
+        "mtime": 1798100016.404,
+        "sha256": "ddff833f401b65def08c75de6ed023391e6d5946fd0ee92598d39cdfde07593e"
       }
     },
     "postSaveManifest": {
       "sch/Schematic1/P1.esch2": {
         "size": 513026,
-        "mtime": 1798097704.285,
-        "sha256": "2c7f02d3366ecd99a05f0ea7fc6ed8d3633ffa2abb4875c1b31a0863e09b13d5"
+        "mtime": 1798100016.076,
+        "sha256": "b29b395d439e162ae0249cd5a5845a6717ea7adfb615eeca9b17525d5a09befb"
       },
       "sch/Schematic1/Schematic1.ecfg": {
         "size": 304,
-        "mtime": 1798097641.933,
+        "mtime": 1798099924.334,
         "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431"
       },
       "pen_mb.eprj3": {
         "size": 1699,
-        "mtime": 1798097704.621,
-        "sha256": "e6f13f4fded165f87c2352d229a7c874e74b129d4ae101e138fb79cb329a233c"
+        "mtime": 1798100016.404,
+        "sha256": "ddff833f401b65def08c75de6ed023391e6d5946fd0ee92598d39cdfde07593e"
       }
     },
     "changedOnSaveWindow": [],
@@ -552,7 +550,7 @@
     "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
     "saveProbeRaw": {
       "saved": true,
-      "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-pro-7621322//pen_mb//pen_mb.eprj3",
+      "diskFile": "<REPO>//.work//runs//mm-ark-kimi-k3-pro-9904049//pen_mb//pen_mb.eprj3",
       "existsInFileSystem": true,
       "probeError": null,
       "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory"
