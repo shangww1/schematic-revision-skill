@@ -1,0 +1,56 @@
+{
+  "schema": "s5-blind-review/1",
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "realHumanReview": false,
+  "mode": "isolated_clone_self_check",
+  "testedCommit": "a21b3d423ce7b50964e6ba4cfe95974a9c7101ee",
+  "cloneSource": "local working repo clone (full git history)",
+  "cloneDir": "<TEMP>/s5-blind-clone",
+  "isolation": {
+    "freshClone": true,
+    "hasWorkDir": false,
+    "hasModelsJson": false,
+    "clearedEnvKeys": [
+      "DEEPSEEK_API_KEY", "KIMI_API_KEY", "ZHIPU_API_KEY", "MINIMAX_API_KEY", "ARK_API_KEY",
+      "LCEDA_PRO_EXE", "EPRJ3_PRISTINE_DIR", "EPRJ3_WORKSPACE_ROOT",
+      "LLM_PROVIDER", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"
+    ]
+  },
+  "environment": {
+    "python": "3.13.14",
+    "pytest": "9.1.1",
+    "jsonschema": "4.26.0",
+    "os": "Windows",
+    "gitCoreAutocrlf": "true"
+  },
+  "commands": [
+    {"cmd": "python -m pytest eval/ -q", "elapsedSec": 5, "result": "21 passed in 2.59s"},
+    {"cmd": "python eval/grader.py --reference --out grade_ref.json", "elapsedSec": 2, "result": "total=100 passed=5/5"},
+    {"cmd": "python eval/run_eval.py --check", "elapsedSec": 2, "result": "CHECK OK: public_run.json identical | reference 5/5, negatives blocked 41/41"}
+  ],
+  "cases": [
+    {"case": "E1", "passed": true, "score": 100},
+    {"case": "E2", "passed": true, "score": 100},
+    {"case": "E3", "passed": true, "score": 100},
+    {"case": "E4", "passed": true, "score": 100},
+    {"case": "E5", "passed": true, "score": 100}
+  ],
+  "total": 100,
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "4 failed / 17 passed",
+      "cause": "Windows core.autocrlf=true 的 clone 把 LF 文本检出为 CRLF：rules/pcb-rules.hs_bga.json 的字节 sha 与基线不符（E3 rules_baseline_match 失败），eval 公开判分器文件哈希也随 EOL 变化（test_hidden_commitment 失败）",
+      "fix": "在 commit a21b3d4 修复：eval/common.py 增加 normalize_eol，快照 manifest / grader 哈希 / public_run 哈希一律按 LF 归一化文本计算；E3 规则基线校验改为归一化 sha + verify_rules_doc 逐规则快照核对（不改冻结的 rules/scripts）"
+    },
+    {
+      "attempt": 2,
+      "result": "21 passed; grader total=100 5/5"
+    }
+  ],
+  "friction": [
+    "首次 clone（修复前）因 EOL 问题 4 个测试失败，已在 a21b3d4 定位并修复；第二次全新 clone 全绿",
+    "需要 python 环境里有 pytest 与 jsonschema（缺 jsonschema 时 E3 导入 pcb_constraints 会失败）"
+  ],
+  "note": "本记录是机器自查（隔离 clone 按 eval/README.md 原样复跑），不是真人盲审；realHumanReview=false。真人盲审属可选项，可由同学按 evidence/eval_s5/BLIND_REVIEW_GUIDE.md 复跑后补录。"
+}
