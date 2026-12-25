@@ -1,0 +1,55 @@
+{
+  "case": "E4",
+  "contract": {
+    "case": "eco_swap",
+    "component_changes": [
+      {
+        "action": "replace",
+        "lcsc": "",
+        "new_lcsc": "C15849",
+        "new_part": "CL10A105KB8NNNC",
+        "part": "CAP_PM",
+        "ref": "C3"
+      }
+    ],
+    "identityPreserved": true,
+    "mode": "B",
+    "net_changes": {
+      "added": [],
+      "member_changed": [],
+      "removed": []
+    },
+    "pin_map": [
+      {
+        "basis": "pin-name-semantic",
+        "electrical_match": true,
+        "from": "1(1)",
+        "net": "3V3",
+        "ref": "C3",
+        "to": "1"
+      },
+      {
+        "basis": "pin-name-semantic",
+        "electrical_match": true,
+        "from": "2(2)",
+        "net": "GND",
+        "ref": "C3",
+        "to": "2"
+      }
+    ],
+    "reason": "C3 原为 100nF 0603 无料号，换同封装 1uF 0603 CL10A105KB8NNNC，提升去耦余量，不改网络拓扑",
+    "schema": "eco/1",
+    "source_refs": [
+      "C3"
+    ],
+    "verdict": "COMMIT",
+    "verification": {
+      "diff_match": true,
+      "format_validate": "SKIP",
+      "guard_pin": "PASS",
+      "netcheck": "SKIP",
+      "sch_drc": "PASS"
+    }
+  },
+  "cross_package_verdict": "REPLACE_REJECTED"
+}

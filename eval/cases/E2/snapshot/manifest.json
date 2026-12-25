@@ -1,0 +1,39 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "case": "E2",
+  "derived_from": {
+    "evidence.json": "evidence_from_report(s1_5 real_loop_report.json, s1_5 negative_control.json)",
+    "hazard.json": "evidence/layout_hazard_probe.json (子集)",
+    "intent.json": "evidence/mode_a_reattach/s1_5/real_loop_report.json#intent",
+    "netlist_after.json": "evidence/mode_a_reattach/s1_5/netlist_after_layout.json",
+    "netlist_before.json": "evidence/mode_a_reattach/s1_5/netlist_before.json",
+    "snapshot.json": "s1_5 real_loop_report.beforeHash + s1_5 netlist_before.json (refs)"
+  },
+  "files": {
+    "evidence.json": {
+      "bytes": 14582,
+      "sha256": "48d64659e86f39debfe09365188b71502928fdfa37e04ee8436a1c206ca1d2a5"
+    },
+    "hazard.json": {
+      "bytes": 382,
+      "sha256": "3d781d9a4781553b99f100d7a9a18301e6a540ff1df51dfc4f0f622885235677"
+    },
+    "intent.json": {
+      "bytes": 1243,
+      "sha256": "f5ef958e83c20fdeae3a634036387738bbc67866f2efc2dfba156dfe57ab7c0b"
+    },
+    "netlist_after.json": {
+      "bytes": 39716,
+      "sha256": "85ea1004f05a5d2502d5ca892b6cf9b62280305c2704e044cbe3068cb0dff66b"
+    },
+    "netlist_before.json": {
+      "bytes": 39472,
+      "sha256": "2a6cca88fe5e7216c99d633e23b606cc5f1a4ee34006790bd6cf6801485256e0"
+    },
+    "snapshot.json": {
+      "bytes": 341,
+      "sha256": "dbe6c11027533f2679470189ee1675f67385e2e80c868ad71c9c09f697e08df8"
+    }
+  },
+  "schema": "s5-eval-snapshot/1"
+}

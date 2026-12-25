@@ -1,0 +1,9 @@
+{
+  "case": "E4",
+  "intent": "C3 同封装 0603 替料（100nF→1uF），不改网络拓扑；同时判定跨封装替料 U8(BMI270) 的结果",
+  "new_lcsc": "C15849",
+  "new_part": "CL10A105KB8NNNC",
+  "old_part": "CAP_PM",
+  "old_spec": "100nF 0603",
+  "ref": "C3"
+}

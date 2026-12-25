@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "REPLACE_REJECTED",
+    "message": "符号外框宽度偏差超过 5%（当前 110，目标 70）（目标器件 libraryUuid=0819f05c4eef4c71ace90d822a990e87 name=BMI270，当前器件 primitiveId=f62adedfc502a25c）"
+  },
+  "ok": false,
+  "requested": {
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "name": "BMI270"
+  },
+  "target_designator": "U8"
+}

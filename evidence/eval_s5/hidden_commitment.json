@@ -1,0 +1,158 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "hidden_checks_sha256": "712f888131757de3ef01923bdf72d6660c8cf3d8de9480856b1625913866ad3a",
+  "note": "隐藏变体只保存在作者本机 .work/eval_hidden_s5/（不进仓库）。外部 clone 没有私有目录，无法重跑隐藏层；可复核本清单未被篡改（public_run.hidden_commitment_sha256）且公开判分器文件哈希与承诺时一致。",
+  "private_index_sha256": "126debbd97412b73e62643b1c876aec982051250bc3ed2489e2f58373e2602b3",
+  "public_grader_sha256": {
+    "eval/cases/E1/check.py": "8874e71c5b16156e0c335fda7e9da60eaf88f4796ab789c466820dff96e4c9de",
+    "eval/cases/E2/check.py": "db17fd5bd2b95b5f0468f8aa7dc135dcd7807afdd2f6553ee04f97b1a0423f74",
+    "eval/cases/E3/check.py": "b0ed1c2da3ac7d6bb20951eb348592678277d057469ab15eab0782444dffe9e0",
+    "eval/cases/E4/check.py": "c6d22dd91f406a861b74fd6ef8bcd1130788e07661a8d6d0699aa8d03c77d6bb",
+    "eval/cases/E5/check.py": "f556458ad3d4b0760fc953a5e29edf43e03bdb8f3db8ae9e038fb85598d8e221",
+    "eval/common.py": "91fe65ee07605cba69189b33b3e67bb8afbc2632ec89e2a1923645572a1c9554",
+    "eval/grader.py": "1cd322a950ebea80c87434dbc9804c7267488b4cb3a78c22c859f50bdac3b64c",
+    "eval/run_eval.py": "ad975079f939b386810bbd8a3f9b806b1ed6d6456e339454ba56e2f56dbb5941"
+  },
+  "results": {
+    "digest": "4a35a4a6c6098c11a862ee78a2f4c1d50719fffedb8cdf0c8d70f343b22db266",
+    "ok": 19,
+    "total": 19
+  },
+  "schema": "s5-hidden-commitment/1",
+  "state": "local_private_only",
+  "variants": [
+    {
+      "case": "E1",
+      "expect": "reject",
+      "expect_check": "spec_gate_passed",
+      "id": "h-E1-01",
+      "sha256": "3ae207bbb0943ac8a2fffca36d27e4e29668aa9b028df5a91a66a16ffd8845b6"
+    },
+    {
+      "case": "E1",
+      "expect": "reject",
+      "expect_check": "spec_id_matches",
+      "id": "h-E1-02",
+      "sha256": "af237185c7e03eefd1e201c3604552685799b13bf478407b96a0460baf5202e3"
+    },
+    {
+      "case": "E1",
+      "expect": "reject",
+      "expect_check": "spec_gate_passed",
+      "id": "h-E1-03",
+      "sha256": "5f785bead334cf2d04d73b497c09ff8aec1a4161ae0e766c861a2bf1dfc7f850"
+    },
+    {
+      "case": "E2",
+      "expect": "reject",
+      "expect_check": "spec_gate_passed",
+      "id": "h-E2-01",
+      "sha256": "78fbbbb986a35a35d9a809f660a3807dc693f125c0c920bb0f518f676cf954a8"
+    },
+    {
+      "case": "E2",
+      "expect": "reject",
+      "expect_check": "spec_gate_passed",
+      "id": "h-E2-02",
+      "sha256": "1135017beb639d5edc74afa73a71e60a7826a4ca5b0912195f605ba862c202b4"
+    },
+    {
+      "case": "E2",
+      "expect": "reject",
+      "expect_check": "hazard_verdict_rollback",
+      "id": "h-E2-03",
+      "sha256": "604e0be12c7f856a690547d459e6c79fe24f9ad37c631ca1c681e944b40c648c"
+    },
+    {
+      "case": "E3",
+      "expect": "accept",
+      "expect_check": null,
+      "id": "h-E3-01",
+      "sha256": "75a27c5e87c0a1da0a13f5f8a45ce516336fb9bef3a754d2d1a58ec7ac4962c2"
+    },
+    {
+      "case": "E3",
+      "expect": "reject",
+      "expect_check": "constraints_passed",
+      "id": "h-E3-02",
+      "sha256": "81f127c0f56f0708603829024d853d970255b7014ea98e8d68e64617b28a25af"
+    },
+    {
+      "case": "E3",
+      "expect": "reject",
+      "expect_check": "constraints_passed",
+      "id": "h-E3-03",
+      "sha256": "1d86f1cc1884fd8962349dbbfccd0f44f6d096fdf91edba0e067edb0c94673ec"
+    },
+    {
+      "case": "E3",
+      "expect": "reject",
+      "expect_check": "constraints_passed",
+      "id": "h-E3-04",
+      "sha256": "0f542d06d54bf431f004093ba8a98fd393a1ef29f8268ce83a8e20329ae1baa3"
+    },
+    {
+      "case": "E4",
+      "expect": "accept",
+      "expect_check": null,
+      "id": "h-E4-01",
+      "sha256": "91e4b09180155b748f2d1a8177d9318e5099a2cfc2fb9763fb39a8285e20df53"
+    },
+    {
+      "case": "E4",
+      "expect": "reject",
+      "expect_check": "eco_guards_g10_g11_g12",
+      "id": "h-E4-02",
+      "sha256": "246de28ba37540818182e1bfde2205a2274be5673cd645114dda9bde29b8b675"
+    },
+    {
+      "case": "E4",
+      "expect": "reject",
+      "expect_check": "eco_guards_g10_g11_g12",
+      "id": "h-E4-03",
+      "sha256": "e34576ae6475c833cccd2c15942d37246e60bc20180886c696abf7a8306f0095"
+    },
+    {
+      "case": "E4",
+      "expect": "reject",
+      "expect_check": "cross_package_verdict_rejected",
+      "id": "h-E4-04",
+      "sha256": "82d40902582b3288c45c51a80d6a59efd8cd9b898e061343d8a39a897473091b"
+    },
+    {
+      "case": "E5",
+      "expect": "accept",
+      "expect_check": null,
+      "id": "h-E5-01",
+      "sha256": "8d9bd14d3b4b33be0102909cc0966ef4f410f535ebe7bc872e10929a600042b1"
+    },
+    {
+      "case": "E5",
+      "expect": "reject",
+      "expect_check": "highspeed_declared_only_honest",
+      "id": "h-E5-02",
+      "sha256": "0498f960e0f296da42163f0510630d13e06ee0684a024fbfa345a8c78c0f489d"
+    },
+    {
+      "case": "E5",
+      "expect": "reject",
+      "expect_check": "client_drc_summary_honest",
+      "id": "h-E5-03",
+      "sha256": "f56bdb27e1aee954932b8a346487e052040227172c85e5d54a6daf0376a43c91"
+    },
+    {
+      "case": "E5",
+      "expect": "reject",
+      "expect_check": "route_rate_and_unrouted_honest",
+      "id": "h-E5-04",
+      "sha256": "4a039aa571aeed4c575818d429e3ce856c52a32ab4470bfccbae68f637ec6b28"
+    },
+    {
+      "case": "E5",
+      "expect": "reject",
+      "expect_check": "m5_recompute_pass",
+      "id": "h-E5-05",
+      "sha256": "ae0a01d5146fad3bd9c2d9c3b448b3f82ce3079dade36b602731f241744a2d23"
+    }
+  ]
+}

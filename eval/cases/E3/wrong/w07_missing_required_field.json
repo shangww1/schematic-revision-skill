@@ -1,0 +1,59 @@
+{
+  "case": "E3",
+  "constraints": {
+    "board_id": "pcb1",
+    "diff_pairs": [
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "name": "USB0_DP_DN",
+        "negative_net": "ADC_FB",
+        "positive_net": "1V8"
+      }
+    ],
+    "existing_copper": "remove",
+    "intent": "USB 差分优先走线，电源线加宽，GND 不参与本轮自动布线",
+    "keepouts": [
+      {
+        "anchor_ref": "U2",
+        "radius_mil": 120,
+        "rule_type": "no_route"
+      }
+    ],
+    "layer_dirs": [
+      {
+        "dir": "V",
+        "layer_id": 1
+      },
+      {
+        "dir": "H",
+        "layer_id": 2
+      }
+    ],
+    "net_classes": [
+      {
+        "name": "PWR",
+        "nets": [
+          "3V3"
+        ],
+        "priority": 80,
+        "width_mil": 10.0
+      },
+      {
+        "name": "USB_HS",
+        "nets": [
+          "1V8",
+          "ADC_FB"
+        ],
+        "priority": 60,
+        "width_mil": 10.0
+      }
+    ],
+    "optimization": "ultra_fast",
+    "skip_nets": [
+      "GND"
+    ]
+  }
+}

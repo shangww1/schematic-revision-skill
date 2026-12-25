@@ -197,3 +197,10 @@ PUSH_CHECKLIST.md        推送前检查清单与失败处理
 - 扩展外部交互权限未启用时，`existsPathInFileSystem` 等文件系统探针会 `throw`；这不影响目录式工程的自动同步，也不作为落盘依据。
 - 工作副本必须每轮从母本重置（`workspace.reset_workspace`）。复用被污染的副本会让 "before" 失真，并使危险探针误报 `MISSED_HAZARD`。
 
+## 可选阶段 5：负结果与小基准（eval/）
+
+- **负结果**：`NEGATIVE_RESULTS.md` 按「结论 / 证据 / 根因 / 已试替代」四栏记录本项目 12 条真实负结果（改位号负对照、危险探针、未用球悬空被 ERC 拒、跨封装替料被拒、载体边界、非全板布通、客户端 Import Changes、高速 declared only、等），每条带证据路径与证据等级（`raw_json` / `report_section`），由 `eval/test_negative_results_evidence.py` 自动核对，防手抄漂移。
+- **小基准 `eval/`**：5 题（E1–E5），**离线确定性判分、0 LLM 裁判**（只调 `src/` 纯函数）；每题 = 意图 + 输入快照 + 检查脚本 + 期望判定。`python -m pytest eval/ -q` 跑参考解（5/5 通过）与内置负例（41/41 被判 FAIL）；`python eval/grader.py --answers <dir>` 可给外部答案打分。
+- **canary 与隐藏层**：公开题与判据全部公开并内嵌原创 canary（`eval/canary.txt`）；另有一组本地私有隐藏变体（不进仓库），仓库只留 `evidence/eval_s5/hidden_commitment.json` 的 SHA-256 承诺——外部可校验承诺未被篡改、公开判分器未被替换，但**不能重跑隐藏层**。
+- **未收录另一毕设项目的 InfoNCE 塌缩附录**（跨项目证据不在本仓库、外部不可核验），只记录本项目负结果；真人盲审未做，如实标在 `evidence/eval_s5/blind_review_record.json`。
+- 入口：`eval/README.md`。本阶段只新增 `eval/`、`NEGATIVE_RESULTS.md`、`evidence/eval_s5/`，不改代码冻结提交 `38fd767` 之后的源码目录。

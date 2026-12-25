@@ -1,0 +1,77 @@
+{
+  "schema": "pcb-mfg-offline/1",
+  "pcb": "PCB1.epcb2",
+  "pcbSha256": "1a83e2486241d345ef03cbed0a5c270229d7ae2589f239bccf85e7a8a8e12983",
+  "generatedAt": "2026-12-24T06:12:40.672Z",
+  "counts": {
+    "pads": 328,
+    "tracks": 0,
+    "vias": 0
+  },
+  "vias": [],
+  "thtPads": [
+    {
+      "ref": "J4",
+      "num": "1",
+      "net": "3V3",
+      "hole": 40
+    },
+    {
+      "ref": "J4",
+      "num": "2",
+      "net": "SWDIO",
+      "hole": 40
+    },
+    {
+      "ref": "J4",
+      "num": "3",
+      "net": "SWCLK",
+      "hole": 40
+    },
+    {
+      "ref": "J4",
+      "num": "4",
+      "net": "NRST",
+      "hole": 40
+    },
+    {
+      "ref": "J4",
+      "num": "5",
+      "net": "GND",
+      "hole": 40
+    },
+    {
+      "ref": "J4",
+      "num": "6",
+      "net": "SWO",
+      "hole": 40
+    },
+    {
+      "ref": "J5",
+      "num": "1",
+      "net": "UART_TX",
+      "hole": 40
+    },
+    {
+      "ref": "J5",
+      "num": "2",
+      "net": "UART_RX",
+      "hole": 40
+    },
+    {
+      "ref": "J5",
+      "num": "3",
+      "net": "GND",
+      "hole": 40
+    }
+  ],
+  "padsByLayer": {
+    "1": 319,
+    "12": 9
+  },
+  "smdByLayer": {
+    "1": 319,
+    "2": 0
+  },
+  "tier": "offline-parse"
+}

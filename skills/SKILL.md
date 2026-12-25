@@ -135,3 +135,8 @@ RUN_REAL_LLM_PCB=1 pytest pcb_cases/test_pcb_m4_constraints.py -q  # 真实 LLM 
 
 ### 官方面向 Agent 的接入方式（本项目选型）
 CLI 直连（`lceda-pro open/invoke/session close`，已用）为核心；MCP server / Run API Gateway / `easyeda-api` Skill 只写文档、不进核心（多一层依赖、破坏证据链，详见总计划 §2.5）。
+
+## 负结果与小基准（阶段 5）
+
+- 负结果：`NEGATIVE_RESULTS.md`（12 条四栏，带证据路径与证据等级）。
+- 离线小基准：`eval/`（5 题 E1–E5，0 LLM 裁判）；跑 `python -m pytest eval/ -q`，或 `python eval/grader.py --answers <dir>` 给外部答案打分；说明见 `eval/README.md`。

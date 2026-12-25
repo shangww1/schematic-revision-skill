@@ -1,0 +1,24 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "case": "E1",
+  "derived_from": {
+    "evidence.json": "evidence_from_report(evidence/real_loop_report.json, evidence/negative_control.json)",
+    "intent.json": "evidence/real_loop_report.json#intent",
+    "snapshot.json": "evidence/real_loop_report.json#beforeHash + evidence/netlist_before.json (refs)"
+  },
+  "files": {
+    "evidence.json": {
+      "bytes": 10709,
+      "sha256": "0a17e17a2047d555f553bf823cef35acaefc27d6f2b46c03826500fb14e0862f"
+    },
+    "intent.json": {
+      "bytes": 1126,
+      "sha256": "6730bc97f530fa2c5f853155a47097d8c5c0f46347520d55a0214fead5b794f0"
+    },
+    "snapshot.json": {
+      "bytes": 341,
+      "sha256": "dbe6c11027533f2679470189ee1675f67385e2e80c868ad71c9c09f697e08df8"
+    }
+  },
+  "schema": "s5-eval-snapshot/1"
+}

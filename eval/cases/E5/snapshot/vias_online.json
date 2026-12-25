@@ -1,0 +1,14 @@
+{
+  "action": "vias",
+  "generatedAt": "2026-12-24T06:12:36.272Z",
+  "open": {
+    "pcbCount": 1,
+    "tabId": "da68d212ed24c400@d57c645bc8c0d49094d842737f31522d4ee375cc6f872bd1c927f2c0f86754f1",
+    "ready": true,
+    "activated": true,
+    "pcbName": "PCB1"
+  },
+  "count": 0,
+  "sample": [],
+  "ok": true
+}

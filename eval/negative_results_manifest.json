@@ -1,0 +1,156 @@
+{
+  "schema": "s5-negative-results/1",
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "doc": "NEGATIVE_RESULTS.md",
+  "note": "NEGATIVE_RESULTS.md 的机器可读单一真相源：每条断言由 eval/test_negative_results_evidence.py 对照磁盘证据逐条校验（防手抄漂移）。level=raw_json 表示有原始 JSON 日志；level=report_section 表示只有报告小节的过程记录、无独立原始日志，绝不伪造 JSON。",
+  "items": [
+    {
+      "id": "N01",
+      "title": "U7 位号负对照必须拦下（diff≠0、can_save=false）",
+      "evidence_path": "evidence/negative_control.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "status", "expected": "PASS"},
+        {"json_path": "mutated_ref", "expected": "U7"},
+        {"json_path": "probe_ref", "expected": "U7_PROBE"},
+        {"json_path": "diff.equivalent", "expected": false},
+        {"json_path": "can_save", "expected": false}
+      ]
+    },
+    {
+      "id": "N02",
+      "title": "U2 危险探针：不重连裸搬 → ROLLBACK（有线引脚 8→0、端点 77→69）",
+      "evidence_path": "evidence/layout_hazard_probe.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "verdict", "expected": "ROLLBACK"},
+        {"json_path": "hazard_ref", "expected": "U2"},
+        {"json_path": "wiredPins.before", "expected": 8},
+        {"json_path": "wiredPins.after", "expected": 0},
+        {"json_path": "netlistStats.after.endpoints", "expected": 69},
+        {"json_path": "diff.equivalent", "expected": false}
+      ]
+    },
+    {
+      "id": "N03",
+      "title": "未用球真正悬空被 ERC/PCB 拒（88×E001、D007×88）；原始探针单次 JSON 未归档",
+      "evidence_path": "evidence/hs_bga/s4/s4_report.md",
+      "level": "report_section",
+      "assertions": [
+        {"md_contains": "E001 ×88"},
+        {"md_contains": "D007 ×88"}
+      ],
+      "corroborating": [
+        {"evidence_path": "evidence/hs_bga/pcb/client_drc.json",
+         "json_path": "result.byRule.Import Changes", "expected": 1}
+      ]
+    },
+    {
+      "id": "N04",
+      "title": "跨封装替料被拒 REPLACE_REJECTED（符号外框宽偏差 110→70 超 5%）",
+      "evidence_path": "evidence/eco/s0_target_BMI270.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "replace.ok", "expected": false},
+        {"json_path": "replace.error.code", "expected": "REPLACE_REJECTED"},
+        {"json_path": "replace.error.message", "contains": "符号外框宽度偏差超过 5%"}
+      ]
+    },
+    {
+      "id": "N05",
+      "title": "Mode A 载波限制：safe-carrier 只移动 0 引脚 MH1；move+reattach 仅验证 U2 单器件",
+      "evidence_path": "evidence/real_loop_report.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "layoutDecision.layout_ref", "expected": "MH1"},
+        {"json_path": "layoutDecision.layout_ref_source", "expected": "no_pinned_scope_refs"}
+      ],
+      "corroborating": [
+        {"evidence_path": "evidence/mode_a_reattach/s1_5/real_loop_report.json",
+         "json_path": "layoutDecision.mode", "expected": "move+reattach"},
+        {"evidence_path": "evidence/mode_a_reattach/s1_5/real_loop_report.json",
+         "json_path": "layoutDecision.moved_ref", "expected": "U2"}
+      ]
+    },
+    {
+      "id": "N06",
+      "title": "非全板布通：11/14 = 78.57%，SD_D0 2/3、SD_D1 1/3",
+      "evidence_path": "evidence/hs_bga/pcb/commit/route_rate_after.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "totals.required", "expected": 14},
+        {"json_path": "totals.routed", "expected": 11},
+        {"json_path": "totals.rate", "expected": 0.7857},
+        {"json_path": "totals.unroutedNets", "expected": ["SD_D0", "SD_D1"]},
+        {"json_path": "nets", "where": {"net": "SD_D0"}, "expected": {"required": 3, "routed": 2}},
+        {"json_path": "nets", "where": {"net": "SD_D1"}, "expected": {"required": 3, "routed": 1}}
+      ]
+    },
+    {
+      "id": "N07",
+      "title": "客户端 DRC：placement-only 328 No Connection + 1 Import Changes",
+      "evidence_path": "evidence/hs_bga/pcb/client_drc.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "result.byRule.Common", "expected": 328},
+        {"json_path": "result.byRule.Import Changes", "expected": 1},
+        {"json_path": "result.byType.No Connection", "expected": 328},
+        {"json_path": "result.byType.Netlist Error", "expected": 1}
+      ]
+    },
+    {
+      "id": "N08",
+      "title": "高速五报告 declared only：12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对",
+      "evidence_path": "evidence/hs_bga/s2/summary.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "scope.declaredOnly", "expected": true},
+        {"json_path": "tiers.crosstalk", "expected": "no_copper"},
+        {"json_path": "scope.measurable.impedance.count", "expected": 12},
+        {"json_path": "scope.measurable.diffPairs.count", "expected": 2},
+        {"json_path": "scope.measurable.lengthGroups.count", "expected": 3},
+        {"json_path": "scope.measurable.referencePlanes.count", "expected": 2},
+        {"json_path": "scope.requires_copper.crosstalk.count", "expected": 0}
+      ]
+    },
+    {
+      "id": "N09",
+      "title": "阶段 4 首把方舟 key 400 InvalidSubscription（账号无有效 CodingPlan 订阅）",
+      "evidence_path": "evidence/hs_bga/s4/s4_report.md",
+      "level": "report_section",
+      "assertions": [
+        {"md_contains": "InvalidSubscription"}
+      ]
+    },
+    {
+      "id": "N10",
+      "title": "连续 EDA 会话未释放 → rollback OPEN not_activated + M5 gerber 240 s 超时",
+      "evidence_path": "evidence/hs_bga/s4/s4_report.md",
+      "level": "report_section",
+      "assertions": [
+        {"md_contains": "not_activated"},
+        {"md_contains": "240 s"}
+      ]
+    },
+    {
+      "id": "N11",
+      "title": "模型参数兼容失败：kimi 系列 temperature=0 报 400；glm 思考截断 finish_reason=length",
+      "evidence_path": "evidence/cross_model.md",
+      "level": "report_section",
+      "assertions": [
+        {"md_contains": "temperature"},
+        {"md_contains": "finish_reason=length"}
+      ]
+    },
+    {
+      "id": "N12",
+      "title": "宿主 safe-delete shim 拦截 pytest 清理导致假失败（实跑 COMMIT）",
+      "evidence_path": "evidence/hs_bga/s4/regression_report.json",
+      "level": "raw_json",
+      "assertions": [
+        {"json_path": "note", "contains": "safe-delete"},
+        {"json_path": "note", "contains": "CODEBUDDY_SAFE_DELETE_ENABLED=0"}
+      ]
+    }
+  ]
+}

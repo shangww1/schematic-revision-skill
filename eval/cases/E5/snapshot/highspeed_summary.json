@@ -1,0 +1,84 @@
+{
+  "counts": {
+    "crosstalkPairs": 0,
+    "diffPairs": 2,
+    "impedance": 12,
+    "lengthGroups": 3,
+    "referencePlanes": 2
+  },
+  "schema": "hs-summary/1",
+  "scope": {
+    "declaredOnly": true,
+    "declaredOnlyScope": "12 阻抗 / 2 差分对 / 3 等长组 / 2 参考平面 / 0 串扰对",
+    "measurable": {
+      "diffPairs": {
+        "basis": "declared gap/targetZdiff + solved 表",
+        "count": 2
+      },
+      "impedance": {
+        "basis": "declared 目标 + solvedPerLayer 公式解算（IPC-2141 闭式近似，非 2D 场解）",
+        "count": 12
+      },
+      "lengthGroups": {
+        "basis": "declared toleranceMil（声明容差，未量实测长度）",
+        "count": 3
+      },
+      "referencePlanes": {
+        "basis": "declared net/layer（声明层与网）",
+        "count": 2
+      }
+    },
+    "requires_copper": {
+      "crosstalk": {
+        "count": 0,
+        "needs": "实际相邻走线几何 → 串扰对"
+      },
+      "diffPairs": {
+        "count": 2,
+        "needs": "实测走线 → 实测差分阻抗"
+      },
+      "impedance": {
+        "count": 12,
+        "needs": "实测铜几何（线宽/铜厚/介质）→ 实测 Z0"
+      },
+      "lengthGroups": {
+        "count": 3,
+        "needs": "实测走线端点 → 实测等长偏差"
+      },
+      "referencePlanes": {
+        "count": 2,
+        "needs": "实际铺铜 → 覆盖/缺口"
+      }
+    }
+  },
+  "tiers": {
+    "crosstalk": "no_copper",
+    "diffPair": [
+      "declared only",
+      "declared only"
+    ],
+    "impedance": [
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only",
+      "declared only"
+    ],
+    "lengthMatch": [
+      "declared only",
+      "declared only",
+      "declared only"
+    ],
+    "referencePlane": [
+      "declared only",
+      "declared only"
+    ]
+  }
+}

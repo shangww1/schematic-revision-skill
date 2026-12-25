@@ -46,7 +46,9 @@
 | `Oarf203/Reda`（GitHub 公开页面） | 仅读公开 README/docs | 仅作对比参考；其 CABA/忙碌海狸草案经评审**不进入本项目路径**（仅只读浏览公开页面，未克隆） |
 
 > 记录时间：2026-12-22。若后续新增任何参考来源，须在此登记并写明"仅思路"或"vendored（附许可原文）"。
+>
+> 阶段 5 补充（2026-12-25）：`eval/` 的 canary 与双许可（CC BY 4.0 + MIT）**仅为结构思路借鉴**，`eval/` 全部题面/判分代码/快照派生文件与 canary 字符串（`eval/canary.txt`）均为本项目原创生成，未复制 `Chip-First-Exam` 或任何第三方的代码、题目、数据、canary 或许可证文件。
 
 ## 不属于第三方代码的部分
 
-`src/`、`cases/`、`evidence/`、`skills/`、`README.md`、`ACCEPTANCE.md` 均为本项目原创实现。
+`src/`、`cases/`、`eval/`、`evidence/`、`skills/`、`README.md`、`ACCEPTANCE.md` 均为本项目原创实现。

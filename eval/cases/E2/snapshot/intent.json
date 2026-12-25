@@ -1,0 +1,57 @@
+{
+  "assertions": [
+    {
+      "rule": "仅调整元件位置，不新增、删除或改接任何网络连接，网表保持等价",
+      "type": "netlist_equivalent"
+    },
+    {
+      "rule": "仅允许移动 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7，其余器件位置不变",
+      "type": "scope_only"
+    },
+    {
+      "rule": "I2C_SCL 与 I2C_SDA 的端点成员集合改版前后保持一致",
+      "type": "net_unchanged"
+    }
+  ],
+  "derived_fields": [
+    "locked_nets"
+  ],
+  "fallback_reason": null,
+  "intent": "把 I2C 相关器件聚拢，其它别动",
+  "is_layout_only": true,
+  "locked_nets": [
+    "3V3",
+    "BTN_A",
+    "BTN_B",
+    "EN_RESET",
+    "GND",
+    "I2C_SCL",
+    "I2C_SDA",
+    "IMU1_INT",
+    "IMU2_INT",
+    "LED_A",
+    "LED_DRV",
+    "NC",
+    "UART_RX",
+    "UART_TX",
+    "VBUS_5V",
+    "VBUS_SENSE"
+  ],
+  "modules": [
+    "I2C"
+  ],
+  "rationale": "意图为纯布局调整：将 I2C_SCL/I2C_SDA 上的 J2、R1、R2、U2、U3、U7 聚拢摆放。不改动任何连接，网表等价，其它器件与网络位置保持原样。",
+  "scope_nets": [
+    "I2C_SCL",
+    "I2C_SDA"
+  ],
+  "scope_refs": [
+    "J2",
+    "R1",
+    "R2",
+    "U2",
+    "U3",
+    "U7"
+  ],
+  "source": "llm"
+}

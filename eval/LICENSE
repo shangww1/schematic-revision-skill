@@ -1,0 +1,41 @@
+eval/ 小基准的双许可声明（自建声明文本；范围为 eval/ 目录，不改变仓库其余部分的既有口径）
+====================================================================================
+
+1) 题面、说明与派生快照（eval/cases/*/prompt.md、snapshot/manifest.json 等）
+   → 采用 CC BY 4.0（署名 4.0 国际）：
+     https://creativecommons.org/licenses/by/4.0/
+   署名：schematic-revision-skill 项目（https://github.com/shangww1/schematic-revision-skill）
+
+2) 判分代码（eval/*.py、eval/cases/*/check.py）
+   → 采用 MIT 许可：
+
+   Copyright (c) 2026 schematic-revision-skill contributors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3) 源自真实 EDA 导出数据的快照（如 E5 的制造导出文件、E2/E4 的网表）
+   按上游证据原始口径引用，不扩大许可范围；其来源可在各题 snapshot/manifest.json
+   的 derived_from 与仓库 evidence/ 下对应文件查到。
+
+说明
+----
+- 本仓库整体没有根 LICENSE；本声明只覆盖 eval/ 目录。
+- eval/canary.txt 与各 prompt.md 内嵌的 EVAL5_CANARY_XXXXXXXX 是本项目现场生成的
+  原创防污染标记；公开题 + canary + 双许可的「结构思路」参考了公开基准的公开做法，
+  但未复制任何第三方的代码、题目、数据、canary 字符串或许可证文件。

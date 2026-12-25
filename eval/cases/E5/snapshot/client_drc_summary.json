@@ -1,0 +1,13 @@
+{
+  "byRule": {
+    "Common": 328,
+    "Import Changes": 1
+  },
+  "byType": {
+    "Netlist Error": 1,
+    "No Connection": 328
+  },
+  "failedItems": 0,
+  "state": "failed",
+  "totalCount": 329
+}

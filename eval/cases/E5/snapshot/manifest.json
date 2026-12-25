@@ -1,0 +1,57 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "case": "E5",
+  "derived_from": {
+    "client_drc_summary.json": "evidence/hs_bga/pcb/client_drc.json#result 摘要（byRule/byType/failedItems/totalCount/state）",
+    "gerber.zip|layers.json|netlist_online.json|offline_pad_netlist.json|offline_facts.json|bom.csv|pnp.csv|vias_online.json": "evidence/hs_bga/pcb/m5/manufacture/* (原样复制)",
+    "highspeed_summary.json": "evidence/hs_bga/s2/summary.json（剥离 generatedAt/pcb）",
+    "route_rate_after.json": "evidence/hs_bga/pcb/commit/route_rate_after.json（剥离 generatedAt）"
+  },
+  "files": {
+    "bom.csv": {
+      "bytes": 1069,
+      "sha256": "fc55c72bd09acf52693a77a13acbc3281ad72a10386e565c9ec877b88b2617d6"
+    },
+    "client_drc_summary.json": {
+      "bytes": 195,
+      "sha256": "ba29d589349002ec00a588a69844878b2d8d68f4e23686a58960c6bf71bc7e44"
+    },
+    "gerber.zip": {
+      "bytes": 41618,
+      "sha256": "01fe5737d9528a30378bda7d7f34b0b951e4da11d96f0f00ac24f837e7a35ca0"
+    },
+    "highspeed_summary.json": {
+      "bytes": 2023,
+      "sha256": "9e0b60ca703daaaea085fa8a5c60b4ea6d84f1456d548bdbd1ac8708f90127b5"
+    },
+    "layers.json": {
+      "bytes": 27738,
+      "sha256": "28d11941d646b2e7ed2832aa44d3bbd933cba7ea45b0d3e9679adf860c1793ab"
+    },
+    "netlist_online.json": {
+      "bytes": 110472,
+      "sha256": "e02671e6010ff54774fc165cdd45bd887059ea9cff60253dd2e3118d7d346126"
+    },
+    "offline_facts.json": {
+      "bytes": 1208,
+      "sha256": "8afa5bfeae555a2b9ec7617e7224c018863585897f5b1f35c78815d1be2646c2"
+    },
+    "offline_pad_netlist.json": {
+      "bytes": 36384,
+      "sha256": "f8be277d82ae87d94bc22b5fbe4df94c06589cf2cc7d9233a9fd499e11baacfa"
+    },
+    "pnp.csv": {
+      "bytes": 10490,
+      "sha256": "bb247d12863110a9963c7f0d5ab8500109cd1877c889577a3c9c734dc1a1945e"
+    },
+    "route_rate_after.json": {
+      "bytes": 2438,
+      "sha256": "adc5b58514fdedc80ef123ebf1f5afd19b200da52f02a6fe6b1f63fbd12f6ac5"
+    },
+    "vias_online.json": {
+      "bytes": 310,
+      "sha256": "05f90545349bac73676155e9fb23eb3be49ecc221f80c5825f42c7eb037a0d54"
+    }
+  },
+  "schema": "s5-eval-snapshot/1"
+}

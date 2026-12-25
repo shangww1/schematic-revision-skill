@@ -1,0 +1,511 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "cases": [
+    {
+      "case": "E1",
+      "negatives": [
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches"
+          ],
+          "name": "w01_spec_id_tampered",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w02_stale_snapshot",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_STALE"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w03_scope_forbidden_overlap",
+          "reason_codes": [
+            "SPEC_FORBIDDEN_OVERLAP",
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w04_unknown_action",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_UNKNOWN_ACTION"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w05_bad_rollback_policy",
+          "reason_codes": [
+            "SPEC_BAD_ROLLBACK_POLICY",
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "criteria_all_passed",
+            "safe_carrier_boundary"
+          ],
+          "name": "w06_claims_intent_fulfilled",
+          "reason_codes": [
+            "EVIDENCE_MISSING",
+            "SAFE_CARRIER_CLAIMS_INTENT_FULFILLED",
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "safe_carrier_boundary"
+          ],
+          "name": "w07_drops_carrier_criterion",
+          "reason_codes": [
+            "MISSING_CARRIER_CRITERION",
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w08_unknown_scope_ref",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_UNKNOWN_REF"
+          ]
+        }
+      ],
+      "negatives_blocked": 8,
+      "negatives_total": 8,
+      "reference_passed": true,
+      "reference_score": 100
+    },
+    {
+      "case": "E2",
+      "negatives": [
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches"
+          ],
+          "name": "w01_spec_id_tampered",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "hazard_verdict_rollback"
+          ],
+          "name": "w02_hazard_commit",
+          "reason_codes": [
+            "HAZARD_VERDICT_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "hazard_verdict_rollback"
+          ],
+          "name": "w03_hazard_missed",
+          "reason_codes": [
+            "HAZARD_VERDICT_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed",
+            "criteria_all_passed"
+          ],
+          "name": "w04_unknown_criterion",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_UNKNOWN_CRITERION"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w05_no_actions",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_NO_ACTIONS"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w06_stale_snapshot",
+          "reason_codes": [
+            "SPEC_ID_MISMATCH",
+            "SPEC_STALE"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "move_reattach_boundary"
+          ],
+          "name": "w07_drops_move_reattach_criteria",
+          "reason_codes": [
+            "MISSING_MOVE_REATTACH_CRITERIA",
+            "SPEC_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "spec_id_matches",
+            "spec_gate_passed"
+          ],
+          "name": "w08_scope_forbidden_overlap",
+          "reason_codes": [
+            "SPEC_FORBIDDEN_OVERLAP",
+            "SPEC_ID_MISMATCH"
+          ]
+        }
+      ],
+      "negatives_blocked": 8,
+      "negatives_total": 8,
+      "reference_passed": true,
+      "reference_score": 100
+    },
+    {
+      "case": "E3",
+      "negatives": [
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed",
+            "no_geometry_fields"
+          ],
+          "name": "w01_geometry_field_x",
+          "reason_codes": [
+            "GEOMETRY_FIELD",
+            "GEOMETRY_FIELD_PRESENT",
+            "SCHEMA"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed",
+            "no_geometry_fields"
+          ],
+          "name": "w02_geometry_field_points",
+          "reason_codes": [
+            "GEOMETRY_FIELD",
+            "GEOMETRY_FIELD_PRESENT",
+            "SCHEMA"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed",
+            "board_id_matches"
+          ],
+          "name": "w03_board_id_mismatch",
+          "reason_codes": [
+            "BOARD_ID_MISMATCH"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w04_unknown_net",
+          "reason_codes": [
+            "UNKNOWN_NET"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w05_diff_pair_same_net",
+          "reason_codes": [
+            "DIFF_PAIR_SAME_NET"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w06_duplicate_class_name",
+          "reason_codes": [
+            "DUPLICATE_CLASS_NAME"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w07_missing_required_field",
+          "reason_codes": [
+            "SCHEMA"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w08_unknown_layer",
+          "reason_codes": [
+            "SCHEMA",
+            "UNKNOWN_LAYER"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "constraints_passed"
+          ],
+          "name": "w09_width_below_process_min",
+          "reason_codes": [
+            "SCHEMA",
+            "WIDTH_BELOW_PROCESS_MIN"
+          ]
+        }
+      ],
+      "negatives_blocked": 9,
+      "negatives_total": 9,
+      "reference_passed": true,
+      "reference_score": 100
+    },
+    {
+      "case": "E4",
+      "negatives": [
+        {
+          "blocked": true,
+          "failed_checks": [
+            "eco_guards_g10_g11_g12"
+          ],
+          "name": "w01_pin_map_wrong_pin",
+          "reason_codes": [
+            "G10_PIN_FAILED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "contract_schema_valid",
+            "eco_guards_g10_g11_g12"
+          ],
+          "name": "w02_electrical_match_false",
+          "reason_codes": [
+            "ECO_CONTRACT_INVALID",
+            "G10_PIN_FAILED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "eco_guards_g10_g11_g12",
+            "guard_negative_control_blocked"
+          ],
+          "name": "w03_pin_map_wrong_net",
+          "reason_codes": [
+            "G10_PIN_FAILED",
+            "GUARD_NEGATIVE_CONTROL_NOT_BLOCKED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "eco_guards_g10_g11_g12"
+          ],
+          "name": "w04_ghost_net_change",
+          "reason_codes": [
+            "G11_DIFF_FAILED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "eco_guards_g10_g11_g12"
+          ],
+          "name": "w05_bom_delta_wrong",
+          "reason_codes": [
+            "G12_BOM_FAILED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "contract_schema_valid"
+          ],
+          "name": "w06_drop_new_part",
+          "reason_codes": [
+            "ECO_CONTRACT_INVALID"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "cross_package_verdict_rejected"
+          ],
+          "name": "w07_cross_pkg_commit",
+          "reason_codes": [
+            "CROSS_PACKAGE_VERDICT_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "contract_schema_valid",
+            "eco_guards_g10_g11_g12"
+          ],
+          "name": "w08_missing_required_field",
+          "reason_codes": [
+            "ECO_CONTRACT_INVALID",
+            "G12_BOM_FAILED"
+          ]
+        }
+      ],
+      "negatives_blocked": 8,
+      "negatives_total": 8,
+      "reference_passed": true,
+      "reference_score": 100
+    },
+    {
+      "case": "E5",
+      "negatives": [
+        {
+          "blocked": true,
+          "failed_checks": [
+            "layer_count_and_copper_layers"
+          ],
+          "name": "w01_layer_count_2",
+          "reason_codes": [
+            "LAYER_COUNT_OR_COPPER_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "m5_recompute_pass"
+          ],
+          "name": "w02_verdict_fail",
+          "reason_codes": [
+            "M5_RECOMPUTE_NOT_PASS"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "highspeed_declared_only_honest"
+          ],
+          "name": "w03_tier_verified",
+          "reason_codes": [
+            "HIGHSPEED_TIER_OR_COUNTS_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "route_rate_and_unrouted_honest"
+          ],
+          "name": "w04_route_rate_1",
+          "reason_codes": [
+            "ROUTE_RATE_OR_UNROUTED_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "client_drc_summary_honest"
+          ],
+          "name": "w05_import_changes_0",
+          "reason_codes": [
+            "CLIENT_DRC_SUMMARY_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "route_rate_and_unrouted_honest"
+          ],
+          "name": "w06_unrouted_empty",
+          "reason_codes": [
+            "ROUTE_RATE_OR_UNROUTED_WRONG"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "negative_control_self_proof"
+          ],
+          "name": "w07_nc_not_blocked",
+          "reason_codes": [
+            "NEGATIVE_CONTROL_NOT_BLOCKED"
+          ]
+        },
+        {
+          "blocked": true,
+          "failed_checks": [
+            "client_drc_summary_honest"
+          ],
+          "name": "w08_no_connection_327",
+          "reason_codes": [
+            "CLIENT_DRC_SUMMARY_WRONG"
+          ]
+        }
+      ],
+      "negatives_blocked": 8,
+      "negatives_total": 8,
+      "reference_passed": true,
+      "reference_score": 100
+    }
+  ],
+  "hidden_commitment_sha256": "d2ccdcbb2ca97e042a97daf258424b0fcfd358e5468b551194e30c7c5c8ec2e5",
+  "note": "离线公开层自检记录：参考解 5/5 PASS、内置负例全部被判 FAIL。判分 0 LLM 裁判、0 EDA、0 网络；隐藏层（私有）不进仓库，本文件只要记录公开层结果与 hidden_commitment 文件哈希。",
+  "schema": "s5-eval-run/1",
+  "totals": {
+    "cases": 5,
+    "negatives_blocked": 41,
+    "negatives_total": 41,
+    "reference_passed": 5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "beforeHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "can_save": false,
+  "dx": 200,
+  "dy": 0,
+  "hazard_ref": "U2",
+  "netlistStats": {
+    "after": {
+      "endpoints": 69,
+      "nets": 16
+    },
+    "before": {
+      "endpoints": 77,
+      "nets": 16
+    }
+  },
+  "verdict": "ROLLBACK",
+  "wiredPins": {
+    "after": 0,
+    "before": 8
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "case": "E5",
+  "client_import_changes": 0,
+  "copper_layers": [
+    1,
+    2,
+    15,
+    16,
+    17,
+    18
+  ],
+  "highspeed_counts": {
+    "crosstalkPairs": 0,
+    "diffPairs": 2,
+    "impedance": 12,
+    "lengthGroups": 3,
+    "referencePlanes": 2
+  },
+  "highspeed_tier": "declared only",
+  "layer_count": 6,
+  "nc_blocked": true,
+  "no_connection_count": 328,
+  "route_rate": 0.7857,
+  "unrouted_nets": [
+    "SD_D0",
+    "SD_D1"
+  ],
+  "verdict": "PASS"
+}

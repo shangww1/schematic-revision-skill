@@ -1,0 +1,29 @@
+{
+  "canary": "EVAL5_CANARY_57BF57D2",
+  "case": "E4",
+  "derived_from": {
+    "cross_package_probe.json": "evidence/eco/s0_target_BMI270.json#replace (子集)",
+    "netlist_after.json": "evidence/eco_stage4/eco-s4-3675782/netlist_after.json",
+    "netlist_before.json": "evidence/eco_stage4/eco-s4-3675782/netlist_before.json",
+    "task.json": "evidence/eco_stage4/eco-s4-3675782/eco_contract_final.json + 意图说明"
+  },
+  "files": {
+    "cross_package_probe.json": {
+      "bytes": 393,
+      "sha256": "376e8f669b0b45e708b592349b7ad2ea10c0c24e4196546240bd4ddf406b31c6"
+    },
+    "netlist_after.json": {
+      "bytes": 40341,
+      "sha256": "7d8b747d68b0aed6a361b26679220d426d9decb25da294673592c687efa2f1b1"
+    },
+    "netlist_before.json": {
+      "bytes": 39472,
+      "sha256": "80f84b93d8bf416bce1e2b82b5453d357c4d8cf39aa054f2b88f6f33f54319f5"
+    },
+    "task.json": {
+      "bytes": 272,
+      "sha256": "ca6a5d6d264aa888f0ca62438be6206b98faa8914eeb1f53b97bb8be4d71b04d"
+    }
+  },
+  "schema": "s5-eval-snapshot/1"
+}

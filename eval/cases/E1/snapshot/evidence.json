@@ -1,0 +1,407 @@
+{
+  "beforeHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "diskEvidence": {
+    "authoritativeRule": "落盘结论以 postSave vs 只读母本 的内容哈希差异为准；changedOnSaveWindow 可能为空，因为双向同步会在 mutate 阶段提前写盘。",
+    "changedOnSaveWindow": [],
+    "differsFromPristine": [
+      "pen_mb.eprj3",
+      "sch/Schematic1/P1.esch2",
+      "sch/Schematic1/Schematic1.ecfg"
+    ],
+    "method": "sha256 fingerprints: pristine -> preRun -> preSave -> postSave",
+    "note": "save_and_probe 的 probeError 只说明扩展外部交互权限未启用，不作为落盘依据，也不妨碍目录式工程的自动同步。",
+    "persisted": true,
+    "postSaveManifest": {
+      "pen_mb.eprj3": {
+        "mtime": 1797653685.375,
+        "sha256": "ed8f089005dd96968ad6de313008fda31a7bd342b10c95214063ff507afd2e7a",
+        "size": 1699
+      },
+      "sch/Schematic1/P1.esch2": {
+        "mtime": 1797653685.047,
+        "sha256": "fff3d7dc242ed5f0594c78abd0297273c652a8039e7fd0f52d896aa6817d84f9",
+        "size": 513026
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "mtime": 1797653665.407,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431",
+        "size": 304
+      }
+    },
+    "preRunManifest": {
+      "pen_mb.eprj3": {
+        "mtime": 1797653647.032,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec",
+        "size": 1699
+      },
+      "sch/Schematic1/P1.esch2": {
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4",
+        "size": 506461
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c",
+        "size": 306
+      }
+    },
+    "preSaveManifest": {
+      "pen_mb.eprj3": {
+        "mtime": 1797653685.375,
+        "sha256": "ed8f089005dd96968ad6de313008fda31a7bd342b10c95214063ff507afd2e7a",
+        "size": 1699
+      },
+      "sch/Schematic1/P1.esch2": {
+        "mtime": 1797653685.047,
+        "sha256": "fff3d7dc242ed5f0594c78abd0297273c652a8039e7fd0f52d896aa6817d84f9",
+        "size": 513026
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "mtime": 1797653665.407,
+        "sha256": "1e46b8485e580e09ddbdabc61a9a28cdf81703d5fc7f9a128c51c5673ad69431",
+        "size": 304
+      }
+    },
+    "pristineManifest": {
+      "pen_mb.eprj3": {
+        "mtime": 1797653647.032,
+        "sha256": "3072978e1470f7299da31f20026cf7865cbf3079e095dfe238173a71dc7ce6ec",
+        "size": 1699
+      },
+      "sch/Schematic1/P1.esch2": {
+        "mtime": 1797653647.029,
+        "sha256": "3f01662a408926b8fac7473c6badb1b7e6baff07812db1fb49426a79743f47d4",
+        "size": 506461
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "mtime": 1797653647.026,
+        "sha256": "b164c4ff174bc0284a3f7357c0b154d13f4b1e42607b7907a7269d3286103e0c",
+        "size": 306
+      }
+    },
+    "saveProbeRaw": {
+      "diskFile": "<REPO>//.work//runs//closed-loop-3648306//pen_mb//pen_mb.eprj3",
+      "existsInFileSystem": true,
+      "note": "save() true is NOT trusted; Python-side .esch2 size/mtime/sha256 readback is mandatory",
+      "probeError": null,
+      "saved": true
+    }
+  },
+  "drc": {
+    "baselineErrorCount": 0,
+    "errorCount": 0,
+    "gate": true,
+    "newErrors": [],
+    "warnCount": 0
+  },
+  "guards": {
+    "assertions": [
+      {
+        "ok": true,
+        "rule": "仅调整 I2C 相关器件的摆放位置，所有网络的成员集合与连接关系保持完全一致",
+        "type": "netlist_equivalent"
+      },
+      {
+        "ok": null,
+        "rule": "只允许移动 J2、R1、R2、U2、U3、U7 中属于 I2C 网络的器件，其它位号不得移动或修改",
+        "type": "scope_only"
+      }
+    ],
+    "assertions_ok": true,
+    "can_save": true,
+    "passed": true,
+    "readback": {
+      "after_write_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "before_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+      "passed": true,
+      "readback_hash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218"
+    },
+    "stub": {
+      "isolated_networks": {},
+      "passed": true
+    }
+  },
+  "intentSource": "llm",
+  "layoutDecision": {
+    "layout_ref": "MH1",
+    "layout_ref_source": "no_pinned_scope_refs",
+    "llm_scope_refs": [
+      "J2",
+      "R1",
+      "R2",
+      "U2",
+      "U3",
+      "U7"
+    ],
+    "pinned_scope_refs_rejected": [],
+    "rationale": "MH1 是真实存在但无电气引脚的图元（安装孔），移动它不改变任何网络成员；若直接搬移 scope 中的有引脚元件（如 U2/I2C），会破坏坐标重合连通，必须先连导线——这属于 Mode B 受控 ECO，本轮不执行。"
+  },
+  "layoutDiff": {
+    "changes": [],
+    "endpoint_count_after": 77,
+    "endpoint_count_before": 77,
+    "equivalent": true,
+    "net_count_after": 16,
+    "net_count_before": 16
+  },
+  "negativeControl": {
+    "can_save": false,
+    "conclusion": "diff CAN be non-zero on real CLI data; circular reasoning broken",
+    "diff": {
+      "changes": [
+        {
+          "details": [
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "1",
+                  "VCC"
+                ],
+                [
+                  "U7_PROBE",
+                  "7",
+                  "AD0"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "1",
+                  "VCC"
+                ],
+                [
+                  "U7",
+                  "7",
+                  "AD0"
+                ]
+              ],
+              "net": "3V3"
+            },
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "2",
+                  "GND"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "2",
+                  "GND"
+                ]
+              ],
+              "net": "GND"
+            },
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "3",
+                  "SCL"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "3",
+                  "SCL"
+                ]
+              ],
+              "net": "I2C_SCL"
+            },
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "4",
+                  "SDA"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "4",
+                  "SDA"
+                ]
+              ],
+              "net": "I2C_SDA"
+            },
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "8",
+                  "INT"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "8",
+                  "INT"
+                ]
+              ],
+              "net": "IMU2_INT"
+            },
+            {
+              "gained": [
+                [
+                  "U7_PROBE",
+                  "5",
+                  "XDA"
+                ],
+                [
+                  "U7_PROBE",
+                  "6",
+                  "XCL"
+                ]
+              ],
+              "lost": [
+                [
+                  "U7",
+                  "5",
+                  "XDA"
+                ],
+                [
+                  "U7",
+                  "6",
+                  "XCL"
+                ]
+              ],
+              "net": "NC"
+            }
+          ],
+          "type": "member_change"
+        }
+      ],
+      "endpoint_count_after": 77,
+      "endpoint_count_before": 77,
+      "equivalent": false,
+      "net_count_after": 16,
+      "net_count_before": 16
+    },
+    "mutated_ref": "U7",
+    "probe_ref": "U7_PROBE",
+    "purpose": "prove the diff pipeline is not a tautology on real CLI data",
+    "status": "PASS",
+    "stub": {
+      "isolated_networks": {
+        "3V3": {
+          "after_count": 16,
+          "before_count": 16,
+          "lost": [
+            [
+              "U7",
+              "1",
+              "VCC"
+            ],
+            [
+              "U7",
+              "7",
+              "AD0"
+            ]
+          ]
+        },
+        "GND": {
+          "after_count": 21,
+          "before_count": 21,
+          "lost": [
+            [
+              "U7",
+              "2",
+              "GND"
+            ]
+          ]
+        },
+        "I2C_SCL": {
+          "after_count": 5,
+          "before_count": 5,
+          "lost": [
+            [
+              "U7",
+              "3",
+              "SCL"
+            ]
+          ]
+        },
+        "I2C_SDA": {
+          "after_count": 5,
+          "before_count": 5,
+          "lost": [
+            [
+              "U7",
+              "4",
+              "SDA"
+            ]
+          ]
+        },
+        "IMU2_INT": {
+          "after_count": 2,
+          "before_count": 2,
+          "lost": [
+            [
+              "U7",
+              "8",
+              "INT"
+            ]
+          ]
+        },
+        "NC": {
+          "after_count": 4,
+          "before_count": 4,
+          "lost": [
+            [
+              "U7",
+              "5",
+              "XDA"
+            ],
+            [
+              "U7",
+              "6",
+              "XCL"
+            ]
+          ]
+        }
+      },
+      "passed": false
+    },
+    "stub_failure_expected": true
+  },
+  "netlistStats": {
+    "afterLayout": {
+      "endpoints": 77,
+      "nets": 16
+    },
+    "before": {
+      "components": 24,
+      "endpoints": 77,
+      "nets": 16
+    },
+    "readback": {
+      "endpoints": 77,
+      "nets": 16
+    }
+  },
+  "pinLanding": null,
+  "readbackHash": "6c86c1eec1140b2429d9b73a4613d6d777d5f18405a153bf46d7e0f3ae9aa218",
+  "revertDiff": {
+    "changes": [],
+    "endpoint_count_after": 77,
+    "endpoint_count_before": 77,
+    "equivalent": true,
+    "net_count_after": 16,
+    "net_count_before": 16
+  },
+  "status": "PASS",
+  "structure": {
+    "baselineTotalErrorCount": 0,
+    "countingRule": "totalErrorCount 为 validate.js 逐条输出；dedupBaselineErrorCount 为同一规则+对象的去重集合，仅用于判定新增。",
+    "dedupBaselineErrorCount": 0,
+    "newErrorCount": 0,
+    "totalErrorCount": 0
+  },
+  "verdict": "COMMIT"
+}
